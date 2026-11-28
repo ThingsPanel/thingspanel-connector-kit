@@ -1,0 +1,37 @@
+{
+  "id": "protocol-go",
+  "version": "0.1.0",
+  "kind": "service",
+  "description": "ThingsPanel protocol-go template",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/usr/local/bin/protocol-go",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=protocol-go",
+    "CONNECTOR_INSTANCE_ID=protocol-go-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "protocol-go",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "protocol-go",
+      "service_type": 1,
+      "description": "ThingsPanel protocol-go template",
+      "config": {
+        "sub_topic_prefix": "plugin/protocol-go/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

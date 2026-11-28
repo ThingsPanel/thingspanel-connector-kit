@@ -1,0 +1,24 @@
+apiVersion: device-connector/v1alpha1
+kind: DeviceConnectorManifest
+metadata:
+  name: protocol-go
+  displayName: "TCP JSON 协议示例"
+  connectorKey: protocol-go
+  version: "0.1.0"
+spec:
+  image: protocol-go:0.1.0
+  httpPort: 9001
+  healthCheckPath: /health
+  mqttTopicPrefix: "plugin/protocol-go/"
+  deviceTypeSupport: gateway
+  httpCallbacksEnabled: true
+  additionalInfo:
+    integration_kind: protocol
+  envVars:
+    LOG_LEVEL: "info"
+    TCP_LISTEN_ADDR: ":9002"
+  resources:
+    cpuRequest: "100m"
+    memoryRequest: "64Mi"
+    cpuLimit: "500m"
+    memoryLimit: "256Mi"

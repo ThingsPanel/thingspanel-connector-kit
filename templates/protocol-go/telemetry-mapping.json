@@ -1,0 +1,11 @@
+{
+  "frame": "newline-delimited JSON",
+  "device_number": "device_number",
+  "telemetry": {
+    "temperature": "temperature (float)",
+    "humidity": "humidity (float)",
+    "sequence": "sequence (integer)",
+    "custom": "values object (optional, takes precedence)"
+  },
+  "mqtt_topic": "devices/telemetry"
+}

@@ -1,0 +1,11 @@
+{
+  "config": {
+    "source_id": "lab-massrobotics"
+  },
+  "remote_id": "4f5c9b2a-6d17-4e8c-9b31-0a2d7f6c8e45",
+  "expected": {
+    "operationalState": "navigating",
+    "batteryPercentage": 82.5
+  },
+  "boundary": "Python 标准库 WebSocket AMR sender，按 MassRobotics identityReport/statusReport Schema 周期发送固定状态"
+}

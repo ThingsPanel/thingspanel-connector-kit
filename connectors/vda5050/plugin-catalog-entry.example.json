@@ -1,0 +1,37 @@
+{
+  "id": "vda5050",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "VDA 5050 ThingsPanel connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=vda5050",
+    "CONNECTOR_INSTANCE_ID=vda5050-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "vda5050",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "vda5050",
+      "service_type": 2,
+      "description": "VDA 5050 ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/vda5050/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

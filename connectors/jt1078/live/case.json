@@ -1,0 +1,14 @@
+{
+  "config": {
+    "source_id": "lab-jt1078",
+    "listen_addr": "0.0.0.0:1078",
+    "discover_wait_ms": 2000,
+    "stale_after_seconds": 10
+  },
+  "remote_id": "jt1078-123456789012-ch-1",
+  "expected": {
+    "logical_channel": 1,
+    "last_data_type": 0
+  },
+  "boundary": "JT/T 1078 TCP媒体帧头接收模拟；不覆盖JT/T 808信令、解码和播放"
+}

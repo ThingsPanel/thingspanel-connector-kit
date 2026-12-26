@@ -1,0 +1,15 @@
+{
+  "config": {
+    "source_id": "lab-mavlink",
+    "transport": "tcp",
+    "address": "sim-mavlink:5760",
+    "sample_ms": 1000
+  },
+  "remote_id": "mavlink-system-42",
+  "expected": {
+    "system_battery_voltage_v": 12,
+    "battery_c1_0_remaining_pct": 75,
+    "gps_satellites": 14
+  },
+  "boundary": "Python 标准库模拟 TCP MAVLink 上游，持续发送带 CRC 的真实 MAVLink 1/2 二进制心跳、电池和 GPS 报文；替代飞控硬件，不替代驱动、平台绑定或遥测上报。"
+}

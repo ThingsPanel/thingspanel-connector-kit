@@ -1,0 +1,15 @@
+{
+  "config": {
+    "locations_url": "http://sim-ocpi:8000/ocpi/cpo/2.2.1/locations/",
+    "token": "fleetlab-ocpi-token",
+    "page_limit": 1,
+    "timeout_seconds": 4,
+    "source_id": "lab-ocpi"
+  },
+  "remote_id": "LAB-OCPI-LOC/EVSE-001",
+  "expected": {
+    "status": "AVAILABLE",
+    "max_electric_power_w": 22000
+  },
+  "boundary": "网络型 OCPI 2.2.1 CPO Locations GET List 模拟器；合成 Location/EVSE/Connector 报文，不连接真实充电设备或平台。"
+}

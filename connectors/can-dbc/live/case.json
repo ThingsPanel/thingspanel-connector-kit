@@ -1,0 +1,11 @@
+{
+  "config": {
+    "source_type": "gateway",
+    "gateway_addr": "sim-can-dbc:9100",
+    "source_id": "lab-can-dbc",
+    "dbc": "VERSION \"offline sample\"\nNS_ :\nBS_:\nBU_: ECU\nBO_ 291 Demo: 8 ECU\n SG_ Mode M : 0|4@1+ (1,0) [0|15] \"\" ECU\n SG_ Speed m1 : 8|16@1+ (0.1,0) [0|6553.5] \"km/h\" ECU\n SG_ Temperature m2 : 31|8@0- (1,-40) [-168|87] \"degC\" ECU\nBO_ 801 Other: 2 ECU\n SG_ Count : 0|8@1+ (1,0) [0|255] \"\" ECU\n"
+  },
+  "remote_id": "0x123",
+  "expected": {"Mode": 2, "Temperature": -38},
+  "boundary": "TCP 网关传输 Linux 经典 SocketCAN 16 字节 can_frame 结构，DBC 解码在插件内完成"
+}

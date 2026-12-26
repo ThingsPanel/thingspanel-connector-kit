@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "ok",
+    "exit_code": 0,
+    "stdout": "{\n  \"devices\": [\n    {\n      \"ID\": \"hart-1234001122\",\n      \"Name\": \"hart-1234001122\",\n      \"Description\": \"HART 5 / polling address 0 / command 0 identity\"\n    }\n  ],\n  \"telemetry\": {\n    \"hart-1234001122\": {\n      \"device_status\": 64,\n      \"hart_revision\": 5,\n      \"poll_address\": 0,\n      \"primary_variable\": 25.5,\n      \"unit_code\": 32\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "mode": "bad-checksum",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "2026/12/26 11:21:00 ERROR HART probe failed error=\"HART poll 0: command 1: HART XOR checksum mismatch\"\nexit status 1\n"
+  },
+  {
+    "mode": "device-error",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "2026/12/26 11:21:02 ERROR HART probe failed error=\"HART poll 0: command 1: response code 0x10\"\nexit status 1\n"
+  },
+  {
+    "mode": "silent",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "2026/12/26 11:21:04 ERROR HART probe failed error=\"no HART devices replied at configured polling addresses\"\nexit status 1\n"
+  }
+]

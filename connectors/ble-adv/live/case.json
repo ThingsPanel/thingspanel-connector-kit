@@ -1,0 +1,15 @@
+{
+  "config": {
+    "bridge_url": "http://sim-ble-adv:8765/scan",
+    "adapter": "",
+    "scan_timeout": 1,
+    "source_id": "lab-ble-adv"
+  },
+  "remote_id": "c0:ff:ee:00:00:01",
+  "expected": {
+    "rssi_dbm": -57,
+    "ibeacon_major": 42,
+    "ibeacon_minor": 7
+  },
+  "boundary": "独立 HTTP BLE 网关模拟器提供原始 Apple manufacturer bytes，默认构建经 bridge_url 执行 Discover、iBeacon 解析和 Collect"
+}

@@ -1,0 +1,24 @@
+{
+  "source_id": "lab-linux-hci0",
+  "adapter": "hci0",
+  "scan_seconds": 3,
+  "address": "",
+  "characteristics": [
+    {
+      "uuid": "00002a6e-0000-1000-8000-00805f9b34fb",
+      "name": "temperature_c",
+      "type": "int16",
+      "scale": 0.01,
+      "byte_offset": 0,
+      "value_offset": 0,
+      "endian": "little"
+    },
+    {
+      "uuid": "00002a6f-0000-1000-8000-00805f9b34fb",
+      "name": "humidity_percent",
+      "type": "uint16",
+      "scale": 0.01,
+      "endian": "little"
+    }
+  ]
+}

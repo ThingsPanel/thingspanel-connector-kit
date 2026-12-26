@@ -1,0 +1,15 @@
+{
+  "config": {
+    "bridge_host": "sim-sdi12",
+    "bridge_port": 9002,
+    "addresses": "0",
+    "response_timeout_ms": 250,
+    "source_id": "lab-sdi12"
+  },
+  "remote_id": "0",
+  "expected": {
+    "value_1": 12.5,
+    "value_2": -0.25
+  },
+  "boundary": "Python 标准库 TCP SDI-12 透明命令端点模拟器，返回固定传感器地址 0、识别字段及标准 M/D 测量报文"
+}

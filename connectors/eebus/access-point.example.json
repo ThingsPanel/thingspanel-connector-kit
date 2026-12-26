@@ -1,0 +1,10 @@
+{
+  "source_id": "eebus-home-1",
+  "certificate_file": "/identity/cert.pem",
+  "key_file": "/identity/key.pem",
+  "trusted_skis": "0123456789abcdef0123456789abcdef01234567",
+  "ship_port": 4715,
+  "interface": "",
+  "wait_seconds": 5,
+  "max_age_seconds": 60
+}

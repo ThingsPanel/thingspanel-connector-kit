@@ -1,0 +1,14 @@
+{
+  "source_id": "factory-line-1-plc-a",
+  "host": "192.0.2.10",
+  "port": 5000,
+  "network": 0,
+  "pc": 255,
+  "io": 1023,
+  "station": 0,
+  "timeout_ms": 3000,
+  "groups": [
+    { "name": "production", "device": "D", "address": 100, "count": 4 },
+    { "name": "alarms", "device": "M", "address": 0, "count": 16 }
+  ]
+}

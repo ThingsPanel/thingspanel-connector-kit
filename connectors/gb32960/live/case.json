@@ -1,0 +1,14 @@
+{
+  "config": {
+    "source_id": "lab-gb32960",
+    "tcp_address": "sim-gb32960:32960",
+    "max_age_seconds": 120
+  },
+  "remote_id": "LTEST123456789012",
+  "expected": {
+    "voltage_v": 360,
+    "soc_pct": 76,
+    "alarm_level": 2
+  },
+  "boundary": "模拟 GB/T 32960.3-2016 原始上行报文镜像转发端：TCP 承载真实 ## 二进制帧；复用生产校验与解码，不直接向 ThingsPanel 发 MQTT。不是实车或 T-BOX 主动登入的端到端硬件验收。"
+}

@@ -1,0 +1,2 @@
+{"media":"cold water","meter":"multical21","name":"Meter-A","id":"12345678","total_m3":6.388,"target_m3":6.377,"timestamp":"2018-02-08T09:07:22Z","device":"im871a[00102082]","rssi_dbm":-40}
+{"media":"electricity","meter":"apator162","name":"Meter-B","id":"87654321","total_kwh":1250.75,"timestamp":"2024-06-01T12:30:00Z","device":"rtlwmbus[00000001]","rssi_dbm":-61}

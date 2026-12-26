@@ -1,0 +1,15 @@
+{
+  "config": {
+    "source_id": "lab-ros2",
+    "url": "ws://sim-ros2:9090",
+    "topics_service": "/rosapi/topics",
+    "topics": ["/battery"],
+    "timeout_ms": 3000,
+    "sample_ms": 600,
+    "max_topics": 4,
+    "max_message_bytes": 4194304
+  },
+  "remote_id": "/battery",
+  "expected": {"msg.voltage": 24.5, "msg.percentage": 0.8, "msg.present": true},
+  "boundary": "模拟 ROS 2 官方 rosbridge 的 rosapi Topics 服务及 BatteryState/Odometry 主题推送；真实 WebSocket/rosbridge 协议，不含 ROS 2/DDS 网络或硬件"
+}

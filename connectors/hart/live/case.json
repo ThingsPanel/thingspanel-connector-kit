@@ -1,0 +1,17 @@
+{
+  "config": {
+    "transport": "tcp",
+    "tcp_address": "sim-hart:15094",
+    "poll_addresses": [0],
+    "preambles": 5,
+    "timeout_ms": 1500,
+    "source_id": "lab-hart"
+  },
+  "remote_id": "hart-1234001122",
+  "expected": {
+    "primary_variable": 25.5,
+    "unit_code": 32,
+    "device_status": 64
+  },
+  "boundary": "模拟 HART 5 仪表经原始 TCP 串口透传返回命令 0/1 二进制报文；复用生产发现、解析和采集，不验证真实 modem、FSK 或回路。"
+}

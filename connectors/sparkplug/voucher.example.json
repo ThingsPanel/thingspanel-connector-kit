@@ -1,0 +1,8 @@
+{
+  "source_id": "factory-a-sparkplug",
+  "broker": "tcp://127.0.0.1:1883",
+  "group_id": "Demo",
+  "username": "",
+  "password": "",
+  "discovery_wait_ms": 2000
+}

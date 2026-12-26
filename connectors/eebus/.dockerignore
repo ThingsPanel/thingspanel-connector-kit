@@ -1,0 +1,26 @@
+.git
+**/.git
+.cache
+**/.cache
+work
+**/work
+upstream
+**/upstream
+*.tar.gz
+*.sha256
+.DS_Store
+*.test
+device-simulator
+coverage.out
+identity
+*.pem
+.env
+.live-bin
+
+# Local tenant credentials and protocol simulator assets are never build inputs.
+live/
+cmd/labsim/
+
+live/
+**/*.pem
+**/*.key

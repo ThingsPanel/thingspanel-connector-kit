@@ -1,0 +1,4 @@
+{
+  "drive-01": {"diagnostic_code": 4660, "speed": 1200},
+  "et200sp-01": {"input_ready": true, "output_enabled": true, "station_ok": true, "temperature": 23.5}
+}

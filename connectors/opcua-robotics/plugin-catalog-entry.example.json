@@ -1,0 +1,37 @@
+{
+  "id": "opcua-robotics",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "OPC UA Robotics ThingsPanel connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=opcua-robotics",
+    "CONNECTOR_INSTANCE_ID=opcua-robotics-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "opcua-robotics",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "opcua-robotics",
+      "service_type": 2,
+      "description": "OPC UA Robotics ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/opcua-robotics/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

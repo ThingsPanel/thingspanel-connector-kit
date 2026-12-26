@@ -1,0 +1,14 @@
+: offline example of official Zenoh REST PUT/DELETE envelopes
+
+event: PUT
+data: {"key":"thingspanel/demo/temperature","value":{"temperature":21.5},"encoding":"application/json","timestamp":null}
+
+event: PUT
+data: {"key":"thingspanel/demo/temperature","value":{"temperature":24.75},"encoding":"application/json","timestamp":"1234567891/0123456789abcdef"}
+
+event: PUT
+data: {"key":"thingspanel/demo/status","value":"ready","encoding":"text/plain","timestamp":null}
+
+event: DELETE
+data: {"key":"thingspanel/demo/status","value":null,"encoding":"zenoh/bytes","timestamp":"1234567892/0123456789abcdef"}
+

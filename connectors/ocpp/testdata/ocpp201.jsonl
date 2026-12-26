@@ -1,0 +1,4 @@
+[2,"boot-201","BootNotification",{"chargingStation":{"vendorName":"OfflineFixture","model":"DC-201","serialNumber":"SERIAL201","firmwareVersion":"2.0"},"reason":"PowerUp"}]
+[2,"heartbeat-201","Heartbeat",{}]
+[2,"status-201","StatusNotification",{"timestamp":"2026-12-26T01:00:00Z","connectorStatus":"Occupied","evseId":1,"connectorId":2}]
+[2,"meter-201","MeterValues",{"evseId":1,"meterValue":[{"timestamp":"2026-12-26T01:01:00Z","sampledValue":[{"value":1.25,"unitOfMeasure":{"unit":"Wh","multiplier":3}},{"value":7.2,"measurand":"Power.Active.Import","unitOfMeasure":{"unit":"kW"}},{"value":230.1,"measurand":"Voltage","phase":"L1","unitOfMeasure":{"unit":"V"}},{"value":229.8,"measurand":"Voltage","phase":"L2","unitOfMeasure":{"unit":"V"}}]},{"timestamp":"2026-12-26T01:00:00Z","sampledValue":[{"value":0.25,"unitOfMeasure":{"unit":"Wh","multiplier":3}}]}]}]

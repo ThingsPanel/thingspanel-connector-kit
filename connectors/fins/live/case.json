@@ -1,0 +1,19 @@
+{
+  "config": {
+    "source_id": "lab-fins",
+    "host": "sim-fins",
+    "protocol": "udp",
+    "port": 9600,
+    "local_node": 1,
+    "remote_node": 2,
+    "network": 0,
+    "unit": 0,
+    "timeout_ms": 1000,
+    "points": [
+      {"name": "lab_dm100", "area": "DM", "address": 100, "words": 1}
+    ]
+  },
+  "remote_id": "dm-100",
+  "expected": {"value": 42},
+  "boundary": "本目录 Python UDP FINS 模拟器，提供 DM100=42、CIO0=7 的字读取响应"
+}

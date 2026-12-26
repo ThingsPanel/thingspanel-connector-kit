@@ -1,0 +1,1 @@
+{"vin": "LTEST123456789012", "speed_kmh": 88.8, "odometer_km": 12345.6, "voltage_v": 360, "current_a": -12.3, "soc_pct": 76, "longitude_deg": 116.397128, "latitude_deg": 39.916527, "battery_temp_max_c": 45, "battery_temp_min_c": 15, "cell_voltage_max_v": 4.2, "cell_voltage_min_v": 3.1, "alarm_level": 2, "alarm_flags": 4097, "battery_fault_codes": ["12345678"]}

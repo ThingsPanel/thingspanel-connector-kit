@@ -1,0 +1,45 @@
+{
+  "config": {
+    "base_url": "http://sim-io-link:8080/",
+    "ports": [
+      2
+    ],
+    "decoders": [
+      {
+        "port": 2,
+        "vendor_id": 65535,
+        "device_id": 1001,
+        "bit_length": 16,
+        "fields": [
+          {
+            "name": "temperature_c",
+            "type": "IntegerT",
+            "bit_offset": 2,
+            "bit_length": 14,
+            "scale": 0.1
+          },
+          {
+            "name": "output_1",
+            "type": "BooleanT",
+            "bit_offset": 0,
+            "bit_length": 1
+          },
+          {
+            "name": "output_2",
+            "type": "BooleanT",
+            "bit_offset": 1,
+            "bit_length": 1
+          }
+        ]
+      }
+    ],
+    "source_id": "lab-io-link",
+    "timeout_ms": 1500
+  },
+  "remote_id": "ifm-iol-b21a3d13b3d11aadf477237caa52f785da1059bcb40330f758245e83af522468",
+  "expected": {
+    "temperature_c": 40,
+    "output_1": true
+  },
+  "boundary": "模拟 ifm 经典 IoT Core 主站 HTTP JSON 上行；复用真实 Discover/Collect 与位段解析，未模拟 IO-Link 物理链路，非实机验收"
+}

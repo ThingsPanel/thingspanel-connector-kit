@@ -1,0 +1,22 @@
+[
+  {
+    "position": {"type": "Point", "coordinates": [1.25, 2.5, 0.4]},
+    "source": "floor-a",
+    "provider_type": "uwb",
+    "provider_id": "uwb-tag-001",
+    "timestamp_generated": "2025-01-02T03:04:05Z",
+    "crs": "local",
+    "accuracy": 0.18,
+    "floor": 1
+  },
+  {
+    "position": {"type": "Point", "coordinates": [3.5, 4.75, 0.6]},
+    "source": "floor-a",
+    "provider_type": "uwb",
+    "provider_id": "uwb-tag-001",
+    "timestamp_generated": "2025-01-02T03:04:06Z",
+    "crs": "local",
+    "accuracy": 0.12,
+    "floor": 1
+  }
+]

@@ -1,0 +1,2 @@
+{"media":"other","meter":"lansenpu","name":"Counter","id":"00010206","a_counter":4711,"b_counter":1234,"timestamp":"2021-09-12T08:45:52Z"}
+{"media":"cold water","meter":"multical21","name":"TapWater","id":"12345678","total_m3":6.388,"target_m3":6.377,"max_flow_m3h":0.000,"current_status":"DRY","timestamp":"2018-02-08T09:07:22Z","device":"im871a[1234567]","rssi_dbm":-40}

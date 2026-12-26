@@ -1,0 +1,4 @@
+[2,"boot-16","BootNotification",{"chargePointVendor":"OfflineFixture","chargePointModel":"AC-16","chargePointSerialNumber":"SERIAL16","firmwareVersion":"1.0"}]
+[2,"heartbeat-16","Heartbeat",{}]
+[2,"status-16","StatusNotification",{"connectorId":1,"errorCode":"NoError","status":"Charging","timestamp":"2026-12-26T01:00:00Z"}]
+[2,"meter-16","MeterValues",{"connectorId":1,"transactionId":42,"meterValue":[{"timestamp":"2026-12-26T01:01:00Z","sampledValue":[{"value":"1.25","unit":"kWh"},{"value":"7.2","measurand":"Power.Active.Import","unit":"kW"},{"value":"230.1","measurand":"Voltage","phase":"L1","unit":"V"},{"value":"229.8","measurand":"Voltage","phase":"L2","unit":"V"}]},{"timestamp":"2026-12-26T01:00:00Z","sampledValue":[{"value":"0.25","unit":"kWh"}]}]}]

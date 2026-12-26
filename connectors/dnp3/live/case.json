@@ -1,0 +1,16 @@
+{
+  "config": {
+    "source_id": "lab-dnp3",
+    "endpoint": "sim-dnp3:20000",
+    "master_address": 1,
+    "outstation_address": 10,
+    "timeout_ms": 3000
+  },
+  "remote_id": "outstation:10",
+  "expected": {
+    "analog_input_0": 230.5,
+    "analog_input_7": -12.25,
+    "binary_input_0": true
+  },
+  "boundary": "本机模拟 DNP3 TCP 从站10，真实协议 Class 0 读取静态模拟量与二进制输入；平台安装、绑定和 MQTT 读回由总控验证，无真实硬件验收。"
+}

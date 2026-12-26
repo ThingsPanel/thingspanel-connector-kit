@@ -1,0 +1,34 @@
+{
+  "cid": 4711,
+  "code": 200,
+  "data": {
+    "deviceinfo/serialnumber": {
+      "code": 200,
+      "data": "DEMO-MASTER-001"
+    },
+    "iolinkmaster/port[2]/iolinkdevice/status": {
+      "code": 200,
+      "data": 2
+    },
+    "iolinkmaster/port[2]/iolinkdevice/vendorid": {
+      "code": 200,
+      "data": 65535
+    },
+    "iolinkmaster/port[2]/iolinkdevice/deviceid": {
+      "code": 200,
+      "data": 1001
+    },
+    "iolinkmaster/port[2]/iolinkdevice/serial": {
+      "code": 200,
+      "data": "DEMO-TEMP-001"
+    },
+    "iolinkmaster/port[2]/iolinkdevice/productname": {
+      "code": 200,
+      "data": "DEMO temperature"
+    },
+    "iolinkmaster/port[2]/iolinkdevice/pdin": {
+      "code": 200,
+      "data": "0641"
+    }
+  }
+}

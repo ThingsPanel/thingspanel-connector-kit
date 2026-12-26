@@ -1,0 +1,37 @@
+{
+  "id": "dlt698",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "DL/T 698.45 ThingsPanel connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=dlt698",
+    "CONNECTOR_INSTANCE_ID=dlt698-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "dlt698",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "dlt698",
+      "service_type": 2,
+      "description": "DL/T 698.45 ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/dlt698/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

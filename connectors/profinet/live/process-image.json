@@ -1,0 +1,8 @@
+{
+  "segments": [
+    {"area": "I", "db": 0, "byte": 0, "hex": "010000eb"},
+    {"area": "Q", "db": 0, "byte": 0, "hex": "02"},
+    {"area": "M", "db": 0, "byte": 0, "hex": "1234"},
+    {"area": "DB", "db": 100, "byte": 0, "hex": "0100000044960000"}
+  ]
+}

@@ -1,0 +1,9 @@
+services:
+  eebus:
+    build: .
+    # Linux host networking is required for local _ship._tcp mDNS and inbound SHIP.
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./identity:/identity:ro
+    restart: unless-stopped

@@ -1,0 +1,16 @@
+{
+  "config": {
+    "source_id": "lab-cjt188",
+    "tcp_address": "sim-cjt188:4001",
+    "timeout_ms": 1500,
+    "meters": [
+      { "address": "00000805000001", "name": "实验室总水表" }
+    ]
+  },
+  "remote_id": "00000805000001",
+  "expected": {
+    "total_volume": 123.45,
+    "unit": "m³"
+  },
+  "boundary": "Python 标准库 TCP 模拟器接收真实 CJ/T 188 读表帧并返回校验有效的 0x901F 水表响应，模拟当前累计量 123.45 m³"
+}

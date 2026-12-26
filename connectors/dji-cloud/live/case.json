@@ -1,0 +1,17 @@
+{
+  "config": {
+    "broker_url": "tcp://sim-dji-cloud:1883",
+    "gateway_sn": "LAB-DJI-DOCK-001",
+    "username": "lab",
+    "password": "lab",
+    "client_id": "thingspanel-dji-lab",
+    "listen_timeout_seconds": 1,
+    "source_id": "lab-dji-cloud"
+  },
+  "remote_id": "LAB-DJI-DOCK-001",
+  "expected": {
+    "height": 34.17,
+    "mode_code": 3
+  },
+  "boundary": "本地 MQTT 模拟器连续发布 DJI Cloud API 格式机场 OSD。模拟器使用 MQTT 3.1.1 topic 和 payload，不模拟 DJI 账号授权、真实云端 ACL 或真实机场设备。"
+}

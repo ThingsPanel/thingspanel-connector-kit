@@ -1,0 +1,62 @@
+{
+  "datagram": {
+    "header": {
+      "specificationVersion": "1.3.0",
+      "addressSource": {
+        "device": "offline-meter",
+        "entity": [
+          1
+        ],
+        "feature": 0
+      },
+      "addressDestination": {
+        "entity": [
+          1
+        ],
+        "feature": 1,
+        "device": "d:_n:ThingsPanel_MPC-offline"
+      },
+      "msgCounter": 100,
+      "cmdClassifier": "reply",
+      "msgCounterReference": 1
+    },
+    "payload": {
+      "cmd": [
+        {
+          "measurementDescriptionListData": {
+            "measurementDescriptionData": [
+              {
+                "measurementId": 0,
+                "measurementType": "power",
+                "commodityType": "electricity",
+                "scopeType": "acPowerTotal",
+                "unit": "W"
+              },
+              {
+                "measurementId": 1,
+                "measurementType": "energy",
+                "commodityType": "electricity",
+                "scopeType": "acEnergyConsumed",
+                "unit": "kWh"
+              },
+              {
+                "measurementId": 2,
+                "measurementType": "energy",
+                "commodityType": "electricity",
+                "scopeType": "acEnergyProduced",
+                "unit": "Wh"
+              },
+              {
+                "measurementId": 3,
+                "measurementType": "frequency",
+                "commodityType": "electricity",
+                "scopeType": "acFrequency",
+                "unit": "Hz"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

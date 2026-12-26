@@ -1,0 +1,6 @@
+[
+  {"key":"thingspanel/demo/temperature","value":{"temperature":24.75,"active":true,"sequence":9007199254740994},"encoding":"application/json","timestamp":"1234567891/0123456789abcdef"},
+  {"key":"thingspanel/demo/status","value":"running","encoding":"text/plain","timestamp":null},
+  {"key":"thingspanel/demo/blob","value":"AAEC/w==","encoding":"application/octet-stream","timestamp":null},
+  {"key":"thingspanel/demo/empty","value":null,"encoding":"zenoh/bytes","timestamp":null}
+]

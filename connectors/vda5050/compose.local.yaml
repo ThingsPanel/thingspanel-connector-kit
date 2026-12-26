@@ -1,0 +1,8 @@
+name: thingspanel-vda5050-lab
+services:
+  robot-broker:
+    image: eclipse-mosquitto:2.0.18
+    ports:
+      - "127.0.0.1:18884:1883"
+    volumes:
+      - ./testdata/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

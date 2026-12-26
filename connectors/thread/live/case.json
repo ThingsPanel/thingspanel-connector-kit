@@ -1,0 +1,12 @@
+{
+  "config": {
+    "endpoint": "http://sim-thread:8081",
+    "source_id": "lab-thread"
+  },
+  "remote_id": "0011223344556677",
+  "expected": {
+    "thread_state": "leader",
+    "thread_channel": 15
+  },
+  "boundary": "OTBR REST JSON:API 模拟器，仅表示 Thread 边界路由器和节点网络状态"
+}

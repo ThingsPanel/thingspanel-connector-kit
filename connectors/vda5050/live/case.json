@@ -1,0 +1,17 @@
+{
+  "config": {
+    "source_id": "lab-vda5050",
+    "broker": "tcp://sim-vda5050:1883",
+    "interface_name": "vda5050",
+    "major_version": "both",
+    "sample_window_ms": 500,
+    "max_age_seconds": 90
+  },
+  "remote_id": "vda5050:vda5050/FleetBot/R21",
+  "expected": {
+    "battery_charge": 72.5,
+    "position_x": 1.25,
+    "error_count": 1
+  },
+  "boundary": "Python标准库最小MQTT 3.1.1 Broker持续发布VDA5050 2.0、2.1、3.0机器人state；真实TCP订阅和官方Schema解析，未模拟平台绑定或上报。"
+}

@@ -1,0 +1,20 @@
+{
+  "outstation:10": {
+    "analog_input_0": 230.5,
+    "analog_input_0_flags": 1,
+    "analog_input_0_flags_present": true,
+    "analog_input_0_variation": 5,
+    "analog_input_7": -12.25,
+    "analog_input_7_flags": 5,
+    "analog_input_7_flags_present": true,
+    "analog_input_7_variation": 6,
+    "binary_input_0": true,
+    "binary_input_0_flags": 1,
+    "binary_input_0_flags_present": true,
+    "binary_input_0_variation": 2,
+    "binary_input_9": false,
+    "binary_input_9_flags": 0,
+    "binary_input_9_flags_present": false,
+    "binary_input_9_variation": 1
+  }
+}

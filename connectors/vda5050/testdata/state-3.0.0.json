@@ -1,0 +1,55 @@
+{
+  "headerId": 1,
+  "timestamp": "2026-01-01T00:00:00Z",
+  "version": "3.0.0",
+  "manufacturer": "FleetBot",
+  "serialNumber": "R30",
+  "orderId": "demo-order",
+  "orderUpdateId": 0,
+  "lastNodeId": "n1",
+  "lastNodeSequenceId": 0,
+  "nodeStates": [],
+  "edgeStates": [],
+  "driving": true,
+  "paused": false,
+  "actionStates": [],
+  "operatingMode": "AUTOMATIC",
+  "errors": [
+    {
+      "errorType": "batteryLow",
+      "errorLevel": "WARNING",
+      "errorDescription": "Example only"
+    },
+    {
+      "errorType": "NODE_UNREACHABLE",
+      "errorLevel": "CRITICAL",
+      "errorHint": "Check blocked route",
+      "errorReferences": [
+        {
+          "referenceKey": "nodeId",
+          "referenceValue": "n2"
+        }
+      ]
+    }
+  ],
+  "instantActionStates": [],
+  "powerSupply": {
+    "stateOfCharge": 72.5,
+    "batteryVoltage": 48.2,
+    "batteryCurrent": -3.5,
+    "batteryHealth": 95.5,
+    "charging": false,
+    "range": 120.25
+  },
+  "mobileRobotPosition": {
+    "x": 1.25,
+    "y": -2.5,
+    "theta": 0.5,
+    "mapId": "floor1",
+    "localized": true
+  },
+  "safetyState": {
+    "activeEmergencyStop": "NONE",
+    "fieldViolation": false
+  }
+}

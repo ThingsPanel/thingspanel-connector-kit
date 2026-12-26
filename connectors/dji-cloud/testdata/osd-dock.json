@@ -1,0 +1,15 @@
+{
+  "tid": "fixture-dock-osd-001",
+  "bid": "fixture-batch-001",
+  "timestamp": 1700000000000,
+  "data": {
+    "latitude": 39.9,
+    "longitude": 116.4,
+    "height": 34.17,
+    "mode_code": 3,
+    "position_state": {
+      "is_fixed": 2,
+      "quality": 5
+    }
+  }
+}

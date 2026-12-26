@@ -1,0 +1,11 @@
+{
+  "config": {
+    "endpoint": "http://sim-mtconnect:8000",
+    "source_id": "lab-mtconnect"
+  },
+  "remote_id": "xpos",
+  "expected": {
+    "value": 12.5
+  },
+  "boundary": "模拟机床标准 MTConnect HTTP XML Agent，仅提供固定样本，不连接或控制真实机床"
+}

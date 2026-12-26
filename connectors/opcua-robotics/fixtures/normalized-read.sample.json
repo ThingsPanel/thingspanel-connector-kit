@@ -1,0 +1,19 @@
+{
+  "endpoint": "opc.tcp://127.0.0.1:4840",
+  "namespace_uri": "http://opcfoundation.org/UA/Robotics/",
+  "discover_result": [
+    {
+      "id": "ns=3;i=17101",
+      "name": "ActualPosition",
+      "description": "Example only: read-only actual axis position"
+    }
+  ],
+  "collect_result": {
+    "ns=3;i=17101": {
+      "value": 1.25,
+      "node_id": "ns=3;i=17101",
+      "status_code": "Good"
+    }
+  },
+  "note": "Illustrative offline contract sample. TestDriverDiscoverCollectAgainstLocalOPCUAServer creates an executable local OPC UA server and validates real wire browse/read calls."
+}

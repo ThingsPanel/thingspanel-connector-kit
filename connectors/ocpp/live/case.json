@@ -1,0 +1,13 @@
+{
+  "config": {
+    "source_id": "lab-ocpp",
+    "bridge_url": "http://sim-ocpp:9220",
+    "api_token": "fleetlab-ocpp-readonly"
+  },
+  "remote_id": "LAB-CP16",
+  "expected": {
+    "connector/1/meter/Energy.Active.Import.Register/all/Outlet/Sample.Periodic/Wh/value": 1250,
+    "connector/1/meter/Power.Active.Import/all/Outlet/Sample.Periodic/W/value": 7200
+  },
+  "boundary": "三台模拟充电桩通过真实 OCPP 1.6J/2.0.1/2.1 WebSocket 认证、Boot、Heartbeat、Status、MeterValues 进入生产 bridge；平台从 bridge 发现绑定并采集，选 LAB-CP16 校验，不向平台伪造 MQTT"
+}

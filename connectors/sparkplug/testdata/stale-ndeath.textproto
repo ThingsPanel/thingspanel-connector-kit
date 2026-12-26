@@ -1,0 +1,1 @@
+metrics { name: "bdSeq" datatype: 8 long_value: 6 }

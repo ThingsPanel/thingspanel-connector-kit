@@ -1,0 +1,6 @@
+{
+  "endpoint": "127.0.0.1:20000",
+  "master_address": 1,
+  "outstation_address": 10,
+  "timeout_ms": 5000
+}

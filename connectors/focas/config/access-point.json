@@ -1,0 +1,7 @@
+{
+  "source_id": "workshop-a-machine-01",
+  "host": "192.0.2.10",
+  "port": 8193,
+  "path": 1,
+  "timeout_seconds": 1
+}

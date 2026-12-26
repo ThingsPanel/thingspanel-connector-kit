@@ -1,0 +1,18 @@
+{
+  "config": {
+    "source_id": "lab-sunspec",
+    "host": "sim-sunspec",
+    "port": 15020,
+    "unit_id": 1,
+    "base_address": 40000,
+    "timeout_ms": 1000,
+    "max_registers": 125
+  },
+  "remote_id": "unit-1",
+  "expected": {
+    "m101_1_W": -234.5,
+    "m101_1_WH": 123456780,
+    "m111_1_W": 456.25
+  },
+  "boundary": "模拟器通过真实 SunSpec Modbus TCP FC03 服务人工合成寄存器链；插件执行真实发现、解码、Collect，平台安装、绑定和 MQTT 读回由总控验收，未验证物理设备。"
+}

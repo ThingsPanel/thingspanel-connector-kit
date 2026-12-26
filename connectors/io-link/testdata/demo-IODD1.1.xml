@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original synthetic parser fixture. Not a vendor IODD or certified IODD. -->
+<IODevice xmlns="http://www.io-link.com/IODD/2010/10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <DocumentInfo version="1.0" releaseDate="2026-12-26" copyright="ThingsPanel synthetic fixture"/>
+ <ProfileBody>
+  <DeviceIdentity vendorId="65535" deviceId="1001" vendorName="Demonstration only"/>
+  <DeviceFunction>
+   <DatatypeCollection>
+    <Datatype id="DT_Temp" xsi:type="IntegerT" bitLength="14"/>
+   </DatatypeCollection>
+   <ProcessDataCollection>
+    <ProcessData id="P_Temperature">
+     <ProcessDataIn id="PI_Temperature" bitLength="16">
+      <Datatype xsi:type="RecordT" bitLength="16">
+       <RecordItem subindex="1" bitOffset="2"><DatatypeRef datatypeId="DT_Temp"/><Name textId="TN_Temperature"/></RecordItem>
+       <RecordItem subindex="2" bitOffset="1"><SimpleDatatype xsi:type="BooleanT"/><Name textId="TN_Output2"/></RecordItem>
+       <RecordItem subindex="3" bitOffset="0"><SimpleDatatype xsi:type="BooleanT"/><Name textId="TN_Output1"/></RecordItem>
+      </Datatype>
+     </ProcessDataIn>
+    </ProcessData>
+   </ProcessDataCollection>
+  </DeviceFunction>
+ </ProfileBody>
+ <ExternalTextCollection><PrimaryLanguage xml:lang="en">
+  <Text id="TN_Temperature" value="Temperature raw, scale 0.1 degC"/>
+  <Text id="TN_Output1" value="Switching output 1"/><Text id="TN_Output2" value="Switching output 2"/>
+ </PrimaryLanguage></ExternalTextCollection>
+</IODevice>

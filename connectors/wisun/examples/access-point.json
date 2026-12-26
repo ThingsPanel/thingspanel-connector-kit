@@ -1,0 +1,5 @@
+{
+  "source_id": "wisun-br-site-a",
+  "bus_socket": "/run/dbus/system_bus_socket",
+  "timeout_seconds": 10
+}

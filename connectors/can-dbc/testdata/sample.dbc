@@ -1,0 +1,10 @@
+VERSION "offline sample"
+NS_ :
+BS_:
+BU_: ECU
+BO_ 291 Demo: 8 ECU
+ SG_ Mode M : 0|4@1+ (1,0) [0|15] "" ECU
+ SG_ Speed m1 : 8|16@1+ (0.1,0) [0|6553.5] "km/h" ECU
+ SG_ Temperature m2 : 31|8@0- (1,-40) [-168|87] "degC" ECU
+BO_ 801 Other: 2 ECU
+ SG_ Count : 0|8@1+ (1,0) [0|255] "" ECU

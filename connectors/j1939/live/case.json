@@ -1,0 +1,15 @@
+{
+  "config": {
+    "source_type": "candump_tcp",
+    "tcp_address": "sim-j1939:29539",
+    "read_window_ms": 300,
+    "source_id": "lab-j1939"
+  },
+  "remote_id": "sa-80",
+  "expected": {
+    "engine_speed_rpm": 1000,
+    "engine_coolant_temperature_c": 85,
+    "engine_oil_pressure_kpa": 400
+  },
+  "boundary": "Python TCP 服务循环输出 can-utils candump -L 文本格式的 SAE J1939 单帧广播。验证真实 J1939 ID/PGN/SPN 解析及 Discover/Collect，不仿真 CAN 电气层、地址声明或多包传输。"
+}

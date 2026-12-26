@@ -1,0 +1,19 @@
+{
+  "config": {
+    "host": "sim-focas",
+    "port": 8193,
+    "path": 1,
+    "timeout_seconds": 1,
+    "source_id": "lab-focas",
+    "bridge_url": "http://sim-focas:8080",
+    "bridge_allow_http": true,
+    "bridge_timeout_seconds": 3
+  },
+  "remote_id": "focas-628555aadbd4b388a949eb6542775f36",
+  "expected": {
+    "spindle_speed_raw": 2500,
+    "feedrate_raw": 1250,
+    "run_code": 3
+  },
+  "boundary": "独立远程只读桥模拟器解码52字节ODB样本；默认正式驱动经HTTP协议发现和采集；不代表厂家库或机床FOCAS网络验证"
+}

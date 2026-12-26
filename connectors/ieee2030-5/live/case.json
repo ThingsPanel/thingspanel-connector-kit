@@ -1,0 +1,14 @@
+{
+  "config": {
+    "base_url": "http://sim-ieee2030-5:8000",
+    "der_list_path": "/sep2/edev/1/der",
+    "source_id": "lab-ieee2030-5",
+    "timeout_seconds": 3
+  },
+  "remote_id": "lab-der-001",
+  "expected": {
+    "genConnectStatus": 1,
+    "inverterStatus": 4
+  },
+  "boundary": "本地 SEP 2030.5 XML HTTP 模拟器，持续提供固定 DERList 与 DERStatus；不连接真实设备"
+}

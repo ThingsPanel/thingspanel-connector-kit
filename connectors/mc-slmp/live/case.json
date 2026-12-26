@@ -1,0 +1,19 @@
+{
+  "config": {
+    "source_id": "lab-mc-slmp",
+    "host": "sim-mc-slmp",
+    "port": 5000,
+    "network": 0,
+    "pc": 255,
+    "io": 1023,
+    "station": 0,
+    "timeout_ms": 2000,
+    "groups": [
+      { "name": "metrics", "device": "D", "address": 100, "count": 2 },
+      { "name": "flags", "device": "M", "address": 0, "count": 6 }
+    ]
+  },
+  "remote_id": "d_metrics_100_2",
+  "expected": { "D100": 1234, "D101": 42 },
+  "boundary": "3E 二进制 TCP 0401 连续 D/M 批量读取模拟器，固定样本值"
+}

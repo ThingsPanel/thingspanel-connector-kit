@@ -1,0 +1,25 @@
+Offline sample for FX Computer Link format 1, station 05, reading D100-D101.
+
+Configuration values
+  message_wait = 0
+  checksum = enabled
+
+Computer -> PLC request, bytes in hex
+  05 30 35 46 46 57 52 30 44 30 31 30 30 30 32 33 31
+  ENQ 05 FF WR 0 D0100 02 31
+
+PLC -> computer immediate acknowledgment
+  06 30 35 46 46
+  ACK 05 FF
+
+PLC -> computer data response
+  02 30 35 46 46 31 32 33 34 41 42 43 44 03 43 38
+  STX 05 FF 1234 ABCD ETX C8
+
+Decoded words
+  D100 = 0x1234 = 4660
+  D101 = 0xABCD = 43981
+
+The request checksum 31 is the low byte of the ASCII sum from station 05
+through point count 02. The response checksum C8 is the low byte of the ASCII
+sum from station 05 through ETX.

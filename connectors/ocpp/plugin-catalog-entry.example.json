@@ -1,0 +1,37 @@
+{
+  "id": "ocpp",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "OCPP 1.6J/2.0.1/2.1 监测插件；须先启动本目录自带 OCPP WebSocket bridge 并配置 bridge_url/api_token，详见 README.md",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=ocpp",
+    "CONNECTOR_INSTANCE_ID=ocpp-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "ocpp",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "ocpp",
+      "service_type": 2,
+      "description": "OCPP ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/ocpp/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

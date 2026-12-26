@@ -1,0 +1,4 @@
+FROM python:3.12-alpine
+WORKDIR /sim
+COPY live/ /sim/live/
+ENTRYPOINT ["python3", "/sim/live/sim.py", "--host", "jt1078"]

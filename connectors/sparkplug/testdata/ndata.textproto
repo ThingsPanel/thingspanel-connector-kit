@@ -1,0 +1,3 @@
+timestamp: 1700000000003
+seq: 3
+metrics { alias: 1 int_value: 10 }

@@ -1,0 +1,9 @@
+{
+  "transport": "serial",
+  "serial_port": "/dev/ttyUSB0",
+  "poll_addresses": [0],
+  "preambles": 20,
+  "timeout_ms": 1500,
+  "rts_mode": "auto",
+  "dtr": false
+}

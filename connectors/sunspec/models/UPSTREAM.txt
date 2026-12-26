@@ -1,0 +1,3 @@
+https://github.com/sunspec/models
+commit 90b4a331dcca1d6eac69c1bead952fddcc5852e0
+Unmodified model JSON files; Apache-2.0.

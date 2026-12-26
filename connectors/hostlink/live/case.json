@@ -1,0 +1,16 @@
+{
+  "config": {
+    "host": "sim-hostlink",
+    "port": 9600,
+    "source_id": "lab-hostlink",
+    "unit": 0,
+    "timeout_ms": 1500,
+    "points": [
+      { "id": "tank-level", "name": "液位原始值", "address": 100, "words": 1 },
+      { "id": "pump-status", "name": "泵状态", "address": 101, "words": 1 }
+    ]
+  },
+  "remote_id": "tank-level",
+  "expected": { "dm0100": 125 },
+  "boundary": "TCP 透明串口服务器与 PLC 之间的 Host Link C-mode RD 报文层，模拟器返回固定 DM100=125、DM101=1"
+}

@@ -1,0 +1,38 @@
+{
+  "datagram": {
+    "header": {
+      "specificationVersion": "1.3.0",
+      "addressSource": {
+        "device": "offline-meter",
+        "entity": [
+          1
+        ],
+        "feature": 1
+      },
+      "addressDestination": {
+        "entity": [
+          1
+        ],
+        "feature": 0,
+        "device": "d:_n:ThingsPanel_MPC-offline"
+      },
+      "msgCounter": 100,
+      "cmdClassifier": "reply",
+      "msgCounterReference": 1
+    },
+    "payload": {
+      "cmd": [
+        {
+          "electricalConnectionDescriptionListData": {
+            "electricalConnectionDescriptionData": [
+              {
+                "electricalConnectionId": 0,
+                "positiveEnergyDirection": "consume"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

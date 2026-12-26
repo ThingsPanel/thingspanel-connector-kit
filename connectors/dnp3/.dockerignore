@@ -1,0 +1,7 @@
+.cache
+bin
+.git
+
+live/
+**/*.pem
+**/*.key

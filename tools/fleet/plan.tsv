@@ -1,0 +1,48 @@
+工业制造	sparkplug	Sparkplug B	★ MQTT真实订阅及Protobuf出生/数据、别名和离线，推荐Eclipse Tahu规范
+工业制造	io-link	IO-Link	★ ifm主站实际HTTP JSON接口加IODD XML或标准过程数据解析，提供可回放主站
+新能源	ocpp	OCPP	★ 同一插件支持1.6J、2.0.1、2.1 WebSocket，先做BootNotification、Heartbeat、StatusNotification、MeterValues等监测，明确各版本覆盖
+新能源	sunspec	SunSpec Modbus	★ 实际Modbus TCP读SunS和模型链，处理比例、无效值
+机器人	ros2	ROS 2 / DDS	★ 通过rosbridge WebSocket实际发现订阅ROS2主题，含启动桥说明
+机器人	vda5050	VDA 5050	★ MQTT真实订阅机器人状态、电池、位置和错误，覆盖2.x及3.0差异
+机器人	zenoh	Zenoh	★ 利用zenoh-plugin-rest或官方客户端读实际资源与变化
+机器人	mavlink	MAVLink	★ 利用gomavlib等解析真实MAVLink 1/2心跳、电池、GPS，实际UDP或TCP
+工业制造	mc-slmp	三菱 MC / SLMP	3E二进制TCP批量读D/M寄存器
+工业制造	fins	欧姆龙 FINS	TCP或UDP真实读取DM/CIO
+仪表园区	cjt188	CJ/T 188	通过串口透传TCP真实读水表，解析BCD及单位
+新能源	dlt698	DL/T 698.45	透明TCP读表，标准GET-Normal响应，勿虚构安全认证
+车联网	can-dbc	CAN + DBC	读取真实candump或SocketCAN网关，DBC信号位序、缩放、符号和多路
+无线设备	ble-gatt	BLE GATT	BlueZ D-Bus或bleak桥真实读取特征
+无线设备	ble-adv	BLE 广播	BlueZ或bleak桥读取广播，含iBeacon与厂家数据解析
+工业制造	profinet	PROFINET IO	通过现成主站或网关实际读IO或诊断，标清范围，不实现实时控制栈
+工业制造	focas	FANUC FOCAS	通过厂家库调用或公开桥读机床，仅文档化外部授权库不可再分发
+工业制造	mtconnect	MTConnect	HTTP probe/current标准XML
+工业制造	hostlink	欧姆龙 Host Link	串口透传TCP读DM，校验FCS
+工业制造	fx-serial	三菱 FX Serial	串口透传TCP实际读寄存器校验
+工业制造	ethercat	EtherCAT	通过IgH ethercat命令或现有主站接口只读采集
+工业制造	hart	HART	通过串口透传或现成网关读取主变量
+新能源	dlms	DLMS/COSEM	优先借助Gurux等外置工具读OBIS，明确许可与授权方式
+新能源	ocpi	OCPI	2.2.1 Locations/EVSE状态和分页
+新能源	dnp3	DNP3	复用公开实现或桥接真实主站读取模拟量及二进制
+新能源	ieee2030-5	IEEE 2030.5	HTTP XML实际资源读DER状态，支持配置TLS
+新能源	openadr	OpenADR	通过真实VTN接口或openleadr外置桥读事件
+新能源	eebus	EEBUS	借助enbility eebus-go或现成桥接，真实设备状态采集
+仪表园区	mbus	M-Bus	有线M-Bus实际长帧读取，TCP透传
+仪表园区	wmbus	Wireless M-Bus	接入wmbusmeters真实输出及接收器配置
+仪表园区	oms	OMS	基于现成OMS表计解码器读取多表数据，含实际对接和配置
+仪表园区	sdi12	SDI-12	借助串口桥获取测量值，处理标识和多值
+仪表园区	dali2	DALI-2	基于python-dali等外置桥读取灯具状态
+仪表园区	enocean	EnOcean	ESP3帧校验和典型EEP，串口透传TCP
+车联网	j1939	SAE J1939	标准PGN/SPN，读取candump或真实CAN网关
+车联网	gb32960	GB/T 32960	实际报文版本、校验及车辆状态采集，明确版本
+车联网	obd2	OBD-II	ELM327 TCP标准PID查询和换算
+车联网	jt1078	JT/T 1078	解析实际媒体帧头采集通道状态，不宣称视频平台
+车联网	nmea0183	NMEA 0183	TCP读取GGA/RMC，含校验
+车联网	nmea2000	NMEA 2000	通过canboat或Signal K真实接口读取导航数据
+机器人	dji-cloud	DJI Cloud API	MQTT官方OSD主题状态，说明已有授权机场前提
+机器人	opcua-robotics	OPC UA Robotics	标准信息模型浏览与读取，使用gopcua等
+机器人	massrobotics	MassRobotics AMR	标准WebSocket状态消息采集
+无线设备	bthome	BTHome	v2 广播解码和真实广播来源
+无线设备	esphome	ESPHome Native API	使用aioesphomeapi等外置桥或原生实现实际读取
+无线设备	thread	Thread	OTBR REST读取网络节点状态，不宣称Matter设备遥测
+无线设备	wisun	Wi-SUN FAN	基于实际边界路由器例如Silabs wsbrd接口读取节点与网络信息
+无线设备	uwb	UWB 定位	选择有公开文档的真实厂商定位接口或标准坐标输出，注明型号

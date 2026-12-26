@@ -1,0 +1,16 @@
+{
+  "config": {
+    "source_id": "lab-zenoh",
+    "rest_url": "http://sim-zenoh:8000",
+    "key_expr": "thingspanel/lab/**",
+    "mode": "query",
+    "timeout_ms": 3000,
+    "window_ms": 500
+  },
+  "remote_id": "thingspanel/lab/environment",
+  "expected": {
+    "temperature": 25,
+    "humidity": 60
+  },
+  "boundary": "模拟官方 Zenoh 1.7.2 REST 插件的 HTTP Get/SSE 协议边界，保留资源与周期发布固定温湿度；未运行 Zenoh 原生路由器或物理传感器"
+}

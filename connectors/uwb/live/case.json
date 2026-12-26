@@ -1,0 +1,14 @@
+{
+  "config": {
+    "base_url": "http://sim-uwb:8000/api/v2",
+    "bearer_token": "uwb-lab-token",
+    "source_id": "lab-uwb"
+  },
+  "remote_id": "6d83a4e0-8b12-4ff0-a6e1-10a6a1f15c01",
+  "expected": {
+    "x": 12.5,
+    "y": 7.25,
+    "z": 1.2
+  },
+  "boundary": "本地 omlox Hub v2 HTTP 模拟器；提供固定 UWB trackable 位置，不含射频测距/定位解算"
+}

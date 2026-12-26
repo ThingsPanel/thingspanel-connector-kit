@@ -1,0 +1,8 @@
+# Offline SDI-12 bridge transcript used by TestDiscoverAndCollectOfflineSample.
+# The TCP stream accepts ASCII SDI-12 commands terminated by CRLF and responds
+# with one CRLF-terminated sensor response per command.
+0!     -> 0
+0I!    -> 01ACME    WX100 010SN42
+0M!    -> 00004
+0D0!   -> 0+12.5-0.25
+0D1!   -> 0+100-3.75

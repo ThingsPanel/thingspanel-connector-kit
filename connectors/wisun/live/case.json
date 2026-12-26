@@ -1,0 +1,16 @@
+{
+  "config": {
+    "source_id": "lab-wisun",
+    "gateway_url": "http://sim-wisun:8080",
+    "gateway_token": "local-lab-wisun-only",
+    "gateway_allow_http": true,
+    "timeout_seconds": 3
+  },
+  "remote_id": "eui64:0011223344556601",
+  "expected": {
+    "rssi_dbm": -46,
+    "lqi": 210,
+    "rsl": -41
+  },
+  "boundary": "独立 Python 只读属性桥模拟器，正式默认构建通过显式 HTTP 地址与 Bearer 鉴权读取 wsbrd 类型化属性，复用真实发现及采集解析；不含无线硬件或真实 D-Bus 权限验收。"
+}

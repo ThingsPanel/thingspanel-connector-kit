@@ -1,0 +1,13 @@
+{
+  "config": {
+    "scan_seconds": 1,
+    "source_id": "lab-bthome",
+    "bridge_address": "sim-bthome:8765"
+  },
+  "remote_id": "C0:FF:EE:00:00:02",
+  "expected": {
+    "temperature": 25,
+    "humidity": 50.55
+  },
+  "boundary": "独立 TCP 模拟器发送 BTHome v2 原始 ServiceData，生产驱动解析。"
+}

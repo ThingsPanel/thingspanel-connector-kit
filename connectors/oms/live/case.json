@@ -1,0 +1,20 @@
+{
+  "config": {
+    "source_id": "lab-oms",
+    "device": "tcp://sim-oms:8000",
+    "listen_seconds": 2,
+    "meters": [
+      {
+        "id": "00010206",
+        "name": "OMS Lab Pulse Meter",
+        "driver": "lansenpu",
+        "key": "NOKEY"
+      }
+    ]
+  },
+  "remote_id": "00010206",
+  "expected": {
+    "a_counter": 4711
+  },
+  "boundary": "One captured valid Wireless M-Bus telegram served over TCP and decoded by upstream wmbusmeters lansenpu driver"
+}

@@ -1,0 +1,8 @@
+{
+  "source_id": "zenoh-factory-a",
+  "rest_url": "http://127.0.0.1:8000",
+  "key_expr": "thingspanel/demo/**",
+  "mode": "query",
+  "timeout_ms": 12000,
+  "window_ms": 2000
+}

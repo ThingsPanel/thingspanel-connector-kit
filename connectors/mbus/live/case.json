@@ -1,0 +1,15 @@
+{
+  "config": {
+    "host": "sim-mbus",
+    "port": 9002,
+    "addresses": [1],
+    "timeout_ms": 1000,
+    "source_id": "lab-mbus"
+  },
+  "remote_id": "mbus-001-12345678-012d",
+  "expected": {
+    "volume_m3": 12.345,
+    "primary_address": 1
+  },
+  "boundary": "Python TCP bridge emits wired M-Bus REQ_UD2/RSP_UD frames for one fixed water-meter record"
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "source_id": "lab-ble-gatt",
+    "adapter": "hci0",
+    "scan_seconds": 1,
+    "address": "",
+    "characteristics": [
+      {
+        "uuid": "00002a6e-0000-1000-8000-00805f9b34fb",
+        "name": "temperature_c",
+        "type": "int16",
+        "scale": 0.01,
+        "byte_offset": 0,
+        "value_offset": 0,
+        "endian": "little"
+      }
+    ],
+    "bridge_url": "http://sim-ble-gatt:8080",
+    "bridge_timeout_ms": 5000
+  },
+  "remote_id": "C0:FF:EE:00:00:01",
+  "expected": {
+    "temperature_c": 23.5
+  },
+  "boundary": "独立 Python HTTP 只读 BLE 网关模拟器返回原始 GATT 字节 2e09，默认生产驱动解码为 23.5 摄氏度"
+}

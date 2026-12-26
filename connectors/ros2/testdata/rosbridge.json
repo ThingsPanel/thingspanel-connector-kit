@@ -1,0 +1,7 @@
+{
+  "topics_response": {"op":"service_response","id":"tp-topics","service":"/rosapi/topics","result":true,"values":{"topics":["/odom","/battery"],"types":["nav_msgs/msg/Odometry","sensor_msgs/msg/BatteryState"]}},
+  "publications": [
+    {"op":"publish","topic":"/battery","msg":{"voltage":24.5,"present":true,"cell_voltage":[4.1,4.2],"header":{"stamp":{"sec":123,"nanosec":45},"frame_id":"base_link"}}},
+    {"op":"publish","topic":"/odom","msg":{"pose":{"pose":{"position":{"x":1.25,"y":-2.5,"z":0}}},"sequence":9007199254740993}}
+  ]
+}

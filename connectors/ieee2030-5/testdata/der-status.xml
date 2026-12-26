@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DERStatus xmlns="urn:ieee:std:2030.5:ns">
+  <readingTime>1735200000</readingTime>
+  <genConnectStatus><dateTime>1735200000</dateTime><value>1</value></genConnectStatus>
+  <inverterStatus><dateTime>1735200000</dateTime><value>4</value></inverterStatus>
+  <alarmStatus><dateTime>1735200000</dateTime><value>0</value></alarmStatus>
+</DERStatus>

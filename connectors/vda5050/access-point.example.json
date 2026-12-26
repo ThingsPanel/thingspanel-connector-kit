@@ -1,0 +1,8 @@
+{
+  "source_id": "robot-fleet-lab",
+  "broker": "tcp://127.0.0.1:18884",
+  "interface_name": "vda5050",
+  "major_version": "both",
+  "sample_window_ms": 1000,
+  "max_age_seconds": 90
+}

@@ -1,0 +1,14 @@
+{
+  "config": {
+    "host": "sim-obd2",
+    "port": 35000,
+    "timeout_ms": 1000,
+    "source_id": "lab-obd2"
+  },
+  "remote_id": "elm327-tcp:sim-obd2:35000",
+  "expected": {
+    "engine_rpm": 1726,
+    "vehicle_speed_kmh": 60
+  },
+  "boundary": "标准 ELM327 TCP 命令/提示符与 SAE J1979 Mode 01 PID 响应回放，不代表真实 ECU"
+}

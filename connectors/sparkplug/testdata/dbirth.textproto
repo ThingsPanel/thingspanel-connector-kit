@@ -1,0 +1,4 @@
+timestamp: 1700000000001
+seq: 1
+metrics { name: "temperature" alias: 1 datatype: 10 double_value: 20 }
+metrics { name: "count" alias: 2 datatype: 8 long_value: 18446744073709551615 }

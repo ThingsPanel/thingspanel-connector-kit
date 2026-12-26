@@ -1,0 +1,11 @@
+{
+  "config": {
+    "broker": "tcp://sim-sparkplug:1883",
+    "group_id": "Demo",
+    "source_id": "lab-sparkplug",
+    "discovery_wait_ms": 1500
+  },
+  "remote_id": "spBv1.0/Demo/edge-1",
+  "expected": {"load": 42, "running": true},
+  "boundary": "本地真实 MQTT broker 连续发布 Tahu Protobuf NBIRTH/DBIRTH 和 alias-only NDATA/DDATA；模拟边缘节点，平台安装、绑定和上报由总控实测。"
+}

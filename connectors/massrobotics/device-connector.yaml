@@ -1,0 +1,26 @@
+apiVersion: device-connector/v1alpha1
+kind: DeviceConnectorManifest
+metadata:
+  name: massrobotics
+  displayName: "MassRobotics AMR"
+  connectorKey: massrobotics
+  version: "1.0.0"
+spec:
+  image: thingspanel/massrobotics-connector:1.0.0-arm64
+  httpPort: 9001
+  healthCheckPath: /health
+  mqttTopicPrefix: "plugin/massrobotics/"
+  deviceTypeSupport: direct
+  httpCallbacksEnabled: true
+  additionalInfo:
+    integration_kind: service_access
+    websocket_port: 9002
+  envVars:
+    LOG_LEVEL: "info"
+    SERVICE_SYNC_INTERVAL: "60s"
+    MASSROBOTICS_LISTEN_ADDR: "0.0.0.0:9002"
+  resources:
+    cpuRequest: "100m"
+    memoryRequest: "64Mi"
+    cpuLimit: "500m"
+    memoryLimit: "256Mi"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTConnectDevices xmlns="urn:mtconnect.org:MTConnectDevices:2.0">
+  <Header creationTime="2026-12-26T10:00:00Z" sender="sample-agent" instanceId="1" version="2.0.0.0"/>
+  <Devices><Device id="d1" name="CNC-01" uuid="machine-uuid"><Components><Axes id="axes"><DataItems>
+    <DataItem id="xpos" name="X position" type="POSITION" category="SAMPLE" subType="ACTUAL" units="MILLIMETER"/>
+    <DataItem id="exec" name="Execution" type="EXECUTION" category="EVENT"/>
+    <DataItem id="alarm" name="Alarm" type="SYSTEM" category="CONDITION"/>
+  </DataItems></Axes></Components></Device></Devices>
+</MTConnectDevices>

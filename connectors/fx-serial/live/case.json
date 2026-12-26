@@ -1,0 +1,21 @@
+{
+  "config": {
+    "host": "sim-fx-serial",
+    "port": 4001,
+    "station": 5,
+    "source_id": "lab-fx-serial",
+    "checksum": true,
+    "timeout_ms": 3000,
+    "message_wait": 0,
+    "registers": [
+      {"name": "temperature_raw", "address": 100},
+      {"name": "status_word", "address": 101}
+    ]
+  },
+  "remote_id": "fx-lab-fx-serial-05",
+  "expected": {
+    "temperature_raw": 1234,
+    "status_word": 42
+  },
+  "boundary": "FX Computer Link 格式 1 的 WR 协议模拟器，仅读 D100、D101，不模拟具体 PLC 型号或串口电气层"
+}

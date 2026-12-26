@@ -1,0 +1,11 @@
+**/__pycache__/
+**/.venv/
+**/.cache/
+**/.tools/
+**/*.pyc
+**/.pytest_cache/
+**/target/
+
+**/.build/
+/ocpp/references/*.pdf
+/ocpp/references/*.txt

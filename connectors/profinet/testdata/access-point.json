@@ -1,0 +1,29 @@
+{
+  "source_id": "line1-s7-pn-master",
+  "host": "127.0.0.1",
+  "port": 1102,
+  "rack": 0,
+  "slot": 1,
+  "connection_type": 2,
+  "timeout_ms": 1000,
+  "devices": [
+    {
+      "id": "et200sp-01",
+      "name": "ET200SP 映射样本（非真实设备）",
+      "points": [
+        {"key": "input_ready", "area": "I", "byte": 0, "type": "bool", "bit": 0},
+        {"key": "temperature", "area": "I", "byte": 2, "type": "int16", "multiplier": 0.1},
+        {"key": "output_enabled", "area": "Q", "byte": 0, "type": "bool", "bit": 1},
+        {"key": "station_ok", "area": "DB", "db": 100, "byte": 0, "type": "bool", "bit": 0}
+      ]
+    },
+    {
+      "id": "drive-01",
+      "name": "驱动器映射样本（非真实设备）",
+      "points": [
+        {"key": "speed", "area": "DB", "db": 100, "byte": 4, "type": "float32"},
+        {"key": "diagnostic_code", "area": "M", "byte": 0, "type": "uint16"}
+      ]
+    }
+  ]
+}

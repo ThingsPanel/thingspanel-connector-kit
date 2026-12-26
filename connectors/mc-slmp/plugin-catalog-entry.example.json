@@ -1,0 +1,37 @@
+{
+  "id": "mc-slmp",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "三菱 MC / SLMP ThingsPanel connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=mc-slmp",
+    "CONNECTOR_INSTANCE_ID=mc-slmp-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "mc-slmp",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "mc-slmp",
+      "service_type": 2,
+      "description": "三菱 MC / SLMP ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/mc-slmp/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

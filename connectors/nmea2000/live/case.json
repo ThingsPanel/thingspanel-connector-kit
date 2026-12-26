@@ -1,0 +1,12 @@
+{
+  "config": {
+    "signal_k_url": "http://sim-nmea2000:8000",
+    "source_id": "lab-nmea2000",
+    "timeout_seconds": 3
+  },
+  "remote_id": "urn:mrn:signalk:uuid:00000000-0000-4000-8000-000000002000",
+  "expected": {
+    "speed_over_ground_mps": 4.2
+  },
+  "boundary": "标准 Signal K Full Model REST 响应，由离线模拟器提供；不模拟 CAN 层"
+}

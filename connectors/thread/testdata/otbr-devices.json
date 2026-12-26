@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "id": "border-router-id",
+      "type": "threadBorderRouter",
+      "attributes": {
+        "extAddress": "96518e5497d5b9f3",
+        "rloc16": "0xf000",
+        "state": "leader",
+        "networkName": "lab-thread",
+        "channel": 15,
+        "partitionId": 305419896
+      }
+    },
+    {
+      "id": "node-item-id",
+      "type": "threadDevice",
+      "attributes": {
+        "extAddress": "aabbccddeeff0011",
+        "rloc16": "0x2401",
+        "mode": "rn",
+        "ipv6Addresses": ["fd00:db8::1"]
+      }
+    }
+  ]
+}

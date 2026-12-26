@@ -1,0 +1,2 @@
+{"address":"C0:FF:EE:00:00:01","name":"Lobby Beacon","rssi":-57,"manufacturer_data":{"76":"0215e2c56db5dffb48d2b060d0f5a71096e0002a0007c5"},"service_data":{}}
+{"address":"c0:ff:ee:00:00:02","name":"EnvTag","rssi":-71,"manufacturer_data":{"4660":"01020304"},"service_data":{"0000180f-0000-1000-8000-00805f9b34fb":"64"}}

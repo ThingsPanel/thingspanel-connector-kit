@@ -1,0 +1,3 @@
+timestamp: 1700000000002
+seq: 2
+metrics { alias: 1 double_value: 25.5 }

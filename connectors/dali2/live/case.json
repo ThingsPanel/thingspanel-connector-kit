@@ -1,0 +1,15 @@
+{
+  "config": {
+    "bridge_host": "sim-dali2",
+    "bridge_port": 55825,
+    "source_id": "lab-dali2",
+    "timeout_ms": 1000,
+    "max_short_address": 0
+  },
+  "remote_id": "short-00",
+  "expected": {
+    "actual_level_raw": 127,
+    "lamp_on": true
+  },
+  "boundary": "本地 daliserver v2 TCP 帧模拟器；模拟地址0控制齿轮 Query Status/Query Actual Level 应答，其他地址为无应答"
+}

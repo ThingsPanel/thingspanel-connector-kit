@@ -1,0 +1,28 @@
+# Installation example only; backend and MQTT must be reachable from this network.
+services:
+  connector:
+    image: thingspanel-gb32960:local
+    build: .
+    environment:
+      CONNECTOR_SERVICE_IDENTIFIER: gb32960
+      CONNECTOR_INSTANCE_ID: ${CONNECTOR_INSTANCE_ID:-gb32960-1}
+      THINGSPANEL_BACKEND_URL: ${THINGSPANEL_BACKEND_URL:?set backend URL}
+      TP_MQTT_BROKER: ${TP_MQTT_BROKER:?set MQTT broker}
+      TP_PLUGIN_RUNTIME_TOKEN: ${TP_PLUGIN_RUNTIME_TOKEN:?set installer token}
+    ports:
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - frames:/var/lib/gb32960:ro
+    depends_on:
+      - receiver
+  receiver:
+    image: thingspanel-gb32960:local
+    build: .
+    entrypoint: ["/gb32960-bridge"]
+    command: ["-listen", ":32960", "-spool-dir", "/var/lib/gb32960", "-vins", "${GB32960_VINS:?set authorized VINs}"]
+    ports:
+      - "127.0.0.1:32960:32960"
+    volumes:
+      - frames:/var/lib/gb32960
+volumes:
+  frames:

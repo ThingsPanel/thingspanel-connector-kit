@@ -1,0 +1,42 @@
+{
+  "headerId": 1,
+  "timestamp": "2026-01-01T00:00:00Z",
+  "version": "2.1.0",
+  "manufacturer": "FleetBot",
+  "serialNumber": "R21",
+  "orderId": "demo-order",
+  "orderUpdateId": 0,
+  "lastNodeId": "n1",
+  "lastNodeSequenceId": 0,
+  "nodeStates": [],
+  "edgeStates": [],
+  "driving": true,
+  "paused": false,
+  "actionStates": [],
+  "operatingMode": "AUTOMATIC",
+  "errors": [
+    {
+      "errorType": "batteryLow",
+      "errorLevel": "WARNING",
+      "errorDescription": "Example only"
+    }
+  ],
+  "batteryState": {
+    "batteryCharge": 72.5,
+    "batteryVoltage": 48.2,
+    "charging": false,
+    "batteryHealth": 95.5,
+    "reach": 120.25
+  },
+  "agvPosition": {
+    "x": 1.25,
+    "y": -2.5,
+    "theta": 0.5,
+    "mapId": "floor1",
+    "positionInitialized": true
+  },
+  "safetyState": {
+    "eStop": "NONE",
+    "fieldViolation": false
+  }
+}

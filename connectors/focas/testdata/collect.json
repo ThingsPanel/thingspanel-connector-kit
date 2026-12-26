@@ -1,0 +1,1 @@
+{"protocol":"focas-read/1","path":1,"system":{"cnc_type":"30","mt_type":"M","series":"B123","version":"0001","axes":"03"},"status":{"mode":1,"run":3,"motion":1,"mstb":0,"emergency":0,"alarm":0,"edit":0},"spindle_speed_raw":2500,"feedrate_raw":1250}

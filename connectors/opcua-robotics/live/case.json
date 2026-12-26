@@ -1,0 +1,13 @@
+{
+  "config": {
+    "endpoint": "opc.tcp://sim-opcua-robotics:4840",
+    "source_id": "lab-opcua-robotics",
+    "namespace_uri": "http://opcfoundation.org/UA/Robotics/",
+    "browse_depth": 12
+  },
+  "remote_id": "ns=1;i=101",
+  "expected": {
+    "value": 12.5
+  },
+  "boundary": "gopcua OPC UA server over OPC UA TCP binary protocol; deterministic Robotics namespace ActualPosition variable"
+}

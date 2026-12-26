@@ -1,0 +1,69 @@
+{
+  "datagram": {
+    "header": {
+      "specificationVersion": "1.3.0",
+      "addressSource": {
+        "device": "offline-meter",
+        "entity": [
+          1
+        ],
+        "feature": 0
+      },
+      "addressDestination": {
+        "entity": [
+          1
+        ],
+        "feature": 1,
+        "device": "d:_n:ThingsPanel_MPC-offline"
+      },
+      "msgCounter": 100,
+      "cmdClassifier": "notify"
+    },
+    "payload": {
+      "cmd": [
+        {
+          "measurementListData": {
+            "measurementData": [
+              {
+                "measurementId": 0,
+                "valueType": "value",
+                "value": {
+                  "number": 12345,
+                  "scale": -1
+                },
+                "valueState": "normal"
+              },
+              {
+                "measurementId": 1,
+                "valueType": "value",
+                "value": {
+                  "number": 125,
+                  "scale": -1
+                },
+                "valueState": "normal"
+              },
+              {
+                "measurementId": 2,
+                "valueType": "value",
+                "value": {
+                  "number": -500,
+                  "scale": 0
+                },
+                "valueState": "normal"
+              },
+              {
+                "measurementId": 3,
+                "valueType": "value",
+                "value": {
+                  "number": 5001,
+                  "scale": -2
+                },
+                "valueState": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

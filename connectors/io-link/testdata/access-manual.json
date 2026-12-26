@@ -1,0 +1,12 @@
+{
+ "base_url":"http://127.0.0.1:18080/",
+ "ports":[1,2,3,4],
+ "decoders":[
+  {"port":1,"vendor_id":65535,"device_id":1002,"bit_length":32,"fields":[{"name":"counter","type":"UIntegerT","bit_offset":0,"bit_length":32}]},
+  {"port":2,"vendor_id":65535,"device_id":1001,"bit_length":16,"fields":[
+   {"name":"temperature_c","type":"IntegerT","bit_offset":2,"bit_length":14,"scale":0.1},
+   {"name":"output_1","type":"BooleanT","bit_offset":0,"bit_length":1},
+   {"name":"output_2","type":"BooleanT","bit_offset":1,"bit_length":1}
+  ]}
+ ]
+}

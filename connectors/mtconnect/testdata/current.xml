@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTConnectStreams xmlns="urn:mtconnect.org:MTConnectStreams:2.0">
+  <Header creationTime="2026-12-26T10:00:00Z" sender="sample-agent" instanceId="1" version="2.0.0.0" nextSequence="4"/>
+  <Streams><DeviceStream name="CNC-01" uuid="machine-uuid"><ComponentStream component="Axes" name="axes" componentId="axes">
+    <Samples><Position dataItemId="xpos" timestamp="2026-12-26T09:59:59Z" sequence="2">12.5</Position></Samples>
+    <Events><Execution dataItemId="exec" timestamp="2026-12-26T09:59:59Z" sequence="3">ACTIVE</Execution></Events>
+    <Condition><Fault dataItemId="alarm" type="SYSTEM" nativeCode="E42" timestamp="2026-12-26T09:59:58Z" sequence="1">Door open</Fault></Condition>
+  </ComponentStream></DeviceStream></Streams>
+</MTConnectStreams>

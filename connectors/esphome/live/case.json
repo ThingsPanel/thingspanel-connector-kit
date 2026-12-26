@@ -1,0 +1,1 @@
+{"config":{"host":"sim-esphome:6053","source_id":"lab-esphome","timeout_seconds":3},"remote_id":"sensor:41","expected":{"value":22.5,"unit":"°C"},"boundary":"ESPHome Native API 明文 Protobuf 模拟节点，只暴露一个温度 sensor"}

@@ -1,0 +1,30 @@
+{
+  "config": {
+    "source_id": "lab-dlms",
+    "host": "sim-dlms",
+    "port": 4059,
+    "client_address": 16,
+    "server_address": 1,
+    "authentication": "none",
+    "serial_obis": "0.0.96.1.0.255",
+    "timeout_ms": 10000,
+    "points": [
+      {
+        "key": "import_energy_wh",
+        "obis": "1.0.1.8.0.255",
+        "class_id": 3
+      },
+      {
+        "key": "voltage_v",
+        "obis": "1.0.32.7.0.255",
+        "class_id": 3
+      }
+    ]
+  },
+  "remote_id": "dlms-1-c1b89cbd460ad27a9fe2d646eed53d40",
+  "expected": {
+    "import_energy_wh": 1234.5,
+    "voltage_v": 230.5
+  },
+  "boundary": "Python 标准库模拟一台真实报文的 DLMS LN WRAPPER 电表；正式 Gurux 客户端读表号和 scaler/unit 后采集，平台安装绑定与 MQTT 读回由总控实测。"
+}

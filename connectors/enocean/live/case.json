@@ -1,0 +1,16 @@
+{
+  "config": {
+    "host": "sim-enocean",
+    "port": 4001,
+    "source_id": "lab-enocean",
+    "eep": "A5-04-01",
+    "listen_timeout_ms": 1200
+  },
+  "remote_id": "A1B2C3D4",
+  "expected": {
+    "temperature_c": 20,
+    "humidity_percent": 50,
+    "rssi_dbm": -55
+  },
+  "boundary": "Python TCP simulator streams valid ESP3 RADIO_ERP1 A5-04-01 frames continuously"
+}

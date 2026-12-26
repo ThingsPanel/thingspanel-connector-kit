@@ -1,0 +1,11 @@
+{
+  "source_id": "line-a-omron-hostlink",
+  "host": "192.0.2.20",
+  "port": 9600,
+  "unit": 0,
+  "timeout_ms": 3000,
+  "points": [
+    { "id": "tank-level", "name": "液位原始值", "address": 100, "words": 1 },
+    { "id": "pump-status", "name": "泵状态", "address": 101, "words": 2 }
+  ]
+}

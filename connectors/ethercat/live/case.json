@@ -1,0 +1,24 @@
+{
+  "config": {
+    "source_id": "lab-ethercat",
+    "gateway_url": "http://sim-ethercat:8098",
+    "gateway_token": "fleetlab-only",
+    "master_index": 0,
+    "timeout_ms": 3000,
+    "objects": [
+      {
+        "name": "measured_value",
+        "index": "0x2000",
+        "subindex": "1",
+        "type": "uint16",
+        "scale": 0.1
+      }
+    ]
+  },
+  "remote_id": "position-1",
+  "expected": {
+    "measured_value": 12.5,
+    "state": "OP"
+  },
+  "boundary": "IgH CLI 输出模拟，替代主站硬件和 CoE SDO 邮箱传输"
+}

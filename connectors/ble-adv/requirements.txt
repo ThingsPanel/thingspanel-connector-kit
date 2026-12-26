@@ -1,0 +1,2 @@
+# Bleak MIT; Linux BlueZ backend requires BlueZ >= 5.55 and a working system D-Bus.
+bleak==0.22.3

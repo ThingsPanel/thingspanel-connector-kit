@@ -1,0 +1,7 @@
+{
+  "transport": "tcp",
+  "tcp_address": "127.0.0.1:15094",
+  "poll_addresses": [0],
+  "preambles": 5,
+  "timeout_ms": 1500
+}

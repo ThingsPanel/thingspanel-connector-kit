@@ -1,0 +1,4 @@
+# Known tested API; hashes from https://pypi.org/pypi/gurux-dlms/1.0.191/json
+gurux-dlms==1.0.191 \
+    --hash=sha256:7b708f22bc04114dd0076f693af13497bf0589dd3cff06b0e752a70761d79ff9 \
+    --hash=sha256:dd2b8df0d3055d27594f81067e84d92dccde046da70b989dd214f65a97429d9b

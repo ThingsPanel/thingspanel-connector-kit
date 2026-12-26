@@ -1,0 +1,4 @@
+timestamp: 1700000000000
+seq: 0
+metrics { name: "bdSeq" datatype: 8 long_value: 7 }
+metrics { name: "load" alias: 1 datatype: 2 int_value: 65532 }

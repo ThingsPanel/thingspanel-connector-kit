@@ -1,0 +1,5 @@
+{
+  "CP16": {"password":"offline-station-password", "protocols":["ocpp1.6"]},
+  "CP201": {"password":"offline-station-password", "protocols":["ocpp2.0.1"]},
+  "CP21": {"password":"offline-station-password", "protocols":["ocpp2.1"]}
+}

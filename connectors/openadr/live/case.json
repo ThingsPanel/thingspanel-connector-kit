@@ -1,0 +1,13 @@
+{
+  "config": {
+    "endpoint": "http://sim-openadr:8000",
+    "ven_id": "VEN-lab-openadr",
+    "source_id": "lab-openadr"
+  },
+  "remote_id": "event-lab-1",
+  "expected": {
+    "event_status": "active",
+    "modification_number": 2
+  },
+  "boundary": "Python HTTP VTN simulator returns OpenADR 2.0b oadrDistributeEvent XML with one active event and payloadFloat signal"
+}

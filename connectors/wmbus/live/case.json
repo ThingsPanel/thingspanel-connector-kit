@@ -1,0 +1,12 @@
+{
+  "config": {
+    "endpoint": "http://sim-wmbus:8000/readings.jsonl",
+    "source_id": "lab-wmbus"
+  },
+  "remote_id": "12345678",
+  "expected": {
+    "total_m3": 6.388,
+    "rssi_dbm": -40
+  },
+  "boundary": "wmbusmeters --format=json 的 JSON Lines 解码输出模拟端"
+}

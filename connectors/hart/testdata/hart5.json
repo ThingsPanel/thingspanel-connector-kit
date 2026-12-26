@@ -1,0 +1,10 @@
+{
+  "description": "Authored offline HART 5 device: type 0x1234, ID 0x001122, unit code 32, PV 25.5. Not a hardware capture.",
+  "command0_request": "ffffffffff0280000082",
+  "command0_response": "ffffffffff0680000e0000fe123405050101000000112263",
+  "command1_request": "ffffffffff829234001122010016",
+  "command1_response": "ffffffffff869234001122010700402041cc0000f8",
+  "device_id": "hart-1234001122",
+  "primary_variable": 25.5,
+  "unit_code": 32
+}

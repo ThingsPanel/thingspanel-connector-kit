@@ -1,0 +1,15 @@
+{
+  "config": {
+    "host": "sim-nmea0183",
+    "port": 10110,
+    "read_timeout_ms": 3000,
+    "source_id": "lab-nmea0183"
+  },
+  "remote_id": "tcp://sim-nmea0183:10110",
+  "expected": {
+    "fix_quality": 1,
+    "altitude_m": 545.4,
+    "speed_knots": 22.4
+  },
+  "boundary": "标准 NMEA 0183 TCP GGA/RMC 接收器模拟器，使用有效 XOR 校验和"
+}

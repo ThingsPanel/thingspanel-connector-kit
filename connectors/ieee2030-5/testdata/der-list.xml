@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DERList xmlns="urn:ieee:std:2030.5:ns" href="/sep2/edev/1/der" all="1" results="1">
+  <DER href="/sep2/edev/1/der/7">
+    <mRID>inverter-7</mRID>
+    <description>屋顶光伏逆变器</description>
+    <DERStatusLink href="/sep2/edev/1/der/7/ders" />
+  </DER>
+</DERList>

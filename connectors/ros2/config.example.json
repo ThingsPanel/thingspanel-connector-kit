@@ -1,0 +1,10 @@
+{
+  "source_id": "robot-lab-ros2-01",
+  "url": "ws://127.0.0.1:9090",
+  "topics_service": "/rosapi/topics",
+  "topics": ["/battery", "/odom"],
+  "timeout_ms": 6000,
+  "sample_ms": 1500,
+  "max_topics": 64,
+  "max_message_bytes": 4194304
+}

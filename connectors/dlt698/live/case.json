@@ -1,0 +1,17 @@
+{
+  "config": {
+    "host": "sim-dlt698",
+    "port": 4059,
+    "server_address": "000000000001",
+    "logical_address": 0,
+    "client_address": 0,
+    "timeout_ms": 1500,
+    "points": [
+      { "name": "active_power", "oad": "00100200", "scale": 0.1 }
+    ],
+    "source_id": "lab-dlt698"
+  },
+  "remote_id": "dlt698-000000000001",
+  "expected": { "active_power": 123.4 },
+  "boundary": "透明 TCP 模拟器回标准 GET-Normal 响应，返回 active_power 原始值 1234，驱动倍率为 0.1"
+}

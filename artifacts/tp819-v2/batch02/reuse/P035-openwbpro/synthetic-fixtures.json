@@ -1,0 +1,51 @@
+{
+  "charging": {
+    "serial": "SYNTH-001",
+    "timestamp": 1710000000,
+    "powers": [
+      1000,
+      1200,
+      1300
+    ],
+    "power_all": 3500,
+    "currents": [
+      4.4,
+      5.2,
+      5.7
+    ],
+    "voltages": [
+      230,
+      231,
+      229
+    ],
+    "imported": 12300,
+    "exported": 0,
+    "plug_state": true,
+    "charge_state": true,
+    "phases_actual": 3,
+    "phases_target": 3,
+    "phases_in_use": 3,
+    "offered_current": 16,
+    "soc_value": 42,
+    "version": 9,
+    "evse_signaling": "basic iec61851"
+  },
+  "idle": {
+    "serial": "SYNTH-001",
+    "timestamp": 1710000015,
+    "power_all": 0,
+    "imported": 12300,
+    "exported": 0,
+    "plug_state": false,
+    "charge_state": false
+  },
+  "v2g": {
+    "serial": "SYNTH-001",
+    "timestamp": 1710000030,
+    "power_all": -500,
+    "imported": 12300,
+    "exported": 730,
+    "plug_state": true,
+    "charge_state": false
+  }
+}

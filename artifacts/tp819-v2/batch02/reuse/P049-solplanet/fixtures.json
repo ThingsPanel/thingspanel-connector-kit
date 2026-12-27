@@ -1,0 +1,1 @@
+{"serial":"TP819-P049-SYNTHETIC","negative_grid":{"pac":-320},"positive_grid":{"pac":210},"device4_baseline":{"ppv":1250,"pb":-350,"soc":37},"device4_recovery":{"ppv":0,"pb":240,"soc":0},"device4_missing_soc":{"ppv":800,"pb":-50},"device4_null_soc":{"ppv":800,"pb":-50,"soc":null},"device4_numeric_string":{"ppv":"1250","pb":"-350","soc":"37"}}

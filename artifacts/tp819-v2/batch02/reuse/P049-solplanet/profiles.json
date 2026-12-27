@@ -1,0 +1,398 @@
+{
+  "task_id": "P049",
+  "task_key": "solplanet-ai-dongle-local",
+  "version": "1.0.0-offline",
+  "name": "Solplanet AI-Dongle LAN (local HTTP API)",
+  "policy": "免费",
+  "reused_plugin": "thingspanel-connector-http-poll",
+  "plugin_version": "1.0.0",
+  "pinned_plugin_commit": "cb80cab0f874824e4af2f2d309614c023914072f",
+  "source_revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "source_url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solplanet-ai-dongle.yaml",
+  "source_sha256": "753196506166eea178918f493b591ecef517e0101c0545d7bc5136629c3b08be",
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_device": 3,
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8484/getdevdata.cgi?device=3&sn=REPLACE_INVERTER_ISN",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 10,
+        "records_path": "",
+        "static_device_id": "replace-solplanet-grid",
+        "fields": [
+          {
+            "key": "grid_power_w",
+            "path": "/pac",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Solplanet AI-Dongle grid",
+        "descriptionI18n": {
+          "default": "P049 read-only HTTP profile; offline synthetic validation only"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_w",
+            "nameI18n": {
+              "default": "grid_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv",
+      "source_device": 4,
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8484/getdevdata.cgi?device=4&sn=REPLACE_INVERTER_ISN",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 10,
+        "records_path": "",
+        "static_device_id": "replace-solplanet-pv",
+        "fields": [
+          {
+            "key": "pv_power_w",
+            "path": "/ppv",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Solplanet AI-Dongle pv",
+        "descriptionI18n": {
+          "default": "P049 read-only HTTP profile; offline synthetic validation only"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power_w",
+            "nameI18n": {
+              "default": "pv_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power_w",
+            "data_name": "pv_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery",
+      "source_device": 4,
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8484/getdevdata.cgi?device=4&sn=REPLACE_INVERTER_ISN",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 10,
+        "records_path": "",
+        "static_device_id": "replace-solplanet-battery",
+        "fields": [
+          {
+            "key": "battery_power_w",
+            "path": "/pb",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_soc_pct",
+            "path": "/soc",
+            "scale": 1,
+            "offset": 0,
+            "unit": "%",
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Solplanet AI-Dongle battery",
+        "descriptionI18n": {
+          "default": "P049 read-only HTTP profile; offline synthetic validation only"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_w",
+            "nameI18n": {
+              "default": "battery_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc_pct",
+            "nameI18n": {
+              "default": "battery_soc_pct"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_w",
+            "data_name": "battery_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          },
+          {
+            "data_identifier": "battery_soc_pct",
+            "data_name": "battery_soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-battery",
+      "source_device": 4,
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8484/getdevdata.cgi?device=4&sn=REPLACE_INVERTER_ISN",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 10,
+        "records_path": "",
+        "static_device_id": "replace-solplanet-pv-battery",
+        "fields": [
+          {
+            "key": "pv_power_w",
+            "path": "/ppv",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_power_w",
+            "path": "/pb",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_soc_pct",
+            "path": "/soc",
+            "scale": 1,
+            "offset": 0,
+            "unit": "%",
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Solplanet AI-Dongle pv-battery",
+        "descriptionI18n": {
+          "default": "P049 read-only HTTP profile; offline synthetic validation only"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power_w",
+            "nameI18n": {
+              "default": "pv_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_w",
+            "nameI18n": {
+              "default": "battery_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc_pct",
+            "nameI18n": {
+              "default": "battery_soc_pct"
+            },
+            "descriptionI18n": {
+              "default": "Source value, signed convention and firmware require hardware verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power_w",
+            "data_name": "pv_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          },
+          {
+            "data_identifier": "battery_power_w",
+            "data_name": "battery_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          },
+          {
+            "data_identifier": "battery_soc_pct",
+            "data_name": "battery_soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "limitations": [
+    "Legacy HTTP port 8484 only, BA121T-30 M11 known example; other firmware may expose HTTPS or alternate response schemas, no guessed endpoints or TLS bypass.",
+    "Requires verified inverter isn; identity hash of configured serial/profile, not dynamically echoed hardware identity.",
+    "Combined profile only if all 3 source fields genuinely available; do not bind combined and components simultaneously.",
+    "Raw signed values preserved, sign convention must be verified. P001 validates source numeric syntax, not SOC range. No success flg interpreted: source has no documented guard.",
+    "No controls/write/energy/phase fields, no actual hardware."
+  ]
+}

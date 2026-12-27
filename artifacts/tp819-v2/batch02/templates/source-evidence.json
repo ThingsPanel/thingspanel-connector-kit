@@ -1,0 +1,967 @@
+{
+  "T011": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/evse-din.yaml",
+        "sha256": "9db9c5ca128794cc3f963161941a82633486d1214ef5647c62b4f4febe1888fa"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/evsedin.go",
+        "sha256": "46d2225c81c439fc59a2c4702f4c44a40972f277c15c11764272a5306e7a2dae"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 1002,
+        "constant": "evseRegStatus",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          25,
+          114,
+          119,
+          139,
+          198
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "configured_current_raw",
+        "address": 1000,
+        "constant": "evseRegCurrent",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          24,
+          119,
+          134,
+          139,
+          149,
+          187,
+          193,
+          198
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "firmware_raw",
+        "address": 1005,
+        "constant": "evseRegFirmware",
+        "decoder_marker": "ReadHoldingRegisters",
+        "source_lines": [
+          26,
+          70,
+          77,
+          114,
+          134,
+          193
+        ]
+      }
+    ]
+  },
+  "T014": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/icharge-cion.yaml",
+        "sha256": "c19e2c0f9b15f67cd84fa971600becf61d6f008ffed37c82231347075d9506c6"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 139,
+        "source_line": [
+          21
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "operating_state_raw",
+        "address": 100,
+        "source_line": [
+          28
+        ]
+      }
+    ]
+  },
+  "T015": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/obo.yaml",
+        "sha256": "7017219c056344e1906765ca62b46a7252a674dee56ed438140800080f9320d9"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/obo.go",
+        "sha256": "4adca90246268922f95182d90a963b08847a9b0e083cd60cee50b4a732a9b0d2"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 11,
+        "constant": "oboRegStatus",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          23,
+          66,
+          102,
+          107,
+          124
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "enable_state_raw",
+        "address": 5,
+        "constant": "oboRegEnable",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          21,
+          66,
+          107,
+          119,
+          124,
+          134
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "timeout_config_raw",
+        "address": 28,
+        "constant": "oboRegTimeout",
+        "decoder_marker": "ReadHoldingRegisters",
+        "source_lines": [
+          24,
+          62,
+          94,
+          102,
+          119
+        ]
+      },
+      {
+        "profile": "status-tcpip",
+        "key": "cp_status_raw",
+        "address": 11,
+        "constant": "oboRegStatus",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          23,
+          66,
+          102,
+          107,
+          124
+        ]
+      },
+      {
+        "profile": "status-tcpip",
+        "key": "enable_state_raw",
+        "address": 5,
+        "constant": "oboRegEnable",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          21,
+          66,
+          107,
+          119,
+          124,
+          134
+        ]
+      },
+      {
+        "profile": "status-tcpip",
+        "key": "timeout_config_raw",
+        "address": 28,
+        "constant": "oboRegTimeout",
+        "decoder_marker": "ReadHoldingRegisters",
+        "source_lines": [
+          24,
+          62,
+          94,
+          102,
+          119
+        ]
+      }
+    ]
+  },
+  "T017": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/openwb-2.0.yaml",
+        "sha256": "21b240eddc1928e4c23ab2085349afafd4762046539c96bf3cde2065b25621e6"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/openwb-2.0.go",
+        "sha256": "eaa680c8fbd6572acea4adb18514394d873f73ace2e26d79e6a66750f46b03ad"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "connector-1-tcpip",
+        "key": "active_power",
+        "address": 10100,
+        "constant": "openwbRegPower",
+        "decoder_marker": "int32(binary.BigEndian.Uint32(b))",
+        "source_lines": [
+          24,
+          164,
+          168
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "import_energy",
+        "address": 10102,
+        "constant": "openwbRegImport",
+        "decoder_marker": "float64(binary.BigEndian.Uint32(b)) / 1e3",
+        "source_lines": [
+          25,
+          175,
+          179
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "plugged_raw",
+        "address": 10114,
+        "constant": "openwbRegPlugged",
+        "decoder_marker": "binary.BigEndian.Uint16(b) == 1",
+        "source_lines": [
+          28,
+          104,
+          108
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "charging_raw",
+        "address": 10115,
+        "constant": "openwbRegCharging",
+        "decoder_marker": "binary.BigEndian.Uint16(b) == 1",
+        "source_lines": [
+          29,
+          104,
+          108
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_voltage_1",
+        "address": 10104,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_voltage_2",
+        "address": 10105,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_voltage_3",
+        "address": 10106,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_current_1",
+        "address": 10107,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_current_2",
+        "address": 10108,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      },
+      {
+        "profile": "connector-1-tcpip",
+        "key": "phase_current_3",
+        "address": 10109,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "active_power",
+        "address": 10200,
+        "constant": "openwbRegPower",
+        "decoder_marker": "int32(binary.BigEndian.Uint32(b))",
+        "source_lines": [
+          24,
+          164,
+          168
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "import_energy",
+        "address": 10202,
+        "constant": "openwbRegImport",
+        "decoder_marker": "float64(binary.BigEndian.Uint32(b)) / 1e3",
+        "source_lines": [
+          25,
+          175,
+          179
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "plugged_raw",
+        "address": 10214,
+        "constant": "openwbRegPlugged",
+        "decoder_marker": "binary.BigEndian.Uint16(b) == 1",
+        "source_lines": [
+          28,
+          104,
+          108
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "charging_raw",
+        "address": 10215,
+        "constant": "openwbRegCharging",
+        "decoder_marker": "binary.BigEndian.Uint16(b) == 1",
+        "source_lines": [
+          29,
+          104,
+          108
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_voltage_1",
+        "address": 10204,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_voltage_2",
+        "address": 10205,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_voltage_3",
+        "address": 10206,
+        "constant": "openwbRegVoltages",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          26,
+          191,
+          208
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_current_1",
+        "address": 10207,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_current_2",
+        "address": 10208,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      },
+      {
+        "profile": "connector-2-tcpip",
+        "key": "phase_current_3",
+        "address": 10209,
+        "constant": "openwbRegCurrents",
+        "decoder_marker": "float64(int16(binary.BigEndian.Uint16(b[2*i:]))) / 100",
+        "source_lines": [
+          27,
+          191,
+          201
+        ]
+      }
+    ]
+  },
+  "T019": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-charx.yaml",
+        "sha256": "ee443f7b2d812b41bff7efb20397ae703608e3037725ce78d96fee70a2500ae9"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/phoenix-charx.go",
+        "sha256": "fee8c3db37c7e54435699920480ea2e09443c0de1c0b7b26478933e8de11c615"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "connector-1-status-tcpip",
+        "key": "controller_count",
+        "address": 114,
+        "constant": "charxRegNumControllers",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          19,
+          116,
+          125,
+          130,
+          143,
+          166
+        ]
+      },
+      {
+        "profile": "connector-1-status-tcpip",
+        "key": "cp_status_word",
+        "address": 1299,
+        "constant": "charxRegStatus",
+        "decoder_marker": "string(b[0])",
+        "source_lines": [
+          35,
+          148,
+          154
+        ]
+      },
+      {
+        "profile": "connector-1-status-tcpip",
+        "key": "configured_max_current",
+        "address": 1301,
+        "constant": "charxRegMaxCurrent",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          37,
+          115,
+          116,
+          130,
+          143,
+          161,
+          166,
+          176,
+          190
+        ]
+      },
+      {
+        "profile": "connector-1-status-tcpip",
+        "key": "charge_duration",
+        "address": 1287,
+        "constant": "charxRegChargeTime",
+        "decoder_marker": "encoding.Uint32(b)",
+        "source_lines": [
+          33,
+          202,
+          207,
+          219
+        ]
+      },
+      {
+        "profile": "connector-1-status-tcpip",
+        "key": "connection_duration",
+        "address": 1285,
+        "constant": "charxRegConnectionTime",
+        "decoder_marker": "encoding.Uint32(b)",
+        "source_lines": [
+          32,
+          207,
+          214,
+          219
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "meter_type_raw",
+        "address": 1112,
+        "constant": "charxRegMeter",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          24,
+          116,
+          130,
+          138,
+          143,
+          166
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "active_power",
+        "address": 1244,
+        "constant": "charxRegPower",
+        "decoder_marker": "float64(encoding.Int32(b)) / 1e3",
+        "source_lines": [
+          27,
+          224,
+          229
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_voltage_1",
+        "address": 1232,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_voltage_2",
+        "address": 1234,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_voltage_3",
+        "address": 1236,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_current_1",
+        "address": 1238,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_current_2",
+        "address": 1240,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      },
+      {
+        "profile": "connector-1-meter-tcpip",
+        "key": "phase_current_3",
+        "address": 1242,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-status-tcpip",
+        "key": "controller_count",
+        "address": 114,
+        "constant": "charxRegNumControllers",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          19,
+          116,
+          125,
+          130,
+          143,
+          166
+        ]
+      },
+      {
+        "profile": "connector-2-status-tcpip",
+        "key": "cp_status_word",
+        "address": 2299,
+        "constant": "charxRegStatus",
+        "decoder_marker": "string(b[0])",
+        "source_lines": [
+          35,
+          148,
+          154
+        ]
+      },
+      {
+        "profile": "connector-2-status-tcpip",
+        "key": "configured_max_current",
+        "address": 2301,
+        "constant": "charxRegMaxCurrent",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          37,
+          115,
+          116,
+          130,
+          143,
+          161,
+          166,
+          176,
+          190
+        ]
+      },
+      {
+        "profile": "connector-2-status-tcpip",
+        "key": "charge_duration",
+        "address": 2287,
+        "constant": "charxRegChargeTime",
+        "decoder_marker": "encoding.Uint32(b)",
+        "source_lines": [
+          33,
+          202,
+          207,
+          219
+        ]
+      },
+      {
+        "profile": "connector-2-status-tcpip",
+        "key": "connection_duration",
+        "address": 2285,
+        "constant": "charxRegConnectionTime",
+        "decoder_marker": "encoding.Uint32(b)",
+        "source_lines": [
+          32,
+          207,
+          214,
+          219
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "meter_type_raw",
+        "address": 2112,
+        "constant": "charxRegMeter",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          24,
+          116,
+          130,
+          138,
+          143,
+          166
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "active_power",
+        "address": 2244,
+        "constant": "charxRegPower",
+        "decoder_marker": "float64(encoding.Int32(b)) / 1e3",
+        "source_lines": [
+          27,
+          224,
+          229
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_voltage_1",
+        "address": 2232,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2234,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_voltage_3",
+        "address": 2236,
+        "constant": "charxRegVoltages",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          25,
+          249,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_current_1",
+        "address": 2238,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_current_2",
+        "address": 2240,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      },
+      {
+        "profile": "connector-2-meter-tcpip",
+        "key": "phase_current_3",
+        "address": 2242,
+        "constant": "charxRegCurrents",
+        "decoder_marker": "float64(encoding.Int32(b[4*i:])) / 1e3",
+        "source_lines": [
+          26,
+          244,
+          261
+        ]
+      }
+    ]
+  },
+  "T020": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-em-eth.yaml",
+        "sha256": "a62dd2f37da98f7292c872960e523930db6c742fe6571f7f892022a1f4dcb192"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/phoenix-em-eth.go",
+        "sha256": "cac559e58c986e138117d632cc64c4d7d719a671ab6d73c239b7c3a3f66fcb80"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-tcpip",
+        "key": "cp_status_word",
+        "address": 100,
+        "constant": "phxEMEthRegStatus",
+        "decoder_marker": "string(b[1])",
+        "source_lines": [
+          16,
+          85,
+          90
+        ]
+      },
+      {
+        "profile": "status-tcpip",
+        "key": "charge_duration",
+        "address": 102,
+        "constant": "phxEMEthRegChargeTime",
+        "decoder_marker": "encoding.Uint32LswFirst(b)",
+        "source_lines": [
+          17,
+          130,
+          135,
+          155
+        ]
+      },
+      {
+        "profile": "status-tcpip",
+        "key": "configured_max_current",
+        "address": 300,
+        "constant": "phxEMEthRegMaxCurrent",
+        "decoder_marker": "encoding.Uint16(b)",
+        "source_lines": [
+          22,
+          121,
+          188,
+          193
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "active_power",
+        "address": 120,
+        "constant": "phxEMEthRegPower",
+        "decoder_marker": "float64(encoding.Int32LswFirst(b)*1e3) * phxEMEthSF",
+        "source_lines": [
+          20,
+          140,
+          145
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "energy",
+        "address": 128,
+        "constant": "phxEMEthRegEnergy",
+        "decoder_marker": "float64(encoding.Uint32LswFirst(b)) * phxEMEthSF",
+        "source_lines": [
+          21,
+          150,
+          155
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_voltage_1",
+        "address": 108,
+        "constant": "phxEMEthRegVoltages",
+        "decoder_marker": "getPhaseValues(phxEMEthRegVoltages, phxEMEthSF)",
+        "source_lines": [
+          18,
+          55,
+          165
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_voltage_2",
+        "address": 110,
+        "constant": "phxEMEthRegVoltages",
+        "decoder_marker": "getPhaseValues(phxEMEthRegVoltages, phxEMEthSF)",
+        "source_lines": [
+          18,
+          55,
+          165
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_voltage_3",
+        "address": 112,
+        "constant": "phxEMEthRegVoltages",
+        "decoder_marker": "getPhaseValues(phxEMEthRegVoltages, phxEMEthSF)",
+        "source_lines": [
+          18,
+          55,
+          165
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_current_1",
+        "address": 114,
+        "constant": "phxEMEthRegCurrents",
+        "decoder_marker": "getPhaseValues(phxEMEthRegCurrents, 0.001)",
+        "source_lines": [
+          19,
+          160
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_current_2",
+        "address": 116,
+        "constant": "phxEMEthRegCurrents",
+        "decoder_marker": "getPhaseValues(phxEMEthRegCurrents, 0.001)",
+        "source_lines": [
+          19,
+          160
+        ]
+      },
+      {
+        "profile": "optional-meter-tcpip",
+        "key": "phase_current_3",
+        "address": 118,
+        "constant": "phxEMEthRegCurrents",
+        "decoder_marker": "getPhaseValues(phxEMEthRegCurrents, 0.001)",
+        "source_lines": [
+          19,
+          160
+        ]
+      }
+    ]
+  },
+  "T021": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-ev-ser.yaml",
+        "sha256": "1f94fc650662262f48353f8f912edc5310ca049aeb4b5ebb96690ca80ea622d6"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/phoenix-ev-ser.go",
+        "sha256": "d7f695bbbcd3a288d677e563bdd95d30f6e0e6df2a7164c35cf78871b1c357e2"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_word",
+        "address": 24000,
+        "constant": "phxEVSerRegStatus",
+        "decoder_marker": "string(b[0])",
+        "source_lines": [
+          15,
+          60,
+          65
+        ]
+      }
+    ]
+  }
+}

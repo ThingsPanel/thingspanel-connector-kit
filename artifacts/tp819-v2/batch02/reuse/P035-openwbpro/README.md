@@ -4,3 +4,6 @@
 查重：公开 GitHub org 146 visible repos/no openwb name, search PR no match, resource center 20 plugins +16 templates no openwb. Mac 私有仓/本地任务表无法读取（离线）；父代理提供当前分工 P035，需在恢复后按任务表复核。本地已有 P001 实现是复用依据。源内容只作协议字段参考；新增测试 fixture 为合成。
 
 2026-12-28 cloud verification: independently downloaded official Go 1.22.12 checksum-verified package; exact P001 cb80cab0 unchanged except added local replay test. Charging/idle/V2G (negative W), expected bool/zero/Wh scaling/phase/timestamp/serial discovery, missing required power, null import total, omitted optional phases: all PASS. Race PASS, vet PASS, existing Go suite PASS. Initial unix_s enum was corrected to actual P001 unix enum before final tests. No Mosquitto or Docker in cloud; this profile has not been run through actual MQTT or official platform. Source docs and synthetic fixtures bundled, no third-party code or credentials.
+
+## 官方 v1.4.10 fresh stack 容量限制
+原始完整 21 字段配置 P035-openwbpro-local.json 为扩展点位草稿，fresh 平台凭证长度不足，不能直接安装。请参考 voucher-limit-review.md，五个必需字段精简版 P035-openwbpro-core-five-required.json 等待平台复测；不代表可选扩展字段已验收。

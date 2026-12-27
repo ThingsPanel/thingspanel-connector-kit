@@ -1,0 +1,153 @@
+"""Read-only synthetic fixture gate. All mutations target the fresh isolated lab tenant."""
+from lab_api import *
+import socket, struct, threading, subprocess, ipaddress, math, sys
+
+IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
+MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T020','status-tcpip'),('T021','status-rs485')]
+def wait(label, fn, timeout=180):
+    end=time.monotonic()+timeout
+    while time.monotonic()<end:
+        try:
+            if fn(): print('PASS '+label,flush=True); return
+        except (RuntimeError,TimeoutError,urllib.error.URLError):pass
+        time.sleep(3)
+    print('FAIL_GATE '+label,flush=True);raise RuntimeError('gate timeout '+label)
+
+def installation(admin):
+    catalog=api('GET','/api/v1/plugin/catalog',admin)
+    entry=next(x for x in catalog if x['id']=='modbus')
+    existing=entry.get('installation')
+    if not existing:
+        existing=api('POST','/api/v1/plugin/installs',admin,{'plugin_id':'modbus','config':{}},headers={'Idempotency-Key':'tp819-template-modbus-only'})
+    def enabled():
+        x=api('GET','/api/v1/plugin/installs/'+existing['id'],admin)
+        if x.get('state')=='enabled':return True
+        assert x.get('state') not in ('failed','disabled','error')
+        return False
+    wait('official modbus enabled',enabled,300)
+    ledger=json.loads(subprocess.check_output(['docker','exec','tp-agent-'+os.environ['TP819_PROJECT'],'cat','/run/agent/state/state.json.activation']))
+    cid=ledger['instances']['modbus']['container_id']
+    x=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]
+    assert x['Id']==cid and x['Image']==IMAGE and x['State']['Running']
+    print('PASS actual official Agent container image pin')
+    return x['NetworkSettings']['Networks'][os.environ['TP819_PROJECT']+'_thingspanel_network']['IPAddress']
+
+def exact(sock,n):
+    acc=b''
+    while len(acc)<n:
+        data=sock.recv(n-len(acc))
+        if not data:raise EOFError()
+        acc+=data
+    return acc
+
+def crc16(buf):
+    crc=65535
+    for b in buf:
+        crc^=b
+        for _ in range(8):crc=(crc>>1)^0xa001 if crc&1 else crc>>1
+    return struct.pack('<H',crc)
+
+def fixture(profile):
+    # integer raw samples with high word nonzero for swapped 32-bit fields.
+    maps={}; expected={}
+    for i,f in enumerate(profile['fields']):
+        n=f['quantity']; raw=(65536+10+i if n==2 else 10+i)
+        data=raw.to_bytes(2*n,'big')
+        if f['word_order']=='CDAB':
+            assert n==2;data=data[2:]+data[:2]
+        else:assert f['word_order']=='BIG'
+        assert f['data_type'] in ('int16','uint16','int32','uint32') and f['function_code'] in (3,4)
+        key=(f['function_code'],f['register'],n)
+        assert key not in maps
+        maps[key]=data
+        expected[f['key']]=raw*f['scale']
+    return maps,expected
+
+class Gateway:
+    def __init__(self, ip, voucher, profile):
+        self.ip=ip;assert ipaddress.ip_address(ip) in ipaddress.ip_network('172.31.219.0/24')
+        self.voucher=voucher;self.profile=profile
+        self.maps,self.expected=fixture(profile);self.seen=set();self.stop=threading.Event();self.errors=[]
+    def run(self):
+        try:
+            with socket.create_connection((self.ip,1502),timeout=10) as s:
+                s.sendall(self.voucher.encode());s.settimeout(3)
+                while not self.stop.is_set():
+                    try:
+                        if self.profile['transport']=='rs485':
+                            req=exact(s,8)
+                            assert crc16(req[:6])==req[6:]
+                            unit,fc,addr,n=struct.unpack('>BBHH',req[:6]);head=b''
+                        else:
+                            req=exact(s,12)
+                            tid,proto,length,unit,fc,addr,n=struct.unpack('>HHHBBHH',req)
+                            assert proto==0 and length==6
+                            head=struct.pack('>HHH',tid,0,3+2*n)
+                    except socket.timeout:continue
+                    assert unit==self.profile['default_slave'] and fc in (3,4)
+                    key=(fc,addr,n);data=self.maps[key];response=bytes([unit,fc,len(data)])+data
+                    if self.profile['transport']=='rs485':response+=crc16(response)
+                    s.sendall(head+response);self.seen.add(key)
+        except EOFError:
+            if not self.stop.is_set():self.errors.append('premature EOF')
+        except Exception as e:
+            if not self.stop.is_set():self.errors.append(type(e).__name__)
+
+def create(kind, token, name, payload, querypath):
+    obj=api('POST',kind,token,payload)
+    if isinstance(obj,dict) and obj.get('id'):return obj['id']
+    data=api('GET',querypath,token,query={'name':name,'page':1,'page_size':20})
+    rows=data['list'];hits=[r for r in rows if r['name']==name];assert len(hits)==1
+    return hits[0]['id']
+
+def main():
+    admin,tenant=init();ip=installation(admin)
+    if sys.argv[1]=='install':return
+    root=pathlib.Path(sys.argv[2])/'artifacts/tp819-v2'
+    rows=[]
+    for task,pname in MATRIX:
+        f=next(root.glob('batch*/templates/'+task+'-*.json'))
+        p=next(p for p in json.loads(f.read_text())['profiles'] if p['profile']==pname)
+        label=task+'-'+pname;name='TP819-LAB-'+label
+        tid=create('/api/v1/device/template',tenant,name,{'name':name,'description':'Synthetic read-only fixture; not hardware'},'/api/v1/device/template')
+        for field in p['legacy_thing_model']['telemetry']:api('POST','/api/v1/device/model/telemetry',tenant,{**field,'device_template_id':tid})
+        typ=p['device_config']['protocol_type']
+        gcn=name+'-gateway-cfg';gc=create('/api/v1/device_config',tenant,gcn,{'name':gcn,'device_type':'2','protocol_type':typ,'device_conn_type':'A','voucher_type':'REG_PKG'},'/api/v1/device_config')
+        cn=name+'-child-cfg';cc=create('/api/v1/device_config',tenant,cn,{'name':cn,'device_type':'3','protocol_type':typ,'device_conn_type':'A','device_template_id':tid,'protocol_config':json.dumps(p['device_config']['protocol_config'])},'/api/v1/device_config')
+        voucher='TP819-LAB-'+secrets.token_hex(12)
+        gn=name+'-gateway';gid=create('/api/v1/device',tenant,gn,{'name':gn,'device_number':gn,'device_config_id':gc,'voucher':json.dumps({'reg_pkg':voucher},separators=(',',':'))},'/api/v1/device/list')
+        dn=name+'-child';did=create('/api/v1/device',tenant,dn,{'name':dn,'device_number':dn,'parent_id':gid,'device_config_id':cc,'sub_device_addr':str(p['default_slave'])},'/api/v1/device/list')
+        print('PASS '+label+' template-and-binding',flush=True)
+        g=Gateway(ip,voucher,p);rows.append((label,g,gid,did,cc,gc,tid,dn,gn))
+    subprocess.run(['python3','tools/scope_sync.py','once','--stack-dir',os.getcwd()],check=True,stdout=subprocess.DEVNULL)
+    threads=[]
+    for _,g,*_ in rows:
+        t=threading.Thread(target=g.run,daemon=True);t.start();threads.append(t)
+    def eq(a,b):return isinstance(a,(int,float)) and not isinstance(a,bool) and math.isclose(a,b,abs_tol=1e-7,rel_tol=1e-10)
+    try:
+        for label,g,gid,did,*_ in rows:
+            wait(label+' wire-requests',lambda:g.seen==set(g.maps) and not g.errors)
+            def current():
+                got=api('GET','/api/v1/telemetry/datas/current/'+did,tenant)
+                values={r['key']:r['value'] for r in got if r.get('device_id')==did and r.get('ts') is not None}
+                return all(eq(values.get(k),v) for k,v in g.expected.items())
+            wait(label+' current',current)
+            def history():
+                now=int(time.time())
+                for k,v in g.expected.items():
+                    got=api('GET','/api/v1/telemetry/datas/history',tenant,query={'device_id':did,'key':k,'start_time':now-600,'end_time':now+2})
+                    if not any(r.get('device_id')==did and r.get('key')==k and r.get('ts') is not None and eq(r.get('value'),v) for r in got):return False
+                return True
+            wait(label+' history',history)
+            def online():
+                r=api('GET','/api/v1/device/online/status/'+did,tenant)
+                return r.get('is_online')==1 and r.get('device_status')==1
+            wait(label+' online',online)
+    finally:
+        for _,g,*_ in rows:g.stop.set()
+        for t in threads:t.join(5)
+    for label,g,gid,did,cc,gc,tid,dn,gn in rows:
+        for endpoint,id in [('/api/v1/device/',did),('/api/v1/device/',gid),('/api/v1/device_config/',cc),('/api/v1/device_config/',gc),('/api/v1/device/template/',tid)]:
+            api('DELETE',endpoint+id,tenant)
+        wait(label+' cleanup',lambda:all(not any(r.get('id')==id for r in api('GET','/api/v1/device/list',tenant,query={'name':nm,'page':1,'page_size':10})['list']) for nm,id in [(dn,did),(gn,gid)]),90)
+if __name__=='__main__':main()

@@ -1,0 +1,822 @@
+{
+  "task_id": "T020",
+  "task_key": "charger/phoenix-em-eth",
+  "version": "1.0.0-offline",
+  "name": "Phoenix Contact EM-CP-PP-ETH",
+  "brand": "Phoenix Contact",
+  "model": "EM-CP-PP-ETH",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/phoenix-em-eth",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-em-eth.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Separate optional metering. Source active power kW displayed as W.",
+  "blockers": [
+    "Coil 400 enable read not implemented; no any writes."
+  ],
+  "profiles": [
+    {
+      "profile": "status-tcpip",
+      "source_usage": "status-tcpip",
+      "transport": "tcpip",
+      "default_slave": 180,
+      "notes": "TCP unit 180",
+      "fields": [
+        {
+          "key": "cp_status_word",
+          "register": 100,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Low byte IEC status ASCII; raw full word.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 100,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "cp_status_word",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "charge_duration",
+          "register": 102,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "s",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 102,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "charge_duration",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "configured_max_current",
+          "register": 300,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 300,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "configured_max_current",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "status-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 100,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "cp_status_word",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 102,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "charge_duration",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 300,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "configured_max_current",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Phoenix Contact EM-CP-PP-ETH (status-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "cp_status_word",
+            "nameI18n": {
+              "default": "cp_status_word"
+            },
+            "descriptionI18n": {
+              "default": "Low byte IEC status ASCII; raw full word."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "charge_duration",
+            "nameI18n": {
+              "default": "charge_duration"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "configured_max_current",
+            "nameI18n": {
+              "default": "configured_max_current"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "cp_status_word",
+            "data_name": "cp_status_word",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Low byte IEC status ASCII; raw full word."
+          },
+          {
+            "data_identifier": "charge_duration",
+            "data_name": "charge_duration",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "configured_max_current",
+            "data_name": "configured_max_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "optional-meter-tcpip",
+      "source_usage": "optional-meter-tcpip",
+      "transport": "tcpip",
+      "default_slave": 180,
+      "notes": "Only after confirming meter present; upstream checks nonzero voltage and uses LSW first.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 120,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 120,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "energy",
+          "register": 128,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 128,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_1",
+          "register": 108,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 108,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_voltage_1",
+            "EquationListStr": "phase_voltage_1 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_2",
+          "register": 110,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 110,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_voltage_2",
+            "EquationListStr": "phase_voltage_2 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_3",
+          "register": 112,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 112,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_voltage_3",
+            "EquationListStr": "phase_voltage_3 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 114,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 114,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "phase_current_1 * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 116,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 116,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "phase_current_2 * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 118,
+          "source_encoding": "int32s",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 118,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "phase_current_3 * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "optional-meter-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 120,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 128,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 108,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_voltage_1",
+              "EquationListStr": "phase_voltage_1 * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 110,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_voltage_2",
+              "EquationListStr": "phase_voltage_2 * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 112,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_voltage_3",
+              "EquationListStr": "phase_voltage_3 * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 114,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "phase_current_1 * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 116,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "phase_current_2 * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 118,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "phase_current_3 * (0.001)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Phoenix Contact EM-CP-PP-ETH (optional-meter-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

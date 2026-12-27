@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-12-27T19:17:30.590220+00:00",
+  "terms_regex": "evse|icharge|cion|\\bobo\\b|openwb|phoenix|charx|schrack|smartfox|lad(e)?foxx|veton|viridian|ecoharmony",
+  "github": {
+    "repo_count": 252,
+    "repo_matches": [],
+    "open_pr_count": 52,
+    "pr_matches": [],
+    "autoconfig_repo_tree_count": 46,
+    "autoconfig_matches": []
+  },
+  "market": {
+    "endpoint": "https://r.thingspanel.cn/api/market/templates?page=1&page_size=100",
+    "count": 16,
+    "names": [
+      "Modbus RTU 电表 · 七项电参量",
+      "DL/T 645-2007 三相多功能电能表",
+      "数言 X-SSG-A0801-RS485 八合一空气质量传感器",
+      "机房环境仪 Modbus TCP",
+      "Eastron SDM630Modbus 三相电能表（Modbus RTU 子设备）",
+      "智慧环境设备模板",
+      "温湿度传感器",
+      "PM空气质量传感器",
+      " 萤石云摄像头",
+      "有人 USR-PT170 温湿度光照传感器",
+      "有人 USR-PRE-485 压力传感器",
+      "有人 USR-TH-485 壁挂温湿度传感器",
+      "有人 USR-SLK10-L 水浸传感器",
+      "有人 USR-SSO 土壤多参数传感器",
+      "开关",
+      "灌溉控制器"
+    ],
+    "matches": []
+  },
+  "local_workspace_name_matches": [],
+  "decision": "Reuse existing generic Modbus protocol plugin; no independent template repos. T018 native hardware replacement not implemented."
+}

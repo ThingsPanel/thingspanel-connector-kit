@@ -1,0 +1,144 @@
+{
+  "task_id": "T021",
+  "task_key": "charger/phoenix-ev-ser",
+  "version": "1.0.0-offline",
+  "name": "Phoenix Contact EV-SER / EV-CC-AC1-M",
+  "brand": "Phoenix Contact",
+  "model": "EV-SER / EV-CC-AC1-M",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/phoenix-ev-ser",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-ev-ser.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Status only.",
+  "blockers": [
+    "Coil 20000 read omitted, no limit/enable writes; no inferred power or current."
+  ],
+  "profiles": [
+    {
+      "profile": "status-rs485",
+      "source_usage": "status-rs485",
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RTU slave 1; verify actual bus settings.",
+      "fields": [
+        {
+          "key": "cp_status_word",
+          "register": 24000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "High byte IEC 61851 ASCII; raw whole word.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 24000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "cp_status_word",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "status-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 24000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "cp_status_word",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Phoenix Contact EV-SER / EV-CC-AC1-M (status-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "cp_status_word",
+            "nameI18n": {
+              "default": "cp_status_word"
+            },
+            "descriptionI18n": {
+              "default": "High byte IEC 61851 ASCII; raw whole word."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "cp_status_word",
+            "data_name": "cp_status_word",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "High byte IEC 61851 ASCII; raw whole word."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

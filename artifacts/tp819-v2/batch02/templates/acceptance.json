@@ -1,0 +1,112 @@
+[
+  {
+    "task_id": "T011",
+    "profiles": 1,
+    "field_configurations": 3,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "No charging enable/limit/firmware configuration writes; no power/energy claims."
+    ]
+  },
+  {
+    "task_id": "T014",
+    "profiles": 1,
+    "field_configurations": 2,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "RFID register 129 length 10 ASCII not collected; no device user identity or charging enable/limit write."
+    ]
+  },
+  {
+    "task_id": "T015",
+    "profiles": 2,
+    "field_configurations": 6,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "Do not implement writes or initializer."
+    ]
+  },
+  {
+    "task_id": "T017",
+    "profiles": 2,
+    "field_configurations": 20,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "No phase switch, heartbeat, max-current write, RFID, or enable command. Additional connector offsets require exact model evidence."
+    ]
+  },
+  {
+    "task_id": "T019",
+    "profiles": 4,
+    "field_configurations": 26,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "64-bit energy counter unsupported by existing decoder; no RFID, controls, max-current write, or derived status."
+    ]
+  },
+  {
+    "task_id": "T020",
+    "profiles": 2,
+    "field_configurations": 11,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "Coil 400 enable read not implemented; no any writes."
+    ]
+  },
+  {
+    "task_id": "T021",
+    "profiles": 1,
+    "field_configurations": 1,
+    "code": "read-only template draft complete",
+    "source": "pinned upstream verified",
+    "offline_simulation": "passed actual Modbus request/response parser and native model schema",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "Coil 20000 read omitted, no limit/enable writes; no inferred power or current."
+    ]
+  },
+  {
+    "task_id": "T018",
+    "code": "blocked",
+    "source": "pinned upstream template explicitly hardware/embedded replacement",
+    "offline_simulation": "not_performed",
+    "platform": "not_performed",
+    "physical": "not_performed",
+    "release": "not_performed",
+    "blockers": [
+      "GPIO, hardware-specific software replacement and warranty risk; outside generic device-template capability. No native install attempted."
+    ]
+  }
+]

@@ -1,0 +1,502 @@
+{
+  "task_id": "T015",
+  "task_key": "charger/obo",
+  "version": "1.0.0-offline",
+  "name": "EcoHarmony / OBO Bettermann / Viridian EV EVSE EPC 2.0 Plus / Ion",
+  "brand": "EcoHarmony / OBO Bettermann / Viridian EV",
+  "model": "EVSE EPC 2.0 Plus / Ion",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/obo",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/obo.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Status and config readback only.",
+  "blockers": [
+    "Do not implement writes or initializer."
+  ],
+  "profiles": [
+    {
+      "profile": "status-rs485",
+      "source_usage": "status-rs485",
+      "transport": "rs485",
+      "default_slave": 101,
+      "notes": "RTU 19200 8E1 or TCP; slave 101; confirm device variant.",
+      "fields": [
+        {
+          "key": "cp_status_raw",
+          "register": 11,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "0 A, 1 B, 2 C; other codes unknown.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 11,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "cp_status_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "enable_state_raw",
+          "register": 5,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Upstream >0 means enabled; raw readback, not actual charging.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 5,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "enable_state_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "timeout_config_raw",
+          "register": 28,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Read-only timeout configuration raw; unit not established by source.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "timeout_config_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "status-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 11,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "cp_status_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 5,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "enable_state_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "timeout_config_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "EcoHarmony / OBO Bettermann / Viridian EV EVSE EPC 2.0 Plus / Ion (status-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "cp_status_raw",
+            "nameI18n": {
+              "default": "cp_status_raw"
+            },
+            "descriptionI18n": {
+              "default": "0 A, 1 B, 2 C; other codes unknown."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "enable_state_raw",
+            "nameI18n": {
+              "default": "enable_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Upstream >0 means enabled; raw readback, not actual charging."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "timeout_config_raw",
+            "nameI18n": {
+              "default": "timeout_config_raw"
+            },
+            "descriptionI18n": {
+              "default": "Read-only timeout configuration raw; unit not established by source."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "cp_status_raw",
+            "data_name": "cp_status_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "0 A, 1 B, 2 C; other codes unknown."
+          },
+          {
+            "data_identifier": "enable_state_raw",
+            "data_name": "enable_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Upstream >0 means enabled; raw readback, not actual charging."
+          },
+          {
+            "data_identifier": "timeout_config_raw",
+            "data_name": "timeout_config_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only timeout configuration raw; unit not established by source."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "status-tcpip",
+      "source_usage": "status-tcpip",
+      "transport": "tcpip",
+      "default_slave": 101,
+      "notes": "RTU 19200 8E1 or TCP; slave 101; confirm device variant.",
+      "fields": [
+        {
+          "key": "cp_status_raw",
+          "register": 11,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "0 A, 1 B, 2 C; other codes unknown.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 11,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "cp_status_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "enable_state_raw",
+          "register": 5,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Upstream >0 means enabled; raw readback, not actual charging.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 5,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "enable_state_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "timeout_config_raw",
+          "register": 28,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Read-only timeout configuration raw; unit not established by source.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "timeout_config_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "status-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 11,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "cp_status_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 5,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "enable_state_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "timeout_config_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "EcoHarmony / OBO Bettermann / Viridian EV EVSE EPC 2.0 Plus / Ion (status-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "cp_status_raw",
+            "nameI18n": {
+              "default": "cp_status_raw"
+            },
+            "descriptionI18n": {
+              "default": "0 A, 1 B, 2 C; other codes unknown."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "enable_state_raw",
+            "nameI18n": {
+              "default": "enable_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Upstream >0 means enabled; raw readback, not actual charging."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "timeout_config_raw",
+            "nameI18n": {
+              "default": "timeout_config_raw"
+            },
+            "descriptionI18n": {
+              "default": "Read-only timeout configuration raw; unit not established by source."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "cp_status_raw",
+            "data_name": "cp_status_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "0 A, 1 B, 2 C; other codes unknown."
+          },
+          {
+            "data_identifier": "enable_state_raw",
+            "data_name": "enable_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Upstream >0 means enabled; raw readback, not actual charging."
+          },
+          {
+            "data_identifier": "timeout_config_raw",
+            "data_name": "timeout_config_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only timeout configuration raw; unit not established by source."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

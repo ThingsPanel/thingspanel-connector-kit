@@ -122,7 +122,8 @@ func (h *handler) ListDevices(ctx context.Context, req sdk.DeviceListRequest) (s
 		if strings.TrimSpace(d.ID) == "" {
 			continue
 		}
-		list = append(list, sdk.DiscoveredDevice{DeviceName: d.Name, DeviceNumber: deviceNumber(d.ID), Description: "Simulated service device (" + d.Type + ")", ProtocolConfig: marshal(map[string]any{"remote_id": d.ID, "metric": d.Type}), AdditionalInfo: marshal(map[string]any{"unit": d.Unit, "value": d.Value})})
+		externalNumber := deviceNumber(d.ID)
+		list = append(list, sdk.DiscoveredDevice{DeviceName: d.Name, DeviceNumber: externalNumber, Description: "Simulated service device (" + d.Type + ")", ProtocolConfig: marshal(map[string]any{"remote_id": d.ID, "metric": d.Type, "device_number": externalNumber}), AdditionalInfo: marshal(map[string]any{"unit": d.Unit, "value": d.Value})})
 	}
 	sort.Slice(list, func(i, j int) bool { return list[i].DeviceNumber < list[j].DeviceNumber })
 	page, size := req.Page, req.PageSize

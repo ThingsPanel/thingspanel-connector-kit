@@ -1,0 +1,167 @@
+[
+  {
+    "task_id": "T001",
+    "name": "APsystems EZ1",
+    "artifact": "T001-apsystems-ez1.json",
+    "sha256": "14d47ac5951a8f536114e7fb015693830c1067217186f7e2506edcb0ff1ce5bc",
+    "profiles": 1,
+    "field_mappings": 6,
+    "result": "PASS actual P001 HTTP local mock probe + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Optional manufacturer maximum rating endpoint is not combined.",
+      "No real response or firmware tested."
+    ]
+  },
+  {
+    "task_id": "T002",
+    "name": "Deye / Sunsynk 3-phase hybrid inverter",
+    "artifact": "T002-deye-hybrid-3p.json",
+    "sha256": "98f524f782315dea6601cc3352a79655d9fb50827a7ade343d07f06fb9eef559",
+    "profiles": 12,
+    "field_mappings": 228,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Limit power control and generator port omitted pending authorization and model-specific readback."
+    ]
+  },
+  {
+    "task_id": "T003",
+    "name": "GoodWe ET/EH/BH/BT/ESA Hybrid Inverter",
+    "artifact": "T003-goodwe-hybrid.json",
+    "sha256": "2dcbb343aa81c20df70649be325e3b2b20dae9e9b70a018a8f6d4dee6388c150",
+    "profiles": 4,
+    "field_mappings": 78,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "No UDP; extended uint64 meter energy mapping omitted; battery and curtailment writes disabled."
+    ]
+  },
+  {
+    "task_id": "T004",
+    "name": "Huawei / CHINT DTSU666-H (Huawei firmware)",
+    "artifact": "T004-huawei-meter.json",
+    "sha256": "eec57943e9b8b72e206d7dacc66a9fb56dad5e0957d07f3012bb756cfcc71f3d",
+    "profiles": 3,
+    "field_mappings": 36,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": []
+  },
+  {
+    "task_id": "T005",
+    "name": "Huawei SUN2000 Hybrid Inverter",
+    "artifact": "T005-huawei-sun2000-hybrid.json",
+    "sha256": "03a12deda5a01aaee4de4128169268dd325ca4d6be8799cec36f82a5fe715e0f",
+    "profiles": 6,
+    "field_mappings": 38,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Smart Dongle limit power and battery commands disabled; manufacturer installer and firmware compatibility unverified."
+    ]
+  },
+  {
+    "task_id": "T006",
+    "name": "Huawei SUN2000 Inverter (without battery)",
+    "artifact": "T006-huawei-sun2000-inverter.json",
+    "sha256": "20ed2d0aa4537c037dcba673c4a4e7dac7eaa00d1217a53f02e5b02e48308abc",
+    "profiles": 2,
+    "field_mappings": 6,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": []
+  },
+  {
+    "task_id": "T007",
+    "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p)",
+    "artifact": "T007-iammeter-1p.json",
+    "sha256": "f204dcbb794f30470db428a0b3ddad4ab247d4417d90b4a34cd7be729bf58e70",
+    "profiles": 12,
+    "field_mappings": 36,
+    "result": "PASS actual P001 HTTP local mock probe + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": []
+  },
+  {
+    "task_id": "T008",
+    "name": "Sungrow SH Series Hybrid Inverter",
+    "artifact": "T008-sungrow-hybrid.json",
+    "sha256": "a69895629878803ff337e806da08f90249cbf0fc0cc73fbb17c320bb6377cddc",
+    "profiles": 8,
+    "field_mappings": 54,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Do not enable battery signed derived value or limit commands until model/firmware-specific readback."
+    ]
+  },
+  {
+    "task_id": "T009",
+    "name": "Sungrow SG Series Inverter",
+    "artifact": "T009-sungrow-inverter.json",
+    "sha256": "879048c5776c73d1d3a82b89661b036c81d41c01f080e13723be60b7cc93ecc4",
+    "profiles": 4,
+    "field_mappings": 10,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Curtailment omitted pending device-specific readback."
+    ]
+  },
+  {
+    "task_id": "T010",
+    "name": "Sungrow / CHINT DTSU666 (80 A, Sungrow firmware)",
+    "artifact": "T010-sungrow-meter.json",
+    "sha256": "6d582cded0dfd09b5ccc0a75ca75dea017e3db058ab826ee91308c9079f0a3c0",
+    "profiles": 3,
+    "field_mappings": 36,
+    "result": "PASS actual Modbus parser/encoder/value replay + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": [
+      "Default station 254 may be unsupported by some RTU gateways; verify hardware."
+    ]
+  }
+]

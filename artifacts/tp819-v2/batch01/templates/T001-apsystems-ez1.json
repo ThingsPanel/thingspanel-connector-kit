@@ -1,0 +1,372 @@
+{
+  "task_id": "T001",
+  "task_key": "meter/apsystems-ez1",
+  "version": "1.0.0-offline",
+  "name": "APsystems EZ1",
+  "brand": "APsystems",
+  "model": "EZ1",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/apsystems-ez1",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/apsystems-ez1.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "APsystems EZ1 Local API User Manual §3.2, page 7–8",
+      "url": "https://cdn-reichelt.de/documents/datenblatt/D400/APSYSTEM_API.pdf#page=7"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Total generation power is positive, total energy kWh. Separate /getDeviceInfo maxPower requires separate request; not exposed as telemetry.",
+  "blockers": [
+    "Optional manufacturer maximum rating endpoint is not combined.",
+    "No real response or firmware tested."
+  ],
+  "profiles": [
+    {
+      "profile": "pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/data/p1",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "pv2_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/data/p2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "pv_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "sum_paths": [
+            "/data/p1",
+            "/data/p2"
+          ],
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "pv1_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/data/te1",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "pv2_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/data/te2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "pv_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "sum_paths": [
+            "/data/te1",
+            "/data/te2"
+          ],
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Local EZ1 API shown in upstream; configure real local IP, enable local HTTP, verify API/firmware/auth and application-level error behavior. Documentation-example address is not a real device.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8050/getOutputData",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "fields": [
+          {
+            "key": "pv1_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/data/p1"
+          },
+          {
+            "key": "pv2_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/data/p2"
+          },
+          {
+            "key": "pv_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "sum_paths": [
+              "/data/p1",
+              "/data/p2"
+            ]
+          },
+          {
+            "key": "pv1_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/data/te1"
+          },
+          {
+            "key": "pv2_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/data/te2"
+          },
+          {
+            "key": "pv_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "sum_paths": [
+              "/data/te1",
+              "/data/te2"
+            ]
+          }
+        ],
+        "device_id_path": "/deviceId",
+        "success_path": "/message",
+        "success_value": "SUCCESS"
+      },
+      "model_draft": {
+        "name": "APsystems EZ1 (pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_energy",
+            "nameI18n": {
+              "default": "pv1_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_energy",
+            "nameI18n": {
+              "default": "pv2_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_energy",
+            "nameI18n": {
+              "default": "pv_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "pv1_energy",
+            "data_name": "pv1_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "pv2_energy",
+            "data_name": "pv2_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "pv_energy",
+            "data_name": "pv_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_p001_local_http_mock_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

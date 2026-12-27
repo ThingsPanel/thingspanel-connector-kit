@@ -1,0 +1,96 @@
+TP-819-v2 offline tests final rerun (2026-12-27 +08:00)
+Command: P001_REPO=/Volumes/KIOXIA/code/thingspanel-connector-http-poll ./verify.sh
+Source evidence: python3 verify_sources.py /tmp/tp819-templates-source — 10 templates, 123 unique source markers matched.
+
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T002
+    tp819_offline_overlay_test.go:82: 12 profiles, 228 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T003
+    tp819_offline_overlay_test.go:82: 4 profiles, 78 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T004
+    tp819_offline_overlay_test.go:82: 3 profiles, 36 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T005
+    tp819_offline_overlay_test.go:82: 6 profiles, 38 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T006
+    tp819_offline_overlay_test.go:82: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T008
+    tp819_offline_overlay_test.go:82: 8 profiles, 54 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T009
+    tp819_offline_overlay_test.go:82: 4 profiles, 10 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T010
+    tp819_offline_overlay_test.go:82: 3 profiles, 36 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.06s)
+    --- PASS: TestTP819ReadOnlyTemplates/T002 (0.01s)
+    --- PASS: TestTP819ReadOnlyTemplates/T003 (0.01s)
+    --- PASS: TestTP819ReadOnlyTemplates/T004 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T005 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T006 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T008 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T009 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T010 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	(cached)
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T001
+    tp819_offline_overlay_test.go:21: 1 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T002
+    tp819_offline_overlay_test.go:21: 12 profiles, 228 native fields validated
+=== RUN   TestTP819NativeDrafts/T003
+    tp819_offline_overlay_test.go:21: 4 profiles, 78 native fields validated
+=== RUN   TestTP819NativeDrafts/T004
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T005
+    tp819_offline_overlay_test.go:21: 6 profiles, 38 native fields validated
+=== RUN   TestTP819NativeDrafts/T006
+    tp819_offline_overlay_test.go:21: 2 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T007
+    tp819_offline_overlay_test.go:21: 12 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T008
+    tp819_offline_overlay_test.go:21: 8 profiles, 54 native fields validated
+=== RUN   TestTP819NativeDrafts/T009
+    tp819_offline_overlay_test.go:21: 4 profiles, 10 native fields validated
+=== RUN   TestTP819NativeDrafts/T010
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+--- PASS: TestTP819NativeDrafts (0.04s)
+    --- PASS: TestTP819NativeDrafts/T001 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T002 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T003 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T004 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T005 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T006 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T007 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T008 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T009 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T010 (0.00s)
+PASS
+ok  	encore.app/thingmodel	(cached)
+=== RUN   TestTP819Batch01TemplateProfiles
+=== RUN   TestTP819Batch01TemplateProfiles/T001-apsystems-ez1.json/pv
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-grid
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-pv
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-charge
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-grid
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-pv
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-charge
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-grid
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-pv
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-charge
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-grid
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-pv
+=== RUN   TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-charge
+--- PASS: TestTP819Batch01TemplateProfiles (0.11s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T001-apsystems-ez1.json/pv (0.02s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-grid (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-pv (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Data-ch1-charge (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-grid (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-pv (0.00s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch1-charge (0.00s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-grid (0.00s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-pv (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch2-charge (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-grid (0.00s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-pv (0.01s)
+    --- PASS: TestTP819Batch01TemplateProfiles/T007-iammeter-1p.json/Datas-ch3-charge (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.379s

@@ -1,0 +1,133 @@
+{
+  "observed_at": "2026-12-27T14:40:46.411907+00:00",
+  "endpoint": "https://r.thingspanel.cn/api/market/templates",
+  "query": {
+    "page": 1,
+    "page_size": 100
+  },
+  "results": [
+    {
+      "keyword": "",
+      "status": 200,
+      "total": 16,
+      "visible_names": [
+        "Modbus RTU 电表 · 七项电参量",
+        "DL/T 645-2007 三相多功能电能表",
+        "数言 X-SSG-A0801-RS485 八合一空气质量传感器",
+        "机房环境仪 Modbus TCP",
+        "Eastron SDM630Modbus 三相电能表（Modbus RTU 子设备）",
+        "智慧环境设备模板",
+        "温湿度传感器",
+        "PM空气质量传感器",
+        " 萤石云摄像头",
+        "有人 USR-PT170 温湿度光照传感器",
+        "有人 USR-PRE-485 压力传感器",
+        "有人 USR-TH-485 壁挂温湿度传感器",
+        "有人 USR-SLK10-L 水浸传感器",
+        "有人 USR-SSO 土壤多参数传感器",
+        "开关",
+        "灌溉控制器"
+      ]
+    },
+    {
+      "keyword": "APsystems",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "EZ1",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "Deye",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "德业",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "GoodWe",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "固德威",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "Huawei",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "华为",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "SUN2000",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "IAMMETER",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "Sungrow",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "阳光电源",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    },
+    {
+      "keyword": "DTSU666",
+      "status": 200,
+      "total": 0,
+      "visible_names": []
+    }
+  ],
+  "github_repos": {
+    "org": "ThingsPanel",
+    "count": 251,
+    "matching_model_names": 0,
+    "related": [
+      "modbus-protocol-plugin",
+      "thingspanel-plugin-sunspec",
+      "thingspanel-modbus-autoconfig"
+    ],
+    "command": "gh repo list ThingsPanel --limit 400 --json name,description,url"
+  },
+  "github_open_pr_keyword_counts": {
+    "Huawei": 0,
+    "Deye": 0,
+    "Sungrow": 0,
+    "GoodWe": 0,
+    "IAMMETER": 0,
+    "APsystems": 0,
+    "SunSpec": 0
+  },
+  "github_tree": "thingspanel-modbus-autoconfig main tree: Go API, DB service, no static device table; service DB and private tenant template inventory not read.",
+  "conclusion": "No exact model match on public market / 251 accessible repositories / targeted open PR; reuse generic Modbus and SunSpec, verify tenant private config before import. No new template repositories."
+}

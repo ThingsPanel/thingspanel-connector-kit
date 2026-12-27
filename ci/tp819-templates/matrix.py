@@ -16,11 +16,17 @@ def wait(label, fn, timeout=180):
 def installation(admin):
     catalog=api('GET','/api/v1/plugin/catalog',admin)
     entry=next(x for x in catalog if x['id']=='modbus')
+    print('GATE_MODBUS catalog present',flush=True)
     existing=entry.get('installation')
     if not existing:
         existing=api('POST','/api/v1/plugin/installs',admin,{'plugin_id':'modbus','config':{}},headers={'Idempotency-Key':'tp819-template-modbus-only'})
+    print('GATE_MODBUS accepted yes',flush=True)
+    previous=[]
     def enabled():
         x=api('GET','/api/v1/plugin/installs/'+existing['id'],admin)
+        st=x.get('state');st=st if st in ('enabled','installing','failed','disabled','error') else 'other'
+        if not previous or previous[-1]!=st:
+            print('GATE_MODBUS state '+st,flush=True);previous.append(st)
         if x.get('state')=='enabled':return True
         assert x.get('state') not in ('failed','disabled','error')
         return False
@@ -29,6 +35,7 @@ def installation(admin):
     cid=ledger['instances']['modbus']['container_id']
     x=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]
     assert x['Id']==cid and x['Image']==IMAGE and x['State']['Running']
+    print('GATE_MODBUS activated exact-image',flush=True)
     print('PASS actual official Agent container image pin')
     return x['NetworkSettings']['Networks'][os.environ['TP819_PROJECT']+'_thingspanel_network']['IPAddress']
 

@@ -34,6 +34,7 @@ PYDIAG
     (cd "$TP819_LAB_DIR" && docker compose ps --format '{{.Service}} {{.State}} {{.Health}}') 2>/dev/null >> "$E"
   fi
   # Runner is ephemeral; stopping only this uniquely named disposable stack.
+  (cd "$TP819_LAB_DIR" && python3 tools/scope_sync.py stop --state-dir "$PWD/.tp-agent") > /dev/null 2>&1 || true
   docker rm -f "$TP819_PROJECT-simulator" > /dev/null 2>&1 || true
   docker rm -f "tp-agent-$TP819_PROJECT" > /dev/null 2>&1 || true
   if [[ -f "$TP819_LAB_DIR/docker-compose.yml" && -f "$TP819_LAB_DIR/.env" ]]; then
@@ -134,7 +135,28 @@ STAGE=official-modbus-image-pin
 note 'PASS exact official Modbus image and signed catalog'
 # Reuse official Agent/catalog; the isolated run permits only selected Modbus install.
 step start-official-agent python3 tools/agent_host.py up --stack-dir "$PWD" --agent-dir "$PWD/.tp-agent" --agent-bin "$BASE/private/tp-agent-linux-amd64" --catalog "$OFFICIAL_CATALOG" --trust-root "$BASE/private/trust/official.pem" --agent-image 'registry.cn-hangzhou.aliyuncs.com/thingspanel/thingspanel-go@sha256:eb1409e8804845420f634a74c314ffc6debd580e52c19d4e6ce8cb8d8e7b0281' --network "${TP819_PROJECT}_thingspanel_network" --defer-scope-watcher
-step install-official-modbus python3 "$CI/matrix.py" install
+# Managed Modbus must authenticate its broker client before health starts.
+# The official scope watcher provisions principals for live installations.
+# scope_sync.py ensure exits zero even when returning "busy"; require its
+# documented started/running result before proceeding, with bounded retry.
+start_scope_watcher(){
+  local status
+  for _ in {1..12}; do
+    status=$(python3 tools/scope_sync.py ensure --stack-dir "$PWD" --state-dir "$PWD/.tp-agent" --interval 5)
+    case "$status" in started|running) return 0;; busy) sleep 5;; *) return 1;; esac
+  done
+  return 1
+}
+step start-official-scope-watcher start_scope_watcher
+STAGE=install-official-modbus
+set +e
+python3 "$CI/matrix.py" install > "$BASE/private/install-official-modbus.log" 2>&1
+install_rc=$?
+set -e
+grep -E '^GATE_MODBUS (catalog|accepted|state|activated) (present|yes|enabled|installing|failed|disabled|error|other|exact-image)$' "$BASE/private/install-official-modbus.log" >> "$E" || true
+if ((install_rc)); then exit "$install_rc"; fi
+note 'PASS install-official-modbus'
+step stop-install-scope-watcher python3 tools/scope_sync.py stop --state-dir "$PWD/.tp-agent"
 STAGE=fixture-matrix
 set +e
 python3 "$CI/matrix.py" matrix "$REPO" > "$BASE/private/matrix.log" 2>&1

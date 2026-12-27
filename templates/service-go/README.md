@@ -35,7 +35,7 @@ curl "http://localhost:9001/api/v1/plugin/device/list?voucher=%7B%22base_url%22%
 ## 接入与遥测流程
 
 1. 租户在平台的服务接入表单填写 `base_url` 和 `api_key`。密钥保存在租户接入点，不放入安装清单。
-2. 平台把该接入点作为 `voucher` 传给 `/api/v1/plugin/device/list`。连接器请求第三方 `/api/devices`，返回 `remote_id` 与指标类型供租户选择并绑定。
+2. 平台把该接入点作为 `voucher` 传给 `/api/v1/plugin/device/list`。连接器请求第三方 `/api/devices`，返回稳定外部 `device_number`、`protocol_config.device_number`（必须与发现的外部编号完全一致）、`remote_id` 与指标类型。ThingsPanel v1.4.10 的后端会为绑定后的平台设备编号加租户/接入点命名空间；发现绑定状态匹配读取协议配置中的原外部编号。对账勿用平台生成的外层编号覆盖它，且连接地址、凭据只取接入点 voucher。已有已绑定实例的迁移须单独验证，不应直接改库。
 3. 托管运行身份由 SDK 读取环境变量或只读文件，连接器调用 `ServiceAccessList` 对账。新绑定和配置变化写入本地缓存；被解绑的设备会从缓存和 MQTT 客户端中清理。
 4. 每 10 秒读取当前远端设备数据并向设备 MQTT 凭据对应的 `devices/telemetry` 发送扁平的指标字段与服务 `observed_at`。`devices/status/<device_id>` 标记在线。没有运行时身份、MQTT broker 或设备 MQTT 凭据时不会匿名上报。
 

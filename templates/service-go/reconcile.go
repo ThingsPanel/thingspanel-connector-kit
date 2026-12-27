@@ -67,10 +67,15 @@ func reconcileOnce(ctx context.Context, platform *sdk.PlatformClient, h *handler
 				continue
 			}
 			cfg := clone(voucher)
-			for k, v := range parseMap(dev["protocol_config"]) {
-				cfg[k] = v
-			}
-			if n, _ := dev["device_number"].(string); n != "" {
+			// The platform may namespace its stored device_number (svc-...). The
+			// original external discovery identity stays in protocol_config.
+			// Only identity and metric are device-scoped; connection credentials
+			// remain in the authoritative tenant access-point voucher.
+			protocol := parseMap(dev["protocol_config"])
+			cfg["remote_id"] = protocol["remote_id"]
+			cfg["metric"] = protocol["metric"]
+			delete(cfg, "device_number")
+			if n := value(protocol, "device_number"); n != "" {
 				cfg["device_number"] = n
 			}
 			deviceVoucher := parseMap(dev["voucher"])

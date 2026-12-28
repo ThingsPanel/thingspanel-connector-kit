@@ -1,8 +1,20 @@
---- FAIL: TestTP819Batch01TemplateProfiles (0.00s)
-    batch_profile_test.go:32: open /Volumes/KIOXIA/code/tp819-next-meter-templates.Bdw17Y/next-source/t039-deliverable/T001-apsystems-ez1.json: no such file or directory
-2026/12/28 08:38:46 WARN upstream poll or mapping unavailable
-FAIL
-FAIL	github.com/ThingsPanel/thingspanel-connector-http-poll	2.189s
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	2.204s
 ?   	github.com/ThingsPanel/thingspanel-connector-http-poll/ci/v1410	[no test files]
 ?   	github.com/ThingsPanel/thingspanel-connector-http-poll/cmd/mock-service	[no test files]
-FAIL
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T039/grid-three-phase
+=== RUN   TestTP819HTTPTemplateCases/T039/pv-three-phase
+=== RUN   TestTP819HTTPTemplateCases/T039/charge-three-phase
+--- PASS: TestTP819HTTPTemplateCases (0.02s)
+    --- PASS: TestTP819HTTPTemplateCases/T039/grid-three-phase (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T039/pv-three-phase (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T039/charge-three-phase (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.177s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T039
+    tp819_t039_test.go:21: 3 profiles, 33 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T039 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.107s

@@ -1,0 +1,86 @@
+{
+  "task_id": "T203",
+  "status": "PASS synthetic P001 raw mapping; actual auth/freshness/source/model gates unresolved; NOT installable",
+  "profiles": [
+    {
+      "profile": "three-phase-raw",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/cm?cmnd=Status%2010",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "power_l1",
+            "path": "/StatusSNS/ENERGY/Power/0",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "power_l2",
+            "path": "/StatusSNS/ENERGY/Power/1",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "power_l3",
+            "path": "/StatusSNS/ENERGY/Power/2",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "active_power",
+            "sum_paths": [
+              "/StatusSNS/ENERGY/Power/0",
+              "/StatusSNS/ENERGY/Power/1",
+              "/StatusSNS/ENERGY/Power/2"
+            ],
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/StatusSNS/ENERGY/Voltage/0",
+            "unit": "V",
+            "required": false
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/StatusSNS/ENERGY/Voltage/1",
+            "unit": "V",
+            "required": false
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/StatusSNS/ENERGY/Voltage/2",
+            "unit": "V",
+            "required": false
+          },
+          {
+            "key": "current_l1",
+            "path": "/StatusSNS/ENERGY/Current/0",
+            "unit": "A",
+            "required": false
+          },
+          {
+            "key": "current_l2",
+            "path": "/StatusSNS/ENERGY/Current/1",
+            "unit": "A",
+            "required": false
+          },
+          {
+            "key": "current_l3",
+            "path": "/StatusSNS/ENERGY/Current/2",
+            "unit": "A",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "gate": "Operator-provided owner-authorized read-only HTTPS endpoint, fixed allowed paths and explicit CIDR, no credentials in URL, no TLS bypass, no device control. Replace placeholder config; no new proxy implemented.",
+  "notes": "Only source firmware shape StatusSNS.ENERGY.Power[3] verified by operator; optional V/A, no aggregate energy/roles until model semantics. Existing MQTT adapter silently drops arrays. Native HTTP credentials query forbidden by P001, require fixed read-only intermediary, no disabling password."
+}

@@ -1,0 +1,907 @@
+{
+  "task_id": "T207",
+  "task_key": "meter/varta",
+  "version": "1.0.0-offline",
+  "name": "meter/varta",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/varta",
+      "model": "VARTA pulse、VARTA pulse neo、VARTA element、VARTA element backup",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/varta.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+    "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Partial read-only draft; no control. Existing SunSpec unrelated to VARTA proprietary register server.",
+  "blockers": [
+    "Public-labeled OEM register sheet hosted by Loxone partner, verify provenance/model exact table. Element backup not listed; hold. Pulse neo grid/battery power omitted until dynamic SF verified, no exponent writes. PV with additional sensor only; element PV unsupported in sheet; rate limit must be enforced.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "varta-pulse-grid",
+      "manufacturer_model": "VARTA pulse",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 1078,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1078,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-pulse-grid",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1078,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA pulse (varta-pulse-grid)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-pulse-pv",
+      "manufacturer_model": "VARTA pulse",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "pv_power",
+          "register": 1102,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Only optional physical VARTA PV sensor, no SunSpec manager values",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1102,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "pv_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-pulse-pv",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1102,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "pv_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA pulse (varta-pulse-pv)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Only optional physical VARTA PV sensor, no SunSpec manager values"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Only optional physical VARTA PV sensor, no SunSpec manager values"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-pulse-battery",
+      "manufacturer_model": "VARTA pulse",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 1066,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1066,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 1068,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1068,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-pulse-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1066,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1068,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA pulse (varta-pulse-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-pulse-neo-pv",
+      "manufacturer_model": "VARTA pulse neo",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "pv_power",
+          "register": 1102,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Only optional physical VARTA PV sensor, no SunSpec manager values",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1102,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "pv_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-pulse-neo-pv",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1102,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "pv_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA pulse neo (varta-pulse-neo-pv)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Only optional physical VARTA PV sensor, no SunSpec manager values"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Only optional physical VARTA PV sensor, no SunSpec manager values"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-pulse-neo-battery",
+      "manufacturer_model": "VARTA pulse neo",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "battery_soc",
+          "register": 1068,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1068,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-pulse-neo-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1068,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA pulse neo (varta-pulse-neo-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-element-grid",
+      "manufacturer_model": "VARTA element",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 1078,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1078,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-element-grid",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1078,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA element (varta-element-grid)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw export positive; normalize buying positive; pulse neo requires verified SF=0"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "varta-element-battery",
+      "manufacturer_model": "VARTA element",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/277/ModBus_register_v13.4_public.pdf",
+        "https://www.varta-ag.com/fileadmin/varta/microsites/Storage_Belgien/727606-08_Betriebsanleitung_VARTA_pulse_neo_20210827_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 255,
+      "notes": "Unit 255 from public v13.4; read-only FC03 based on original MIT. Require precise table version 13, actual value scale, strict <=1 request/s mediator. No control.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 1066,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1066,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 1068,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100",
+          "source_location": "Public v13.4 table",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1068,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "varta-element-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1066,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1068,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "VARTA element (varta-element-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw charge positive; convert discharge-positive; pulse neo verify SF=0"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Unsigned SOC confirmed OEM public table, source MIT signed differs; reject >100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS exact stock parser/native schema synthetic only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

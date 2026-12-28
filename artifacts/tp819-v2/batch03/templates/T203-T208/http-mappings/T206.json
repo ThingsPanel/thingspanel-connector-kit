@@ -1,0 +1,56 @@
+{
+  "task_id": "T206",
+  "status": "PASS synthetic P001 raw mapping; actual auth/freshness/source/model gates unresolved; NOT installable",
+  "profiles": [
+    {
+      "profile": "acthor-main",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/data.jsn",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "aux_power",
+            "path": "/power_act",
+            "unit": "W",
+            "required": true
+          }
+        ],
+        "success_path": "/device",
+        "success_value": "ACTHOR",
+        "timestamp_path": "/unixtime",
+        "timestamp_mode": "unix"
+      }
+    },
+    {
+      "profile": "acthor9s-main",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/data.jsn",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "aux_power",
+            "path": "/power_ac9",
+            "unit": "W",
+            "required": true
+          }
+        ],
+        "success_path": "/device",
+        "success_value": "ACTHOR",
+        "timestamp_path": "/unixtime",
+        "timestamp_mode": "unix"
+      }
+    }
+  ],
+  "gate": "Operator-provided owner-authorized read-only HTTPS endpoint, fixed allowed paths and explicit CIDR, no credentials in URL, no TLS bypass, no device control. Replace placeholder config; no new proxy implemented.",
+  "notes": "Exact OEM firmware >a0010107. Operator explicitly matches AC\u2022THOR vs 9s variant and mode; optional inactive field null is not measured zero; no mixed-source sum or automatic variant. External freshness/range constraints required. Only GET /data.jsn, no control."
+}

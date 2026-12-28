@@ -1,0 +1,94 @@
+{
+  "task_id": "T204",
+  "status": "PASS synthetic P001 raw mapping; actual auth/freshness/source/model gates unresolved; NOT installable",
+  "profiles": [
+    {
+      "profile": "sml-custom-tags",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/cm?cmnd=Status%2010",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/StatusSNS/SML/Power_curr",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "import_energy",
+            "path": "/StatusSNS/SML/Total_in",
+            "unit": "kWh",
+            "required": true
+          },
+          {
+            "key": "export_energy",
+            "path": "/StatusSNS/SML/Total_out",
+            "unit": "kWh",
+            "required": true
+          },
+          {
+            "key": "power_l1",
+            "path": "/StatusSNS/SML/power_l1",
+            "unit": "W",
+            "required": false
+          },
+          {
+            "key": "power_l2",
+            "path": "/StatusSNS/SML/power_l2",
+            "unit": "W",
+            "required": false
+          },
+          {
+            "key": "power_l3",
+            "path": "/StatusSNS/SML/power_l3",
+            "unit": "W",
+            "required": false
+          },
+          {
+            "key": "current_l1",
+            "path": "/StatusSNS/SML/current_l1",
+            "unit": "A",
+            "required": false
+          },
+          {
+            "key": "current_l2",
+            "path": "/StatusSNS/SML/current_l2",
+            "unit": "A",
+            "required": false
+          },
+          {
+            "key": "current_l3",
+            "path": "/StatusSNS/SML/current_l3",
+            "unit": "A",
+            "required": false
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/StatusSNS/SML/voltage_l1",
+            "unit": "V",
+            "required": false
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/StatusSNS/SML/voltage_l2",
+            "unit": "V",
+            "required": false
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/StatusSNS/SML/voltage_l3",
+            "unit": "V",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "gate": "Operator-provided owner-authorized read-only HTTPS endpoint, fixed allowed paths and explicit CIDR, no credentials in URL, no TLS bypass, no device control. Replace placeholder config; no new proxy implemented.",
+  "notes": "Exact owner-configured SML group/units only; arbitrary tags vary. No script deployment or unlocking meter; no role sign transformation until confirmed. MQTT alternative existing scalar mapping, original HTTP auth blocked without fixed safe intermediary."
+}

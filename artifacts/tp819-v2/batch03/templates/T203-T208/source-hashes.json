@@ -1,0 +1,16 @@
+{
+  "exact_download_sha256": {
+    "tesla-powerwall-pypowerwall-server.yaml": "9a7e3bc89426e5964ae4e2aa233941e78c4bc461950a4f6c05ab5156d9e086aa",
+    "tasmota.go": "eed09605c11c63ab004ce1d0ea3bd46d12ba5df7f8bf2bb4710b331088bd4297",
+    "tasmota-types.go": "4fb564cf0b2416c640dbac90fe5f69f392738672282cefa087caa6355c095639",
+    "victron.xlsx": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d",
+    "pypowerwall-api.md": "d0e4cfe1162633f45db57dfb53caf6cd53b4042b36d6cd4c66a79a50f903da4b",
+    "varta.yaml": "b42f5bea40a568c88127b772002677cb3a74869172d44cd18d4e71849e1497f0",
+    "victron-energy.yaml": "862525f23469d57c974c83b32e9685aa4aa4e4125fa6355621defb40acda3717",
+    "thor.pdf": "0772430bdad739f4300aa159b054d3738e8a1e51ff4913ddcb027e5d1c39d67f",
+    "tasmota-3p.yaml": "c56c9474db902e64832057cd7b7d831e80701f13c66df2f35a17572c34bbc72c",
+    "tasmota-sml.yaml": "ce99c2f5004407858e7d5ab44b059bf2123eb51e543cee6526d28f0c158f2a98",
+    "thor.yaml": "c3479580ee1e944ca2996fd8c665cfee4afbbc3ead6a5074c9759bc919bcbe52"
+  },
+  "varta_pdf": "public labeled document indexed web primary text from partner Loxone; direct TLS failed"
+}

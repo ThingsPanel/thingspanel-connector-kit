@@ -1,0 +1,1304 @@
+{
+  "task_id": "T208",
+  "task_key": "meter/victron-energy",
+  "version": "1.0.0-offline",
+  "name": "meter/victron-energy",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/victron-energy",
+      "model": "Victron Energy",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/victron-energy.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.victronenergy.com/upload/documents/CCGX-Modbus-TCP-register-list-3.71.xlsx",
+    "https://www.victronenergy.com/live/ccgx:modbustcp_faq"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer 3.71 official sheet documented read-only point data. Partial reference, not platform acceptance.",
+  "blockers": [
+    "Dynamic grid service Unit ID must be matched by owner. Phase absence/invalid sentinel and variable service mapping must be checked for exact firmware; no cross-command sums, no load management, no battery control.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "victron-gx-grid-phases",
+      "manufacturer_model": "Victron GX",
+      "manufacturer_references": [
+        "https://www.victronenergy.com/upload/documents/CCGX-Modbus-TCP-register-list-3.71.xlsx",
+        "https://www.victronenergy.com/live/ccgx:modbustcp_faq"
+      ],
+      "transport": "tcp",
+      "default_slave": 100,
+      "notes": "System service unit100; exact connected meter and phases confirmed; no inferred missing phases or control.",
+      "fields": [
+        {
+          "key": "grid_power_l1",
+          "register": 820,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase grid power supply (+import/-export), no net sum",
+          "source_location": "Official Victron xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 820,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power_l1",
+            "EquationListStr": "grid_power_l1 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_power_l2",
+          "register": 821,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase grid power supply (+import/-export), no net sum",
+          "source_location": "Official Victron xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 821,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power_l2",
+            "EquationListStr": "grid_power_l2 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_power_l3",
+          "register": 822,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase grid power supply (+import/-export), no net sum",
+          "source_location": "Official Victron xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 822,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power_l3",
+            "EquationListStr": "grid_power_l3 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "victron-gx-grid-phases",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 820,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power_l1",
+              "EquationListStr": "grid_power_l1 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 821,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power_l2",
+              "EquationListStr": "grid_power_l2 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 822,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power_l3",
+              "EquationListStr": "grid_power_l3 * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Victron GX (victron-gx-grid-phases)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_l1",
+            "nameI18n": {
+              "default": "grid_power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase grid power supply (+import/-export), no net sum"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_l2",
+            "nameI18n": {
+              "default": "grid_power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase grid power supply (+import/-export), no net sum"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_l3",
+            "nameI18n": {
+              "default": "grid_power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase grid power supply (+import/-export), no net sum"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_l1",
+            "data_name": "grid_power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase grid power supply (+import/-export), no net sum"
+          },
+          {
+            "data_identifier": "grid_power_l2",
+            "data_name": "grid_power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase grid power supply (+import/-export), no net sum"
+          },
+          {
+            "data_identifier": "grid_power_l3",
+            "data_name": "grid_power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase grid power supply (+import/-export), no net sum"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "victron-gx-pv-components",
+      "manufacturer_model": "Victron GX",
+      "manufacturer_references": [
+        "https://www.victronenergy.com/upload/documents/CCGX-Modbus-TCP-register-list-3.71.xlsx",
+        "https://www.victronenergy.com/live/ccgx:modbustcp_faq"
+      ],
+      "transport": "tcp",
+      "default_slave": 100,
+      "notes": "Actual installed phase topology required. No total aggregation or fabricated zero.",
+      "fields": [
+        {
+          "key": "pv_ac_out_l1",
+          "register": 808,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-out",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 808,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_out_l1",
+            "EquationListStr": "pv_ac_out_l1 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_ac_out_l2",
+          "register": 809,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-out",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 809,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_out_l2",
+            "EquationListStr": "pv_ac_out_l2 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_ac_out_l3",
+          "register": 810,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-out",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 810,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_out_l3",
+            "EquationListStr": "pv_ac_out_l3 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_ac_in_l1",
+          "register": 811,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-in",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 811,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_in_l1",
+            "EquationListStr": "pv_ac_in_l1 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_ac_in_l2",
+          "register": 812,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-in",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 812,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_in_l2",
+            "EquationListStr": "pv_ac_in_l2 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_ac_in_l3",
+          "register": 813,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase PV on AC-in",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 813,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_in_l3",
+            "EquationListStr": "pv_ac_in_l3 * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_dc_power",
+          "register": 850,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "DC solar controller aggregate, no AC/DC sum",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 850,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_dc_power",
+            "EquationListStr": "pv_dc_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "victron-gx-pv-components",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 808,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_out_l1",
+              "EquationListStr": "pv_ac_out_l1 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 809,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_out_l2",
+              "EquationListStr": "pv_ac_out_l2 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 810,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_out_l3",
+              "EquationListStr": "pv_ac_out_l3 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 811,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_in_l1",
+              "EquationListStr": "pv_ac_in_l1 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 812,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_in_l2",
+              "EquationListStr": "pv_ac_in_l2 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 813,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_in_l3",
+              "EquationListStr": "pv_ac_in_l3 * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 850,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_dc_power",
+              "EquationListStr": "pv_dc_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Victron GX (victron-gx-pv-components)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_out_l1",
+            "nameI18n": {
+              "default": "pv_ac_out_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-out"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_out_l2",
+            "nameI18n": {
+              "default": "pv_ac_out_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-out"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_out_l3",
+            "nameI18n": {
+              "default": "pv_ac_out_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-out"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_in_l1",
+            "nameI18n": {
+              "default": "pv_ac_in_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-in"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_in_l2",
+            "nameI18n": {
+              "default": "pv_ac_in_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-in"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_in_l3",
+            "nameI18n": {
+              "default": "pv_ac_in_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase PV on AC-in"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_dc_power",
+            "nameI18n": {
+              "default": "pv_dc_power"
+            },
+            "descriptionI18n": {
+              "default": "DC solar controller aggregate, no AC/DC sum"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 6
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_out_l1",
+            "data_name": "pv_ac_out_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-out"
+          },
+          {
+            "data_identifier": "pv_ac_out_l2",
+            "data_name": "pv_ac_out_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-out"
+          },
+          {
+            "data_identifier": "pv_ac_out_l3",
+            "data_name": "pv_ac_out_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-out"
+          },
+          {
+            "data_identifier": "pv_ac_in_l1",
+            "data_name": "pv_ac_in_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-in"
+          },
+          {
+            "data_identifier": "pv_ac_in_l2",
+            "data_name": "pv_ac_in_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-in"
+          },
+          {
+            "data_identifier": "pv_ac_in_l3",
+            "data_name": "pv_ac_in_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase PV on AC-in"
+          },
+          {
+            "data_identifier": "pv_dc_power",
+            "data_name": "pv_dc_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "DC solar controller aggregate, no AC/DC sum"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "victron-gx-battery",
+      "manufacturer_model": "Victron GX",
+      "manufacturer_references": [
+        "https://www.victronenergy.com/upload/documents/CCGX-Modbus-TCP-register-list-3.71.xlsx",
+        "https://www.victronenergy.com/live/ccgx:modbustcp_faq"
+      ],
+      "transport": "tcp",
+      "default_slave": 100,
+      "notes": "System unit 100, battery equipment present.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 842,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw charge-positive; normalize discharge-positive",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 842,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 843,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "SOC range 0..100",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 843,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "victron-gx-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 842,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 843,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != 101 && battery_soc != 65535) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Victron GX (victron-gx-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw charge-positive; normalize discharge-positive"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "SOC range 0..100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw charge-positive; normalize discharge-positive"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "SOC range 0..100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "victron-grid-meter-service",
+      "manufacturer_model": "Victron GX grid meter",
+      "manufacturer_references": [
+        "https://www.victronenergy.com/upload/documents/CCGX-Modbus-TCP-register-list-3.71.xlsx",
+        "https://www.victronenergy.com/live/ccgx:modbustcp_faq"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Dynamic Unit ID from actual GX Available services (not fixed VRM instance). Default 1 is reference only; operator must set exact unit; not arbitrary scan.",
+      "fields": [
+        {
+          "key": "grid_current_l1",
+          "register": 2617,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Meter service phase current; exact mapped unit ID",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2617,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l1",
+            "EquationListStr": "grid_current_l1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_l2",
+          "register": 2619,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Meter service phase current; exact mapped unit ID",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2619,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l2",
+            "EquationListStr": "grid_current_l2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_l3",
+          "register": 2621,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Meter service phase current; exact mapped unit ID",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2621,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l3",
+            "EquationListStr": "grid_current_l3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_import_energy",
+          "register": 2634,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Total meter forward, not sum of phase counters",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2634,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "grid_import_energy",
+            "EquationListStr": "grid_import_energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_export_energy",
+          "register": 2636,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Total meter reverse",
+          "source_location": "Official xlsx 3.71",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2636,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "grid_export_energy",
+            "EquationListStr": "grid_export_energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "victron-grid-meter-service",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2617,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l1",
+              "EquationListStr": "grid_current_l1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2619,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l2",
+              "EquationListStr": "grid_current_l2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2621,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l3",
+              "EquationListStr": "grid_current_l3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2634,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "grid_import_energy",
+              "EquationListStr": "grid_import_energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2636,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "grid_export_energy",
+              "EquationListStr": "grid_export_energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Victron GX grid meter (victron-grid-meter-service)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l1",
+            "nameI18n": {
+              "default": "grid_current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Meter service phase current; exact mapped unit ID"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l2",
+            "nameI18n": {
+              "default": "grid_current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Meter service phase current; exact mapped unit ID"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l3",
+            "nameI18n": {
+              "default": "grid_current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Meter service phase current; exact mapped unit ID"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_energy",
+            "nameI18n": {
+              "default": "grid_import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Total meter forward, not sum of phase counters"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_export_energy",
+            "nameI18n": {
+              "default": "grid_export_energy"
+            },
+            "descriptionI18n": {
+              "default": "Total meter reverse"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_current_l1",
+            "data_name": "grid_current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Meter service phase current; exact mapped unit ID"
+          },
+          {
+            "data_identifier": "grid_current_l2",
+            "data_name": "grid_current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Meter service phase current; exact mapped unit ID"
+          },
+          {
+            "data_identifier": "grid_current_l3",
+            "data_name": "grid_current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Meter service phase current; exact mapped unit ID"
+          },
+          {
+            "data_identifier": "grid_import_energy",
+            "data_name": "grid_import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Total meter forward, not sum of phase counters"
+          },
+          {
+            "data_identifier": "grid_export_energy",
+            "data_name": "grid_export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Total meter reverse"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS exact stock parser/native schema synthetic only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

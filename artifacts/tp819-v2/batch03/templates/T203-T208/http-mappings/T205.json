@@ -1,0 +1,60 @@
+{
+  "task_id": "T205",
+  "status": "PASS synthetic P001 raw mapping; actual auth/freshness/source/model gates unresolved; NOT installable",
+  "profiles": [
+    {
+      "profile": "local-power",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/api/meters/aggregates",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/site/instant_power",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "pv_power",
+            "path": "/solar/instant_power",
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_power",
+            "path": "/battery/instant_power",
+            "unit": "W",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "profile": "battery-soc",
+      "poll_config": {
+        "endpoint": "https://operator-readonly.example.invalid/api/system_status/soe",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 5,
+        "static_device_id": "OPERATOR_UNIQUE_REPLACE",
+        "fields": [
+          {
+            "key": "battery_soc",
+            "path": "/percentage",
+            "unit": "%",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "gate": "Operator-provided owner-authorized read-only HTTPS endpoint, fixed allowed paths and explicit CIDR, no credentials in URL, no TLS bypass, no device control. Replace placeholder config; no new proxy implemented.",
+  "notes": "Only existing independently installed authorized pypowerwall-server documented read endpoint, local-only and no cloud fallback. No direct Tesla login/account/proxy setup, no control. External health/freshness/source gate required; cached values possible, SOC must be range checked, no energy counters to avoid paid cloud/overlay."
+}

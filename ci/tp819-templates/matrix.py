@@ -3,7 +3,7 @@ from lab_api import *
 import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
-MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T004','grid-rs485'),('T004','pv-rs485'),('T004','charge-rs485')]
+MATRIX=[('T011','status-rs485'),('T014','status-rs485'),('T015','status-rs485')]
 def wait(label, fn, timeout=180):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
@@ -59,14 +59,13 @@ def fixture(profile,recovery=False):
     maps={}; expected={}
     for i,f in enumerate(profile['fields']):
         n=f['quantity'];kind=f['data_type']
-        if kind=='float32':
-            assert n==2
-            raw=0.0 if f['key']=='phase_current_1' else (-(10+i+.25) if 'power' in f['key'] else 10+i+.25)
-            if recovery and raw!=0:raw=raw+1.0
-            data=struct.pack('>f',raw)
-        else:
-            raw=(65536+10+i if n==2 else 10+i)+(1 if recovery else 0)
-            data=raw.to_bytes(2*n,'big')
+        # Independently selected synthetic readback samples, within documented raw domains.
+        # Only CP status changes across fixture sessions. Configuration and firmware readbacks
+        # are static; the fixture never issues an actual write.
+        values={1002:(2,3),1000:(16,16),1005:(7,7),139:(65,66),100:(1,1),11:(0,1),5:(1,1),28:(1000,1000)}
+        assert kind=='uint16' and n==1 and f['function_code']==3
+        raw=values[f['register']][int(recovery)]
+        data=raw.to_bytes(2,'big')
         if f['word_order']=='CDAB':
             assert n==2;data=data[2:]+data[:2]
         else:assert f['word_order']=='BIG'

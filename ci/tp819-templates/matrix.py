@@ -3,7 +3,7 @@ from lab_api import *
 import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
-MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T020','status-tcpip'),('T021','status-rs485')]
+MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T004','grid-rs485'),('T004','pv-rs485'),('T004','charge-rs485')]
 def wait(label, fn, timeout=180):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
@@ -58,12 +58,18 @@ def fixture(profile):
     # integer raw samples with high word nonzero for swapped 32-bit fields.
     maps={}; expected={}
     for i,f in enumerate(profile['fields']):
-        n=f['quantity']; raw=(65536+10+i if n==2 else 10+i)
-        data=raw.to_bytes(2*n,'big')
+        n=f['quantity'];kind=f['data_type']
+        if kind=='float32':
+            assert n==2
+            raw=0.0 if f['key']=='phase_current_1' else (-(10+i+.25) if 'power' in f['key'] else 10+i+.25)
+            data=struct.pack('>f',raw)
+        else:
+            raw=(65536+10+i if n==2 else 10+i)
+            data=raw.to_bytes(2*n,'big')
         if f['word_order']=='CDAB':
             assert n==2;data=data[2:]+data[:2]
         else:assert f['word_order']=='BIG'
-        assert f['data_type'] in ('int16','uint16','int32','uint32') and f['function_code'] in (3,4)
+        assert f['data_type'] in ('int16','uint16','int32','uint32','float32') and f['function_code'] in (3,4)
         key=(f['function_code'],f['register'],n)
         assert key not in maps
         maps[key]=data
@@ -141,6 +147,7 @@ def main():
     for _,g,*_ in rows:
         t=threading.Thread(target=g.run,daemon=True);t.start();threads.append(t)
     def eq(a,b):return isinstance(a,(int,float)) and not isinstance(a,bool) and math.isclose(a,b,abs_tol=1e-7,rel_tol=1e-10)
+    lifecycle_failures=[]
     try:
         for label,g,gid,did,*_ in rows:
             wait(label+' wire-requests',lambda:g.seen==set(g.maps) and not g.errors)
@@ -168,9 +175,26 @@ def main():
                     previous_status.append(observed)
                 return observed[1]=='online'
             wait(label+' online',online)
+            # Don't equate a telemetry-active child with an online gateway.
+            # Strict actual API status; continue cleanup to isolate both failures.
+            if previous_status[-1][0]=='online':
+                print('PASS '+label+' gateway-online',flush=True)
+            else:
+                print('FAIL_GATE '+label+' gateway-online',flush=True)
+                lifecycle_failures.append(label)
     finally:
         for _,g,*_ in rows:g.stop.set()
         for t in threads:t.join(5)
+    def checked_absence(list_endpoint,name,object_id):
+        data=api('GET',list_endpoint,tenant,query={'name':name,'page':1,'page_size':20})
+        assert isinstance(data,dict) and 'list' in data and isinstance(data.get('total'),int) and not isinstance(data['total'],bool)
+        rows,total=data['list'],data['total']
+        assert total>=0
+        if rows is None:return total==0
+        assert isinstance(rows,list) and all(isinstance(x,dict) and x.get('id') for x in rows)
+        # Name filter may return similar rows; require complete enumeration.
+        if total!=len(rows):return False
+        return not any(x.get('id')==object_id for x in rows)
     def clean(label,phase,endpoint,object_id,list_endpoint,name):
         # Each target is an ID freshly created by this isolated test. Preserve
         # dependency order (child, gateway, configs, template), never retry a
@@ -178,7 +202,7 @@ def main():
         print('CLEANUP_GATE START '+label+' '+phase,flush=True)
         try:
             api('DELETE',endpoint+object_id,tenant)
-            wait(label+' '+phase+'-absent',lambda:not any(x.get('id')==object_id for x in api('GET',list_endpoint,tenant,query={'name':name,'page':1,'page_size':20})['list']),90)
+            wait(label+' '+phase+'-absent',lambda:checked_absence(list_endpoint,name,object_id),90)
         except Exception as exc:
             name=type(exc).__name__
             safe_name=name if name in ('RuntimeError','AssertionError','KeyError','ValueError','TimeoutError','URLError','TypeError') else 'OtherError'
@@ -193,4 +217,5 @@ def main():
         for phase,endpoint,oid,list_endpoint,nm in [('child-device','/api/v1/device/',did,'/api/v1/device/list',dn),('gateway-device','/api/v1/device/',gid,'/api/v1/device/list',gn),('child-config','/api/v1/device_config/',cc,'/api/v1/device_config',name+'-child-cfg'),('gateway-config','/api/v1/device_config/',gc,'/api/v1/device_config',name+'-gateway-cfg'),('template','/api/v1/device/template/',tid,'/api/v1/device/template',name)]:
             clean(label,phase,endpoint,oid,list_endpoint,nm)
         print('PASS '+label+' cleanup',flush=True)
+    if lifecycle_failures:raise RuntimeError('strict gateway online lifecycle unresolved')
 if __name__=='__main__':main()

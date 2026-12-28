@@ -3,7 +3,7 @@ from lab_api import *
 import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
-MATRIX=[('T009','grid-rs485'),('T009','grid-tcpip'),('T009','pv-rs485'),('T009','pv-tcpip'),('T010','grid-rs485'),('T010','pv-rs485'),('T010','charge-rs485')]
+MATRIX=[('T005','grid-rs485'),('T005','grid-tcpip'),('T005','pv-rs485'),('T005','pv-tcpip'),('T005','battery-rs485'),('T005','battery-tcpip')]
 def wait(label, fn, timeout=180):
     end=time.monotonic()+timeout
     while time.monotonic()<end:

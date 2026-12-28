@@ -1,0 +1,8 @@
+=== RUN   TestD029GsiSyntheticReadOnly
+    tariff_preflight_test.go:87: BLOCKED for real use: forecast publication age not checked; iat units conflict in vendor spec/example
+--- PASS: TestD029GsiSyntheticReadOnly (0.01s)
+=== RUN   TestD023D028RuntimeGaps
+    tariff_preflight_test.go:102: D023 EUR cents conversion unsupported; D028 timestamp parameter names and formats unsupported by baseline
+--- PASS: TestD023D028RuntimeGaps (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.440s

@@ -1,0 +1,22 @@
+# P074 / P076 / P077 商业候选核权及复用评估（2026-12-28）
+任务书 §03：独立基础只读免费，只有合法独立高级增量可以收费，尚未批准商业上线。本核权仅公开文档、上游许可声明与查重。原固定 evcc 版本 458a0261dd771587cf944ce4dc2971eade9f9942 的 charger/evecube.go、charger/pcelectric.go、charger/hardybarth-ecb1.go 和 charger/hardybarth-salia.go 文件头均明确非 MIT、保留全部权利；未复用实现或报文表。
+
+## P074 evecube-local
+- 原任务 charger/evecube（EV Expert EVECUBE）。上游 https://docs.evcc.io/en/chargers/ev-expert-evecube/ 为赞助、HTTP admin API；未从正式厂商查得该管理 HTTP API 的完整接口契约、角色/最小只读凭据、第三方独立分发条款。OEM 官方 https://www.evexpert.eu/eshop1/business-solutions/charging-technology 与 https://www.evexpert.cz/files/technicke-listy/cz-technicky-listy-evecube-c---2c---2cv.pdf 明示 C 系列联网标准 OCPP 1.6J / Modbus TCP 以及 API，但没有详细本地 HTTP/Modbus 寄存器契约。C/2C 正式手册 https://www.evexpert.cz/files/manualy/evecube/updated-2024/evecube-c-2c-manual-cz.pdf 明确支持自有 OCPP 后台，与 S/2S 的 Web Server（https://www.evexpert.cz/files/manualy/evecube/updated-2024/evecube-s-2s-manual-cz.pdf）不宜混同。
+- 厂商 https://www.evexpert.eu/eshop1/business-solutions/charging-application 明示本地监测免费，EVE CHARGE 支付网关单口 CZK149/月；付费网关非任务中独立基础遥测，也不应开启。已有 thingspanel-plugin-ocpp 适用于获得授权并明确支持 OCPP 1.6J 的 C 设备，应优先用免费基础，不能更改正在运行的运营方会话，未经验证不计 P074 完成。HTTP 原任务仍待正式机器契约及权限，不能把本地 Web UI 或标准支持代替。
+- 暂缓 HTTP 独立实现；若确切官方 GET JSON 可合规复用 P001；正式 Modbus 点表则优先既有模板与 runtime。不得使用上游赞助实现或开发控制/支付。
+
+## P076 garo-local
+- 原任务 charger/pcelectric-garo，PC Electric Garo。上游 https://docs.evcc.io/en/chargers/pc-electric-garo/ 说明仅 master、局域网 HTTP；固定 charger/pcelectric.go 许可排除。GARO 原厂 GLB 完整手册 https://www.garo.se/storage/F60CBD037EE47E1D2C05019A097350A501AA053BED65E2B0DC99DEA005B34192/5d349d40fffc4fc49b034836c117835c/pdf/media/4b89db14032146ab8489d015d727938f/GLB%20%28EN%29%20Full%20Guide%20380185%204.2.pdf 官方明确本地 Web UI、不同版本通信模块，但未公开 PC Electric Garo 专用 HTTP 机器契约及第三方授权。厂商 https://garocharging.com/de/glb-wallbox/ 与 https://garocharging.com/ 区分可联网 GLB/SMART LS4 的 OCPP 功能、基本款；原厂 GLB+ 规格 https://garo.no/wp-content/uploads/2019/10/353454-GLB-B-DCM-T274WO-A-R-LAN.pdf 确认 OCPP 第三方后台，但不能覆盖所有旧 PCE GARO 版本。
+- 原分工另有 T240 charger/bender-cc，明确包含 Garo GLB/GLB+/LS4/LS4 compact 等 Bender-based 型号；此任务与 P076 品牌有交集，协议不同，须按实际控制器及固件去重。已有 OCPP/Modbus 模板运行时优先服务明确兼容且获准硬件。GARO DLM 外置电表 Modbus 文档不是充电桩遥测点表。新一代 Entity 的本地 Swagger 线索不是旧 PC Electric Garo 正式接口，不使用社区逆向 HTTP 路径。
+- 结论：P076 原定专用 HTTP 暂缓，需 OEM 对具体旧 PCE master 设备的授权、接口、字段/单位、身份与固件关系、免费许可；符合标准的型号走已有 OCPP、T240 或官方 Modbus 模板，不重复费、不据此声称原任务完成。
+
+## P077 hardybarth-local
+- 原两项均收费候选：charger/hardybarth-ecb1（Hardy Barth cPH1、echarge cPH1）和 charger/hardybarth-salia（Hardy Barth cPH2/cPμ2、echarge cPH2/cPμ2）。上游文件均排除 MIT，公开 evcc 对 cPH1/cPH2 标为赞助。
+- OEM 2021 签署厂商声明 https://www.echarge.de/0_uploads/echarge/download/echarge-herstellererklaerung-lastmanagementfaehiger-elektrofahrzeugladepunkte.pdf 明示第三方开放 REST API 的集成途径；2023 cPH2 官方手册 https://www.echarge.de/0_uploads/echarge/download/installation-and-operating-manual-cph2-english.pdf 区分旧 eCB1 和 Salia 控制器，不能混同。
+- Salia 当前官方专为集成的 OpenAPI https://docs.echarge.de/ 与 https://docs.echarge.de/api/salia 明确 HTTP GET 原生只读、无需 API key，全部数值为字符串；https://docs.echarge.de/api/salia/snapshot 明确原始快照和指定子树的 GET/JSON 契约及缓存规则，https://docs.echarge.de/api/salia/metering 明确真实单位、计量可用性和 RFC3339 时间戳，https://docs.echarge.de/api/salia/device-information 明确设备 serial/model/firmware。例子不复用，只据官方事实独立编写。HTTPS/受控隔离网络，所有操作仅指定 GET，不读 RFID/身份和控制字段，绝不传送真实设备凭据或操作。厂商安全通告 https://docs.echarge.de/firmware/security-advisories/echarge-sa-2026-001 明确 Salia cPH2/cPµ2 等，标准和 Eichrecht 修复版本 2.5.1，故仅修复版本的明确型号且安装方本地授权；禁止公网暴露。OEM 显式支持第三方集成，公开只读无额外密钥/订阅要求；独立原创免费基础只读可作为候选，不能据此称 OEM 代码、文档素材或全部新旧产品功能自由分发。
+- P001 本地独立免费 HTTP GET JSON runtime（验证 HEAD 3ec596cec9895751b5aa761e08f36868b3ef9adf）已支持 RFC6901 路径、数字串倍率/单位、源 timestamp、身份与凭据隔离。适合 Salia 许可的窄计量子树读取，需明确单桩/双桩独立端点、计量源时间及状态，验证时不采集完整快照中的其他数据。另官方 Modbus https://docs.echarge.de/modbus-tcp/documentation 当前 map 2.3.0（station FW 2.5.2 baseline）支持只读 identity 和 telemetry，亦可重用既有 Modbus。OEM https://docs.echarge.de/integrations/compatibility 明确 Salia 高级 Loadmanagement 需 license key，不绕过且不作为本次基础。
+- 旧 cPH1/eCB1 REST 机器契约仍缺；官方 eCB1 Modbus https://docs.echarge.de/ecb1/modbus-tcp 明确 eCB1 自己是电网计量接口，不是充电站端口遥测，不能算 cPH1 完成。只为 Salia cPH2/cPμ2 免费基础重用 P001 candidate，待专门合成平台验收及真实设备另行验收；两项任务仍未全完成；不建重复独立仓、不收费。
+
+## 查重
+本机无对应独立 checkout；认证 GH REST 精确 ThingsPanel/thingspanel-connector-{evecube,garo,hardybarth}-local 均404，repo 与 PR 搜索 evecube/garo/hardybarth 均0；公开资源中心47插件/16模板无对应品牌项目，有 HTTP 主动采集（只读）。已有 OCPP repo 在禁重清单中，T240 与 P076 有型号/控制器重叠。仅核权记录，不计开发/仓库/CI/市场验收。

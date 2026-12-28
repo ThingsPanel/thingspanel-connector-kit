@@ -1,0 +1,1 @@
+{"policy":"P077-salia-metering-only","default_action":"deny","allow":[{"method":"GET","raw_target":"/api/?path=secc%2Fport0%2Fmetering&reset=","authentication_headers":"none","upstream":"single-authorized-local-pole-configured-by-owner","redirects":"deny"}],"require_private_network":true,"deny_direct_station_access_from_p001":true,"no_public_port_forward":true}

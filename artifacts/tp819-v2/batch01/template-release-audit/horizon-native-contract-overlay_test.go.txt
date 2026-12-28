@@ -1,0 +1,63 @@
+// Read-only Go overlay for the exact separately checked out Horizon market service.
+// No repository/build/deployment changes; no network, DB or MinIO operations.
+package service
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"reflect"
+	"testing"
+
+	"thingspanel/market-service/internal/model"
+)
+
+func TestTP819CapturedPortableP001NativeContract(t *testing.T) {
+	proof, err := os.ReadFile(os.Getenv("TP819_PROOF"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var p struct {
+		MarketSubmitted bool            `json:"market_submitted"`
+		SyntheticOnly   bool            `json:"synthetic_only"`
+		Captured        json.RawMessage `json:"captured_native_package"`
+	}
+	if err = json.Unmarshal(proof, &p); err != nil {
+		t.Fatal(err)
+	}
+	if !p.SyntheticOnly || p.MarketSubmitted {
+		t.Fatal("only isolated synthetic package allowed")
+	}
+	var req model.PublishTemplateRequest
+	if err = json.Unmarshal(p.Captured, &req); err != nil {
+		t.Fatal(err)
+	}
+	dep, err := parseNativeTemplate(req.TemplateDefinition)
+	if err != nil || dep == nil || len(dep.Assets) != 0 || req.CoverURL != "" || (req.NativeCoverURL != nil && *req.NativeCoverURL != "") {
+		t.Fatal("only coverless native captured package allowed (no network)")
+	}
+	if req.DeviceConfig == nil || req.DeviceConfig.AdditionalInfo["portable_http_service_v1"] == nil {
+		t.Fatal("missing portable descriptor")
+	}
+	if len(req.PluginDependencies) != 1 || req.PluginDependencies[0] != (model.PluginDependency{PluginName: "http-poll", PluginType: "service", MinVersion: "1.0.1", Required: true}) {
+		t.Fatal("missing exact P001 dependency")
+	}
+	sum, err := nativePublicationRequestChecksum(&req)
+	if err != nil || sum == "" {
+		t.Fatal(sum, err)
+	}
+	sum2, err := nativePublicationRequestChecksum(&req)
+	if err != nil || sum2 != sum {
+		t.Fatal("checksum unstable", err)
+	}
+	s := &TemplateService{}
+	out, cover, err := s.prepareNativeTemplate(context.Background(), &req)
+	if err != nil || cover != "" {
+		t.Fatal(cover, err)
+	}
+	config, ok := out["device_config"].(*model.DeviceConfigPayload)
+	if !ok || !reflect.DeepEqual(config.AdditionalInfo, req.DeviceConfig.AdditionalInfo) || !reflect.DeepEqual(out["plugin_dependencies"], req.PluginDependencies) || !reflect.DeepEqual(out["template_definition"], req.TemplateDefinition) {
+		t.Fatal("native model/portable descriptor/dependency not preserved")
+	}
+	t.Log("native checksum stable; opaque model, exact service dependency and portable descriptor preserved; coverless")
+}

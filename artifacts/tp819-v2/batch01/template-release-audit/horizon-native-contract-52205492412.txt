@@ -1,0 +1,5 @@
+=== RUN   TestTP819CapturedPortableP001NativeContract
+    tp819_captured_portable_contract_test.go:62: native checksum stable; opaque model, exact service dependency and portable descriptor preserved; coverless
+--- PASS: TestTP819CapturedPortableP001NativeContract (0.00s)
+PASS
+ok  	thingspanel/market-service/internal/service	0.520s

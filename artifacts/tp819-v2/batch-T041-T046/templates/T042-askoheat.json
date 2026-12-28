@@ -1,0 +1,159 @@
+{
+  "task_id": "T042",
+  "task_key": "meter/askoheat",
+  "version": "1.0.0-offline",
+  "name": "Askoma ASKOHEAT+",
+  "brand": "Askoma",
+  "model": "ASKOHEAT+",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/askoheat",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/askoheat.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [
+    {
+      "source": "charger/askoheat",
+      "policy": "待核权",
+      "reason": "No implementation or control included."
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "Manufacturer ASKOHEAT+ product/API links",
+      "url": "https://www.askoma.com/en/products/products-for-the-pv-market/askoheat.html"
+    },
+    {
+      "name": "Manufacturer Modbus specification",
+      "url": "https://www.download.askoma.com/askofamily_plus/modbus/askoheat-modbus.html"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Free meter-only subset. Original ASKOHEAT+ discontinued for sale, not assumed interchangeable with 2.0.",
+  "blockers": [
+    "charger/askoheat is pending rights and explicitly excluded; no heater control or other registers."
+  ],
+  "profiles": [
+    {
+      "profile": "aux-tcpip",
+      "source_usage": "aux",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Unit 1; firmware >=3.1.1 per manufacturer; operator confirm port and exact ASKOHEAT+ generation.",
+      "fields": [
+        {
+          "key": "heating_power",
+          "register": 317,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Upstream meter power only; verify selected firmware, no calculation of safety/thermostat state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 317,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "heating_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "aux-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 317,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "heating_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Askoma ASKOHEAT+ (aux-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "heating_power",
+            "nameI18n": {
+              "default": "heating_power"
+            },
+            "descriptionI18n": {
+              "default": "Upstream meter power only; verify selected firmware, no calculation of safety/thermostat state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "heating_power",
+            "data_name": "heating_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Upstream meter power only; verify selected firmware, no calculation of safety/thermostat state."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

@@ -1,0 +1,1285 @@
+{
+  "T041": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/anker-solix-x1.yaml",
+        "sha256": "c4ce84f4794c80e9dc5ff3cc8c9a76216db37243d1714e337cc84df4f3c36f7d"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-tcpip",
+        "key": "active_power",
+        "address": 10644,
+        "source_lines": [
+          48
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_1",
+        "address": 10638,
+        "source_lines": [
+          58
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_2",
+        "address": 10640,
+        "source_lines": [
+          67
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_3",
+        "address": 10642,
+        "source_lines": [
+          76
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_1",
+        "address": 10635,
+        "source_lines": [
+          86
+        ],
+        "decoder": "uint16",
+        "scale": 0.01,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_2",
+        "address": 10636,
+        "source_lines": [
+          96
+        ],
+        "decoder": "uint16",
+        "scale": 0.01,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_3",
+        "address": 10637,
+        "source_lines": [
+          106
+        ],
+        "decoder": "uint16",
+        "scale": 0.01,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_1",
+        "address": 10632,
+        "source_lines": [
+          117
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_2",
+        "address": 10633,
+        "source_lines": [
+          127
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 4
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_3",
+        "address": 10634,
+        "source_lines": [
+          137
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 4
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "active_power",
+        "address": 10183,
+        "source_lines": [
+          150
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "active_power",
+        "address": 10008,
+        "source_lines": [
+          160
+        ],
+        "decoder": "int32s",
+        "scale": 1,
+        "function_code": 4
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "soc",
+        "address": 10014,
+        "source_lines": [
+          167
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 4
+      }
+    ]
+  },
+  "T042": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/askoheat.yaml",
+        "sha256": "a4efc5b7e2cbe2594fda6f90ec755b043ad164d70f454c6fafa90e8b770f3bab"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "aux-tcpip",
+        "key": "heating_power",
+        "address": 317,
+        "source_lines": [
+          20
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 4
+      }
+    ]
+  },
+  "T043": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/atmoce.yaml",
+        "sha256": "8cf10605ba9662c773186e3cd6f0dd0d2aa2e18bdb4623e71fdcc6634c761398"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-tcpip",
+        "key": "active_power",
+        "address": 60073,
+        "source_lines": [
+          66
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_1",
+        "address": 60090,
+        "source_lines": [
+          99
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_2",
+        "address": 60092,
+        "source_lines": [
+          109
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_3",
+        "address": 60094,
+        "source_lines": [
+          119
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_1",
+        "address": 60089,
+        "source_lines": [
+          130
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_2",
+        "address": 60091,
+        "source_lines": [
+          140
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_3",
+        "address": 60093,
+        "source_lines": [
+          150
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "active_power",
+        "address": 60069,
+        "source_lines": [
+          163
+        ],
+        "decoder": "uint32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "rated_pv_power",
+        "address": 60027,
+        "source_lines": [
+          188
+        ],
+        "decoder": "uint32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "active_power",
+        "address": 60071,
+        "source_lines": [
+          208
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "soc",
+        "address": 60095,
+        "source_lines": [
+          263
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "rated_capacity",
+        "address": 60031,
+        "source_lines": [
+          200
+        ],
+        "decoder": "uint32",
+        "scale": 0.001,
+        "function_code": 3
+      }
+    ]
+  },
+  "T044": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/be-mpm3pm.yaml",
+        "sha256": "e91d8712969b4901d1f6890e3e7ad99578e15cc24a750a59769f90eb6e3dba31"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/mpm3pm.go",
+        "sha256": "ac0463fa944a1583e1884725654281e7676aa9f2ef5ae1db309976248c5ec804"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 38,
+        "source_lines": [
+          40,
+          41
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 2,
+        "source_lines": [
+          21
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "return_energy",
+        "address": 4,
+        "source_lines": [
+          22
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 14,
+        "source_lines": [
+          27
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 16,
+        "source_lines": [
+          28
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 18,
+        "source_lines": [
+          29
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_1",
+        "address": 20,
+        "source_lines": [
+          30,
+          33
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_2",
+        "address": 22,
+        "source_lines": [
+          31,
+          34
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_3",
+        "address": 24,
+        "source_lines": [
+          32,
+          35
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_1",
+        "address": 8,
+        "source_lines": [
+          24
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_2",
+        "address": 10,
+        "source_lines": [
+          25
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_3",
+        "address": 12,
+        "source_lines": [
+          26
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 38,
+        "source_lines": [
+          40,
+          41
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 4,
+        "source_lines": [
+          22
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "return_energy",
+        "address": 2,
+        "source_lines": [
+          21
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_1",
+        "address": 14,
+        "source_lines": [
+          27
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_2",
+        "address": 16,
+        "source_lines": [
+          28
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_3",
+        "address": 18,
+        "source_lines": [
+          29
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_1",
+        "address": 20,
+        "source_lines": [
+          30,
+          33
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_2",
+        "address": 22,
+        "source_lines": [
+          31,
+          34
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_3",
+        "address": 24,
+        "source_lines": [
+          32,
+          35
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": -1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_1",
+        "address": 8,
+        "source_lines": [
+          24
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_2",
+        "address": 10,
+        "source_lines": [
+          25
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_3",
+        "address": 12,
+        "source_lines": [
+          26
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 38,
+        "source_lines": [
+          40,
+          41
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 2,
+        "source_lines": [
+          21
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "return_energy",
+        "address": 4,
+        "source_lines": [
+          22
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_1",
+        "address": 14,
+        "source_lines": [
+          27
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_2",
+        "address": 16,
+        "source_lines": [
+          28
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_3",
+        "address": 18,
+        "source_lines": [
+          29
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_1",
+        "address": 20,
+        "source_lines": [
+          30,
+          33
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_2",
+        "address": 22,
+        "source_lines": [
+          31,
+          34
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_3",
+        "address": 24,
+        "source_lines": [
+          32,
+          35
+        ],
+        "decoder": "int32",
+        "source_scale_divisor": 100,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_1",
+        "address": 8,
+        "source_lines": [
+          24
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_2",
+        "address": 10,
+        "source_lines": [
+          25
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_3",
+        "address": 12,
+        "source_lines": [
+          26
+        ],
+        "decoder": "uint32",
+        "source_scale_divisor": 10,
+        "sign": 1
+      }
+    ]
+  },
+  "T045": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/bgetech-ds100.yaml",
+        "sha256": "4d78d3e47f2f1658dd83b09b0326ed28003e5e67df7ff322f4f4064884ce2794"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 1056,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 270,
+        "source_lines": [
+          34
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 1040,
+        "source_lines": [
+          43
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 1042,
+        "source_lines": [
+          50
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 1044,
+        "source_lines": [
+          57
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_1",
+        "address": 1024,
+        "source_lines": [
+          65
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_2",
+        "address": 1026,
+        "source_lines": [
+          72
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_3",
+        "address": 1028,
+        "source_lines": [
+          79
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_1",
+        "address": 1050,
+        "source_lines": [
+          87
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_2",
+        "address": 1052,
+        "source_lines": [
+          96
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_3",
+        "address": 1054,
+        "source_lines": [
+          105
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 1056,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": -1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 280,
+        "source_lines": [
+          32
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_1",
+        "address": 1040,
+        "source_lines": [
+          43
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_2",
+        "address": 1042,
+        "source_lines": [
+          50
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_3",
+        "address": 1044,
+        "source_lines": [
+          57
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_1",
+        "address": 1024,
+        "source_lines": [
+          65
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_2",
+        "address": 1026,
+        "source_lines": [
+          72
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_3",
+        "address": 1028,
+        "source_lines": [
+          79
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_1",
+        "address": 1050,
+        "source_lines": [
+          87
+        ],
+        "decoder": "int32",
+        "scale": -1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_2",
+        "address": 1052,
+        "source_lines": [
+          96
+        ],
+        "decoder": "int32",
+        "scale": -1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_3",
+        "address": 1054,
+        "source_lines": [
+          105
+        ],
+        "decoder": "int32",
+        "scale": -1,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 1056,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 270,
+        "source_lines": [
+          34
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_1",
+        "address": 1040,
+        "source_lines": [
+          43
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_2",
+        "address": 1042,
+        "source_lines": [
+          50
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_3",
+        "address": 1044,
+        "source_lines": [
+          57
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_1",
+        "address": 1024,
+        "source_lines": [
+          65
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_2",
+        "address": 1026,
+        "source_lines": [
+          72
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_3",
+        "address": 1028,
+        "source_lines": [
+          79
+        ],
+        "decoder": "int32",
+        "scale": 0.001,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_1",
+        "address": 1050,
+        "source_lines": [
+          87
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_2",
+        "address": 1052,
+        "source_lines": [
+          96
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_3",
+        "address": 1054,
+        "source_lines": [
+          105
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      }
+    ]
+  },
+  "T046": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/bgetech-ws100.yaml",
+        "sha256": "f821f6a7b9dbb96e2db91fc3c4e2378c1a44d13bda3c3b22a57d69866069c275"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 260,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 270,
+        "source_lines": [
+          34
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 260,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": -1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 280,
+        "source_lines": [
+          32
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 260,
+        "source_lines": [
+          21
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 270,
+        "source_lines": [
+          34
+        ],
+        "decoder": "int32",
+        "scale": 0.01,
+        "function_code": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "task_id": "T036",
+  "task_key": "meter/ada-p1-meter",
+  "version": "1.0.0-offline",
+  "name": "ADA P1 Meter",
+  "brand": "ADA",
+  "model": "ADA P1 Meter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/ada-p1-meter",
+      "model": "ADA P1 Meter",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/ada-p1-meter.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://okosvillanyora.hu/dokumentumok/ada-p1-meter-pdf-leiras.pdf",
+    "https://greenhess.com/integrations?lang=en"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Vendor publicly documents local JSON GET integration; P001 release lacks signed weighted sum, no invented net power subtraction, raw import/export separate.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Partial: source net power import minus export pending reviewed weighted-term runtime. Do not substitute sum or use for control."
+  ],
+  "profiles": [
+    {
+      "profile": "raw-import-export",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "import_power",
+          "path": "/instantaneous_power_import",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw import power, source kW; no derived net power."
+        },
+        {
+          "key": "export_power",
+          "path": "/instantaneous_power_export",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw export power, source kW."
+        },
+        {
+          "key": "import_energy",
+          "path": "/active_import_energy_total",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "current_l1",
+          "path": "/current_phase_Bl1",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/voltage_phase_l1",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "current_l2",
+          "path": "/current_phase_Bl2",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/voltage_phase_l2",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "current_l3",
+          "path": "/current_phase_Bl3",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/voltage_phase_l3",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Vendor publicly documents local JSON GET integration; P001 release lacks signed weighted sum, no invented net power subtraction, raw import/export separate.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10:8989/json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "ada-p1-meter-replace-site-id",
+        "fields": [
+          {
+            "key": "import_power",
+            "path": "/instantaneous_power_import",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "export_power",
+            "path": "/instantaneous_power_export",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "import_energy",
+            "path": "/active_import_energy_total",
+            "unit": "kWh"
+          },
+          {
+            "key": "current_l1",
+            "path": "/current_phase_Bl1",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltage_phase_l1",
+            "unit": "V"
+          },
+          {
+            "key": "current_l2",
+            "path": "/current_phase_Bl2",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/voltage_phase_l2",
+            "unit": "V"
+          },
+          {
+            "key": "current_l3",
+            "path": "/current_phase_Bl3",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/voltage_phase_l3",
+            "unit": "V"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "ADA P1 Meter (raw-import-export)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power",
+            "nameI18n": {
+              "default": "import_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw import power, source kW; no derived net power."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_power",
+            "nameI18n": {
+              "default": "export_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw export power, source kW."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "import_power",
+            "data_name": "import_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw import power, source kW; no derived net power."
+          },
+          {
+            "data_identifier": "export_power",
+            "data_name": "export_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw export power, source kW."
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "pending",
+    "publication_scope": "free read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

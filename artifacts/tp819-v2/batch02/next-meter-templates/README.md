@@ -12,3 +12,6 @@ Source evcc MIT fixed 458a0261dd771587cf944ce4dc2971eade9f9942, sponsor exclusio
 
 Verification: `MODBUS_REPO=/path/... P001_REPO=/path/... ENCORE_DIR=/authorized/backend/encore-api ./verify.sh`.
 Exact tested stock Modbus bc604b09f31aaeb49a4fe587094c11886f64614b; P001 cb80cab0f874824e4af2f2d309614c023914072f; authorized native contract checkout 3b1377269b15d02d6ca272e60b5503ca4fc32b8e. Tests use Go overlay, no source changes.
+
+## T036 actual platform update
+Run [52195537414](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52195537414), exact test-only P001 SHA 748842add0a2fc7efcd4c43fa8398830c4dc0d8e; sanitized artifact SHA256 bd1ca3628f3d8466ea536847d81bd0637be8895c0d63f8eafbede95be01f0dfb. Official v1.4.10 Linux isolated install, actual service registry/form and single T036 discovery, template/model/config bind, precise nine current/history fields, online, unbind PASS. Runner inherited generic “both fixture profiles” summary text, but independent enumerated T036 gates prove exactly one profile. T032/T035 remain offline only. No hardware/market claim.

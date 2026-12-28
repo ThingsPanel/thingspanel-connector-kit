@@ -459,7 +459,7 @@
     "source_mapping": "pinned source factual read-only mapping",
     "offline": "PASS: exact stock decoder / HTTP poll and native model overlay",
     "publication_scope": "free read-only draft",
-    "platform": "not_performed",
+    "platform": "PASS official v1.4.10 isolated synthetic tenant actual API, run 52195537414; single raw-import-export profile only",
     "hardware": "not_performed",
     "release": "not_performed",
     "control": "disabled"

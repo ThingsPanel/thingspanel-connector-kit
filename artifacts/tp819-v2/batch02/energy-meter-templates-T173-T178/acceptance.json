@@ -1,0 +1,76 @@
+{
+  "source_commits": {
+    "modbus": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+    "sunspec": "08d84a9f4c3f82cf52ec57494909651aba4037f1",
+    "native": "7014310ce5296b269c0bcd086713aaa72f7fe9c2"
+  },
+  "test_sha256": "85bffdf8a1e046de0896ff57e02892c47b7542db2b3ba323a8bd61530d2ff557",
+  "tasks": [
+    {
+      "id": "T173",
+      "profile_count": 3,
+      "field_count": 7,
+      "scope": "partial offline",
+      "offline": "PASS",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T174",
+      "profile_count": 3,
+      "field_count": 14,
+      "scope": "partial offline",
+      "offline": "PASS",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T175",
+      "profile_count": 1,
+      "field_count": 2,
+      "scope": "partial offline",
+      "offline": "PASS",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T176",
+      "profile_count": 0,
+      "field_count": 0,
+      "scope": "blocked",
+      "offline": "not_run",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T177",
+      "profile_count": 2,
+      "field_count": 8,
+      "scope": "partial offline",
+      "offline": "PASS",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T178",
+      "profile_count": 0,
+      "field_count": 0,
+      "scope": "blocked",
+      "offline": "not_run",
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    }
+  ]
+}

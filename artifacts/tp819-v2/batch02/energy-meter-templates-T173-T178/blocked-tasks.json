@@ -1,0 +1,22 @@
+[
+  {
+    "id": "T176",
+    "key": "meter/solaredge-hybrid",
+    "status": "blocked",
+    "references": [
+      "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
+      "https://www.solaredge.com/it/support/setapp-inverters-firmware"
+    ],
+    "reason": "Official generic monitoring guide not exact hybrid battery/aggregate proof; downstream additional Common models rejected by existing reader, no subdevice selector, no remote mode. No deployable profile."
+  },
+  {
+    "id": "T178",
+    "key": "meter/solaredge-nexis",
+    "status": "blocked",
+    "references": [
+      "https://www.solaredge.com/en/release-notes/solaredge-nexis",
+      "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf"
+    ],
+    "reason": "Official Nexis hardware release notes lack exact 702/battery-link Modbus point guide. Generic v3.3 note does not name Nexis. Existing stock reader lacks required topology and per-source arithmetic. No deployable profile."
+  }
+]

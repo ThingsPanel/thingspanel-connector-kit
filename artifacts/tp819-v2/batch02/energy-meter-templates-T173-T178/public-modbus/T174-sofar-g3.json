@@ -1,0 +1,1065 @@
+{
+  "task_id": "T174",
+  "task_key": "meter/sofarsolar-g3",
+  "version": "1.0.0-offline",
+  "name": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP only",
+  "brand": "SOFAR",
+  "model": "SofarSolar HYD 5…20K-3PH、SofarSolar HYD 3…6K-EP、SofarSolar SOFAR 80…136KTL、SofarSolar SOFAR 5…24KTL-G3",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/sofarsolar-g3",
+      "model": "SofarSolar HYD 5…20K-3PH、SofarSolar HYD 3…6K-EP、SofarSolar SOFAR 80…136KTL、SofarSolar SOFAR 5…24KTL-G3",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sofarsolar-g3.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=Sofar+Solar+HYD%2FBTS-5K+10-10.24+Registerlist&id_pk=75",
+    "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Manuals/EN/_Achive/HYD%205-20KTL-3PH_User%20Manual_2023-11-03_V10.0_en-EU.pdf",
+    "https://www.photovoltaikforum.com/core/attachment/452254-sofar-modbus-user-guide-2023-07-23-pdf/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Vendor-authored public distributor-hosted table explicitly identifies these model families. PV4 discrepancy: upstream 0x058E is vendor current, power documented at 0x058F; both omitted, no sum. No extrapolation to 80–136KTL or 5–24KTL-G3. Only pack1.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "Vendor-hosted distribution grant not verified; no TCP logger (8899 not established as plain TCP by vendor), no higher packs, no mask inference, no unsupported variants or controls."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-rs485",
+      "manufacturer_model": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP",
+      "manufacturer_references": [
+        "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=Sofar+Solar+HYD%2FBTS-5K+10-10.24+Registerlist&id_pk=75",
+        "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Manuals/EN/_Achive/HYD%205-20KTL-3PH_User%20Manual_2023-11-03_V10.0_en-EU.pdf",
+        "https://www.photovoltaikforum.com/core/attachment/452254-sofar-modbus-user-guide-2023-07-23-pdf/"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Vendor-authored external mirror 2020-11-23 / 2021-01-05 FC03 RTU high-word first. Actual firmware, channel presence, exact battery tower and read-only interface require confirmation.",
+      "fields": [
+        {
+          "key": "pcc_active_power_raw_export_positive",
+          "register": 1160,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Export positive from vendor, no reversal.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1160,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pcc_active_power_raw_export_positive",
+            "EquationListStr": "pcc_active_power_raw_export_positive * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_purchase_energy",
+          "register": 1678,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1678,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "grid_purchase_energy",
+            "EquationListStr": "grid_purchase_energy * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_current_r",
+          "register": 1170,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1170,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pcc_current_r",
+            "EquationListStr": "pcc_current_r * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_power_r",
+          "register": 1171,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw signed phase power; confirm physical phase/sign.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1171,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pcc_power_r",
+            "EquationListStr": "pcc_power_r * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_current_s",
+          "register": 1181,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1181,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pcc_current_s",
+            "EquationListStr": "pcc_current_s * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_power_s",
+          "register": 1182,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw signed phase power; confirm physical phase/sign.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1182,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pcc_power_s",
+            "EquationListStr": "pcc_power_s * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_current_t",
+          "register": 1192,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1192,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pcc_current_t",
+            "EquationListStr": "pcc_current_t * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pcc_power_t",
+          "register": 1193,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw signed phase power; confirm physical phase/sign.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1193,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pcc_power_t",
+            "EquationListStr": "pcc_power_t * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1160,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pcc_active_power_raw_export_positive",
+              "EquationListStr": "pcc_active_power_raw_export_positive * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1678,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "grid_purchase_energy",
+              "EquationListStr": "grid_purchase_energy * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1170,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pcc_current_r",
+              "EquationListStr": "pcc_current_r * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1171,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pcc_power_r",
+              "EquationListStr": "pcc_power_r * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1181,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pcc_current_s",
+              "EquationListStr": "pcc_current_s * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1182,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pcc_power_s",
+              "EquationListStr": "pcc_power_s * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1192,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pcc_current_t",
+              "EquationListStr": "pcc_current_t * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1193,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pcc_power_t",
+              "EquationListStr": "pcc_power_t * (10)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP (grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_active_power_raw_export_positive",
+            "nameI18n": {
+              "default": "pcc_active_power_raw_export_positive"
+            },
+            "descriptionI18n": {
+              "default": "Export positive from vendor, no reversal."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_purchase_energy",
+            "nameI18n": {
+              "default": "grid_purchase_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_current_r",
+            "nameI18n": {
+              "default": "pcc_current_r"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_power_r",
+            "nameI18n": {
+              "default": "pcc_power_r"
+            },
+            "descriptionI18n": {
+              "default": "Raw signed phase power; confirm physical phase/sign."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_current_s",
+            "nameI18n": {
+              "default": "pcc_current_s"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_power_s",
+            "nameI18n": {
+              "default": "pcc_power_s"
+            },
+            "descriptionI18n": {
+              "default": "Raw signed phase power; confirm physical phase/sign."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_current_t",
+            "nameI18n": {
+              "default": "pcc_current_t"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pcc_power_t",
+            "nameI18n": {
+              "default": "pcc_power_t"
+            },
+            "descriptionI18n": {
+              "default": "Raw signed phase power; confirm physical phase/sign."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pcc_active_power_raw_export_positive",
+            "data_name": "pcc_active_power_raw_export_positive",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export positive from vendor, no reversal."
+          },
+          {
+            "data_identifier": "grid_purchase_energy",
+            "data_name": "grid_purchase_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pcc_current_r",
+            "data_name": "pcc_current_r",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pcc_power_r",
+            "data_name": "pcc_power_r",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw signed phase power; confirm physical phase/sign."
+          },
+          {
+            "data_identifier": "pcc_current_s",
+            "data_name": "pcc_current_s",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pcc_power_s",
+            "data_name": "pcc_power_s",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw signed phase power; confirm physical phase/sign."
+          },
+          {
+            "data_identifier": "pcc_current_t",
+            "data_name": "pcc_current_t",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pcc_power_t",
+            "data_name": "pcc_power_t",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw signed phase power; confirm physical phase/sign."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-rs485",
+      "manufacturer_model": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP",
+      "manufacturer_references": [
+        "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=Sofar+Solar+HYD%2FBTS-5K+10-10.24+Registerlist&id_pk=75",
+        "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Manuals/EN/_Achive/HYD%205-20KTL-3PH_User%20Manual_2023-11-03_V10.0_en-EU.pdf",
+        "https://www.photovoltaikforum.com/core/attachment/452254-sofar-modbus-user-guide-2023-07-23-pdf/"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Vendor-authored external mirror 2020-11-23 / 2021-01-05 FC03 RTU high-word first. Actual firmware, channel presence, exact battery tower and read-only interface require confirmation.",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "register": 1414,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Independent string measurement, no sum; unconnected strings may be unavailable.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1414,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "pv1_power * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv2_power",
+          "register": 1417,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Independent string measurement, no sum; unconnected strings may be unavailable.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1417,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv2_power",
+            "EquationListStr": "pv2_power * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv3_power",
+          "register": 1420,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Independent string measurement, no sum; unconnected strings may be unavailable.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1420,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv3_power",
+            "EquationListStr": "pv3_power * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "generation_total",
+          "register": 1670,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1670,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "generation_total",
+            "EquationListStr": "generation_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1414,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "pv1_power * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1417,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv2_power",
+              "EquationListStr": "pv2_power * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1420,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv3_power",
+              "EquationListStr": "pv3_power * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1670,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "generation_total",
+              "EquationListStr": "generation_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP (pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Independent string measurement, no sum; unconnected strings may be unavailable."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Independent string measurement, no sum; unconnected strings may be unavailable."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv3_power",
+            "nameI18n": {
+              "default": "pv3_power"
+            },
+            "descriptionI18n": {
+              "default": "Independent string measurement, no sum; unconnected strings may be unavailable."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "generation_total",
+            "nameI18n": {
+              "default": "generation_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Independent string measurement, no sum; unconnected strings may be unavailable."
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Independent string measurement, no sum; unconnected strings may be unavailable."
+          },
+          {
+            "data_identifier": "pv3_power",
+            "data_name": "pv3_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Independent string measurement, no sum; unconnected strings may be unavailable."
+          },
+          {
+            "data_identifier": "generation_total",
+            "data_name": "generation_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-rs485",
+      "manufacturer_model": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP",
+      "manufacturer_references": [
+        "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=Sofar+Solar+HYD%2FBTS-5K+10-10.24+Registerlist&id_pk=75",
+        "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Manuals/EN/_Achive/HYD%205-20KTL-3PH_User%20Manual_2023-11-03_V10.0_en-EU.pdf",
+        "https://www.photovoltaikforum.com/core/attachment/452254-sofar-modbus-user-guide-2023-07-23-pdf/"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Vendor-authored external mirror 2020-11-23 / 2021-01-05 FC03 RTU high-word first. Actual firmware, channel presence, exact battery tower and read-only interface require confirmation.",
+      "fields": [
+        {
+          "key": "pack1_power_raw_charge_positive",
+          "register": 1542,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 10,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor pack1 measured charge positive, discharge negative.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1542,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pack1_power_raw_charge_positive",
+            "EquationListStr": "pack1_power_raw_charge_positive * (10)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 1544,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Measured pack SOC, 0..100%; not total SOC.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 1544,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1542,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pack1_power_raw_charge_positive",
+              "EquationListStr": "pack1_power_raw_charge_positive * (10)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 1544,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SOFAR HYD 5–20K-3PH / HYD3–6K-EP (battery-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pack1_power_raw_charge_positive",
+            "nameI18n": {
+              "default": "pack1_power_raw_charge_positive"
+            },
+            "descriptionI18n": {
+              "default": "Vendor pack1 measured charge positive, discharge negative."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Measured pack SOC, 0..100%; not total SOC."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pack1_power_raw_charge_positive",
+            "data_name": "pack1_power_raw_charge_positive",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor pack1 measured charge positive, discharge negative."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Measured pack SOC, 0..100%; not total SOC."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS scoped synthetic stock codec and native only",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

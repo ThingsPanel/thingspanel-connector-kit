@@ -1,0 +1,417 @@
+{
+  "task_id": "T177",
+  "task_key": "meter/solaredge-inverter",
+  "version": "1.0.0-offline",
+  "name": "SolarEdge non-hybrid inverter only",
+  "brand": "SolarEdge",
+  "model": "SolarEdge Inverter (power limitation)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "curtailer/solaredge-inverter",
+      "model": "SolarEdge Inverter (power limitation)",
+      "policy": "免费",
+      "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API · 限功率按型号单验，勿将写入扩至全系列",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/solaredge-inverter.yaml",
+      "license": "",
+      "category": "限功率",
+      "cloud": false
+    },
+    {
+      "source": "curtailer/solaredge",
+      "model": "SolarEdge Inverter (feed-in limitation)",
+      "policy": "免费",
+      "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API · 限功率按型号单验，勿将写入扩至全系列",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/solaredge.yaml",
+      "license": "",
+      "category": "限功率",
+      "cloud": false
+    },
+    {
+      "source": "meter/solaredge-inverter",
+      "model": "SolarEdge Inverter",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaredge-inverter.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official v3.3 October 2026 inverter monitoring models 101/103, open SunSpec read-only FC03; native exact reader. Single inverter without downstream meter Common chain only; no cloud/Solar API or power limitation. Vendor PDF fetch 403 but official indexed table precise.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Existing reader rejects duplicate common model; official downstream meter map includes extra Common blocks, so grid meter subdevice not supported in this draft. No multi-session, no separate concurrent poller, no 102 model alias. Stock zero accumulator omitted. Curtailment and feed-in limitation source items entirely excluded."
+  ],
+  "profiles": [
+    {
+      "profile": "inverter-model101-tcp",
+      "transport": "sunspec-modbus-tcp",
+      "manufacturer_model": "SolarEdge non-hybrid inverter model 101",
+      "model_id": 101,
+      "default_slave": 1,
+      "access_point_example": {
+        "source_id": "operator-approved-single-inverter",
+        "host": "inverter.example.invalid",
+        "port": 1502,
+        "unit_id": 1,
+        "base_address": 40000
+      },
+      "plugin_dependency": "thingspanel-plugin-sunspec",
+      "exact_reader_source": "08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "fields": [
+        {
+          "key": "m101_1_W",
+          "source_model": 101,
+          "source_point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m101_1_WH",
+          "source_model": 101,
+          "source_point": "WH",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m101_1_AphA",
+          "source_model": 101,
+          "source_point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        }
+      ],
+      "model_draft": {
+        "name": "SolarEdge non-hybrid inverter model 101 (inverter-model101)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m101_1_W",
+            "nameI18n": {
+              "default": "m101_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m101_1_WH",
+            "nameI18n": {
+              "default": "m101_1_WH"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m101_1_AphA",
+            "nameI18n": {
+              "default": "m101_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m101_1_W",
+            "data_name": "m101_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m101_1_WH",
+            "data_name": "m101_1_WH",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m101_1_AphA",
+            "data_name": "m101_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "inverter-model103-tcp",
+      "transport": "sunspec-modbus-tcp",
+      "manufacturer_model": "SolarEdge non-hybrid inverter model 103",
+      "model_id": 103,
+      "default_slave": 1,
+      "access_point_example": {
+        "source_id": "operator-approved-single-inverter",
+        "host": "inverter.example.invalid",
+        "port": 1502,
+        "unit_id": 1,
+        "base_address": 40000
+      },
+      "plugin_dependency": "thingspanel-plugin-sunspec",
+      "exact_reader_source": "08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "fields": [
+        {
+          "key": "m103_1_W",
+          "source_model": 103,
+          "source_point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m103_1_WH",
+          "source_model": 103,
+          "source_point": "WH",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m103_1_AphA",
+          "source_model": 103,
+          "source_point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m103_1_AphB",
+          "source_model": 103,
+          "source_point": "AphB",
+          "unit": "A",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        },
+        {
+          "key": "m103_1_AphC",
+          "source_model": 103,
+          "source_point": "AphC",
+          "unit": "A",
+          "direction": "read",
+          "note": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+        }
+      ],
+      "model_draft": {
+        "name": "SolarEdge non-hybrid inverter model 103 (inverter-model103)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_W",
+            "nameI18n": {
+              "default": "m103_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_WH",
+            "nameI18n": {
+              "default": "m103_1_WH"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_AphA",
+            "nameI18n": {
+              "default": "m103_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_AphB",
+            "nameI18n": {
+              "default": "m103_1_AphB"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_AphC",
+            "nameI18n": {
+              "default": "m103_1_AphC"
+            },
+            "descriptionI18n": {
+              "default": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m103_1_W",
+            "data_name": "m103_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m103_1_WH",
+            "data_name": "m103_1_WH",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m103_1_AphA",
+            "data_name": "m103_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m103_1_AphB",
+            "data_name": "m103_1_AphB",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          },
+          {
+            "data_identifier": "m103_1_AphC",
+            "data_name": "m103_1_AphC",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw inverter AC output or phase current, not battery-adjusted PV; exact source unit, no Wh conversion."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS scoped synthetic codec/wire and native only",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

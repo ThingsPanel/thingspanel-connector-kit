@@ -1,0 +1,39 @@
+{
+  "evcc_commit": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "files": {
+    "sofarsolar.yaml": {
+      "sha256": "d4a2020d0c76d57494f33a52f1ef5aca4daf165be5ad52766a3cf1395087e123",
+      "bytes": 2306
+    },
+    "sofarsolar-g3.yaml": {
+      "sha256": "aac7411190dc4efc8ef92774e81072c19e34ab4149d3de7390ba000a39b56167",
+      "bytes": 11916
+    },
+    "solaredge-nexis.yaml": {
+      "sha256": "35a8b39f4ab6c6b07c5f20fce578eff37f61558b4aff83e85d2388d90fa7aa19",
+      "bytes": 7183
+    },
+    "solaredge-inverter.yaml": {
+      "sha256": "fb1808a55910511c41613e5e8984842b4267b675de7fa961d19ca2d2c314acac",
+      "bytes": 3320
+    },
+    "solaredge-hybrid.yaml": {
+      "sha256": "8e1818328cc4e136007a158bd248eb5bd3aa4cabe32c9c04b2a2854f1f8a87fb",
+      "bytes": 16405
+    },
+    "solaranzeige-mqtt.yaml": {
+      "sha256": "e1ed5817acf535ef70485bcb0454481e281cdfe478a95d41d4221389c465fffc",
+      "bytes": 542
+    },
+    "sofar-es.pdf": {
+      "sha256": "bc0047d62acc81b4e2d53667e3aa9c7385f4e6d36c631375444b0455be0d08af",
+      "bytes": 1626318
+    },
+    "sofar-mirror.pdf": {
+      "sha256": "cfcf6ee084ecdb6ea55aeec774d6061faf2064d608420a26a69a53084b3f7547",
+      "bytes": 1874335
+    }
+  },
+  "solaredge_official_note": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf (direct 403, official indexed V3.3 October 2026)",
+  "note": "No PDF or upstream source redistributed."
+}

@@ -1,0 +1,136 @@
+{
+  "task_id": "T175",
+  "task_key": "meter/solaranzeige-mqtt",
+  "version": "1.0.0-offline",
+  "name": "Solaranzeige local MQTT scalar topic candidate",
+  "brand": "Solaranzeige",
+  "model": "Solaranzeige Solaranzeige",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solaranzeige-mqtt",
+      "model": "Solaranzeige Solaranzeige",
+      "policy": "免费",
+      "method": "MQTT 主题映射",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaranzeige-mqtt.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://solaranzeige.de/phpBB3/download/MQTT%20Informationen%20zur%20Solaranzeige.pdf",
+    "https://www.solaranzeige.de/viewtopic.php?t=2624"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Publisher official MQTT document V1.3 namespace/variable selection; project support example independently corroborates the two exact scalar topics; pinned MIT evcc mapping. No vendor documentation redistribution.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Unit/sign of actual regulator and cadence must be confirmed; no externally subscribing native MQTT relay proven. Existing inbound topic remap cannot shape raw scalars. Pure mapper not connector. No retained messages, require exact configured prefix."
+  ],
+  "profiles": [
+    {
+      "profile": "solaranzeige-exact-scalar-topics",
+      "manufacturer_model": "Solaranzeige local MQTT",
+      "transport": "mqtt-external-read-only",
+      "fields": [
+        {
+          "key": "grid_power_raw",
+          "unit": "W",
+          "direction": "read",
+          "source_topic": "einspeisung_bezug",
+          "note": "Raw signed scalar; pinned upstream sign inversion not adopted until exact configured regulator sign confirmed."
+        },
+        {
+          "key": "pv_power_raw",
+          "unit": "W",
+          "direction": "read",
+          "source_topic": "pv_leistung",
+          "note": "Raw scalar PV power; exact configured regulator must expose W, no inferred additional fields."
+        }
+      ],
+      "model_draft": {
+        "name": "Solaranzeige (mqtt)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_raw",
+            "nameI18n": {
+              "default": "grid_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw signed scalar; pinned upstream sign inversion not adopted until exact configured regulator sign confirmed."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power_raw",
+            "nameI18n": {
+              "default": "pv_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw scalar PV power; exact configured regulator must expose W, no inferred additional fields."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_raw",
+            "data_name": "grid_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw signed scalar; pinned upstream sign inversion not adopted until exact configured regulator sign confirmed."
+          },
+          {
+            "data_identifier": "pv_power_raw",
+            "data_name": "pv_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw scalar PV power; exact configured regulator must expose W, no inferred additional fields."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS scoped synthetic codec/wire and native only",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

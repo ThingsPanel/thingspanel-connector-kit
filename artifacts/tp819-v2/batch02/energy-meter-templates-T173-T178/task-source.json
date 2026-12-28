@@ -1,0 +1,174 @@
+{
+  "tasks": [
+    {
+      "kind": "设备模板",
+      "key": "meter/sofarsolar",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/sofarsolar",
+          "model": "SofarSolar Inverter、SofarSolar Hybrid Inverter、ZCS Azzurro Inverter、ZCS Azzurro Hybrid Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sofarsolar.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T173",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/sofarsolar-g3",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/sofarsolar-g3",
+          "model": "SofarSolar HYD 5…20K-3PH、SofarSolar HYD 3…6K-EP、SofarSolar SOFAR 80…136KTL、SofarSolar SOFAR 5…24KTL-G3",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sofarsolar-g3.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T174",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/solaranzeige-mqtt",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "MQTT 主题映射",
+      "items": [
+        {
+          "source": "meter/solaranzeige-mqtt",
+          "model": "Solaranzeige Solaranzeige",
+          "policy": "免费",
+          "method": "MQTT 主题映射",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaranzeige-mqtt.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T175",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "MQTT 主题映射"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/solaredge-hybrid",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "items": [
+        {
+          "source": "meter/solaredge-hybrid",
+          "model": "SolarEdge Hybrid Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaredge-hybrid.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T176",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/solaredge-inverter",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表 · 本地差异，禁止重建云或 Solar API · 限功率按型号单验，勿将写入扩至全系列 / Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "items": [
+        {
+          "source": "curtailer/solaredge-inverter",
+          "model": "SolarEdge Inverter (power limitation)",
+          "policy": "免费",
+          "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API · 限功率按型号单验，勿将写入扩至全系列",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/solaredge-inverter.yaml",
+          "license": "",
+          "category": "限功率",
+          "cloud": false
+        },
+        {
+          "source": "curtailer/solaredge",
+          "model": "SolarEdge Inverter (feed-in limitation)",
+          "policy": "免费",
+          "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API · 限功率按型号单验，勿将写入扩至全系列",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/solaredge.yaml",
+          "license": "",
+          "category": "限功率",
+          "cloud": false
+        },
+        {
+          "source": "meter/solaredge-inverter",
+          "model": "SolarEdge Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaredge-inverter.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T177",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/solaredge-nexis",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "items": [
+        {
+          "source": "meter/solaredge-nexis",
+          "model": "SolarEdge Nexis Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solaredge-nexis.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T178",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    }
+  ]
+}

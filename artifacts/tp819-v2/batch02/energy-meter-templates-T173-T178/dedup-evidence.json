@@ -1,0 +1,52 @@
+{
+  "authenticated_org_repos": 295,
+  "matching_repos": [
+    "thingspanel-plugin-sunspec",
+    "mqtt-converter",
+    "thingspanel-connector-solaredge-monitoring"
+  ],
+  "market_counts": {
+    "plugins": 60,
+    "templates": 16
+  },
+  "provider_market_plugins": [
+    {
+      "name": "solaredge-monitoring",
+      "plugin_id": "solaredge-monitoring",
+      "version": "1.0.0",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-solaredge-monitoring"
+    }
+  ],
+  "exact_query_prs": {
+    "sofarsolar": [],
+    "solaranzeige": [],
+    "solaredge": [],
+    "sunspec": [
+      {
+        "title": "TP819-v2 T070 read-only SunSpec 701 candidate (not release)",
+        "url": "https://github.com/ThingsPanel/thingspanel-plugin-sunspec/pull/1"
+      },
+      {
+        "title": "TP819-v2 T070 Enphase model701 read-only candidate",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/23"
+      },
+      {
+        "title": "TP819-v2 T077–T082 FoxESS/Fronius read-only meter drafts (offline)",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/28"
+      },
+      {
+        "title": "TP819-v2 T065–T069 read-only meter drafts (offline; partial holds)",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/22"
+      },
+      {
+        "title": "TP-819 T107–T112 meter drafts and secure-source holds",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/39"
+      },
+      {
+        "title": "TP-819-v2: batch 01 read-only device templates T001–T010",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/2"
+      }
+    ]
+  },
+  "note": "Existing SunSpec, stock Modbus and MQTT reuse; SolarEdge monitoring cloud excluded, no new repo. No private tenant queried."
+}

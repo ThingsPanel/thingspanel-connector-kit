@@ -14,3 +14,5 @@ P014 安全规则禁止 URL 中 secret/token，且仅 JSON / 非 XML MarketDocum
 
 ## D022 REE ESIOS — HOLD
 官方 https://www.esios.ree.es/es/pagina/api 明确用户个人 token；https://api.esios.ree.es/doc/indicator/getting_a_specific_indicator_filtering_values_by_a_date_range_and_geo_ids.html 官方 JSON /indicators/{id}、x-api-key、start_date/end_date ISO8601、geolocation filter；响应 /indicator/values 含 datetime_utc、geo_id/geo_name、value，不能从示例虚构 1001/1739 的实际地理ID/币种/粒度。https://www.esios.ree.es/es/aviso-legal-y-politica-de-privacidad 允许特定可重用信息但适用归因/访问原则及数据权利限制；正式使用须核对对应实际指标权限。任务固定 Spain PVPC import 1001 和 feed-in 1739，地区 mainland/Canarias/Baleares/Ceuta/Melilla；地区时钟行为特别 Canarias 不得自行改时，按原厂实际样本核实。P014 支持 header auth，但当前动态 query pair 没有 start_date/end_date；实际 geo filter 和真实本地自然日、税费、元数据及区间频率未经合法 token 验证。不申请/使用任何账号或 token，不提供错误生产配置。
+
+查重：GitHub 组织仓名 inventory 二次查询成功，仅 P014 energy-data 匹配；开放 PR 搜索 entsoe/epex-predictor/epexprijzen/esios 仅当前 #25 命中。公开市场16模板/54插件均没有独立来源命名匹配。P014 是原任务指定依赖；无重复新增。

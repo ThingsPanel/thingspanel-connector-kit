@@ -1,0 +1,145 @@
+TP819 Modbus template platform acceptance: Linux x86_64 GitHub-hosted Docker Engine, no registry/market publication, synthetic fixtures only
+source 237d7552c17a9c805371d0e3ce77887dab86a793
+installer v1.4.10 commit a2c8b50b8caea78b704056494ee2a0445151c03b (frontend 1.4.10; backend/encore/broker 1.4.9)
+START fetch-official-release
+PASS fetch-official-release
+PASS pinned release tag/commit a2c8b50b8caea78b704056494ee2a0445151c03b
+START prepare-isolated-stack
+PASS prepare-isolated-stack
+START native-prepare
+PASS native-prepare
+PASS Compose isolation (loopback only; private DB/Redis/network)
+PASS native Linux private file ownership (broker 1883:1883; root-only notification identities)
+START pull-official-images
+PASS pull-official-images
+START native-bootstrap
+PASS native-bootstrap
+START start-official-stack
+PASS start-official-stack
+START verify-official-platform
+PASS verify-official-platform
+PASS actual platform Web/native APIs, scheduler, notification authentication, backend API v1.4.9
+START official-signed-catalog
+PASS official-signed-catalog
+START official-agent-download
+PASS official-agent-download
+PASS official unmodified linux/amd64 Agent SHA256 baf9c6f92c012e97fe4797d029ffd16b3484ccbbcb097ff580699ccd08473656 (release plugin-connectors-v1.0.2; architecture-specific binary, no embedded VCS revision)
+START download-official-modbus
+PASS download-official-modbus
+START load-official-modbus
+PASS load-official-modbus
+PASS exact official Modbus image and signed catalog
+START start-official-agent
+PASS start-official-agent
+START start-official-scope-watcher
+PASS start-official-scope-watcher
+GATE_MODBUS catalog present
+GATE_MODBUS accepted yes
+GATE_MODBUS state installing
+GATE_MODBUS state enabled
+GATE_MODBUS activated exact-image
+PASS install-official-modbus
+START stop-install-scope-watcher
+PASS stop-install-scope-watcher
+PASS T011-status-rs485 heartbeat-config
+PASS T011-status-rs485 template-and-binding
+PASS T014-status-rs485 heartbeat-config
+PASS T014-status-rs485 template-and-binding
+PASS T015-status-rs485 heartbeat-config
+PASS T015-status-rs485 template-and-binding
+PASS T011-status-rs485 wire-requests
+PASS T011-status-rs485 current
+PASS T011-status-rs485 history
+PASS T011-status-rs485 online
+PASS T014-status-rs485 wire-requests
+PASS T014-status-rs485 current
+PASS T014-status-rs485 history
+PASS T014-status-rs485 online
+PASS T015-status-rs485 wire-requests
+PASS T015-status-rs485 current
+PASS T015-status-rs485 history
+PASS T015-status-rs485 online
+PASS T011-status-rs485 reconnect-wire
+PASS T011-status-rs485 reconnect-current
+PASS T011-status-rs485 reconnect-history
+PASS T011-status-rs485 gateway-online
+PASS T014-status-rs485 reconnect-wire
+PASS T014-status-rs485 reconnect-current
+PASS T014-status-rs485 reconnect-history
+PASS T014-status-rs485 gateway-online
+PASS T015-status-rs485 reconnect-wire
+PASS T015-status-rs485 reconnect-current
+PASS T015-status-rs485 reconnect-history
+PASS T015-status-rs485 gateway-online
+PASS T011-status-rs485 gateway-offline-transition
+PASS T014-status-rs485 gateway-offline-transition
+PASS T015-status-rs485 gateway-offline-transition
+PASS T011-status-rs485 cleanup
+PASS T014-status-rs485 cleanup
+PASS T015-status-rs485 cleanup
+ONLINE_DIAG T011-status-rs485 gateway=offline child=online
+ONLINE_DIAG T014-status-rs485 gateway=offline child=online
+ONLINE_DIAG T015-status-rs485 gateway=offline child=online
+CLEANUP_GATE START T011-status-rs485 child-device
+CLEANUP_GATE PASS T011-status-rs485 child-device
+CLEANUP_GATE START T011-status-rs485 gateway-device
+CLEANUP_GATE PASS T011-status-rs485 gateway-device
+CLEANUP_GATE START T011-status-rs485 child-config
+CLEANUP_GATE PASS T011-status-rs485 child-config
+CLEANUP_GATE START T011-status-rs485 gateway-config
+CLEANUP_GATE PASS T011-status-rs485 gateway-config
+CLEANUP_GATE START T011-status-rs485 template
+CLEANUP_GATE PASS T011-status-rs485 template
+CLEANUP_GATE START T014-status-rs485 child-device
+CLEANUP_GATE PASS T014-status-rs485 child-device
+CLEANUP_GATE START T014-status-rs485 gateway-device
+CLEANUP_GATE PASS T014-status-rs485 gateway-device
+CLEANUP_GATE START T014-status-rs485 child-config
+CLEANUP_GATE PASS T014-status-rs485 child-config
+CLEANUP_GATE START T014-status-rs485 gateway-config
+CLEANUP_GATE PASS T014-status-rs485 gateway-config
+CLEANUP_GATE START T014-status-rs485 template
+CLEANUP_GATE PASS T014-status-rs485 template
+CLEANUP_GATE START T015-status-rs485 child-device
+CLEANUP_GATE PASS T015-status-rs485 child-device
+CLEANUP_GATE START T015-status-rs485 gateway-device
+CLEANUP_GATE PASS T015-status-rs485 gateway-device
+CLEANUP_GATE START T015-status-rs485 child-config
+CLEANUP_GATE PASS T015-status-rs485 child-config
+CLEANUP_GATE START T015-status-rs485 gateway-config
+CLEANUP_GATE PASS T015-status-rs485 gateway-config
+CLEANUP_GATE START T015-status-rs485 template
+CLEANUP_GATE PASS T015-status-rs485 template
+BROKER_DIAG T011-status-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T014-status-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T015-status-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T011-status-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T014-status-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T015-status-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T011-status-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T014-status-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T015-status-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T011-status-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T014-status-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T015-status-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+PASS PLATFORM ACCEPTANCE (three synthetic charging-device gateway profiles; gateway online and ordered cleanup required; no physical hardware or formal release)
+automation-scheduler running healthy
+backend running healthy
+broker-owner running healthy
+encore-api running 
+frontend running 
+mosquitto running 
+notification-aliyunsms running 
+notification-aliyunvoice running 
+notification-core running 
+notification-dingtalk running 
+notification-gateway running 
+notification-manager running 
+notification-smtp running 
+notification-unipush running 
+notification-webhook running 
+notification-wecom running 
+postgres running healthy
+redis running healthy
+thingsvis-server running healthy
+thingsvis-studio running healthy

@@ -1,6 +1,6 @@
 # 第二批充电设备：厂商交叉核验及只读平台验收范围
 
-仅复用既有官方 Modbus 插件和原模板 PR #3，不新建仓库，不增加控制和写命令。仍保持免费、evcc 固定 MIT 源码及第三方许可原样；厂商链接仅供复核，未复制手册或厂商软件。2026-12-28 查重：认证 GitHub ThingsPanel 组织仓库 295 项，无与这三个品牌型号精确独立仓；Kit PR #3 为现有交付，不重复开发。OpenEVSE 并非 EVSE DIN。当前平台本次验收尚未完成。
+仅复用既有官方 Modbus 插件和原模板 PR #3，不新建仓库，不增加控制和写命令。仍保持免费、evcc 固定 MIT 源码及第三方许可原样；厂商链接仅供复核，未复制手册或厂商软件。2026-12-28 查重：认证 GitHub ThingsPanel 组织仓库 295 项，无与这三个品牌型号精确独立仓；Kit PR #3 为现有交付，不重复开发。OpenEVSE 并非 EVSE DIN。本次三个精确 RTU profile 已完成实际隔离平台合成验收。
 
 ## 精确三配置 / 八字段
 
@@ -21,4 +21,4 @@ T017 openWB 2.x 暂缓真实部署： [厂商 2.4.x API](https://wiki.openwb.de/
 3. 只读合成测试采用合法原始值，经唯一临时网关身份发出实际 RTU 帧，验证 CRC、站号、功能码、地址、数量以及实际平台当前历史值、在线与正常断开重连/清理；不写充电设备、不改变任何现场配置。固件/安装拓扑/真机与新的便携市场包导入尚未验收。
 4. 回退只停止合法采集并解除本次新建子设备与网关关联；按依赖顺序清理子设备、网关、配置和模板。不删除共享/已有网关或改变其控制策略。
 
-本次独立 test-only Kit 分支 `tp819-v2/modbus-t011-t014-t015-platform`，commit `237d7552c17a9c805371d0e3ce77887dab86a793`，实际 [Linux CI #52217995111](https://github.com/ThingsPanel/thingspanel-connector-kit/actions/runs/52217995111) 已触发，结果未定；沿用先前通过的官方签名 Modbus v1.4.10 合成生命周期测试路线。测试证据将另行归档。不宣称硬件验证、可移植市场包或正式发布。
+本次独立 test-only Kit 分支 `tp819-v2/modbus-t011-t014-t015-platform`，commit `237d7552c17a9c805371d0e3ce77887dab86a793`，实际 [Linux CI #52217995111](https://github.com/ThingsPanel/thingspanel-connector-kit/actions/runs/52217995111) 实际 PASS（attempt 1, job 161477021919，4m39s）；官方 installer v1.4.10 a2c8b50b8caea78b704056494ee2a0445151c03b，使用历史签名目录 plugin-connectors-v1.0.2 精确 stock AMD64 Modbus 镜像（不是最新默认 Pages 全量重新安装）。[已归档 CI 原始脱敏日志](platform-ci-52217995111/acceptance.txt) SHA256 0be2b56d422efa185e89e98da196e7e1bc695e54f0830f166f2cd4c0795866a3。三个租户配置/绑定、FC03 wire 完整匹配、八字段当前/历史读取、子设备在线、正常重连后网关在线、最后断开网关离线、五类租户资源有序删除验证均通过；首次子设备在线时网关状态尚未建立，不能当初次网关在线。不宣称硬件验证、可移植市场包或正式发布。

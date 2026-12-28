@@ -1,0 +1,196 @@
+{
+  "task_id": "T030",
+  "free": true,
+  "existing_connector": "shelly-local",
+  "candidate_branch": "tp819/t030-input-readonly",
+  "candidate_commit": "0c3acba770aa07bafb3f81e2a98201114b8ad635",
+  "blocked": [
+    "Shelly i4 DC Gen3: exact official model identity unverified"
+  ],
+  "profiles": [
+    {
+      "profile": "i3",
+      "device_name": "Shelly i3",
+      "component_count": 3,
+      "model_draft": {
+        "name": "Shelly i3 input read-only",
+        "descriptionI18n": {
+          "default": "Read-only synthetic template draft; no physical device or control"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "input_state",
+            "nameI18n": {
+              "default": "input_state"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "input_state",
+            "data_name": "input_state",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          }
+        ]
+      },
+      "status": "candidate extension; not released"
+    },
+    {
+      "profile": "plusi4",
+      "device_name": "Shelly Plus i4",
+      "component_count": 4,
+      "model_draft": {
+        "name": "Shelly Plus i4 input read-only",
+        "descriptionI18n": {
+          "default": "Read-only synthetic template draft; no physical device or control"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "input_state",
+            "nameI18n": {
+              "default": "input_state"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "input_state",
+            "data_name": "input_state",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          }
+        ]
+      },
+      "status": "candidate extension; not released"
+    },
+    {
+      "profile": "plusi4dc",
+      "device_name": "Shelly Plus i4 DC",
+      "component_count": 4,
+      "model_draft": {
+        "name": "Shelly Plus i4 DC input read-only",
+        "descriptionI18n": {
+          "default": "Read-only synthetic template draft; no physical device or control"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "input_state",
+            "nameI18n": {
+              "default": "input_state"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "input_state",
+            "data_name": "input_state",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          }
+        ]
+      },
+      "status": "candidate extension; not released"
+    },
+    {
+      "profile": "i4g3",
+      "device_name": "Shelly i4 Gen3",
+      "component_count": 4,
+      "model_draft": {
+        "name": "Shelly i4 Gen3 input read-only",
+        "descriptionI18n": {
+          "default": "Read-only synthetic template draft; no physical device or control"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "input_state",
+            "nameI18n": {
+              "default": "input_state"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "input_state",
+            "data_name": "input_state",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          }
+        ]
+      },
+      "status": "candidate extension; not released"
+    }
+  ]
+}

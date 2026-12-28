@@ -1,0 +1,234 @@
+{
+  "task_id": "T016",
+  "free": true,
+  "profiles": [
+    {
+      "profile": "series2-legacy-read-only",
+      "model_draft": {
+        "name": "openWB series2 legacy read-only",
+        "descriptionI18n": {
+          "default": "Read-only synthetic template draft; no physical device or control"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "charge_power_w",
+            "nameI18n": {
+              "default": "charge_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "charge_energy_kwh",
+            "nameI18n": {
+              "default": "charge_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1_a",
+            "nameI18n": {
+              "default": "current_l1_a"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2_a",
+            "nameI18n": {
+              "default": "current_l2_a"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3_a",
+            "nameI18n": {
+              "default": "current_l3_a"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "plugged",
+            "nameI18n": {
+              "default": "plugged"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "charging",
+            "nameI18n": {
+              "default": "charging"
+            },
+            "descriptionI18n": {
+              "default": "Raw input/telemetry; no control"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 6
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "charge_power_w",
+            "data_name": "charge_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "charge_energy_kwh",
+            "data_name": "charge_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "current_l1_a",
+            "data_name": "current_l1_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "current_l2_a",
+            "data_name": "current_l2_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "current_l3_a",
+            "data_name": "current_l3_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "plugged",
+            "data_name": "plugged",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          },
+          {
+            "data_identifier": "charging",
+            "data_name": "charging",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw read-only telemetry"
+          }
+        ]
+      },
+      "status": "offline decoder + wire; external transform required; platform pending",
+      "mapping": {
+        "loadpoint": "operator-approved positive ID only",
+        "source_topic_prefix": "openWB/lp/{loadpoint}/",
+        "freshness_topic": "openWB/system/Timestamp",
+        "required_config_topic": "boolChargePointConfigured",
+        "fields": {
+          "W": "charge_power_w",
+          "kWhCounter": "charge_energy_kwh",
+          "APhase1": "current_l1_a",
+          "APhase2": "current_l2_a",
+          "APhase3": "current_l3_a",
+          "boolPlugStat": "plugged",
+          "boolChargeStat": "charging"
+        },
+        "source_publish": false
+      }
+    }
+  ]
+}

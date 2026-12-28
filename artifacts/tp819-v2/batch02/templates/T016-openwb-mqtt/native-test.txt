@@ -1,0 +1,6 @@
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/series2-legacy-read-only
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/series2-legacy-read-only (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.625s

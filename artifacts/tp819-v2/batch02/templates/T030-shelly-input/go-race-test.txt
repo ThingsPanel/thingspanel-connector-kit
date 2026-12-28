@@ -1,0 +1,3 @@
+ok  	github.com/ThingsPanel/thingspanel-connector-shelly-local	1.706s
+?   	github.com/ThingsPanel/thingspanel-connector-shelly-local/cmd/mock-service	[no test files]
+?   	github.com/ThingsPanel/thingspanel-connector-shelly-local/internal/fixture	[no test files]

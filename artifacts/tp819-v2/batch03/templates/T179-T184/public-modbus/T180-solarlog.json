@@ -1,0 +1,510 @@
+{
+  "task_id": "T180",
+  "task_key": "meter/solarlog",
+  "version": "1.0.0-offline",
+  "name": "meter/solarlog",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solarlog",
+      "model": "Solarlog",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solarlog.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.solar-log.com/fileadmin/user_upload/documents/Handbuecher_und_Inlet/en_GB/SolarLog_Base_Manual_6.x_EN.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "dependency_license": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Documented base read-only factual candidate; no control.",
+  "blockers": [
+    "Latest firmware gate: confirm legitimate existing SCADA read-only activation without paid PM license. Source timestamp freshness must be enforced externally. Grid difference not computed; forbidden for home battery.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "solarlog-pv",
+      "manufacturer_model": "Solar-Log Base 5.x/6.x",
+      "manufacturer_references": [
+        "https://www.solar-log.com/fileadmin/user_upload/documents/Handbuecher_und_Inlet/en_GB/SolarLog_Base_Manual_6.x_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Read-only FC04, unit 1, port 502. Operator verifies free SCADA live interface, 6.4 firmware may disable it by default; paid PM/direct marketing excluded. Grid raw inputs only without battery; no derived difference until atomic/time-aligned and freshness validated.",
+      "fields": [
+        {
+          "key": "last_update_epoch",
+          "register": 3500,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "s",
+          "scale": 1,
+          "invalid_raw_values": [
+            0
+          ],
+          "direction": "read",
+          "note": "Data update time, zero means unavailable; strict freshness gate still needed",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3500,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "last_update_epoch",
+            "EquationListStr": "(last_update_epoch != 0) ? (last_update_epoch * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_power",
+          "register": 3502,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Plant inverter power aggregate",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3502,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "pv_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_energy",
+          "register": 3516,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw Wh -> kWh; counter rollover must be handled",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3516,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_energy",
+            "EquationListStr": "pv_energy * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarlog-pv",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3500,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "last_update_epoch",
+              "EquationListStr": "(last_update_epoch != 0) ? (last_update_epoch * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3502,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "pv_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3516,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_energy",
+              "EquationListStr": "pv_energy * (0.001)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Solar-Log Base 5.x/6.x (solarlog-pv)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "last_update_epoch",
+            "nameI18n": {
+              "default": "last_update_epoch"
+            },
+            "descriptionI18n": {
+              "default": "Data update time, zero means unavailable; strict freshness gate still needed"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Plant inverter power aggregate"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_energy",
+            "nameI18n": {
+              "default": "pv_energy"
+            },
+            "descriptionI18n": {
+              "default": "Raw Wh -> kWh; counter rollover must be handled"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "last_update_epoch",
+            "data_name": "last_update_epoch",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Data update time, zero means unavailable; strict freshness gate still needed"
+          },
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Plant inverter power aggregate"
+          },
+          {
+            "data_identifier": "pv_energy",
+            "data_name": "pv_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw Wh -> kWh; counter rollover must be handled"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarlog-grid-inputs",
+      "manufacturer_model": "Solar-Log Base 5.x/6.x",
+      "manufacturer_references": [
+        "https://www.solar-log.com/fileadmin/user_upload/documents/Handbuecher_und_Inlet/en_GB/SolarLog_Base_Manual_6.x_EN.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Read-only FC04, unit 1, port 502. Operator verifies free SCADA live interface, 6.4 firmware may disable it by default; paid PM/direct marketing excluded. Grid raw inputs only without battery; no derived difference until atomic/time-aligned and freshness validated.",
+      "fields": [
+        {
+          "key": "last_update_epoch",
+          "register": 3500,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "s",
+          "scale": 1,
+          "invalid_raw_values": [
+            0
+          ],
+          "direction": "read",
+          "note": "Data update time, zero means unavailable; strict freshness gate still needed",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3500,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "last_update_epoch",
+            "EquationListStr": "(last_update_epoch != 0) ? (last_update_epoch * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_power",
+          "register": 3502,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Plant inverter power aggregate",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3502,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "pv_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "consumption_power",
+          "register": 3518,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Consumption input not net power; no aggregate grid claim",
+          "source_location": "Solar-Log Base 6.x §27.3",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3518,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "consumption_power",
+            "EquationListStr": "consumption_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarlog-grid-inputs",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3500,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "last_update_epoch",
+              "EquationListStr": "(last_update_epoch != 0) ? (last_update_epoch * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3502,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "pv_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3518,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "consumption_power",
+              "EquationListStr": "consumption_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Solar-Log Base 5.x/6.x (solarlog-grid-inputs)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "last_update_epoch",
+            "nameI18n": {
+              "default": "last_update_epoch"
+            },
+            "descriptionI18n": {
+              "default": "Data update time, zero means unavailable; strict freshness gate still needed"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Plant inverter power aggregate"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "consumption_power",
+            "nameI18n": {
+              "default": "consumption_power"
+            },
+            "descriptionI18n": {
+              "default": "Consumption input not net power; no aggregate grid claim"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "last_update_epoch",
+            "data_name": "last_update_epoch",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Data update time, zero means unavailable; strict freshness gate still needed"
+          },
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Plant inverter power aggregate"
+          },
+          {
+            "data_identifier": "consumption_power",
+            "data_name": "consumption_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Consumption input not net power; no aggregate grid claim"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS stock synthetic decoder and native schema tests; no application acceptance",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

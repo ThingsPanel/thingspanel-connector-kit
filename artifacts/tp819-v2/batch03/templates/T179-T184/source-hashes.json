@@ -1,0 +1,14 @@
+{
+  "exact_download_sha256": {
+    "solarlog.yaml": "99e14365ac2986cb9586b53760587e9ec45868be46e3ecc56efaf1a3c5cef5b6",
+    "semtr3y.go": "105d3117c346e9704f79cf08457182ee6bcb4d6cd929b38b5719151ea0304087",
+    "solarmax-inverter-smt.yaml": "3b4f6033b42a804cfa58bfb132dd7f190d19d84e6cbd64e64bf45ea40a744832",
+    "solarlog.pdf": "e4d44ca012ee0ba918cb142d5f09ae56eda2e477fedbbc35dc7e0314c1bb6236",
+    "solarwatt.yaml": "fe1433a1cb0292a1bd5c0def17670b6d8ee8dd30e5fbe0be152d64f96bc1347c",
+    "solaredge-se-mtr-3y.yaml": "e4508dc5ee989806e14547c0c989d23c3a1cc7dcbcaf878a61ff47968fc610e8",
+    "solarman.yaml": "6a935b117a99980ee18758d78ba4f665c7ccf48aa1adaca03fb5cbd8f36bbb2b",
+    "solarmax-maxstorage.yaml": "56c12ad83181c73752a676773c8160010f5ef6a2b8253d5095cedf04d86bdb7f"
+  },
+  "maxstorage_pdf": "OEM indexed document read; direct HTTPS retrieval failed",
+  "smt_sheet": "unverified third party mirror inspected; do not claim OEM authorization"
+}

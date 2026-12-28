@@ -1,0 +1,796 @@
+{
+  "task_id": "T183",
+  "task_key": "meter/solarmax-maxstorage",
+  "version": "1.0.0-offline",
+  "name": "meter/solarmax-maxstorage",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solarmax-maxstorage",
+      "model": "SolarMax MAX.STORAGE / MAX.STORAGE Ultimate",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solarmax-maxstorage.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "dependency_license": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer-confirmed FC04 little word order; partial read-only offline draft.",
+  "blockers": [
+    "Official proprietary map is not SunSpec: exact model/firmware 3.3.2+ must confirm. Energy counter absent in exact OEM document and removed by pinned source, no fabricated energy. No Connectivity+/battery control.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "solarmax-max-storage-grid",
+      "manufacturer_model": "SolarMax MAX.STORAGE",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 118,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Positive raw export, negative import; invert to buying-positive",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 118,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-grid",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 118,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE (solarmax-max-storage-grid)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Positive raw export, negative import; invert to buying-positive"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Positive raw export, negative import; invert to buying-positive"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarmax-max-storage-pv",
+      "manufacturer_model": "SolarMax MAX.STORAGE",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "pv_dc_power",
+          "register": 110,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "DC inverter generation, not AC plant total",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 110,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "pv_dc_power",
+            "EquationListStr": "pv_dc_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-pv",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 110,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "pv_dc_power",
+              "EquationListStr": "pv_dc_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE (solarmax-max-storage-pv)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_dc_power",
+            "nameI18n": {
+              "default": "pv_dc_power"
+            },
+            "descriptionI18n": {
+              "default": "DC inverter generation, not AC plant total"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_dc_power",
+            "data_name": "pv_dc_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "DC inverter generation, not AC plant total"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarmax-max-storage-battery",
+      "manufacturer_model": "SolarMax MAX.STORAGE",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 114,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw positive charge; negative discharge; reverse to discharge-positive",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 114,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 122,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            -1,
+            101,
+            -32768
+          ],
+          "direction": "read",
+          "note": "SOC 0..100",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 122,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != -1 && battery_soc != 101 && battery_soc != -32768) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 114,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 122,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != -1 && battery_soc != 101 && battery_soc != -32768) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE (solarmax-max-storage-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw positive charge; negative discharge; reverse to discharge-positive"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "SOC 0..100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw positive charge; negative discharge; reverse to discharge-positive"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "SOC 0..100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarmax-max-storage-ultimate-grid",
+      "manufacturer_model": "SolarMax MAX.STORAGE Ultimate",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 118,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Positive raw export, negative import; invert to buying-positive",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 118,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-ultimate-grid",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 118,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE Ultimate (solarmax-max-storage-ultimate-grid)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Positive raw export, negative import; invert to buying-positive"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Positive raw export, negative import; invert to buying-positive"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarmax-max-storage-ultimate-pv",
+      "manufacturer_model": "SolarMax MAX.STORAGE Ultimate",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "pv_dc_power",
+          "register": 110,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "DC inverter generation, not AC plant total",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 110,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "pv_dc_power",
+            "EquationListStr": "pv_dc_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-ultimate-pv",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 110,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "pv_dc_power",
+              "EquationListStr": "pv_dc_power * (1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE Ultimate (solarmax-max-storage-ultimate-pv)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_dc_power",
+            "nameI18n": {
+              "default": "pv_dc_power"
+            },
+            "descriptionI18n": {
+              "default": "DC inverter generation, not AC plant total"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_dc_power",
+            "data_name": "pv_dc_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "DC inverter generation, not AC plant total"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "solarmax-max-storage-ultimate-battery",
+      "manufacturer_model": "SolarMax MAX.STORAGE Ultimate",
+      "manufacturer_references": [
+        "https://shop.solarmax.com/media/pdf/a2/0e/29/MAX-STORAGE_ModbusTCP_Datenpunktliste-1.pdf"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "Firmware 3.3.2+ per official read-only proprietary map, unit 1. Connectivity+ battery control excluded.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 114,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw positive charge; negative discharge; reverse to discharge-positive",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 114,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 122,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            -1,
+            101,
+            -32768
+          ],
+          "direction": "read",
+          "note": "SOC 0..100",
+          "source_location": "OEM 2022-06-29",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 122,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc != -1 && battery_soc != 101 && battery_soc != -32768) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "solarmax-max-storage-ultimate-battery",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 114,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 122,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc != -1 && battery_soc != 101 && battery_soc != -32768) ? ((battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid') : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolarMax MAX.STORAGE Ultimate (solarmax-max-storage-ultimate-battery)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw positive charge; negative discharge; reverse to discharge-positive"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "SOC 0..100"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw positive charge; negative discharge; reverse to discharge-positive"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "SOC 0..100"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS stock synthetic decoder and native schema tests; no application acceptance",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

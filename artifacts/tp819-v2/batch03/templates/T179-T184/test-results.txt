@@ -1,0 +1,131 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T180
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:201: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T182
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:201: 1 profiles, 1 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T183
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:30:57+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:30:57+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:201: 6 profiles, 8 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T180 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T182 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T183 (0.00s)
+=== RUN   TestTP819StockDecoderLimit
+    tp819_temp_test.go:230: KNOWN LIMITATION: self-consistent short PDU passes stock MBAP parser and decoder panics; require gateway validation before deployment
+    tp819_temp_test.go:240: KNOWN LIMITATION: FC03 and FC02 read commands can derive FC06/FC05 writes via stock command API; prohibit at transport and tenant policy
+--- PASS: TestTP819StockDecoderLimit (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.611s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T180
+    tp819_temp_test.go:59: 2 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T182
+    tp819_temp_test.go:59: 1 profiles, 1 native fields validated
+=== RUN   TestTP819NativeDrafts/T183
+    tp819_temp_test.go:59: 6 profiles, 8 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T180 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T182 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T183 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.356s
+=== RUN   TestTP819T181HTMLRejected
+--- PASS: TestTP819T181HTMLRejected (0.00s)
+=== RUN   TestTP819T184TypedSelectionMissing
+    tp819_t179_test.go:34: fixed-index source reorder silently returns different class; must add unique typed selection and complete owner-authorized schema before deploy
+--- PASS: TestTP819T184TypedSelectionMissing (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.363s

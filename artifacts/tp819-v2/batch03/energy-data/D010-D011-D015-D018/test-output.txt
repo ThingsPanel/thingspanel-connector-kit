@@ -1,0 +1,5 @@
+=== RUN   TestD011SlotsSyntheticPreflight
+    d011_slots_preflight_test.go:69: Synthetic explicit-offset slots normalize; real contract and price rights remain blocked
+--- PASS: TestD011SlotsSyntheticPreflight (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.451s

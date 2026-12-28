@@ -29,3 +29,6 @@ python3 configure.py octopus AGILE-FLEX-22-11-25 C
 实际本地回放：`python3 replay.py /path/to/draft-p014-binary` 获得四项 PASS（D025、D033区域、D033邮编、D035产品），仅把实际生成的 URL origin 替换为 loopback，其余真实路径/query/schema/guard 不改。对应 voucher 紧凑字符长度 788/823/837/979；更长产品代码如果超过上限明确拒绝。生成和边界测试 2/2 PASS。
 
 D037 补充官方文件结构验证：原任务关联 https://www.omie.es/sites/default/files/dados/NUEVA_SECCION/INT_PBC_EV_H_ACUM.TXT 2026-12-28 HTTP200，UTF-8 text/plain，2,795,812 bytes，SHA256 42c38c778ee88181a2738a1b874d590e1ac0700edff3a3f372dff34aeb64f4df，表头明确日期/期号、西班牙与葡萄牙边际价 EUR/MWh。观察到日期匹配数据的 367 个日期，其中364天96行、各1天92/100行、另1天单行（未解析其业务含义，不能当完整价表）。此文件不仅非JSON，还超过 P014 当前2MiB和512区间边界。必须设计源端限定窗口或流式有界解码/完整性/时钟验证、确认衍生规范化使用权；不宜简单增加全局大小限制。未储存/复制该公开价格数据、不用 sponsor parser；D037 继续明确 HOLD。
+
+### 实际平台验收结果
+官方隔离 v1.4.10 运行 52195325438 SUCCESS，确切 P014 新源码 80b54237019827f20a7b228f194739a6920b8f0f。不替换已批准 1.0.0 版本。保存原始经脱敏验收证据 `acceptance-v1410-52195325438.txt` SHA256 95122adaa39ad270caeff57f4fc4cfeeaf9747384c492117a5005c1f99905073。原4个回归和新增 solar-map、NESO region、Octopus product 三种形态实际平台均通过发现/绑定、两阶段当前值、历史、在线及解绑。D033 邮编另有精确配置本地合成回放与公开响应 schema 证据，未单独做平台验收。D025/D033/D035 仍是未合并 draft；D035 自动账号/多费率与 D037 暂缓。真机、正式发布、任何市场变更未做。

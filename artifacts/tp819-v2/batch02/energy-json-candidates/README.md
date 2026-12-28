@@ -27,3 +27,5 @@ python3 configure.py octopus AGILE-FLEX-22-11-25 C
 
 查重：本地已有 P014、P032；P032 私有原型只针对 DE/IT 车辆 GraphQL，不含本任务 GB REST 电价。组织 open PR 搜索 forecast-solar/ngeso/octopus-productcode/omie 无独立匹配；市场公开16模板/47插件中无这些来源独立命名匹配。P014 是任务书指定依赖，所有免费基础配置复用该仓，避免重复。
 实际本地回放：`python3 replay.py /path/to/draft-p014-binary` 获得四项 PASS（D025、D033区域、D033邮编、D035产品），仅把实际生成的 URL origin 替换为 loopback，其余真实路径/query/schema/guard 不改。对应 voucher 紧凑字符长度 788/823/837/979；更长产品代码如果超过上限明确拒绝。生成和边界测试 2/2 PASS。
+
+D037 补充官方文件结构验证：原任务关联 https://www.omie.es/sites/default/files/dados/NUEVA_SECCION/INT_PBC_EV_H_ACUM.TXT 2026-12-28 HTTP200，UTF-8 text/plain，2,795,812 bytes，SHA256 42c38c778ee88181a2738a1b874d590e1ac0700edff3a3f372dff34aeb64f4df，表头明确日期/期号、西班牙与葡萄牙边际价 EUR/MWh。观察到日期匹配数据的 367 个日期，其中364天96行、各1天92/100行、另1天单行（未解析其业务含义，不能当完整价表）。此文件不仅非JSON，还超过 P014 当前2MiB和512区间边界。必须设计源端限定窗口或流式有界解码/完整性/时钟验证、确认衍生规范化使用权；不宜简单增加全局大小限制。未储存/复制该公开价格数据、不用 sponsor parser；D037 继续明确 HOLD。

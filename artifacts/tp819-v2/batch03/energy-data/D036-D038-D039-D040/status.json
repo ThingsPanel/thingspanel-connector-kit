@@ -1,0 +1,79 @@
+{
+  "task_version": "TP-819-v2",
+  "dependency_repo": "ThingsPanel/thingspanel-connector-energy-data",
+  "baseline": "96c90fd0bd86671c1c1de601f02b680fde748b57",
+  "checked": "2026-12-28",
+  "dedup": {
+    "github_repositories_each": 0,
+    "github_pr_search_each": 0,
+    "market_plugins_checked": 60,
+    "market_templates_checked": 16,
+    "market_matching_provider_names": []
+  },
+  "tasks": [
+    {
+      "id": "D036",
+      "provider": "octopus-de",
+      "fee": "免费",
+      "state": "blocked",
+      "config_complete": false,
+      "new_repository": false,
+      "source_runtime_changed": false,
+      "synthetic_test": "not run",
+      "test_sha256": null,
+      "official_v1410_test": false,
+      "live_vendor_test": false,
+      "market_submitted": false,
+      "released": false,
+      "blocker": "Personal-use-only API; authorized owner account and GraphQL/runtime missing"
+    },
+    {
+      "id": "D038",
+      "provider": "ostrom",
+      "fee": "免费",
+      "state": "blocked",
+      "config_complete": false,
+      "new_repository": false,
+      "source_runtime_changed": false,
+      "synthetic_test": "not run",
+      "test_sha256": null,
+      "official_v1410_test": false,
+      "live_vendor_test": false,
+      "market_submitted": false,
+      "released": false,
+      "blocker": "Customer/formal partner credentials and official contract/schema missing"
+    },
+    {
+      "id": "D039",
+      "provider": "primeo",
+      "fee": "免费",
+      "state": "blocked",
+      "config_complete": false,
+      "new_repository": false,
+      "source_runtime_changed": false,
+      "synthetic_test": "partial GRID only; PASS",
+      "test_sha256": "8fe0af3dc2e9023db306e012eb13e2061102eee217488b1adfaa2865ad42c5ed",
+      "official_v1410_test": false,
+      "live_vendor_test": false,
+      "market_submitted": false,
+      "released": false,
+      "blocker": "2026 V1 retiring; 2027 V2 integrated schema, rights, interval semantics unresolved"
+    },
+    {
+      "id": "D040",
+      "provider": "pstryk",
+      "fee": "免费",
+      "state": "blocked",
+      "config_complete": false,
+      "new_repository": false,
+      "source_runtime_changed": false,
+      "synthetic_test": "not run",
+      "test_sha256": null,
+      "official_v1410_test": false,
+      "live_vendor_test": false,
+      "market_submitted": false,
+      "released": false,
+      "blocker": "Terms prohibit unauthorized third-party products even free"
+    }
+  ]
+}

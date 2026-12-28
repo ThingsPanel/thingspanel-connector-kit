@@ -1,0 +1,5 @@
+=== RUN   TestD039PrimeoVersionBoundarySynthetic
+    primeo_preflight_test.go:45: v1/v2 grid shape is incompatible; v2 integrated schema and 2027 resolution need official clarification
+--- PASS: TestD039PrimeoVersionBoundarySynthetic (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.376s

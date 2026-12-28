@@ -1,0 +1,54 @@
+{
+  "baseline": "96c90fd0bd86671c1c1de601f02b680fde748b57",
+  "tested": "2026-12-28",
+  "test_sha256": "8dcd27d8a4b4f321c0b0c259dbadc8141266354567ed19d8596494594fed67a5",
+  "dedup": {
+    "repo_search_each": 0,
+    "pr_search_each": 0,
+    "market_plugins": 60,
+    "market_templates": 16,
+    "matches": []
+  },
+  "tasks": [
+    {
+      "id": "D045",
+      "status": "blocked",
+      "config_complete": false,
+      "synthetic": "not run (rights and exact endpoint absent)",
+      "platform": false,
+      "real_vendor": false,
+      "published": false,
+      "market_submission": false
+    },
+    {
+      "id": "D046",
+      "status": "blocked",
+      "config_complete": false,
+      "synthetic": "PASS reproducing period-end defect only",
+      "platform": false,
+      "real_vendor": false,
+      "published": false,
+      "market_submission": false
+    },
+    {
+      "id": "D047",
+      "status": "blocked",
+      "config_complete": false,
+      "synthetic": "PASS root array synthetic only",
+      "platform": false,
+      "real_vendor": false,
+      "published": false,
+      "market_submission": false
+    },
+    {
+      "id": "D048",
+      "status": "blocked",
+      "config_complete": false,
+      "synthetic": "PASS mixed source/final/currency guards only",
+      "platform": false,
+      "real_vendor": false,
+      "published": false,
+      "market_submission": false
+    }
+  ]
+}

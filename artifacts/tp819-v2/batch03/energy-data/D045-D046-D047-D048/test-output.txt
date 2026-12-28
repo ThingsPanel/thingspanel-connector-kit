@@ -1,0 +1,11 @@
+=== RUN   TestD047BarePriceArraySynthetic
+    provider_preflight_test.go:38: bare array normalized with configured currency; response carries no independent currency guard
+--- PASS: TestD047BarePriceArraySynthetic (0.00s)
+=== RUN   TestD048RadarSyntheticMixedRejected
+    provider_preflight_test.go:64: mixed source needs separate safe provenance handling; final missing never substituted with spot
+--- PASS: TestD048RadarSyntheticMixedRejected (0.00s)
+=== RUN   TestD046PeriodEndCannotReinterpretAsStart
+    provider_preflight_test.go:77: BLOCKED: using period_end as start shifts forecast 30m later; need backward explicit period anchor
+--- PASS: TestD046PeriodEndCannotReinterpretAsStart (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.409s

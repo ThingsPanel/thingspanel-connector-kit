@@ -1,0 +1,299 @@
+{
+  "task_id": "T106",
+  "task_key": "meter/iotawatt",
+  "version": "1.0.0-offline",
+  "name": "IoTaWatt Energy Monitor",
+  "brand": "IoTaWatt",
+  "model": "Energy Monitor",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/iotawatt",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/iotawatt.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official Query API docs",
+      "url": "https://docs.iotawatt.com/en/master/query.html"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Official IoTaWatt query format JSON with header=yes object wrapper. One operator-approved named series per model, bounded relative 10-second interval with group=all, fixed GET exact encoded query, no arbitrary expressions/controls. Returned mean power is interval average, not instantaneous; no 10-year rolling energy as cumulative counter.",
+  "blockers": [
+    "Single series per model; 3-phase total, energy, amps, volts skipped pending actual site name/units and same-window validation. P001 checks first returned label against configured exact series, not row count/age; require production gate. Null/nonfinite/empty data rejected, bounded queries only."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "Official IoTaWatt query format JSON with header=yes object wrapper. One operator-approved named series per model, bounded relative 10-second interval with group=all, fixed GET exact encoded query, no arbitrary expressions/controls. Returned mean power is interval average, not instantaneous; no 10-year rolling energy as cumulative counter.",
+      "fields": [
+        {
+          "key": "average_power_w",
+          "path": "/data/0/0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Bounded ten-second average; series selected by configured exact label."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/query?select=%5BreplaceSeries.watts%5D&begin=s-10s&end=s&group=all&format=json&header=yes&missing=null&limit=1",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "average_power_w",
+            "path": "/data/0/0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "success_path": "/labels/0",
+        "success_value": "replaceSeries"
+      },
+      "model_draft": {
+        "name": "IoTaWatt Energy Monitor (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "average_power_w",
+            "nameI18n": {
+              "default": "average_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Bounded ten-second average; series selected by configured exact label."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "average_power_w",
+            "data_name": "average_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Bounded ten-second average; series selected by configured exact label."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv",
+      "source_usage": "pv",
+      "transport": "http",
+      "notes": "Official IoTaWatt query format JSON with header=yes object wrapper. One operator-approved named series per model, bounded relative 10-second interval with group=all, fixed GET exact encoded query, no arbitrary expressions/controls. Returned mean power is interval average, not instantaneous; no 10-year rolling energy as cumulative counter.",
+      "fields": [
+        {
+          "key": "average_power_w",
+          "path": "/data/0/0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Bounded ten-second average; series selected by configured exact label."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/query?select=%5BreplaceSeries.watts%5D&begin=s-10s&end=s&group=all&format=json&header=yes&missing=null&limit=1",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "average_power_w",
+            "path": "/data/0/0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "success_path": "/labels/0",
+        "success_value": "replaceSeries"
+      },
+      "model_draft": {
+        "name": "IoTaWatt Energy Monitor (pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "average_power_w",
+            "nameI18n": {
+              "default": "average_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Bounded ten-second average; series selected by configured exact label."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "average_power_w",
+            "data_name": "average_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Bounded ten-second average; series selected by configured exact label."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge",
+      "source_usage": "charge",
+      "transport": "http",
+      "notes": "Official IoTaWatt query format JSON with header=yes object wrapper. One operator-approved named series per model, bounded relative 10-second interval with group=all, fixed GET exact encoded query, no arbitrary expressions/controls. Returned mean power is interval average, not instantaneous; no 10-year rolling energy as cumulative counter.",
+      "fields": [
+        {
+          "key": "average_power_w",
+          "path": "/data/0/0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Bounded ten-second average; series selected by configured exact label."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/query?select=%5BreplaceSeries.watts%5D&begin=s-10s&end=s&group=all&format=json&header=yes&missing=null&limit=1",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "average_power_w",
+            "path": "/data/0/0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "success_path": "/labels/0",
+        "success_value": "replaceSeries"
+      },
+      "model_draft": {
+        "name": "IoTaWatt Energy Monitor (charge)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "average_power_w",
+            "nameI18n": {
+              "default": "average_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Bounded ten-second average; series selected by configured exact label."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "average_power_w",
+            "data_name": "average_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Bounded ten-second average; series selected by configured exact label."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

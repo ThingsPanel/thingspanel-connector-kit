@@ -1,0 +1,572 @@
+{
+  "task_id": "T104",
+  "task_key": "meter/iobroker",
+  "version": "1.0.0-offline",
+  "name": "ioBroker REST-API numeric states",
+  "brand": "ioBroker",
+  "model": "REST-API numeric states",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/iobroker",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/iobroker.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [
+    {
+      "source": "charger/iobroker",
+      "reason": "only numeric meter telemetry, no control or charging-status writes"
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "Official adapter exact swagger source",
+      "url": "https://github.com/ioBroker/ioBroker.rest-api/blob/c7c28577330eec0d1a62ddf9232a1df82fa77241/src/lib/api/swagger/swagger.yaml"
+    },
+    {
+      "name": "Official exact GET handler",
+      "url": "https://github.com/ioBroker/ioBroker.rest-api/blob/c7c28577330eec0d1a62ddf9232a1df82fa77241/src/lib/api/controllers/state.ts"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+  "blockers": [
+    "Web-extension prefix /rest-api only when explicitly verified; single-state standalone default. No /plain parser, no charger enable/start/current/writes/ABC status, no goal-driven automatic control. Owner state unit, auth, stale age, fixed read-only path need validation."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-power",
+      "source_usage": "grid-power",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "active_power_w",
+          "path": "/val",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "active_power_w",
+            "path": "/val",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (grid-power)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power_w",
+            "nameI18n": {
+              "default": "active_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power_w",
+            "data_name": "active_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-power",
+      "source_usage": "pv-power",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "active_power_w",
+          "path": "/val",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "active_power_w",
+            "path": "/val",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (pv-power)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power_w",
+            "nameI18n": {
+              "default": "active_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power_w",
+            "data_name": "active_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-power",
+      "source_usage": "charge-power",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "active_power_w",
+          "path": "/val",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "active_power_w",
+            "path": "/val",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (charge-power)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power_w",
+            "nameI18n": {
+              "default": "active_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power_w",
+            "data_name": "active_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-power",
+      "source_usage": "battery-power",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "battery_power_raw_w",
+          "path": "/val",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "battery_power_raw_w",
+            "path": "/val",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (battery-power)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_raw_w",
+            "nameI18n": {
+              "default": "battery_power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_raw_w",
+            "data_name": "battery_power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-soc",
+      "source_usage": "battery-soc",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "soc_percent",
+          "path": "/val",
+          "unit": "%",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "soc_percent",
+            "path": "/val",
+            "unit": "%",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (battery-soc)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "soc_percent",
+            "nameI18n": {
+              "default": "soc_percent"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "soc_percent",
+            "data_name": "soc_percent",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "meter-energy",
+      "source_usage": "meter-energy",
+      "transport": "http",
+      "notes": "ioBroker REST-API adapter official JSON /v1/state/{stateId} (NOT /plain). Exact source GET can perform writes with value/toggle query parameters: use only fixed owner-approved encoded exact state ID, no query, account read-only ACL and route allowlist. HTTPS verified with authorized read-only account. Each numeric state separately mapped and semantic units checked at site; no aggregation, command or status-state translation.",
+      "fields": [
+        {
+          "key": "energy_kwh",
+          "path": "/val",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "https://192.0.2.10/v1/state/replace-with-approved-state-id",
+        "auth": {
+          "type": "basic",
+          "username": "replace-readonly-user",
+          "password": "replace-readonly-password"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "energy_kwh",
+            "path": "/val",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms"
+      },
+      "model_draft": {
+        "name": "ioBroker REST-API numeric states (meter-energy)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_kwh",
+            "nameI18n": {
+              "default": "energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "energy_kwh",
+            "data_name": "energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Owner-specified state ID; verify exact unit/polarity and ACL. No guessed device identity."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

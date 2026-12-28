@@ -1,0 +1,355 @@
+{
+  "task_id": "T101",
+  "task_key": "meter/indevolt-hybrid",
+  "version": "1.0.0-offline",
+  "name": "Indevolt SolidFlex/PowerFlex 1200, 2000, 3000 Hybrid",
+  "brand": "Indevolt",
+  "model": "SolidFlex/PowerFlex 1200, 2000, 3000 Hybrid",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/indevolt-hybrid",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/indevolt-hybrid.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official manufacturer HTTP API",
+      "url": "https://docs.indevolt.com/docs/hardware/open-data/http-api/"
+    },
+    {
+      "name": "Approved existing P021 parser",
+      "url": "https://github.com/ThingsPanel/thingspanel-connector-indevolt-local/blob/a60e711f3d3e7735ab21adb0eef10bc37c0e4d4e/frame.go"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Reuse approved P021 1.0.1 exact licensed source. Fixed owner-authorized LAN port 8080, specific read-only RPC POST GetData, no scanning, default-free CIDR. Optional Digest only for authorized device credentials; raw battery polarity unresolved per source.",
+  "blockers": [
+    "PV 1501/1505 not supported by approved P021; omitted, not implemented. Exact firmware/model CT/grid points and polarity require site confirmation. No writes, controls or cloud."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "existing_connector",
+      "notes": "Reuse approved P021 1.0.1 exact licensed source. Fixed owner-authorized LAN port 8080, specific read-only RPC POST GetData, no scanning, default-free CIDR. Optional Digest only for authorized device credentials; raw battery polarity unresolved per source.",
+      "fields": [
+        {
+          "key": "grid_power_w",
+          "unit": "W",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        },
+        {
+          "key": "ac_input_power_w",
+          "unit": "W",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        },
+        {
+          "key": "ac_output_power_w",
+          "unit": "W",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        },
+        {
+          "key": "ac_input_energy_kwh",
+          "unit": "kWh",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-indevolt-local",
+      "plugin_dependency_source": "a60e711f3d3e7735ab21adb0eef10bc37c0e4d4e",
+      "voucher_example": {
+        "host": "192.0.2.10",
+        "port": 8080,
+        "profile": "grid",
+        "auth_mode": "none",
+        "interval_seconds": 10,
+        "timeout_seconds": 10
+      },
+      "model_draft": {
+        "name": "Indevolt SolidFlex/PowerFlex 1200, 2000, 3000 Hybrid (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_w",
+            "nameI18n": {
+              "default": "grid_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_input_power_w",
+            "nameI18n": {
+              "default": "ac_input_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_output_power_w",
+            "nameI18n": {
+              "default": "ac_output_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_input_energy_kwh",
+            "nameI18n": {
+              "default": "ac_input_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          },
+          {
+            "data_identifier": "ac_input_power_w",
+            "data_name": "ac_input_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          },
+          {
+            "data_identifier": "ac_output_power_w",
+            "data_name": "ac_output_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          },
+          {
+            "data_identifier": "ac_input_energy_kwh",
+            "data_name": "ac_input_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery",
+      "source_usage": "battery",
+      "transport": "existing_connector",
+      "notes": "Reuse approved P021 1.0.1 exact licensed source. Fixed owner-authorized LAN port 8080, specific read-only RPC POST GetData, no scanning, default-free CIDR. Optional Digest only for authorized device credentials; raw battery polarity unresolved per source.",
+      "fields": [
+        {
+          "key": "battery_power_raw_w",
+          "unit": "W",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        },
+        {
+          "key": "soc_percent",
+          "unit": "%",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        },
+        {
+          "key": "battery_discharge_energy_kwh",
+          "unit": "kWh",
+          "note": "Existing P021 exact output; raw polarity unless explicitly verified.",
+          "direction": "read"
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-indevolt-local",
+      "plugin_dependency_source": "a60e711f3d3e7735ab21adb0eef10bc37c0e4d4e",
+      "voucher_example": {
+        "host": "192.0.2.10",
+        "port": 8080,
+        "profile": "battery",
+        "auth_mode": "none",
+        "interval_seconds": 10,
+        "timeout_seconds": 10
+      },
+      "model_draft": {
+        "name": "Indevolt SolidFlex/PowerFlex 1200, 2000, 3000 Hybrid (battery)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_raw_w",
+            "nameI18n": {
+              "default": "battery_power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "soc_percent",
+            "nameI18n": {
+              "default": "soc_percent"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_discharge_energy_kwh",
+            "nameI18n": {
+              "default": "battery_discharge_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing P021 exact output; raw polarity unless explicitly verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_raw_w",
+            "data_name": "battery_power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          },
+          {
+            "data_identifier": "soc_percent",
+            "data_name": "soc_percent",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          },
+          {
+            "data_identifier": "battery_discharge_energy_kwh",
+            "data_name": "battery_discharge_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing P021 exact output; raw polarity unless explicitly verified."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

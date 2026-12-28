@@ -1,0 +1,35 @@
+{
+  "normal": {
+    "payload": {
+      "val": 12.25,
+      "ts": 1780000000000,
+      "ack": true
+    },
+    "expected": {
+      "soc_percent": 12.25
+    }
+  },
+  "zero": {
+    "payload": {
+      "val": 0,
+      "ts": 1780000000000,
+      "ack": true
+    },
+    "expected": {
+      "soc_percent": 0
+    }
+  },
+  "missing": {
+    "payload": {
+      "ts": 1780000000000
+    },
+    "reject": true
+  },
+  "wrong": {
+    "payload": {
+      "val": "fault",
+      "ts": 1780000000000
+    },
+    "reject": true
+  }
+}

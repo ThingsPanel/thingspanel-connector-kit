@@ -1,0 +1,830 @@
+{
+  "task_id": "T103",
+  "task_key": "meter/intilion-scalebloc",
+  "version": "1.0.0-offline",
+  "name": "INTILION scalebloc energy V05.04",
+  "brand": "INTILION",
+  "model": "scalebloc energy V05.04",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/intilion-scalebloc",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/intilion-scalebloc.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official INTILION Modbus V05.04, system info and meter table (web PDF)",
+      "url": "https://intilion.com/documents/general/downloads/Modbus_Interface_scalebloc.pdf"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Only manufacturer V05.04 INTILION scalebloc energy, FC04 TCP unit1. Official table 6010/6011/6012 active phase powers; pinned evcc 6010/6012/6014 would mislabel phase and apparent power. Follow vendor version, no other firmware assumption. Separate phase samples, no asynchronous sum.",
+  "blockers": [
+    "No aggregate total, no writes, no setpoints. Stock direct FC04 unavailable and only isolated validated read-only gateway. Confirm exact version."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-tcpip",
+      "source_usage": "grid",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Only manufacturer V05.04 INTILION scalebloc energy, FC04 TCP unit1. Official table 6010/6011/6012 active phase powers; pinned evcc 6010/6012/6014 would mislabel phase and apparent power. Follow vendor version, no other firmware assumption. Separate phase samples, no asynchronous sum.",
+      "fields": [
+        {
+          "key": "grid_phase_power_1",
+          "register": 6010,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6010,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_phase_power_1",
+            "EquationListStr": "grid_phase_power_1 * (100)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_phase_power_2",
+          "register": 6011,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6011,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_phase_power_2",
+            "EquationListStr": "grid_phase_power_2 * (100)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_phase_power_3",
+          "register": 6012,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6012,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_phase_power_3",
+            "EquationListStr": "grid_phase_power_3 * (100)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 6006,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6006,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "phase_current_1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 6007,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6007,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "phase_current_2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 6008,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6008,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "phase_current_3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_1",
+          "register": 6000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "phase_voltage_1",
+            "EquationListStr": "phase_voltage_1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_2",
+          "register": 6001,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6001,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "phase_voltage_2",
+            "EquationListStr": "phase_voltage_2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_3",
+          "register": 6002,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6002,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "phase_voltage_3",
+            "EquationListStr": "phase_voltage_3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "grid-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6010,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_phase_power_1",
+              "EquationListStr": "grid_phase_power_1 * (100)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6011,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_phase_power_2",
+              "EquationListStr": "grid_phase_power_2 * (100)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6012,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_phase_power_3",
+              "EquationListStr": "grid_phase_power_3 * (100)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6006,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "phase_current_1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6007,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "phase_current_2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6008,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "phase_current_3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "phase_voltage_1",
+              "EquationListStr": "phase_voltage_1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6001,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "phase_voltage_2",
+              "EquationListStr": "phase_voltage_2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6002,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "phase_voltage_3",
+              "EquationListStr": "phase_voltage_3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "INTILION scalebloc energy V05.04 (grid-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_phase_power_1",
+            "nameI18n": {
+              "default": "grid_phase_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_phase_power_2",
+            "nameI18n": {
+              "default": "grid_phase_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_phase_power_3",
+            "nameI18n": {
+              "default": "grid_phase_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_phase_power_1",
+            "data_name": "grid_phase_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "grid_phase_power_2",
+            "data_name": "grid_phase_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "grid_phase_power_3",
+            "data_name": "grid_phase_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-tcpip",
+      "source_usage": "battery",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Only manufacturer V05.04 INTILION scalebloc energy, FC04 TCP unit1. Official table 6010/6011/6012 active phase powers; pinned evcc 6010/6012/6014 would mislabel phase and apparent power. Follow vendor version, no other firmware assumption. Separate phase samples, no asynchronous sum.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 5040,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor V05.04 negative charging.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5040,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "battery_power * (100)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc_pct",
+          "register": 5002,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            1001,
+            65535
+          ],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5002,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc_pct",
+            "EquationListStr": "(battery_soc_pct >= 0 && battery_soc_pct <= 1000) ? (battery_soc_pct * (0.1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "battery-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5040,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "battery_power * (100)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5002,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc_pct",
+              "EquationListStr": "(battery_soc_pct >= 0 && battery_soc_pct <= 1000) ? (battery_soc_pct * (0.1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "INTILION scalebloc energy V05.04 (battery-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor V05.04 negative charging."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc_pct",
+            "nameI18n": {
+              "default": "battery_soc_pct"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor V05.04 negative charging."
+          },
+          {
+            "data_identifier": "battery_soc_pct",
+            "data_name": "battery_soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

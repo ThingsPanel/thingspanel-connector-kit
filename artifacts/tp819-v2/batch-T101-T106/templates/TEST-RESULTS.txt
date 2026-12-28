@@ -1,0 +1,74 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T102
+    tp819_offline_overlay_test.go:84: 3 profiles, 36 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T103
+    tp819_offline_overlay_test.go:84: 2 profiles, 11 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T102 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T103 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.099s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T101
+    tp819_offline_overlay_test.go:21: 2 profiles, 7 native fields validated
+=== RUN   TestTP819NativeDrafts/T102
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T103
+    tp819_offline_overlay_test.go:21: 2 profiles, 11 native fields validated
+=== RUN   TestTP819NativeDrafts/T104
+    tp819_offline_overlay_test.go:21: 6 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T105
+    tp819_offline_overlay_test.go:21: 1 profiles, 4 native fields validated
+=== RUN   TestTP819NativeDrafts/T106
+    tp819_offline_overlay_test.go:21: 3 profiles, 3 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T101 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T102 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T103 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T104 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T105 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T106 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.410s
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T104/grid-power
+=== RUN   TestTP819HTTPTemplateCases/T104/pv-power
+=== RUN   TestTP819HTTPTemplateCases/T104/charge-power
+=== RUN   TestTP819HTTPTemplateCases/T104/battery-power
+=== RUN   TestTP819HTTPTemplateCases/T104/battery-soc
+=== RUN   TestTP819HTTPTemplateCases/T104/meter-energy
+=== RUN   TestTP819HTTPTemplateCases/T105/grid
+=== RUN   TestTP819HTTPTemplateCases/T106/grid
+=== RUN   TestTP819HTTPTemplateCases/T106/pv
+=== RUN   TestTP819HTTPTemplateCases/T106/charge
+--- PASS: TestTP819HTTPTemplateCases (0.03s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/grid-power (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/pv-power (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/charge-power (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/battery-power (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/battery-soc (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T104/meter-energy (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T105/grid (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T106/grid (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T106/pv (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T106/charge (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.367s
+=== RUN   TestProtocolMapping
+--- PASS: TestProtocolMapping (0.00s)
+=== RUN   TestActualGetData
+=== RUN   TestActualGetData/battery
+=== RUN   TestActualGetData/grid
+--- PASS: TestActualGetData (0.00s)
+    --- PASS: TestActualGetData/battery (0.00s)
+    --- PASS: TestActualGetData/grid (0.00s)
+=== RUN   TestNoRedirect
+--- PASS: TestNoRedirect (0.00s)
+=== RUN   TestTP819IndevoltNativeMapping
+=== RUN   TestTP819IndevoltNativeMapping/grid
+=== RUN   TestTP819IndevoltNativeMapping/battery
+--- PASS: TestTP819IndevoltNativeMapping (0.00s)
+    --- PASS: TestTP819IndevoltNativeMapping/grid (0.00s)
+    --- PASS: TestTP819IndevoltNativeMapping/battery (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-indevolt-local	0.130s

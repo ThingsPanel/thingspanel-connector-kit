@@ -1,0 +1,35 @@
+{
+  "normal": {
+    "payload": {
+      "val": -250,
+      "ts": 1780000000000,
+      "ack": true
+    },
+    "expected": {
+      "active_power_w": -250
+    }
+  },
+  "zero": {
+    "payload": {
+      "val": 0,
+      "ts": 1780000000000,
+      "ack": true
+    },
+    "expected": {
+      "active_power_w": 0
+    }
+  },
+  "missing": {
+    "payload": {
+      "ts": 1780000000000
+    },
+    "reject": true
+  },
+  "wrong": {
+    "payload": {
+      "val": "fault",
+      "ts": 1780000000000
+    },
+    "reject": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_ids": [
+    "T101",
+    "T102",
+    "T103",
+    "T104",
+    "T105",
+    "T106"
+  ],
+  "fee": "\u514d\u8d39",
+  "profiles": 17,
+  "field_configs": 67,
+  "actual_stock_modbus_offline_pass": [
+    "T102",
+    "T103"
+  ],
+  "actual_stock_http_offline_pass": [
+    "T104",
+    "T105",
+    "T106"
+  ],
+  "existing_indevolt_reader_offline_pass": [
+    "T101"
+  ],
+  "actual_native_validation_pass": [
+    "T101",
+    "T102",
+    "T103",
+    "T104",
+    "T105",
+    "T106"
+  ],
+  "official_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_submitted",
+  "production": "blocked",
+  "control": "excluded"
+}

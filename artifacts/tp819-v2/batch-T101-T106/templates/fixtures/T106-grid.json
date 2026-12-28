@@ -1,0 +1,87 @@
+{
+  "normal": {
+    "payload": {
+      "range": [
+        100,
+        110
+      ],
+      "labels": [
+        "replaceSeries"
+      ],
+      "data": [
+        [
+          -100.5
+        ]
+      ]
+    },
+    "expected": {
+      "average_power_w": -100.5
+    }
+  },
+  "zero": {
+    "payload": {
+      "range": [
+        100,
+        110
+      ],
+      "labels": [
+        "replaceSeries"
+      ],
+      "data": [
+        [
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "average_power_w": 0
+    }
+  },
+  "missing": {
+    "payload": {
+      "range": [
+        100,
+        110
+      ],
+      "labels": [
+        "replaceSeries"
+      ],
+      "data": []
+    },
+    "reject": true
+  },
+  "null": {
+    "payload": {
+      "range": [
+        100,
+        110
+      ],
+      "labels": [
+        "replaceSeries"
+      ],
+      "data": [
+        [
+          null
+        ]
+      ]
+    },
+    "reject": true
+  },
+  "wrong_label": {
+    "payload": {
+      "range": [
+        100,
+        110
+      ],
+      "labels": [
+        "otherSeries"
+      ],
+      "data": [
+        [
+          5
+        ]
+      ]
+    },
+    "reject": true
+  }
+}

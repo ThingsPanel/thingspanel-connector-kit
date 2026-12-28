@@ -1,0 +1,82 @@
+{
+  "evcc_revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "source_hashes": {
+    "iotawatt.yaml": "a8684df967473967f273e79dfb426860267f374003ab3d8c0a285ddbe56bf08b",
+    "iometer.yaml": "ce4d88965201891f43e606bc88785c67cd8e14fd83ea967b2f72d949f2dab297",
+    "intilion-scalebloc.yaml": "360e6876520cd8014f5165ff5cc79b1f91321a3d2f60862e7eb7b50948822be0",
+    "indevolt-hybrid.yaml": "00cf57b6e4538141ed1fe740fbdb9554c902bf0f403f2a9fd358923101b1de22",
+    "iobroker.yaml": "5828b11adb82404220690cbacbeda2031dd05b533c5eed92f4af947758fc741f",
+    "inepro.yaml": "f76720ddca667a3f1bb1d0ed88fe2ada1486221463734ba5998a775c13c936bb",
+    "iobroker-charger.yaml": "0ff93b607dd24a0e216d16526f4258948e544807f95c0a165703c161152d837c"
+  },
+  "license_sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+  "exclusions_sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+  "register_semantics_sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8",
+  "mbmd_revision": "af19f17edbe0",
+  "mbmd_mapping_sha256": "4eb4e9497c14016e505b76236858269d988fef2bfd65dfd35e889b616ab55b61",
+  "mbmd_license_sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99",
+  "iobroker_revision": "c7c28577330eec0d1a62ddf9232a1df82fa77241",
+  "iobroker_source_sha256": {
+    "swagger": "1e778d54ddd45460b50d694fdac4f923528e44d3e3b20425d7983c25df72fdf8",
+    "state_handler": "c435d87fc9453ab5e33330f4b47b73dd8ac13b070d54b083e7fd185327be78f6"
+  },
+  "vendor_sources": {
+    "INTILION": "Official V05.04 PDF verified using indexed vendor document, direct download returned unavailable; 6010/6011/6012 are active powers, 6014 apparent power L2.",
+    "inepro": "Manufacturer V2.18 pp27\u201328 PDF viewed via indexed mirror. FC03 Float ABCD, energy kWh, active kW label differs pinned mbmd conversion."
+  },
+  "dedup": {
+    "authenticated_org_repo_count": 295,
+    "authenticated_kit_pr_count": 30,
+    "authenticated_autoconfig_paths": 46,
+    "market_template_count": 16,
+    "existing_market_plugin_count": 60,
+    "existing_indevolt": [
+      {
+        "plugin_id": "indevolt-local",
+        "version": "1.0.1",
+        "name": "Indevolt \u672c\u5730\u91c7\u96c6\uff08\u53ea\u8bfb\uff09",
+        "image": "ghcr.io/thingspanel/thingspanel-connector-indevolt-local@sha256:61ac15cf513bcf5ea86b19979b0c16ef3a6b29f6fa8cafa61bb1e1e317169711",
+        "status": "approved"
+      }
+    ],
+    "approved_indevolt_compatibility": "P021 a60e711f3d3e7735ab21adb0eef10bc37c0e4d4e exact local release evidence and receipt, verified approved by parent; reuse only"
+  },
+  "task_scope": [
+    {
+      "id": "T101",
+      "task_key": "meter/indevolt-hybrid",
+      "profiles": 2,
+      "fields": 7
+    },
+    {
+      "id": "T102",
+      "task_key": "meter/inepro",
+      "profiles": 3,
+      "fields": 36
+    },
+    {
+      "id": "T103",
+      "task_key": "meter/intilion-scalebloc",
+      "profiles": 2,
+      "fields": 11
+    },
+    {
+      "id": "T104",
+      "task_key": "meter/iobroker",
+      "profiles": 6,
+      "fields": 6
+    },
+    {
+      "id": "T105",
+      "task_key": "meter/iometer",
+      "profiles": 1,
+      "fields": 4
+    },
+    {
+      "id": "T106",
+      "task_key": "meter/iotawatt",
+      "profiles": 3,
+      "fields": 3
+    }
+  ]
+}

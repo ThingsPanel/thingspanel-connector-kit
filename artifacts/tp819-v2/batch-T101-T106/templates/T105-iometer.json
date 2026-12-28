@@ -1,0 +1,267 @@
+{
+  "task_id": "T105",
+  "task_key": "meter/iometer",
+  "version": "1.0.0-offline",
+  "name": "IOmeter Local API",
+  "brand": "IOmeter",
+  "model": "Local API",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/iometer",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/iometer.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official IOmeter LAN integration guide",
+      "url": "https://iometer.de/pages/integration-guide-lan"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "IOmeter manufacturer documented flat JSON GET /v1/json (EcoTracker format), avoids dynamic OBIS array. Positive grid import/negative feed-in, Wh -> kWh; no phase keys because vendor fills absent phases with 0. Device agePower reported numeric but stock P001 does NOT enforce age; production blocked until stale gate.",
+  "blockers": [
+    "No raw OBIS array indexes, no phase zero substitution, no cloud/push/discovery; no actual sample age or phase verification."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "IOmeter manufacturer documented flat JSON GET /v1/json (EcoTracker format), avoids dynamic OBIS array. Positive grid import/negative feed-in, Wh -> kWh; no phase keys because vendor fills absent phases with 0. Device agePower reported numeric but stock P001 does NOT enforce age; production blocked until stale gate.",
+      "fields": [
+        {
+          "key": "grid_power_w",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "import_energy_kwh",
+          "path": "/energyCounterIn",
+          "unit": "kWh",
+          "scale": 0.001,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "export_energy_kwh",
+          "path": "/energyCounterOut",
+          "unit": "kWh",
+          "scale": 0.001,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "power_age_ms",
+          "path": "/agePower",
+          "unit": "ms",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Device age indicator only; not enforced by stock runtime."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/v1/json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "grid_power_w",
+            "path": "/power",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "import_energy_kwh",
+            "path": "/energyCounterIn",
+            "unit": "kWh",
+            "scale": 0.001,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "export_energy_kwh",
+            "path": "/energyCounterOut",
+            "unit": "kWh",
+            "scale": 0.001,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "power_age_ms",
+            "path": "/agePower",
+            "unit": "ms",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IOmeter Local API (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_w",
+            "nameI18n": {
+              "default": "grid_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy_kwh",
+            "nameI18n": {
+              "default": "import_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_energy_kwh",
+            "nameI18n": {
+              "default": "export_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_age_ms",
+            "nameI18n": {
+              "default": "power_age_ms"
+            },
+            "descriptionI18n": {
+              "default": "Device age indicator only; not enforced by stock runtime."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "import_energy_kwh",
+            "data_name": "import_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "export_energy_kwh",
+            "data_name": "export_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "power_age_ms",
+            "data_name": "power_age_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device age indicator only; not enforced by stock runtime."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

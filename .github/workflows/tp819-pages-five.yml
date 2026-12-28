@@ -1,0 +1,68 @@
+name: TP819 five official default Pages synthetic installation checks (CI only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ci/pages-five/**'
+      - '.github/workflows/tp819-pages-five.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tp819-pages-five-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.repository == 'ThingsPanel/thingspanel-connector-kit' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'tp819-pages-five-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        task: [P008, P010, P013, P014, P017]
+    env:
+      TP819_PROJECT: tp819-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      TP819_TEST_TASK: ${{ matrix.task }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.22.x'
+          cache: false
+      - name: Stock signed default Pages exact approved fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          helper="$PWD/ci/pages-five"
+          source="$RUNNER_TEMP/approved-exact-$TP819_TEST_TASK"
+          repo=$(jq -er --arg t "$TP819_TEST_TASK" '.[$t].repo' "$helper/plan.json")
+          commit=$(jq -er --arg t "$TP819_TEST_TASK" '.[$t].source' "$helper/plan.json")
+          [[ "$repo" =~ ^ThingsPanel/thingspanel-connector-[a-z0-9-]+$ && "$commit" =~ ^[0-9a-f]{40}$ ]]
+          git init -q "$source"
+          git -C "$source" remote add origin "https://github.com/$repo.git"
+          git -C "$source" fetch --depth=1 origin "$commit"
+          git -C "$source" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$source" rev-parse HEAD)" = "$commit"
+          python3 -B "$helper/prepare.py" "$TP819_TEST_TASK" "$source" "$helper/official.py" "$source/run-official-pages.sh"
+          bash -n "$source/run-official-pages.sh"
+          export TP819_OFFICIAL_SMOKE_HELPER="$helper/official.py"
+          export TP819_LAB_DIR="$RUNNER_TEMP/$TP819_PROJECT/stack"
+          export TP819_EVIDENCE="$RUNNER_TEMP/$TP819_PROJECT/evidence"
+          cd "$source"
+          rc=0
+          sudo env "PATH=$PATH" "GITHUB_ACTIONS=$GITHUB_ACTIONS" "RUNNER_OS=$RUNNER_OS" "RUNNER_ARCH=$RUNNER_ARCH" "RUNNER_TEMP=$RUNNER_TEMP" "TP819_PROJECT=$TP819_PROJECT" "TP819_LAB_DIR=$TP819_LAB_DIR" "TP819_EVIDENCE=$TP819_EVIDENCE" "TP819_TEST_TASK=$TP819_TEST_TASK" "TP819_OFFICIAL_SMOKE_HELPER=$TP819_OFFICIAL_SMOKE_HELPER" GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory "GIT_CONFIG_VALUE_0=$PWD" bash run-official-pages.sh || rc=$?
+          if sudo test -f "$TP819_EVIDENCE/acceptance.txt"; then
+            sudo chown "$(id -u):$(id -g)" "$(dirname "$TP819_LAB_DIR")" "$TP819_EVIDENCE" "$TP819_EVIDENCE/acceptance.txt"
+          fi
+          exit "$rc"
+      - name: Sanitized official Pages evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.task }}-official-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/${{ env.TP819_PROJECT }}/evidence/acceptance.txt
+          retention-days: 30
+          if-no-files-found: warn

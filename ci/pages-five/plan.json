@@ -1,0 +1,57 @@
+{
+  "P008": {
+    "id": "danfoss-tlx-local",
+    "source": "d014402c9ea1b64900d4be690291c62f208d0473",
+    "repo": "ThingsPanel/thingspanel-connector-danfoss-tlx-local",
+    "image": "sha256:26a14ee8c42ae277186a3ba31c4852a5a14d9198feb0d2fb5b44511467efdf22",
+    "archive": "54b3398973a5a7b488adce3266235b2e0fa7ae4d948bb51a59898215c2ef7338",
+    "archive_size": 6686720,
+    "archive_name": "danfoss-tlx-local-image-linux-amd64.tar",
+    "harness_sha256": "1ae50cbcb5222df2b0b901f84e6dd61057659bf9a94c9d7cb7a2f911a276674a",
+    "scope": "full-synthetic"
+  },
+  "P010": {
+    "id": "dsmr-local",
+    "source": "870a3885e31661770eb6feb98cc7ecc3c82880d3",
+    "repo": "ThingsPanel/thingspanel-connector-dsmr-local",
+    "image": "sha256:ec50dca59d45ac0e710b6756cf047dbd5a0e440694cfda87ea9330adc864274e",
+    "archive": "967936fc9d0a257dc46a2f6bb92436b07bedf465016a5876eafb5bf57b249ce9",
+    "archive_size": 6696960,
+    "archive_name": "dsmr-local-image-linux-amd64.tar",
+    "harness_sha256": "c3a652fcf2b4b8fc64ceb26d2d001ddffc9e020e56d5531009e485cb9a337211",
+    "scope": "full-synthetic"
+  },
+  "P013": {
+    "id": "edimax-local",
+    "source": "89376743bee71820fdf985181190fdab4c0b2601",
+    "repo": "ThingsPanel/thingspanel-connector-edimax-local",
+    "image": "sha256:55c78b486af1f5ceee1b52e214abc8c606148232ebf278f07c55ea6c5be0a89f",
+    "archive": "7ad5228a5638c9d559c78b6040472d8c13244c4ac006dae44361dbe6a312af8d",
+    "archive_size": 6645760,
+    "archive_name": "edimax-local-image-linux-amd64.tar",
+    "harness_sha256": "0ee55cf574dfa65ad67a742186577082d215a5c4bfb05b3f129510c135b43bd3",
+    "scope": "full-synthetic"
+  },
+  "P014": {
+    "id": "energy-data",
+    "source": "f0f5a779909a7f6e3ea5e6125416bf285737a1f4",
+    "repo": "ThingsPanel/thingspanel-connector-energy-data",
+    "image": "sha256:64fab3c7e45f28669f549ea968347483160cda212a8dd0f220b9871e3cf701c8",
+    "archive": "56be64dbd775dd328a05a971468737037ecb4009aee1416db660c423fcc9fbbe",
+    "archive_size": 6830080,
+    "archive_name": "energy-data-image-linux-amd64.tar",
+    "harness_sha256": "d6f612070ee10e4d4a5c12c833b4e3612b15a2ff8ce801c1dd34ea0e5d3226a9",
+    "scope": "activation-health-only"
+  },
+  "P017": {
+    "id": "fritz-aha-local",
+    "source": "6d63b3f7ede07d66555bbdc75d0b89ab00c5440f",
+    "repo": "ThingsPanel/thingspanel-connector-fritz-aha-local",
+    "image": "sha256:3cf73148e6a70b3f8ae45424622442c29847f3caaa5aa2b17c78f484ec09a0ec",
+    "archive": "ff4be3e979d0d0546bb0aa52bcba378082796a5cbd45116f0ce117d8ca3d3fd6",
+    "archive_size": 6758400,
+    "archive_name": "fritz-aha-local-image-linux-amd64.tar",
+    "harness_sha256": "41a64a726d0f2cbe3ebc2734ff589f0e8512a18a32b69c351fbdb4993befedd3",
+    "scope": "full-synthetic"
+  }
+}

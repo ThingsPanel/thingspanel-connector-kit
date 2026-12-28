@@ -1,0 +1,8 @@
+--- FAIL: TestTP819Batch01TemplateProfiles (0.00s)
+    batch_profile_test.go:32: open /Volumes/KIOXIA/code/tp819-next-meter-templates.Bdw17Y/next-source/t039-deliverable/T001-apsystems-ez1.json: no such file or directory
+2026/12/28 08:38:46 WARN upstream poll or mapping unavailable
+FAIL
+FAIL	github.com/ThingsPanel/thingspanel-connector-http-poll	2.189s
+?   	github.com/ThingsPanel/thingspanel-connector-http-poll/ci/v1410	[no test files]
+?   	github.com/ThingsPanel/thingspanel-connector-http-poll/cmd/mock-service	[no test files]
+FAIL

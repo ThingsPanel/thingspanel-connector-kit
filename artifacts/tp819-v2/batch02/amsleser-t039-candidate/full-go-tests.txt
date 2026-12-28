@@ -1,0 +1,3 @@
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	2.207s
+?   	github.com/ThingsPanel/thingspanel-connector-http-poll/ci/v1410	[no test files]
+?   	github.com/ThingsPanel/thingspanel-connector-http-poll/cmd/mock-service	[no test files]

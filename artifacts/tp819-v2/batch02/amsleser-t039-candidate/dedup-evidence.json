@@ -1,0 +1,17 @@
+{
+  "repos": 277,
+  "repo_matches": [],
+  "kit_prs": 16,
+  "pr_matches": [],
+  "market": {
+    "plugins": {
+      "count": 47,
+      "matching_records": []
+    },
+    "templates": {
+      "count": 16,
+      "matching_records": []
+    }
+  },
+  "kit_existing_exact_artifact_matches": 0
+}

@@ -1,0 +1,1569 @@
+{
+  "task_id": "T039",
+  "task_key": "meter/amsleser",
+  "version": "1.0.0-offline",
+  "name": "AMSleser Pow-K/U/P1",
+  "brand": "amsleser.no",
+  "model": "amsleser.no Pow-K、amsleser.no Pow-U、amsleser.no Pow-P1",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/amsleser",
+      "model": "amsleser.no Pow-K、amsleser.no Pow-U、amsleser.no Pow-P1",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/amsleser.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://wiki.amsleser.no/en/api/http-json",
+    "https://wiki.amsleser.no/en/firmware"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Vendor documents numeric hm status 1 only when meter packet recent (<15 seconds); reject 2 stale/waiting and 3 error. Candidate typed integer gate only; never configure ungated stock P001. Phase values may be zero when unavailable; verify hardware and exact meter type. No control; authorized read-only LAN GET /data.json. No firmware bundle or derived firmware code; vendor Fair Source firmware terms apply (5 user threshold); operator verify rights, do not disable existing device security. Authenticated device use pending exact authorized firmware/auth test; lab unauthenticated fixture only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "P001 candidate feature not released; await actual platform, review and version release.",
+    "Vendor firmware independent use license/authorization must be verified for production; no firmware source copied or redistributed. Authenticated access not exercised."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-three-phase",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "path": "/w",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export magnitude for PV; net signed power otherwise."
+        },
+        {
+          "key": "energy",
+          "path": "/ic",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export energy for PV; import energy otherwise."
+        },
+        {
+          "key": "current_l1",
+          "path": "/l1/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/l1/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l1",
+          "path": "/l1/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l2",
+          "path": "/l2/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/l2/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l2",
+          "path": "/l2/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l3",
+          "path": "/l3/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/l3/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l3",
+          "path": "/l3/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll candidate typed integer status branch; not released P001",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/data.json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 10,
+        "records_path": "",
+        "static_device_id": "ams-pow-site-id",
+        "success_path": "/hm",
+        "success_value_integer": 1,
+        "fields": [
+          {
+            "key": "active_power",
+            "path": "/w",
+            "unit": "W"
+          },
+          {
+            "key": "energy",
+            "path": "/ic",
+            "unit": "kWh"
+          },
+          {
+            "key": "current_l1",
+            "path": "/l1/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/l1/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l1",
+            "path": "/l1/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l2",
+            "path": "/l2/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/l2/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l2",
+            "path": "/l2/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l3",
+            "path": "/l3/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/l3/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l3",
+            "path": "/l3/p",
+            "unit": "W"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "AMSleser Pow-K/U/P1 (grid-three-phase)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Export magnitude for PV; net signed power otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Export energy for PV; import energy otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l1",
+            "nameI18n": {
+              "default": "import_power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l2",
+            "nameI18n": {
+              "default": "import_power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l3",
+            "nameI18n": {
+              "default": "import_power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export magnitude for PV; net signed power otherwise."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export energy for PV; import energy otherwise."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l1",
+            "data_name": "import_power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l2",
+            "data_name": "import_power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l3",
+            "data_name": "import_power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-three-phase",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "path": "/e",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export magnitude for PV; net signed power otherwise."
+        },
+        {
+          "key": "energy",
+          "path": "/ec",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export energy for PV; import energy otherwise."
+        },
+        {
+          "key": "current_l1",
+          "path": "/l1/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/l1/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l1",
+          "path": "/l1/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l2",
+          "path": "/l2/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/l2/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l2",
+          "path": "/l2/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l3",
+          "path": "/l3/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/l3/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l3",
+          "path": "/l3/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll candidate typed integer status branch; not released P001",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/data.json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 10,
+        "records_path": "",
+        "static_device_id": "ams-pow-site-id",
+        "success_path": "/hm",
+        "success_value_integer": 1,
+        "fields": [
+          {
+            "key": "active_power",
+            "path": "/e",
+            "unit": "W"
+          },
+          {
+            "key": "energy",
+            "path": "/ec",
+            "unit": "kWh"
+          },
+          {
+            "key": "current_l1",
+            "path": "/l1/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/l1/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l1",
+            "path": "/l1/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l2",
+            "path": "/l2/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/l2/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l2",
+            "path": "/l2/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l3",
+            "path": "/l3/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/l3/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l3",
+            "path": "/l3/p",
+            "unit": "W"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "AMSleser Pow-K/U/P1 (pv-three-phase)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Export magnitude for PV; net signed power otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Export energy for PV; import energy otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l1",
+            "nameI18n": {
+              "default": "import_power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l2",
+            "nameI18n": {
+              "default": "import_power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l3",
+            "nameI18n": {
+              "default": "import_power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export magnitude for PV; net signed power otherwise."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export energy for PV; import energy otherwise."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l1",
+            "data_name": "import_power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l2",
+            "data_name": "import_power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l3",
+            "data_name": "import_power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-three-phase",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "path": "/w",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export magnitude for PV; net signed power otherwise."
+        },
+        {
+          "key": "energy",
+          "path": "/ic",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Export energy for PV; import energy otherwise."
+        },
+        {
+          "key": "current_l1",
+          "path": "/l1/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/l1/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l1",
+          "path": "/l1/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l2",
+          "path": "/l2/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/l2/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l2",
+          "path": "/l2/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        },
+        {
+          "key": "current_l3",
+          "path": "/l3/i",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/l3/u",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_power_l3",
+          "path": "/l3/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll candidate typed integer status branch; not released P001",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/data.json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 10,
+        "records_path": "",
+        "static_device_id": "ams-pow-site-id",
+        "success_path": "/hm",
+        "success_value_integer": 1,
+        "fields": [
+          {
+            "key": "active_power",
+            "path": "/w",
+            "unit": "W"
+          },
+          {
+            "key": "energy",
+            "path": "/ic",
+            "unit": "kWh"
+          },
+          {
+            "key": "current_l1",
+            "path": "/l1/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/l1/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l1",
+            "path": "/l1/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l2",
+            "path": "/l2/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/l2/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l2",
+            "path": "/l2/p",
+            "unit": "W"
+          },
+          {
+            "key": "current_l3",
+            "path": "/l3/i",
+            "unit": "A"
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/l3/u",
+            "unit": "V"
+          },
+          {
+            "key": "import_power_l3",
+            "path": "/l3/p",
+            "unit": "W"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "AMSleser Pow-K/U/P1 (charge-three-phase)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Export magnitude for PV; net signed power otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Export energy for PV; import energy otherwise."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l1",
+            "nameI18n": {
+              "default": "import_power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l2",
+            "nameI18n": {
+              "default": "import_power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_power_l3",
+            "nameI18n": {
+              "default": "import_power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export magnitude for PV; net signed power otherwise."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Export energy for PV; import energy otherwise."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l1",
+            "data_name": "import_power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l2",
+            "data_name": "import_power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_power_l3",
+            "data_name": "import_power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase import power, not net phase power. Verify meter phase availability; zero alone does not prove phase present."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS P001 explicit integer candidate cd86adf and native model overlay",
+    "publication_scope": "non-release candidate",
+    "platform": "pending official run 52196311220",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

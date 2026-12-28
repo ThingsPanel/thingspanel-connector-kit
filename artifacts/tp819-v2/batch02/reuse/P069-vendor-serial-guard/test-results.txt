@@ -1,0 +1,14 @@
+=== RUN   TestStockOperatorCIDRPatternAndRuntimeGuard
+--- PASS: TestStockOperatorCIDRPatternAndRuntimeGuard (0.00s)
+=== RUN   TestTP819P069SerialGuardSupplement
+--- PASS: TestTP819P069SerialGuardSupplement (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	1.462s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/P069
+    tp819_p069_temp_test.go:59: 1 profiles, 5 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/P069 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.342s
+PASS offline renderer: explicit RFC1918/ULA model/serial; private 0600; compact <=999 bytes; refuses public endpoint and overwrite; no network requests

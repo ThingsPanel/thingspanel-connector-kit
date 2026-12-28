@@ -1,0 +1,95 @@
+{
+  "source_files": [
+    {
+      "repo": "Zendure/zendure",
+      "commit": "e0c764e94bd4a27ac0a0018733d8ee669e4583ff",
+      "file": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "repo": "Zendure/zendure",
+      "commit": "e0c764e94bd4a27ac0a0018733d8ee669e4583ff",
+      "file": "sensors.py",
+      "sha256": "a39b945fed45af6cf6257caa2de85cb95981314ce4a1910169dfe0846e30de32"
+    },
+    {
+      "repo": "Zendure/zendure",
+      "commit": "e0c764e94bd4a27ac0a0018733d8ee669e4583ff",
+      "file": "README.md",
+      "sha256": "bdf959f35edde7ad255f8525ab8b95b91f0fddbffbdd4e045fb3d501b21e57a1"
+    },
+    {
+      "repo": "Zendure/zendure",
+      "commit": "e0c764e94bd4a27ac0a0018733d8ee669e4583ff",
+      "file": "messages.py",
+      "sha256": "391728885062fb589295748b7940893b63c93c5d2f53234b9f771d6347af752b"
+    },
+    {
+      "repo": "Zendure/zendure",
+      "commit": "e0c764e94bd4a27ac0a0018733d8ee669e4583ff",
+      "file": "devices.py",
+      "sha256": "92d08ae0e092ee98bb36442a1b987c3d24dc0d6080833a147a6491199d2c7c20"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "LICENSE",
+      "sha256": "6d8608c3cce494a5d050bdb97762d8c10a688313c89a42c6d3d138021d29e692"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "device.py",
+      "sha256": "3550b17d138e1ce51b0af8bad57b8e76d5eef502dedd39d6c92ec3473dbda22f"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "solarflow800.py",
+      "sha256": "4f159b148a218ecc634db7bf915c9a057423fb9e8c3866f7fea14b62cd26f0f9"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "README.md",
+      "sha256": "b7df91dbffe3e6f5f0d8528a13e95aec563b660420e420d9bdc21d367e9a7fe7"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "api.py",
+      "sha256": "81a18f61de814595330f35f4a41f979bb55174aa5a49c9c742bf30002d2c31e2"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "solarflow2400.py",
+      "sha256": "8857c1e0570d2a4b2d11db61878e86203d9f52a7b6e4fb4d7e46af8e4d3f632c"
+    },
+    {
+      "repo": "Zendure/Zendure-HA",
+      "commit": "0b7b848fbcc77fe6335f2b319cc9930ac7393b8c",
+      "file": "const.py",
+      "sha256": "30bcfb7e872da41178b3e48559716e0280b1d778c7cfa449970482ba1b010140"
+    },
+    {
+      "repo": "Zendure/zenSDK",
+      "commit": "9b683892e84b8ffeb905ed52c066ea9b3ebc42c8",
+      "file": "en_properties.md",
+      "sha256": "cdafc32596496f58fc748f6e7a2bf5e01ab6a302faec070b32213c17ddc38b83"
+    },
+    {
+      "repo": "Zendure/zenSDK",
+      "commit": "9b683892e84b8ffeb905ed52c066ea9b3ebc42c8",
+      "file": "README.md",
+      "sha256": "efb161b3e3bf972bb5817b1cc6936bac271deac01dbce848174046363c313267"
+    },
+    {
+      "repo": "Zendure/zenSDK",
+      "commit": "9b683892e84b8ffeb905ed52c066ea9b3ebc42c8",
+      "file": "openapi.yaml",
+      "sha256": "e45906ce02e79f16fb87a838d86bb4e497e37a9591f97608fa013bbcd8b9cbc2"
+    }
+  ],
+  "notes": "Apache new vendor Python SDK supports 2400 AC+ and 5 Max only, not exact original AC/Pro; do not copy or broaden. Vendor MIT Zendure-HA API/class maps exact 2400 AC and 2400 Pro separately, inherits local read; pack charge/discharge mapping corroborated by official ZenSDK facts. Only link/hash, no vendor code."
+}

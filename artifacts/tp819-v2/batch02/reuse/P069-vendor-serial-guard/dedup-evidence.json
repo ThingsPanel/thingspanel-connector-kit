@@ -1,0 +1,14 @@
+{
+  "github_authenticated_repository_count": 295,
+  "brand_repo_matches": [
+    {
+      "name": "thingspanel-plugin-tuya-cloud",
+      "visibility": "PUBLIC"
+    }
+  ],
+  "brand_pr_matches": {
+    "pr-zendure.json": 0,
+    "pr-tuya.json": 0
+  },
+  "existing_reuse": "Kit prior P069 raw battery, P001 test-only PR5; P001 approved 1.0.1 unchanged. New serial match, optional voltage and pack count, not duplicate raw profile. Existing Tuya Cloud separate. P068 not P069."
+}

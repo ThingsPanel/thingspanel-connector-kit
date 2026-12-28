@@ -4461,7 +4461,7 @@
   ],
   "status": {
     "source_mapping": "pinned source factual read-only mapping",
-    "offline": "pending",
+    "offline": "PASS: exact stock decoder / HTTP poll and native model overlay",
     "publication_scope": "public",
     "platform": "not_performed",
     "hardware": "not_performed",

@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "now": "2026-10-25T00:30:00Z",
+  "response": {
+    "provider": "calendrier-tempo",
+    "unit": "EUR/kWh",
+    "semantics": "official-colors-user-rates-scheduled",
+    "records": [
+      {
+        "start": "2026-10-24T20:00:00Z",
+        "end": "2026-10-25T05:00:00Z",
+        "value": 0.1
+      },
+      {
+        "start": "2026-10-25T05:00:00Z",
+        "end": "2026-10-25T21:00:00Z",
+        "value": 0.9
+      },
+      {
+        "start": "2026-10-25T21:00:00Z",
+        "end": "2026-10-26T05:00:00Z",
+        "value": 0.3
+      }
+    ]
+  }
+}

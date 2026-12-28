@@ -1,0 +1,8 @@
+=== RUN   TestD006D008NormalizedProviderFixtures
+=== RUN   TestD006D008NormalizedProviderFixtures/D006
+=== RUN   TestD006D008NormalizedProviderFixtures/D008
+--- PASS: TestD006D008NormalizedProviderFixtures (0.01s)
+    --- PASS: TestD006D008NormalizedProviderFixtures/D006 (0.00s)
+    --- PASS: TestD006D008NormalizedProviderFixtures/D008 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.416s

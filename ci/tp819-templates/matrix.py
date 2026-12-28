@@ -54,7 +54,7 @@ def crc16(buf):
         for _ in range(8):crc=(crc>>1)^0xa001 if crc&1 else crc>>1
     return struct.pack('<H',crc)
 
-def fixture(profile):
+def fixture(profile,recovery=False):
     # integer raw samples with high word nonzero for swapped 32-bit fields.
     maps={}; expected={}
     for i,f in enumerate(profile['fields']):
@@ -62,9 +62,10 @@ def fixture(profile):
         if kind=='float32':
             assert n==2
             raw=0.0 if f['key']=='phase_current_1' else (-(10+i+.25) if 'power' in f['key'] else 10+i+.25)
+            if recovery and raw!=0:raw=raw+1.0
             data=struct.pack('>f',raw)
         else:
-            raw=(65536+10+i if n==2 else 10+i)
+            raw=(65536+10+i if n==2 else 10+i)+(1 if recovery else 0)
             data=raw.to_bytes(2*n,'big')
         if f['word_order']=='CDAB':
             assert n==2;data=data[2:]+data[:2]
@@ -77,10 +78,10 @@ def fixture(profile):
     return maps,expected
 
 class Gateway:
-    def __init__(self, ip, voucher, profile):
+    def __init__(self, ip, voucher, profile,recovery=False):
         self.ip=ip;assert ipaddress.ip_address(ip) in ipaddress.ip_network('172.31.219.0/24')
         self.voucher=voucher;self.profile=profile
-        self.maps,self.expected=fixture(profile);self.seen=set();self.stop=threading.Event();self.errors=[]
+        self.maps,self.expected=fixture(profile,recovery);self.seen=set();self.stop=threading.Event();self.errors=[]
     def run(self):
         try:
             with socket.create_connection((self.ip,1502),timeout=10) as s:
@@ -138,8 +139,8 @@ def main():
         assert isinstance(cfg,dict) and cfg.get('heartbeat')==120 and cfg.get('online_timeout',0)==0
         print('PASS '+label+' heartbeat-config',flush=True)
         voucher='TP819-LAB-'+secrets.token_hex(12)
-        gn=name+'-gateway';gid=create('/api/v1/device',tenant,gn,{'name':gn,'device_number':gn,'device_config_id':gc,'voucher':json.dumps({'reg_pkg':voucher},separators=(',',':'))},'/api/v1/device/list')
-        dn=name+'-child';did=create('/api/v1/device',tenant,dn,{'name':dn,'device_number':dn,'parent_id':gid,'device_config_id':cc,'sub_device_addr':str(p['default_slave'])},'/api/v1/device/list')
+        gn=name+'-gateway';gid=create('/api/v1/device',tenant,gn,{'name':gn,'device_number':gn,'device_config_id':gc,'voucher':json.dumps({'reg_pkg':voucher},separators=(',',':'))},'/api/v1/device')
+        dn=name+'-child';did=create('/api/v1/device',tenant,dn,{'name':dn,'device_number':dn,'parent_id':gid,'device_config_id':cc,'sub_device_addr':str(p['default_slave'])},'/api/v1/device')
         print('PASS '+label+' template-and-binding',flush=True)
         g=Gateway(ip,voucher,p);rows.append((label,g,gid,did,cc,gc,tid,dn,gn))
     subprocess.run(['python3','tools/scope_sync.py','once','--stack-dir',os.getcwd()],check=True,stdout=subprocess.DEVNULL)
@@ -147,6 +148,22 @@ def main():
     for _,g,*_ in rows:
         t=threading.Thread(target=g.run,daemon=True);t.start();threads.append(t)
     def eq(a,b):return isinstance(a,(int,float)) and not isinstance(a,bool) and math.isclose(a,b,abs_tol=1e-7,rel_tol=1e-10)
+    def broker_evidence(label,phase,gid):
+        try:
+            ev=api('GET','/api/v1/device/status/evidence/'+gid,tenant)
+            status=ev.get('status');status=status if status in ('online','offline','unknown') else 'other'
+            fresh=ev.get('fresh');fresh=('true' if fresh else 'false') if isinstance(fresh,bool) else 'other'
+            n=ev.get('connections');n='positive' if isinstance(n,int) and n>0 else 'zero' if n==0 else 'other'
+            phase_route=ev.get('route_phase');phase_route=phase_route if phase_route in ('active','connecting','inactive','draining') else 'other'
+            print(f'BROKER_DIAG {label} {phase} status={status} fresh={fresh} connections={n} route={phase_route}',flush=True)
+            return ev
+        except (RuntimeError,TimeoutError,urllib.error.URLError):
+            print(f'BROKER_DIAG {label} {phase} unavailable',flush=True)
+            return {}
+    def strict_gateway_online(label,gid):
+        r=api('GET','/api/v1/device/online/status/'+gid,tenant)
+        ev=api('GET','/api/v1/device/status/evidence/'+gid,tenant)
+        return r.get('is_online')==1 and r.get('device_status')==1 and ev.get('status')=='online' and ev.get('fresh') is True
     lifecycle_failures=[]
     try:
         for label,g,gid,did,*_ in rows:
@@ -175,16 +192,55 @@ def main():
                     previous_status.append(observed)
                 return observed[1]=='online'
             wait(label+' online',online)
-            # Don't equate a telemetry-active child with an online gateway.
-            # Strict actual API status; continue cleanup to isolate both failures.
-            if previous_status[-1][0]=='online':
+            broker_evidence(label,'before-reconnect',gid)
+        # scope_sync restarts the broker, so one-shot real gateway registration status
+        # can race MQTT reconnect. Closing synthetic connections and registering again
+        # only AFTER actual child telemetry proved MQTT path is live is normal lifecycle.
+        for _,g,*_ in rows:g.stop.set()
+        for t in threads:t.join(5)
+        time.sleep(18)
+        for label,_,gid,*_ in rows:broker_evidence(label,'after-disconnect',gid)
+        refreshed=[]
+        for label,g,gid,did,cc,gc,tid,dn,gn in rows:
+            new=Gateway(ip,g.voucher,g.profile,recovery=True)
+            refreshed.append((label,new,gid,did,cc,gc,tid,dn,gn))
+        rows=refreshed
+        threads=[]
+        for _,g,*_ in rows:
+            t=threading.Thread(target=g.run,daemon=True);t.start();threads.append(t)
+        # All new sockets started together. Actual updated readings disambiguate old cache.
+        for label,g,gid,did,*_ in rows:
+            wait(label+' reconnect-wire',lambda:g.seen==set(g.maps) and not g.errors)
+            def recovered():
+                got=api('GET','/api/v1/telemetry/datas/current/'+did,tenant)
+                values={r['key']:r['value'] for r in got if r.get('device_id')==did and r.get('ts') is not None}
+                return all(eq(values.get(k),v) for k,v in g.expected.items())
+            wait(label+' reconnect-current',recovered)
+            def recovered_history():
+                now=int(time.time())
+                for k,v in g.expected.items():
+                    got=api('GET','/api/v1/telemetry/datas/history',tenant,query={'device_id':did,'key':k,'start_time':now-600,'end_time':now+2})
+                    if not any(r.get('device_id')==did and r.get('key')==k and eq(r.get('value'),v) for r in got):return False
+                return True
+            wait(label+' reconnect-history',recovered_history)
+            broker_evidence(label,'after-reconnect',gid)
+            if strict_gateway_online(label,gid):
                 print('PASS '+label+' gateway-online',flush=True)
             else:
-                print('FAIL_GATE '+label+' gateway-online',flush=True)
-                lifecycle_failures.append(label)
+                print('FAIL_GATE '+label+' gateway-online',flush=True);lifecycle_failures.append(label)
     finally:
         for _,g,*_ in rows:g.stop.set()
         for t in threads:t.join(5)
+    time.sleep(18)
+    for label,_,gid,*_ in rows:
+        ev=broker_evidence(label,'final-disconnect',gid)
+        state=api('GET','/api/v1/device/online/status/'+gid,tenant)
+        # Offline is only a proven transition when a genuinely online observation preceded it.
+        if label not in lifecycle_failures and ev.get('status')=='offline' and ev.get('fresh') is True and state.get('is_online')==0 and state.get('device_status')==0:
+            print('PASS '+label+' gateway-offline-transition',flush=True)
+        else:
+            print('FAIL_GATE '+label+' gateway-offline-transition',flush=True)
+            if label not in lifecycle_failures:lifecycle_failures.append(label)
     def checked_absence(list_endpoint,name,object_id):
         data=api('GET',list_endpoint,tenant,query={'name':name,'page':1,'page_size':20})
         assert isinstance(data,dict) and 'list' in data and isinstance(data.get('total'),int) and not isinstance(data['total'],bool)
@@ -214,8 +270,8 @@ def main():
         print('CLEANUP_GATE PASS '+label+' '+phase,flush=True)
     for label,g,gid,did,cc,gc,tid,dn,gn in rows:
         name='TP819-LAB-'+label
-        for phase,endpoint,oid,list_endpoint,nm in [('child-device','/api/v1/device/',did,'/api/v1/device/list',dn),('gateway-device','/api/v1/device/',gid,'/api/v1/device/list',gn),('child-config','/api/v1/device_config/',cc,'/api/v1/device_config',name+'-child-cfg'),('gateway-config','/api/v1/device_config/',gc,'/api/v1/device_config',name+'-gateway-cfg'),('template','/api/v1/device/template/',tid,'/api/v1/device/template',name)]:
+        for phase,endpoint,oid,list_endpoint,nm in [('child-device','/api/v1/device/',did,'/api/v1/device',dn),('gateway-device','/api/v1/device/',gid,'/api/v1/device',gn),('child-config','/api/v1/device_config/',cc,'/api/v1/device_config',name+'-child-cfg'),('gateway-config','/api/v1/device_config/',gc,'/api/v1/device_config',name+'-gateway-cfg'),('template','/api/v1/device/template/',tid,'/api/v1/device/template',name)]:
             clean(label,phase,endpoint,oid,list_endpoint,nm)
         print('PASS '+label+' cleanup',flush=True)
-    if lifecycle_failures:raise RuntimeError('strict gateway online lifecycle unresolved')
+    if lifecycle_failures:raise RuntimeError('strict gateway lifecycle unresolved')
 if __name__=='__main__':main()

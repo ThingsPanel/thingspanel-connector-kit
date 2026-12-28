@@ -1,0 +1,43 @@
+{
+  "github_repo_count": 295,
+  "market_plugin_count": 63,
+  "market_template_count": 16,
+  "exact_brand_pr_matches": {
+    "chargex": 0,
+    "compleo": 0,
+    "dadapower": 0,
+    "delta": 0,
+    "ego-smartheater": 0,
+    "enovates": 0,
+    "eprowallbox": 0,
+    "etrel": 0
+  },
+  "brand_repository_title_matches": [],
+  "brand_market_name_or_id_matches": {
+    "market-plugins": [],
+    "market-templates": []
+  },
+  "modbus_pr_count": 39,
+  "ocpp_pr_count": 0,
+  "existing_stock_modbus": {
+    "repo": "https://github.com/ThingsPanel/modbus-protocol-plugin",
+    "commit": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+    "license": "Apache-2.0",
+    "note": "Existing transport only; no exact brand mapping or deployment verified."
+  },
+  "existing_ocpp": {
+    "repo": "https://github.com/ThingsPanel/thingspanel-plugin-ocpp",
+    "commit": "a3215e1b2970424751b807570e2343a8aa8944a9",
+    "license": "Apache-2.0",
+    "note": "Monitoring subset, not full CSMS, no active-backend replacement or live session."
+  },
+  "pr3_existing_separate_tasks": [
+    "artifacts/tp819-v2/batch02/templates/T011-evse-din.json",
+    "artifacts/tp819-v2/batch02/templates/T014-icharge-cion.json",
+    "artifacts/tp819-v2/batch02/templates/T015-obo.json",
+    "artifacts/tp819-v2/batch02/templates/T017-openwb-2.0.json",
+    "artifacts/tp819-v2/batch02/templates/T019-phoenix-charx.json",
+    "artifacts/tp819-v2/batch02/templates/T020-phoenix-em-eth.json",
+    "artifacts/tp819-v2/batch02/templates/T021-phoenix-ev-ser.json"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "chargex": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/chargex.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "compleo": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "dadapower": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/dadapower.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "delta": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/delta.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "ego": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/ego.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "enovates": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/enovates.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "eprowallbox": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/eprowallbox.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  },
+  "etrel": {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/etrel.go",
+    "header_sha256": "8b1dc5d6a6436a04879f237010c77e10cbf658c3a7ac238978730800a721d034",
+    "header_bytes": 753,
+    "status": "explicitly NOT MIT, rights reserved; only license header extracted, implementation excluded"
+  }
+}

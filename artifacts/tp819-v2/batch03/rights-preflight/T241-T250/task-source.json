@@ -1,0 +1,252 @@
+[
+  {
+    "kind": "设备模板",
+    "key": "charger/chargex",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/chargex",
+        "model": "ChargeX Aqueduct、ChargeX Connect",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/chargex.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/chargex.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T241",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/compleo-duo",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/compleo-duo",
+        "model": "Compleo Duo",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/compleo-duo.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T242",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/compleo-solo",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/compleo-solo",
+        "model": "Compleo Solo",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/compleo-solo.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T243",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/dadapower",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/dadapower",
+        "model": "Dadapower Premium Wallbox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/dadapower.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/dadapower.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T244",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/delta",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/delta",
+        "model": "Delta AC MAX Basic、Delta AC MAX Smart、Delta SLIM Charger、Delta Ultra Fast Charger",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/delta.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/delta.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T245",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/ego-smartheater",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/ego-smartheater",
+        "model": "E.G.O. Smart Heater",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/ego-smartheater.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/ego.go",
+        "category": "供热",
+        "cloud": false
+      }
+    ],
+    "id": "T246",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/enovates",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/enovates",
+        "model": "Enovates ENO、Enovates SingleWallBox、Shell Recharge Home Advanced、NewMotion Lolo",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/enovates.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/enovates.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T247",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/eprowallbox",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/eprowallbox",
+        "model": "Free2Move eProWallbox、Free2Move eProWallbox Move",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/eprowallbox.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/eprowallbox.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T248",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/etrel",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/etrel",
+        "model": "Etrel INCH、Sonnen sonnenCharger",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/etrel.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/etrel.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T249",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/etrel-duo",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/etrel-duo",
+        "model": "Etrel INCH Duo",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/etrel-duo.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/etrel.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T250",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  }
+]

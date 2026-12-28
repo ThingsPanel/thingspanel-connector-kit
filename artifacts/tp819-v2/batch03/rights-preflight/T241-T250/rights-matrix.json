@@ -1,0 +1,148 @@
+[
+  {
+    "task": "T241",
+    "rights_preflight": "Aqueduct V1/V2 vendor public protocol; Connect exact mapping and access rights unverified",
+    "free_baseline_future": "Future free Aqueduct system and module status/power/current/history only",
+    "paid_increment_future_not_approved": "Genuinely new site planning/optimization only after independent rights review",
+    "official_sources": [
+      "https://chargex.de/help-center/handbuch-aqueduct",
+      "https://blog.chargex.de/hubfs/Customer%20Support/ChargeX%20Modbus%20TCP%20documentation.pdf"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T242",
+    "rights_preflight": "DUO variants P4/P5 and dual MID; vendor public Modbus TCP/OCPP capability but no exact authorized point table",
+    "free_baseline_future": "Separate connector electrical measurements/status/history",
+    "paid_increment_future_not_approved": "Independent site scheduling policy only after rights review",
+    "official_sources": [
+      "https://www.compleo-charging.com/en/products/ac-charging-station/ac-product/compleo-duo",
+      "https://www.compleo-charging.com/fileadmin/Documentcenter/DUO/25-01-01_DUO_ServiceRCD_Compleo_Datasheet_overview_EN.pdf"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T243",
+    "rights_preflight": "SOLO smart/advanced/premium variants; exact mapping missing; do not assume shared DUO register map",
+    "free_baseline_future": "One connector power/energy/status/history per verified variant",
+    "paid_increment_future_not_approved": "Independent load planning policy only after rights review",
+    "official_sources": [
+      "https://www.compleo-charging.com/fileadmin/Documentcenter/SOLO/12235818__SOLO_Compleo_datasheet_EN.pdf",
+      "https://www.compleo-charging.com/unternehmen/presse/pressedetail?cHash=33b72754e8733b9120fa2b48d7eaa042&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=248"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T244",
+    "rights_preflight": "Station family Modbus TCP/IP claimed; exact wallbox sheet OCPP1.6/LAN/RS485. Not equivalent; exact variants and authorized point table missing",
+    "free_baseline_future": "Per-connector power/energy/status/history, no RFID/payment",
+    "paid_increment_future_not_approved": "Verified independent higher-level site operations only",
+    "official_sources": [
+      "https://www.dadapower.de/downloads/DADAPOWER%20Wallbox_deu.pdf",
+      "https://dadapower.de/downloads/dada-single-wallbox_datenblatt.pdf",
+      "https://www.dadapower.de/downloads/dada-dual-wallbox_datenblatt.pdf",
+      "https://dadapower.de/products/station"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T245",
+    "rights_preflight": "Basic vs Smart distinct; SLIM and UFC DC variants distinct. Exact model/firmware mapping and rights unverified; no assumed Basic OCPP",
+    "free_baseline_future": "Separate AC/DC connector electrical readings/history only",
+    "paid_increment_future_not_approved": "Verified independent site planning, no hardware-limit/payment changes",
+    "official_sources": [
+      "https://support.delta-es.com.au/knowledgebase/ac-max-installation-manual/",
+      "https://www.delta-singapore.com/en-SG/products/EV-Charging/AC-MAX",
+      "https://filecenter.deltaww.com/Products/download/08/Products-202310251628474020.pdf",
+      "https://www.deltaww.com/en-US/products/EV-Charging/SLIM100",
+      "https://www.deltaww.com/en-US/products/EV-Charging/5691",
+      "https://filecenter.deltaww.com/Products/download/21/2111/Catalogue/DeltaGrid%20ELM_Brochure_WW_20241021.pdf"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T246",
+    "rights_preflight": "Vendor-authored older RTU protocol publicly mirrored; current firmware, variants TCP vs RTU, current license/commercial rights unverified; no OCPP",
+    "free_baseline_future": "Temperature/status/power/history only, no setpoints or protection changes",
+    "paid_increment_future_not_approved": "Independent energy efficiency planning policy only",
+    "official_sources": [
+      "https://www.tq-group.com/filedownloads/files/products/automation/manuals/EM210_heizstab/de/AUT_Smart_Heater_Manual_A6.pdf",
+      "https://elbe.co.at/documents/206135/206135%20-%2020150703_EGO_Smart_Heater_Modbus_Protokoll.pdf",
+      "https://ego-shop.net/download/C3e6c8a8eX15a6ace9b61X3798/EGO_Smart_Heater_klein.pdf"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T247",
+    "rights_preflight": "Vendor Apache-2.0 enovates-modbus ENO one API>=1.2/fw>=2.13; monitoring vs control distinct. Access requires authorized installer/CPO, supported EMS; legacy Shell Recharge/NewMotion exact mapping not verified",
+    "free_baseline_future": "Existing authorized ENO one monitoring/history; preserve genuine free baseline",
+    "paid_increment_future_not_approved": "Only genuinely additional independent site optimization, no repackaging vendor baseline or HA/OCPP",
+    "official_sources": [
+      "https://www.enovates.com/faq/",
+      "https://www.enovates.com/products/single-wallbox/",
+      "https://www.enovates.com/wp-content/uploads/2026/02/Leaflet-Single-Wallbox-ENG.pdf",
+      "https://github.com/enovates/enovates-modbus/tree/cf516a23f5cb882a8957f0edb3ef33a16dc40007",
+      "https://pypi.org/project/enovates-modbus/",
+      "https://github.com/enovates/home-assistant-enovates",
+      "https://assets.ctfassets.net/ulfvrpf1itxm/2eqHMUET8Au6kmyOQMASQc/4c5b0299f2f58bbe680b52586ffc2cd8/installation-manual-home-advanced-20.pdf"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T248",
+    "rights_preflight": "Official dual model datasheet TCP/RTU; RTU protocol on request; no authorized exact register map or commercial terms confirmed",
+    "free_baseline_future": "Connector power/status/energy/history, no RFID/SIM personal data",
+    "paid_increment_future_not_approved": "Authorized independent incremental planning only",
+    "official_sources": [
+      "https://www.esolutions.free2move.com/eu/wp-content/uploads/2026/02/PKM.000015_07-ePro-Datasheet-F2M-Charge.pdf",
+      "https://www.esolutions.free2move.com/eu/wp-content/uploads/2024/03/eProWallbox-_-UK-Smart-Charge-2021-Declaration-1.pdf",
+      "https://free2movecharge.zendesk.com/hc/en-us/articles/24855281508764-What-is-the-difference-between-eProWallbox-and-eProWallbox-Move"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T249",
+    "rights_preflight": "Vendor public INCH and DUO protocol supports independent factual mapping but not explicit commercial software permission; sonnenCharger manufacturer Etrel does not establish exact Modbus firmware/map",
+    "free_baseline_future": "Per-connector electrical status/power/energy/history (no account/identity)",
+    "paid_increment_future_not_approved": "Independent site planning rights only, no double charges",
+    "official_sources": [
+      "https://etrel.atlassian.net/wiki/spaces/EKC/pages/3485665834/Modbus%2BCommunication%2Bwith%2BINCH%2Bproducts",
+      "https://etrel.atlassian.net/wiki/spaces/EKC/pages/3485665393/OCPP%2Bcommunication",
+      "https://media.sonnengroup.com/66781997-883f-4ef4-8d49-5226af130106-de",
+      "https://media.sonnengroup.com/63610afc-a06c-4204-a0da-8ae0d49348ba-de-download"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  },
+  {
+    "task": "T250",
+    "rights_preflight": "Public official INCH DUO document; distinct firmware, connector vs cluster scope, commercial terms not explicit. Share family rights evidence only",
+    "free_baseline_future": "Separate connector status/power/energy and history, no signed billing or cluster inference",
+    "paid_increment_future_not_approved": "Independent verified site policy only",
+    "official_sources": [
+      "https://etrel.com/inch-duo/",
+      "https://etrel.atlassian.net/wiki/spaces/EKC/pages/3558342657/INCH%2BDUO%2BProduct%2Bbasic%2Bdescription",
+      "https://etrel.atlassian.net/wiki/spaces/EKC/pages/3485665834/Modbus%2BCommunication%2Bwith%2BINCH%2Bproducts"
+    ],
+    "implementation": false,
+    "commercial_rights_verified": false,
+    "paid_release_allowed": false
+  }
+]

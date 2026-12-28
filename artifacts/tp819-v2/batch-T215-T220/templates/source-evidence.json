@@ -1,0 +1,31 @@
+{
+  "evcc_revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "source_files": {
+    "shelly.yaml": "ea3d024b72d88f5aea5e4ed5b70b8e4787c4cc5fe6c02a0323dba6b6b1e8698a",
+    "whatwatt-go.yaml": "b99e4a5ef97b60cab7d1b9560b318b38a16816b159f54db2d7a8b20bc5a978ca",
+    "youless.yaml": "18bff558d9379febedfd300a36086e86328a15b30ade7ea88d9e8a58908aba81",
+    "youliq-one.yaml": "d70d0859da47dcdbcc99be71390f6a16fc846d7a1174e8d6908e48905bbe4e8b",
+    "zendure-3ct.yaml": "816f1e711fb2cfe910250e45df9694a7e6fc075b5ee65ce3e903886da52b913e",
+    "zendure-solarflow-pro.yaml": "b32ee39ca0416c4f65fba11bdd26327bc73c7b85f4bbb74d4c812462c17ef1ef"
+  },
+  "license": "MIT retained; original license and exclusions checked, no vendor document text distributed",
+  "manufacturer_evidence": {
+    "youless.pdf": "42bb3de8559edcb4f02e4a3fa95fa86e6ab3118428488173fd1c89991e552647",
+    "zendure-README.md": "efb161b3e3bf972bb5817b1cc6936bac271deac01dbce848174046363c313267",
+    "zendure-properties.md": "cdafc32596496f58fc748f6e7a2bf5e01ab6a302faec070b32213c17ddc38b83"
+  },
+  "zendure_revision": "9b683892e84b8ffeb905ed52c066ea9b3ebc42c8",
+  "dedup": {
+    "org_repos_prior_snapshot": 295,
+    "kit_prs_current": 55,
+    "autoconfig_paths_prior_snapshot": 46,
+    "market_templates_prior_snapshot": 16,
+    "reuse": [
+      "P001 approved1.0.1",
+      "P069 Kit #5",
+      "P045 approved1.0.1; temperature component unsupported"
+    ],
+    "exact_duplicate_template_found": false
+  },
+  "blocked_evidence": "blocked-tasks.json"
+}

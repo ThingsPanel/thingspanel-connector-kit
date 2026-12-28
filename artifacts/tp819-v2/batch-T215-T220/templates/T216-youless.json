@@ -1,0 +1,365 @@
+{
+  "task_id": "T216",
+  "task_key": "meter/youless",
+  "version": "1.0.0-offline",
+  "name": "Youless LS120 V1.6+ P1/S0",
+  "brand": "Youless",
+  "model": "LS120 V1.6+ P1/S0",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/youless",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/youless.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official LS120 manual 1.52 pp29–30",
+      "url": "https://youless.nl/downloads.html?cid=526&file=files%2Fdownloads%2Fyouless-ls120-handleiding-1.52.pdf"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Youless LS120 firmware 1.6.0+, official manual 1.52 §Data interface. /e root array exactly one record. Grid requires active P1; PV requires physical S0 generation meter. Static site-approved IDs distinct and meter-specific. Preserve source tm/ts0 UTC Unix seconds; site must reject stale samples; no secrets, only already authorized isolated local read.",
+  "blockers": [
+    "Source minimum 1.5.0 but official full interface only 1.6.0+. /f phase fields absent reliable source timestamp and may use zero when unsupported; withheld. P001 preserves timestamps but no freshness or range gate; downstream must require current timestamps and valid topology, reject stale data, do not assume zero means availability. No historical replay, writes or billing."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "Youless LS120 firmware 1.6.0+, official manual 1.52 §Data interface. /e root array exactly one record. Grid requires active P1; PV requires physical S0 generation meter. Static site-approved IDs distinct and meter-specific. Preserve source tm/ts0 UTC Unix seconds; site must reject stale samples; no secrets, only already authorized isolated local read.",
+      "fields": [
+        {
+          "key": "grid_net_power_raw_w",
+          "path": "/pwr",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "grid_import_energy_kwh",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero.",
+          "sum_paths": [
+            "/p1",
+            "/p2"
+          ]
+        },
+        {
+          "key": "grid_export_energy_kwh",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero.",
+          "sum_paths": [
+            "/n1",
+            "/n2"
+          ]
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/e",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-grid-id",
+        "fields": [
+          {
+            "key": "grid_net_power_raw_w",
+            "path": "/pwr",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "grid_import_energy_kwh",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true,
+            "sum_paths": [
+              "/p1",
+              "/p2"
+            ]
+          },
+          {
+            "key": "grid_export_energy_kwh",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true,
+            "sum_paths": [
+              "/n1",
+              "/n2"
+            ]
+          }
+        ],
+        "timestamp_path": "/tm",
+        "timestamp_mode": "unix"
+      },
+      "model_draft": {
+        "name": "Youless LS120 V1.6+ P1/S0 (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_net_power_raw_w",
+            "nameI18n": {
+              "default": "grid_net_power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_energy_kwh",
+            "nameI18n": {
+              "default": "grid_import_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_export_energy_kwh",
+            "nameI18n": {
+              "default": "grid_export_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_net_power_raw_w",
+            "data_name": "grid_net_power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "grid_import_energy_kwh",
+            "data_name": "grid_import_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "grid_export_energy_kwh",
+            "data_name": "grid_export_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv",
+      "source_usage": "pv",
+      "transport": "http",
+      "notes": "Youless LS120 firmware 1.6.0+, official manual 1.52 §Data interface. /e root array exactly one record. Grid requires active P1; PV requires physical S0 generation meter. Static site-approved IDs distinct and meter-specific. Preserve source tm/ts0 UTC Unix seconds; site must reject stale samples; no secrets, only already authorized isolated local read.",
+      "fields": [
+        {
+          "key": "pv_s0_power_w",
+          "path": "/ps0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "pv_s0_energy_kwh",
+          "path": "/cs0",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/e",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-pv-id",
+        "fields": [
+          {
+            "key": "pv_s0_power_w",
+            "path": "/ps0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "pv_s0_energy_kwh",
+            "path": "/cs0",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "timestamp_path": "/ts0",
+        "timestamp_mode": "unix"
+      },
+      "model_draft": {
+        "name": "Youless LS120 V1.6+ P1/S0 (pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_s0_power_w",
+            "nameI18n": {
+              "default": "pv_s0_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_s0_energy_kwh",
+            "nameI18n": {
+              "default": "pv_s0_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_s0_power_w",
+            "data_name": "pv_s0_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "pv_s0_energy_kwh",
+            "data_name": "pv_s0_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "device UTC seconds tm/ts0; collector freshness enforcement pending",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

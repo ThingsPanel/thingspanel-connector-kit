@@ -1,0 +1,51 @@
+{
+  "normal": {
+    "payload": [
+      {
+        "ps0": 125,
+        "cs0": 3.25,
+        "ts0": 1798416000
+      }
+    ],
+    "expected": {
+      "pv_s0_power_w": 125,
+      "pv_s0_energy_kwh": 3.25
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": [
+      {
+        "ps0": 0,
+        "cs0": 0,
+        "ts0": 1798416000
+      }
+    ],
+    "expected": {
+      "pv_s0_power_w": 0,
+      "pv_s0_energy_kwh": 0
+    },
+    "reject": false
+  },
+  "null": {
+    "payload": [
+      {
+        "ps0": null,
+        "cs0": 0,
+        "ts0": 1798416000
+      }
+    ],
+    "expected": {},
+    "reject": true
+  },
+  "missing_ts": {
+    "payload": [
+      {
+        "ps0": 0,
+        "cs0": 0
+      }
+    ],
+    "expected": {},
+    "reject": true
+  }
+}

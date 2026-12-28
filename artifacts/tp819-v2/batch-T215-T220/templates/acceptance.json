@@ -1,0 +1,46 @@
+{
+  "tested_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+  "native_source": "3b1377269b15d02d6ca272e60b5503ca4fc32b8e",
+  "scope": "actual existing P001 HTTP synthetic and native schema only",
+  "tasks": [
+    {
+      "task": "T216",
+      "profiles": 2,
+      "fields": 5,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T218",
+      "profiles": 1,
+      "fields": 1,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T219",
+      "profiles": 1,
+      "fields": 1,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T215",
+      "offline": "not performed",
+      "scope": "blocked_entitlement_and_runtime"
+    },
+    {
+      "task": "T217",
+      "offline": "not performed",
+      "scope": "blocked_vendor_and_tls"
+    },
+    {
+      "task": "T220",
+      "offline": "not performed",
+      "scope": "blocked_existing_runtime"
+    }
+  ],
+  "platform": "not performed",
+  "hardware": "not performed",
+  "release": "not released"
+}

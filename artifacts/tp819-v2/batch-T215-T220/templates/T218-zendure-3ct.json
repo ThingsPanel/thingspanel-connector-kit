@@ -1,0 +1,129 @@
+{
+  "task_id": "T218",
+  "task_key": "meter/zendure-3ct",
+  "version": "1.0.0-offline",
+  "name": "Zendure SmartMeter3CT conditional local",
+  "brand": "Zendure",
+  "model": "SmartMeter3CT conditional local",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/zendure-3ct",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/zendure-3ct.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official zenSDK supported models, API and default-disabled HTTP",
+      "url": "https://github.com/Zendure/zenSDK/blob/9b683892e84b8ffeb905ed52c066ea9b3ebc42c8/README.md"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Zendure SmartMeter3CT official zenSDK lists model supported via GET /properties/report. Pinned MIT source gives flat total_power; vendor property table does not separately specify 3CT total_power unit/orientation. Raw signed numeric source only; unit W conditional on actual measurement confirmation. Never assume import/export sign or normalize across models.",
+  "blockers": [
+    "Reuse P069/P001, no new plugin. No mDNS scanning, no app/config steps, no control. EN18031 disables HTTP by default; use only already owner-authorized enabled local API, fail closed otherwise. Exact firmware/total_power units and direction must be verified. Collector receipt time only, device freshness unsupported."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "Zendure SmartMeter3CT official zenSDK lists model supported via GET /properties/report. Pinned MIT source gives flat total_power; vendor property table does not separately specify 3CT total_power unit/orientation. Raw signed numeric source only; unit W conditional on actual measurement confirmation. Never assume import/export sign or normalize across models.",
+      "fields": [
+        {
+          "key": "grid_total_power_raw",
+          "path": "/total_power",
+          "unit": "",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw numeric, no confirmed unit/flow direction; require firmware evidence before use."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/properties/report",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "grid_total_power_raw",
+            "path": "/total_power",
+            "unit": "",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Zendure SmartMeter3CT conditional local (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_total_power_raw",
+            "nameI18n": {
+              "default": "grid_total_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw numeric, no confirmed unit/flow direction; require firmware evidence before use."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_total_power_raw",
+            "data_name": "grid_total_power_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw numeric, no confirmed unit/flow direction; require firmware evidence before use."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "normal": {
+    "payload": [
+      {
+        "pwr": -420,
+        "p1": 1.25,
+        "p2": 2.75,
+        "n1": 0.5,
+        "n2": 0.5,
+        "tm": 1798416000
+      }
+    ],
+    "expected": {
+      "grid_net_power_raw_w": -420,
+      "grid_import_energy_kwh": 4,
+      "grid_export_energy_kwh": 1
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": [
+      {
+        "pwr": 0,
+        "p1": 0,
+        "p2": 0,
+        "n1": 0,
+        "n2": 0,
+        "tm": 1798416000
+      }
+    ],
+    "expected": {
+      "grid_net_power_raw_w": 0,
+      "grid_import_energy_kwh": 0,
+      "grid_export_energy_kwh": 0
+    },
+    "reject": false
+  },
+  "positive": {
+    "payload": [
+      {
+        "pwr": 42,
+        "p1": 1,
+        "p2": 2,
+        "n1": 0,
+        "n2": 0,
+        "tm": 1798416000
+      }
+    ],
+    "expected": {
+      "grid_net_power_raw_w": 42,
+      "grid_import_energy_kwh": 3,
+      "grid_export_energy_kwh": 0
+    },
+    "reject": false
+  },
+  "missing": {
+    "payload": [
+      {
+        "pwr": 0,
+        "p1": 0,
+        "n1": 0,
+        "n2": 0,
+        "tm": 1798416000
+      }
+    ],
+    "expected": {},
+    "reject": true
+  },
+  "bad_type": {
+    "payload": [
+      {
+        "pwr": {},
+        "p1": 1,
+        "p2": 2,
+        "n1": 0,
+        "n2": 0,
+        "tm": 1798416000
+      }
+    ],
+    "expected": {},
+    "reject": true
+  },
+  "missing_ts": {
+    "payload": [
+      {
+        "pwr": 0,
+        "p1": 0,
+        "p2": 0,
+        "n1": 0,
+        "n2": 0
+      }
+    ],
+    "expected": {},
+    "reject": true
+  },
+  "bad_ts": {
+    "payload": [
+      {
+        "pwr": 0,
+        "p1": 0,
+        "p2": 0,
+        "n1": 0,
+        "n2": 0,
+        "tm": -1
+      }
+    ],
+    "expected": {},
+    "reject": true
+  },
+  "empty": {
+    "payload": [],
+    "expected": {},
+    "reject": true
+  },
+  "multiple": {
+    "payload": [
+      {
+        "pwr": 0
+      },
+      {
+        "pwr": 0
+      }
+    ],
+    "expected": {},
+    "reject": true
+  }
+}

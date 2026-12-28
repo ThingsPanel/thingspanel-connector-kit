@@ -1,0 +1,133 @@
+{
+  "task_id": "T219",
+  "task_key": "meter/zendure-solarflow-pro",
+  "version": "1.0.0-offline",
+  "name": "Zendure SolarFlow 800 Pro PV only",
+  "brand": "Zendure",
+  "model": "SolarFlow 800 Pro PV only",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/zendure-solarflow-pro",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/zendure-solarflow-pro.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official zenSDK supported models and GET API",
+      "url": "https://github.com/Zendure/zenSDK/blob/9b683892e84b8ffeb905ed52c066ea9b3ebc42c8/README.md"
+    },
+    {
+      "name": "Official RO property semantics",
+      "url": "https://github.com/Zendure/zenSDK/blob/9b683892e84b8ffeb905ed52c066ea9b3ebc42c8/docs/en_properties.md"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Zendure SolarFlow 800 Pro, official zenSDK documents latest supported product, GET /properties/report, RO solarInputPower measured W; source exact nested properties.solarInputPower. Local API must already be legitimately enabled by owner, with approved LAN isolation; no modifying HEMS policy.",
+  "blockers": [
+    "Reuse P069/P001. No control, nameplate, BMS/SOC, cloud or MQTT setup. Exact firmware schema required; reject missing fields, no fallback. No timestamp in source, collection time only; stale/replay and nonnegative range require downstream validation."
+  ],
+  "profiles": [
+    {
+      "profile": "pv",
+      "source_usage": "pv",
+      "transport": "http",
+      "notes": "Zendure SolarFlow 800 Pro, official zenSDK documents latest supported product, GET /properties/report, RO solarInputPower measured W; source exact nested properties.solarInputPower. Local API must already be legitimately enabled by owner, with approved LAN isolation; no modifying HEMS policy.",
+      "fields": [
+        {
+          "key": "pv_input_power_w",
+          "path": "/properties/solarInputPower",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/properties/report",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "pv_input_power_w",
+            "path": "/properties/solarInputPower",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Zendure SolarFlow 800 Pro PV only (pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power_w",
+            "nameI18n": {
+              "default": "pv_input_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_input_power_w",
+            "data_name": "pv_input_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

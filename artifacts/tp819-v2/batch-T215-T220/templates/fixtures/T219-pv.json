@@ -1,0 +1,49 @@
+{
+  "normal": {
+    "payload": {
+      "properties": {
+        "solarInputPower": 420
+      }
+    },
+    "expected": {
+      "pv_input_power_w": 420
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": {
+      "properties": {
+        "solarInputPower": 0
+      }
+    },
+    "expected": {
+      "pv_input_power_w": 0
+    },
+    "reject": false
+  },
+  "missing": {
+    "payload": {
+      "solarInputPower": 42
+    },
+    "expected": {},
+    "reject": true
+  },
+  "null": {
+    "payload": {
+      "properties": {
+        "solarInputPower": null
+      }
+    },
+    "expected": {},
+    "reject": true
+  },
+  "wrong": {
+    "payload": {
+      "properties": {
+        "solarInputPower": {}
+      }
+    },
+    "expected": {},
+    "reject": true
+  }
+}

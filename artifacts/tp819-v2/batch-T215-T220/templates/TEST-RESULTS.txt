@@ -1,0 +1,25 @@
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T216/grid
+=== RUN   TestTP819HTTPTemplateCases/T216/pv
+=== RUN   TestTP819HTTPTemplateCases/T218/grid
+=== RUN   TestTP819HTTPTemplateCases/T219/pv
+--- PASS: TestTP819HTTPTemplateCases (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T216/grid (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T216/pv (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T218/grid (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T219/pv (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.155s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T216
+    tp819_template_overlay_test.go:21: 2 profiles, 5 native fields validated
+=== RUN   TestTP819NativeDrafts/T218
+    tp819_template_overlay_test.go:21: 1 profiles, 1 native fields validated
+=== RUN   TestTP819NativeDrafts/T219
+    tp819_template_overlay_test.go:21: 1 profiles, 1 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T216 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T218 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T219 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.379s

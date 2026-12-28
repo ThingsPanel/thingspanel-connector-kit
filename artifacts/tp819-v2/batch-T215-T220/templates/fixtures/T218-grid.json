@@ -1,0 +1,52 @@
+{
+  "normal": {
+    "payload": {
+      "total_power": -420
+    },
+    "expected": {
+      "grid_total_power_raw": -420
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": {
+      "total_power": 0
+    },
+    "expected": {
+      "grid_total_power_raw": 0
+    },
+    "reject": false
+  },
+  "positive": {
+    "payload": {
+      "total_power": 42
+    },
+    "expected": {
+      "grid_total_power_raw": 42
+    },
+    "reject": false
+  },
+  "missing": {
+    "payload": {
+      "properties": {
+        "total_power": 0
+      }
+    },
+    "expected": {},
+    "reject": true
+  },
+  "null": {
+    "payload": {
+      "total_power": null
+    },
+    "expected": {},
+    "reject": true
+  },
+  "wrong": {
+    "payload": {
+      "total_power": []
+    },
+    "expected": {},
+    "reject": true
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "task_id": "T055",
+  "task_key": "meter/deye-mi",
+  "version": "1.0.0-offline",
+  "name": "Deye / Bosswerk / Anker / Sunsynk Micro inverter",
+  "brand": "Deye / Bosswerk / Anker / Sunsynk",
+  "model": "Micro inverter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/deye-mi",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/deye-mi.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Single-phase inverter protocol table (vendor-authored mirror)",
+      "url": "https://tpenergy.com.vn/wp-content/uploads/2025/10/Single-Phase-Inverter-Modbus-RTU-Protocol.pdf"
+    },
+    {
+      "name": "Deye communication product confirms transparent Modbus support only on compatible terminal",
+      "url": "https://www.deyeinverter.com/product/accessory-monitoring-1/Wireless-energy-management-system-2960.html"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Standard Modbus RTU 9600/unit 1 or authorized actual Modbus TCP endpoint only; this is a single-phase compatible protocol family draft, not claim of all brand models. For V5 logger TCP8899 use already-approved P048 solarman-v5-local source b5ce1e994d757c8abf195a0efc80384bff3e02fa; same 86/63/16 field names and scaling, no duplicate protocol plugin.",
+  "blockers": [
+    "Exact firmware and native transport must be confirmed by installer. No Solarman proprietary framing/cloud on this template, no scan or export limit control."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-rs485",
+      "source_usage": "pv",
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Standard Modbus RTU 9600/unit 1 or authorized actual Modbus TCP endpoint only; this is a single-phase compatible protocol family draft, not claim of all brand models. For V5 logger TCP8899 use already-approved P048 solarman-v5-local source b5ce1e994d757c8abf195a0efc80384bff3e02fa; same 86/63/16 field names and scaling, no duplicate protocol plugin.",
+      "fields": [
+        {
+          "key": "pv_ac_power_w",
+          "register": 86,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 86,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_ac_power_w",
+            "EquationListStr": "pv_ac_power_w * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_total_energy_kwh",
+          "register": 63,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 63,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_total_energy_kwh",
+            "EquationListStr": "pv_total_energy_kwh * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "rated_power_w",
+          "register": 16,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Nameplate value; not instantaneous production.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "rated_power_w",
+            "EquationListStr": "rated_power_w * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 86,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_ac_power_w",
+              "EquationListStr": "pv_ac_power_w * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 63,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_total_energy_kwh",
+              "EquationListStr": "pv_total_energy_kwh * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "rated_power_w",
+              "EquationListStr": "rated_power_w * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Deye / Bosswerk / Anker / Sunsynk Micro inverter (pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_power_w",
+            "nameI18n": {
+              "default": "pv_ac_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_total_energy_kwh",
+            "nameI18n": {
+              "default": "pv_total_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "rated_power_w",
+            "nameI18n": {
+              "default": "rated_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Nameplate value; not instantaneous production."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_power_w",
+            "data_name": "pv_ac_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "pv_total_energy_kwh",
+            "data_name": "pv_total_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "rated_power_w",
+            "data_name": "rated_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Nameplate value; not instantaneous production."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-tcpip",
+      "source_usage": "pv",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Standard Modbus RTU 9600/unit 1 or authorized actual Modbus TCP endpoint only; this is a single-phase compatible protocol family draft, not claim of all brand models. For V5 logger TCP8899 use already-approved P048 solarman-v5-local source b5ce1e994d757c8abf195a0efc80384bff3e02fa; same 86/63/16 field names and scaling, no duplicate protocol plugin.",
+      "fields": [
+        {
+          "key": "pv_ac_power_w",
+          "register": 86,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 86,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_ac_power_w",
+            "EquationListStr": "pv_ac_power_w * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_total_energy_kwh",
+          "register": 63,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 63,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_total_energy_kwh",
+            "EquationListStr": "pv_total_energy_kwh * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "rated_power_w",
+          "register": 16,
+          "source_encoding": "uint32s",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Nameplate value; not instantaneous production.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "rated_power_w",
+            "EquationListStr": "rated_power_w * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 86,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_ac_power_w",
+              "EquationListStr": "pv_ac_power_w * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 63,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_total_energy_kwh",
+              "EquationListStr": "pv_total_energy_kwh * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "rated_power_w",
+              "EquationListStr": "rated_power_w * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Deye / Bosswerk / Anker / Sunsynk Micro inverter (pv-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_power_w",
+            "nameI18n": {
+              "default": "pv_ac_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_total_energy_kwh",
+            "nameI18n": {
+              "default": "pv_total_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "rated_power_w",
+            "nameI18n": {
+              "default": "rated_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Nameplate value; not instantaneous production."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_power_w",
+            "data_name": "pv_ac_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "pv_total_energy_kwh",
+            "data_name": "pv_total_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "rated_power_w",
+            "data_name": "rated_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Nameplate value; not instantaneous production."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

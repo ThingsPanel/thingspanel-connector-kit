@@ -1,0 +1,1009 @@
+{
+  "T053": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cozify.yaml",
+        "sha256": "292c8637d84aeee0e956edde816143a612094098b4418835499c9f8099ec0729"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://cozify.github.io/docs/files/han-1.0.yaml",
+        "sha256": "dbc0cfc7c6bb8df859ea6e4712e980dc8c4b8e3d3767d3249f958b149d176f80"
+      }
+    ],
+    "read_fields": [
+      {
+        "schema": "HanMeterMessage",
+        "path": "/pi/0",
+        "unit": "W",
+        "scale": 1,
+        "profile": "grid",
+        "key": "grid_import_power"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/pe/0",
+        "unit": "W",
+        "scale": 1,
+        "profile": "grid",
+        "key": "grid_export_power"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/ic",
+        "unit": "kWh",
+        "scale": 1,
+        "profile": "grid",
+        "key": "import_energy"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/ec",
+        "unit": "kWh",
+        "scale": 1,
+        "profile": "grid",
+        "key": "export_energy"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/u/0",
+        "unit": "V",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_voltage_1"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/u/1",
+        "unit": "V",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_voltage_2"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/u/2",
+        "unit": "V",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_voltage_3"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/i/0",
+        "unit": "A",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_current_1"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/i/1",
+        "unit": "A",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_current_2"
+      },
+      {
+        "schema": "HanMeterMessage",
+        "path": "/i/2",
+        "unit": "A",
+        "scale": 1,
+        "profile": "grid",
+        "key": "phase_current_3"
+      }
+    ],
+    "scope_notes": [
+      "Current manufacturer /meter supersedes unlisted upstream /meter/data; stock P001 raw directions; no net or freshness guarantee."
+    ]
+  },
+  "T054": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/ddm-18sd.yaml",
+        "sha256": "7b7932553d647fe8c5144632441220eae82ab3a92a4a9cf52c78d78f00d03db6"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/ddm18sd.go",
+        "sha256": "1961f7e81b69f05fbe90401a2d84282bcf4dbb88dce59b55c5520d35e1854bf6"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      },
+      {
+        "url": "https://www.re-innovation.co.uk/uploads/DDM18SD-Power-Meter-Manual.pdf",
+        "sha256": "ae87efefa2d14c4e6e102906f6adbe6184a43aba3bdfefa146872918c242bca4"
+      }
+    ],
+    "read_fields": [
+      {
+        "address": 18,
+        "mbmd_line": 17,
+        "data_type": "float32",
+        "manual_pdf_page": 9,
+        "unit": "",
+        "profile": "pv-rs485",
+        "key": "active_power_raw"
+      },
+      {
+        "address": 256,
+        "mbmd_line": 21,
+        "data_type": "float32",
+        "manual_pdf_page": 9,
+        "unit": "kWh",
+        "profile": "pv-rs485",
+        "key": "total_energy"
+      },
+      {
+        "address": 18,
+        "mbmd_line": 17,
+        "data_type": "float32",
+        "manual_pdf_page": 9,
+        "unit": "",
+        "profile": "charge-rs485",
+        "key": "active_power_raw"
+      },
+      {
+        "address": 256,
+        "mbmd_line": 21,
+        "data_type": "float32",
+        "manual_pdf_page": 9,
+        "unit": "kWh",
+        "profile": "charge-rs485",
+        "key": "total_energy"
+      }
+    ],
+    "scope_notes": [
+      "Manually inspected manufacturer manual scan PDF page 9 (printed p8): FC04 IEEE754 addresses 0x0012, 0x0100; instantaneous unit in table ambiguous kWh so raw only, total energy kWh."
+    ]
+  },
+  "T055": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/deye-mi.yaml",
+        "sha256": "cc5db3a27b4d22cce7d4b0c0b0b3863327cd4143afe1a5973e497b071f4884da"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://tpenergy.com.vn/wp-content/uploads/2025/10/Single-Phase-Inverter-Modbus-RTU-Protocol.pdf",
+        "sha256": "e3b1b7023d5b4a3ed95f37d5e579f84d73c2b586031935d498ce2afe50b75d86"
+      }
+    ],
+    "read_fields": [
+      {
+        "address": 86,
+        "pinned_yaml_lines": [
+          34
+        ],
+        "vendor_pdf_text_rows": [
+          671
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "pv_ac_power_w"
+      },
+      {
+        "address": 63,
+        "pinned_yaml_lines": [
+          42
+        ],
+        "vendor_pdf_text_rows": [
+          516
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "pv_total_energy_kwh"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          53
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "rated_power_w"
+      },
+      {
+        "address": 86,
+        "pinned_yaml_lines": [
+          34
+        ],
+        "vendor_pdf_text_rows": [
+          671
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "pv_ac_power_w"
+      },
+      {
+        "address": 63,
+        "pinned_yaml_lines": [
+          42
+        ],
+        "vendor_pdf_text_rows": [
+          516
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "pv_total_energy_kwh"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          53
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "rated_power_w"
+      }
+    ],
+    "scope_notes": [
+      "Pinned MIT point facts; corroborating vendor-authored single-phase protocol mirror, exact brand/model/firmware entitlement and hardware unverified."
+    ],
+    "reuse_approved_plugin": "https://github.com/ThingsPanel/thingspanel-connector-solarman-v5-local/blob/b5ce1e994d757c8abf195a0efc80384bff3e02fa/README.md"
+  },
+  "T056": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/deye-storage.yaml",
+        "sha256": "3325c979db95a4120f081a566feea5f4105e54356ea803f5c11eb855028a18b6"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://tpenergy.com.vn/wp-content/uploads/2025/10/Single-Phase-Inverter-Modbus-RTU-Protocol.pdf",
+        "sha256": "e3b1b7023d5b4a3ed95f37d5e579f84d73c2b586031935d498ce2afe50b75d86"
+      }
+    ],
+    "read_fields": [
+      {
+        "address": 169,
+        "pinned_yaml_lines": [
+          28
+        ],
+        "vendor_pdf_text_rows": [
+          821,
+          1069
+        ],
+        "data_type": "int16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "grid-rs485",
+        "key": "grid_power"
+      },
+      {
+        "address": 81,
+        "pinned_yaml_lines": [
+          52
+        ],
+        "vendor_pdf_text_rows": [
+          640
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "grid-rs485",
+        "key": "grid_export_energy"
+      },
+      {
+        "address": 186,
+        "pinned_yaml_lines": [
+          64
+        ],
+        "vendor_pdf_text_rows": [
+          855,
+          1122
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-rs485",
+        "key": "pv_1_power"
+      },
+      {
+        "address": 187,
+        "pinned_yaml_lines": [
+          70
+        ],
+        "vendor_pdf_text_rows": [
+          857,
+          1125
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-rs485",
+        "key": "pv_2_power"
+      },
+      {
+        "address": 188,
+        "pinned_yaml_lines": [
+          76
+        ],
+        "vendor_pdf_text_rows": [
+          859,
+          1128
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-rs485",
+        "key": "pv_3_power"
+      },
+      {
+        "address": 189,
+        "pinned_yaml_lines": [
+          82
+        ],
+        "vendor_pdf_text_rows": [
+          861,
+          1131
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-rs485",
+        "key": "pv_4_power"
+      },
+      {
+        "address": 96,
+        "pinned_yaml_lines": [
+          89
+        ],
+        "vendor_pdf_text_rows": [
+          712
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "pv_total_energy"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          100
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "rated_power"
+      },
+      {
+        "address": 190,
+        "pinned_yaml_lines": [
+          110
+        ],
+        "vendor_pdf_text_rows": [
+          863,
+          1134
+        ],
+        "data_type": "int16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "battery-rs485",
+        "key": "battery_power"
+      },
+      {
+        "address": 74,
+        "pinned_yaml_lines": [
+          117
+        ],
+        "vendor_pdf_text_rows": [
+          598
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "battery-rs485",
+        "key": "battery_discharge_energy"
+      },
+      {
+        "address": 72,
+        "pinned_yaml_lines": [
+          125
+        ],
+        "vendor_pdf_text_rows": [
+          580
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "battery-rs485",
+        "key": "battery_charge_energy"
+      },
+      {
+        "address": 184,
+        "pinned_yaml_lines": [
+          133
+        ],
+        "vendor_pdf_text_rows": [
+          851,
+          1117
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "battery-rs485",
+        "key": "battery_soc_pct"
+      },
+      {
+        "address": 169,
+        "pinned_yaml_lines": [
+          28
+        ],
+        "vendor_pdf_text_rows": [
+          821,
+          1069
+        ],
+        "data_type": "int16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "grid-tcpip",
+        "key": "grid_power"
+      },
+      {
+        "address": 81,
+        "pinned_yaml_lines": [
+          52
+        ],
+        "vendor_pdf_text_rows": [
+          640
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "grid-tcpip",
+        "key": "grid_export_energy"
+      },
+      {
+        "address": 186,
+        "pinned_yaml_lines": [
+          64
+        ],
+        "vendor_pdf_text_rows": [
+          855,
+          1122
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-tcpip",
+        "key": "pv_1_power"
+      },
+      {
+        "address": 187,
+        "pinned_yaml_lines": [
+          70
+        ],
+        "vendor_pdf_text_rows": [
+          857,
+          1125
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-tcpip",
+        "key": "pv_2_power"
+      },
+      {
+        "address": 188,
+        "pinned_yaml_lines": [
+          76
+        ],
+        "vendor_pdf_text_rows": [
+          859,
+          1128
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-tcpip",
+        "key": "pv_3_power"
+      },
+      {
+        "address": 189,
+        "pinned_yaml_lines": [
+          82
+        ],
+        "vendor_pdf_text_rows": [
+          861,
+          1131
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "pv-tcpip",
+        "key": "pv_4_power"
+      },
+      {
+        "address": 96,
+        "pinned_yaml_lines": [
+          89
+        ],
+        "vendor_pdf_text_rows": [
+          712
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "pv_total_energy"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          100
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "rated_power"
+      },
+      {
+        "address": 190,
+        "pinned_yaml_lines": [
+          110
+        ],
+        "vendor_pdf_text_rows": [
+          863,
+          1134
+        ],
+        "data_type": "int16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "battery-tcpip",
+        "key": "battery_power"
+      },
+      {
+        "address": 74,
+        "pinned_yaml_lines": [
+          117
+        ],
+        "vendor_pdf_text_rows": [
+          598
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "battery-tcpip",
+        "key": "battery_discharge_energy"
+      },
+      {
+        "address": 72,
+        "pinned_yaml_lines": [
+          125
+        ],
+        "vendor_pdf_text_rows": [
+          580
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "battery-tcpip",
+        "key": "battery_charge_energy"
+      },
+      {
+        "address": 184,
+        "pinned_yaml_lines": [
+          133
+        ],
+        "vendor_pdf_text_rows": [
+          851,
+          1117
+        ],
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "scale": 1,
+        "profile": "battery-tcpip",
+        "key": "battery_soc_pct"
+      }
+    ],
+    "scope_notes": [
+      "Pinned MIT point facts; corroborating vendor-authored single-phase protocol mirror, exact brand/model/firmware entitlement and hardware unverified.",
+      "Noncontiguous split import counter 78/80 and asynchronous PV sum omitted."
+    ]
+  },
+  "T057": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/deye-string.yaml",
+        "sha256": "7db0d4071057cf0a9d8028678b9556b7bf91a6b079919e5dda5b19005f8ddabe"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://tpenergy.com.vn/wp-content/uploads/2025/10/Single-Phase-Inverter-Modbus-RTU-Protocol.pdf",
+        "sha256": "e3b1b7023d5b4a3ed95f37d5e579f84d73c2b586031935d498ce2afe50b75d86"
+      }
+    ],
+    "read_fields": [
+      {
+        "address": 86,
+        "pinned_yaml_lines": [
+          27
+        ],
+        "vendor_pdf_text_rows": [
+          671
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "pv_ac_power_w"
+      },
+      {
+        "address": 63,
+        "pinned_yaml_lines": [
+          35
+        ],
+        "vendor_pdf_text_rows": [
+          516
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "pv_total_energy_kwh"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          46
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-rs485",
+        "key": "rated_power_w"
+      },
+      {
+        "address": 86,
+        "pinned_yaml_lines": [
+          27
+        ],
+        "vendor_pdf_text_rows": [
+          671
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "pv_ac_power_w"
+      },
+      {
+        "address": 63,
+        "pinned_yaml_lines": [
+          35
+        ],
+        "vendor_pdf_text_rows": [
+          516
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "pv_total_energy_kwh"
+      },
+      {
+        "address": 16,
+        "pinned_yaml_lines": [
+          46
+        ],
+        "vendor_pdf_text_rows": [
+          283
+        ],
+        "data_type": "uint32",
+        "word_order": "CDAB",
+        "scale": 0.1,
+        "profile": "pv-tcpip",
+        "key": "rated_power_w"
+      }
+    ],
+    "scope_notes": [
+      "Pinned MIT point facts; corroborating vendor-authored single-phase protocol mirror, exact brand/model/firmware entitlement and hardware unverified."
+    ]
+  },
+  "T058": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/dsmrlogger-aandewiel.yaml",
+        "sha256": "145baf0ec3f2e6a2161f37a1bf8237a6e33b3dd64e9d6509f4d780ac4449c6e6"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://mrwheel-docs.gitbook.io/dsmrloggerapi/beschrijving-restapis/slimme-meter-gerelateerde-restapis.md",
+        "sha256": "842b81b403ac55e772ecfc9a8943e6edd206d90647c08ed6c047b09ae7a64532"
+      },
+      {
+        "url": "https://github.com/mrWheel/DSMRloggerAPI/blob/52f374df4e54bb4685e3c91e36e20e9a23474bfc/src/restAPI.cpp",
+        "sha256": "b9b6f25da68b71cd939d11a3f41368bff0c9886a0db503507db2efbaccb4b82f"
+      },
+      {
+        "url": "https://github.com/mrWheel/DSMRloggerAPI/blob/52f374df4e54bb4685e3c91e36e20e9a23474bfc/src/jsonStuff.cpp",
+        "sha256": "ec4aaf431fca07c2fe6e97fe0794f7f0a41041190cd27c946a87ae48830a3e58"
+      },
+      {
+        "url": "https://github.com/mrWheel/DSMRloggerAPI/blob/52f374df4e54bb4685e3c91e36e20e9a23474bfc/LICENSE",
+        "sha256": "318ef1a835056189f5181156d24d3661805d96d5bba5b9360b6aee0b257b803f"
+      }
+    ],
+    "read_fields": [
+      {
+        "path": "/power_delivered",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          46,
+          83,
+          126
+        ],
+        "profile": "grid",
+        "key": "grid_import_power"
+      },
+      {
+        "path": "/power_returned",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          47,
+          84,
+          127
+        ],
+        "profile": "grid",
+        "key": "grid_export_power"
+      },
+      {
+        "path": "/voltage_l1",
+        "unit": "V",
+        "scale": 1,
+        "source_doc_lines": [
+          48,
+          85,
+          141
+        ],
+        "profile": "grid",
+        "key": "phase_voltage_1"
+      },
+      {
+        "path": "/current_l1",
+        "unit": "A",
+        "scale": 1,
+        "source_doc_lines": [
+          51,
+          88,
+          144
+        ],
+        "profile": "grid",
+        "key": "phase_current_1"
+      },
+      {
+        "path": "/power_delivered_l1",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          54,
+          91,
+          147
+        ],
+        "profile": "grid",
+        "key": "phase_import_power_1"
+      },
+      {
+        "path": "/power_returned_l1",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          57,
+          94,
+          150
+        ],
+        "profile": "grid",
+        "key": "phase_export_power_1"
+      },
+      {
+        "path": "/voltage_l2",
+        "unit": "V",
+        "scale": 1,
+        "source_doc_lines": [
+          49,
+          86,
+          142
+        ],
+        "profile": "grid",
+        "key": "phase_voltage_2"
+      },
+      {
+        "path": "/current_l2",
+        "unit": "A",
+        "scale": 1,
+        "source_doc_lines": [
+          52,
+          89,
+          145,
+          201
+        ],
+        "profile": "grid",
+        "key": "phase_current_2"
+      },
+      {
+        "path": "/power_delivered_l2",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          55,
+          92,
+          148
+        ],
+        "profile": "grid",
+        "key": "phase_import_power_2"
+      },
+      {
+        "path": "/power_returned_l2",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          58,
+          95,
+          151
+        ],
+        "profile": "grid",
+        "key": "phase_export_power_2"
+      },
+      {
+        "path": "/voltage_l3",
+        "unit": "V",
+        "scale": 1,
+        "source_doc_lines": [
+          50,
+          87,
+          143
+        ],
+        "profile": "grid",
+        "key": "phase_voltage_3"
+      },
+      {
+        "path": "/current_l3",
+        "unit": "A",
+        "scale": 1,
+        "source_doc_lines": [
+          53,
+          90,
+          146
+        ],
+        "profile": "grid",
+        "key": "phase_current_3"
+      },
+      {
+        "path": "/power_delivered_l3",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          56,
+          93,
+          149
+        ],
+        "profile": "grid",
+        "key": "phase_import_power_3"
+      },
+      {
+        "path": "/power_returned_l3",
+        "unit": "W",
+        "scale": 1000,
+        "source_doc_lines": [
+          59,
+          96,
+          152
+        ],
+        "profile": "grid",
+        "key": "phase_export_power_3"
+      }
+    ],
+    "scope_notes": [
+      "Documented stable named v0 map; pinned v1 array requires dynamic selector unsupported by approved P001. No fixed indices or inferred missing zero; raw direction only."
+    ]
+  }
+}

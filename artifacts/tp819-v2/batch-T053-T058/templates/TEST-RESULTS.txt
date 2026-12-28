@@ -1,0 +1,47 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T054
+    tp819_offline_overlay_test.go:84: 2 profiles, 4 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T055
+    tp819_offline_overlay_test.go:84: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T056
+    tp819_offline_overlay_test.go:84: 6 profiles, 24 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T057
+    tp819_offline_overlay_test.go:84: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.01s)
+    --- PASS: TestTP819ReadOnlyTemplates/T054 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T055 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T056 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T057 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.110s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T053
+    tp819_offline_overlay_test.go:21: 1 profiles, 10 native fields validated
+=== RUN   TestTP819NativeDrafts/T054
+    tp819_offline_overlay_test.go:21: 2 profiles, 4 native fields validated
+=== RUN   TestTP819NativeDrafts/T055
+    tp819_offline_overlay_test.go:21: 2 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T056
+    tp819_offline_overlay_test.go:21: 6 profiles, 24 native fields validated
+=== RUN   TestTP819NativeDrafts/T057
+    tp819_offline_overlay_test.go:21: 2 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T058
+    tp819_offline_overlay_test.go:21: 1 profiles, 14 native fields validated
+--- PASS: TestTP819NativeDrafts (0.01s)
+    --- PASS: TestTP819NativeDrafts/T053 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T054 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T055 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T056 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T057 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T058 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.125s
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T053/grid
+=== RUN   TestTP819HTTPTemplateCases/T058/grid
+--- PASS: TestTP819HTTPTemplateCases (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T053/grid (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T058/grid (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.151s
+Exact offline dependencies: stock existing Modbus bc604b09f31aaeb49a4fe587094c11886f64614b, backend native thingmodel 3b1377269b15d02d6ca272e60b5503ca4fc32b8e, approved P001 http-poll 1.0.0 cb80cab0f874824e4af2f2d309614c023914072f. HTTP fixed GET loopback fixture cases validate normal/zero/partial phase/missing required/malformed/wrong response/offline and recovery; T053 device receipt timestamp tolerance 1µs (observed stock P001 conversion rounds 94ns below 123ms in a fixture; not exact ms). T054 nonfinite float guards and T056 SOC 0–100 tested. No actual platform v1.4.10, physical device, tenant, or market.

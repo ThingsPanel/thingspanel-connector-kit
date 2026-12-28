@@ -1,0 +1,256 @@
+{
+  "normal": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": 1798416000123,
+      "pi": [
+        350,
+        200,
+        100,
+        50
+      ],
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "expected": {
+      "grid_import_power": 350,
+      "grid_export_power": 90,
+      "import_energy": 123.4,
+      "export_energy": 56.7,
+      "phase_voltage_1": 230,
+      "phase_voltage_2": 231,
+      "phase_voltage_3": 232,
+      "phase_current_1": 1.2,
+      "phase_current_2": 2.4,
+      "phase_current_3": 3.6
+    },
+    "reject": false
+  },
+  "partial_single_phase": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": 1798416000123,
+      "pi": [
+        150
+      ],
+      "pe": [
+        300
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        229
+      ],
+      "i": [
+        0.8
+      ]
+    },
+    "expected": {
+      "grid_import_power": 150,
+      "grid_export_power": 300,
+      "import_energy": 123.4,
+      "export_energy": 56.7,
+      "phase_voltage_1": 229,
+      "phase_current_1": 0.8
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": 1798416000123,
+      "pi": [
+        0
+      ],
+      "pe": [
+        0
+      ],
+      "ic": 0,
+      "ec": 0,
+      "u": [
+        0,
+        0,
+        0
+      ],
+      "i": [
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "grid_import_power": 0,
+      "grid_export_power": 0,
+      "import_energy": 0,
+      "export_energy": 0,
+      "phase_voltage_1": 0,
+      "phase_voltage_2": 0,
+      "phase_voltage_3": 0,
+      "phase_current_1": 0,
+      "phase_current_2": 0,
+      "phase_current_3": 0
+    },
+    "reject": false
+  },
+  "wrong_message": {
+    "payload": {
+      "type": "HAN_COMPACT_DATA_MESSAGE",
+      "ts": 1798416000123,
+      "pi": [
+        350,
+        200,
+        100,
+        50
+      ],
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "reject": true
+  },
+  "missing_import": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": 1798416000123,
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "reject": true
+  },
+  "invalid_number": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": 1798416000123,
+      "pi": [
+        "nan"
+      ],
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "reject": true
+  },
+  "missing_timestamp": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "pi": [
+        350,
+        200,
+        100,
+        50
+      ],
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "reject": true
+  },
+  "bad_timestamp": {
+    "payload": {
+      "type": "HAN_METER_MESSAGE",
+      "ts": "-",
+      "pi": [
+        350,
+        200,
+        100,
+        50
+      ],
+      "pe": [
+        90,
+        0,
+        90,
+        0
+      ],
+      "ic": 123.4,
+      "ec": 56.7,
+      "u": [
+        230,
+        231,
+        232
+      ],
+      "i": [
+        1.2,
+        2.4,
+        3.6
+      ]
+    },
+    "reject": true
+  }
+}

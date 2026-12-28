@@ -1,0 +1,151 @@
+{
+  "normal": {
+    "payload": {
+      "timestamp": "261228080001W",
+      "power_delivered": 1.25,
+      "power_returned": 0.075,
+      "voltage_l1": 231.5,
+      "voltage_l2": 230.2,
+      "voltage_l3": 229.3,
+      "current_l1": 2.8,
+      "current_l2": 3.9,
+      "current_l3": 0.0,
+      "power_delivered_l1": 0.5,
+      "power_delivered_l2": 0.75,
+      "power_delivered_l3": 0,
+      "power_returned_l1": 0,
+      "power_returned_l2": 0,
+      "power_returned_l3": 0.075
+    },
+    "expected": {
+      "grid_import_power": 1250.0,
+      "grid_export_power": 75.0,
+      "phase_voltage_1": 231.5,
+      "phase_current_1": 2.8,
+      "phase_import_power_1": 500.0,
+      "phase_export_power_1": 0,
+      "phase_voltage_2": 230.2,
+      "phase_current_2": 3.9,
+      "phase_import_power_2": 750.0,
+      "phase_export_power_2": 0,
+      "phase_voltage_3": 229.3,
+      "phase_current_3": 0.0,
+      "phase_import_power_3": 0,
+      "phase_export_power_3": 75.0
+    },
+    "reject": false
+  },
+  "partial_single_phase": {
+    "payload": {
+      "timestamp": "261228080001W",
+      "power_delivered": 0.0,
+      "power_returned": 0.25,
+      "voltage_l1": 229.5,
+      "current_l1": 1.1,
+      "power_delivered_l1": 0,
+      "power_returned_l1": 0.25
+    },
+    "expected": {
+      "grid_import_power": 0.0,
+      "grid_export_power": 250.0,
+      "phase_voltage_1": 229.5,
+      "phase_current_1": 1.1,
+      "phase_import_power_1": 0,
+      "phase_export_power_1": 250.0
+    },
+    "reject": false
+  },
+  "zero": {
+    "payload": {
+      "power_delivered": 0,
+      "power_returned": 0,
+      "voltage_l1": 0,
+      "voltage_l2": 0,
+      "voltage_l3": 0,
+      "current_l1": 0,
+      "current_l2": 0,
+      "current_l3": 0,
+      "power_delivered_l1": 0,
+      "power_delivered_l2": 0,
+      "power_delivered_l3": 0,
+      "power_returned_l1": 0,
+      "power_returned_l2": 0,
+      "power_returned_l3": 0
+    },
+    "expected": {
+      "grid_import_power": 0,
+      "grid_export_power": 0,
+      "phase_voltage_1": 0,
+      "phase_current_1": 0,
+      "phase_import_power_1": 0,
+      "phase_export_power_1": 0,
+      "phase_voltage_2": 0,
+      "phase_current_2": 0,
+      "phase_import_power_2": 0,
+      "phase_export_power_2": 0,
+      "phase_voltage_3": 0,
+      "phase_current_3": 0,
+      "phase_import_power_3": 0,
+      "phase_export_power_3": 0
+    },
+    "reject": false
+  },
+  "v1_array_rejected": {
+    "payload": {
+      "actual": [
+        {
+          "name": "timestamp",
+          "value": "fixture"
+        },
+        {
+          "name": "power_delivered",
+          "value": 0.5
+        },
+        {
+          "name": "power_returned",
+          "value": 0.2
+        }
+      ]
+    },
+    "reject": true
+  },
+  "missing_export": {
+    "payload": {
+      "timestamp": "261228080001W",
+      "power_delivered": 1.25,
+      "voltage_l1": 231.5,
+      "voltage_l2": 230.2,
+      "voltage_l3": 229.3,
+      "current_l1": 2.8,
+      "current_l2": 3.9,
+      "current_l3": 0.0,
+      "power_delivered_l1": 0.5,
+      "power_delivered_l2": 0.75,
+      "power_delivered_l3": 0,
+      "power_returned_l1": 0,
+      "power_returned_l2": 0,
+      "power_returned_l3": 0.075
+    },
+    "reject": true
+  },
+  "invalid_required": {
+    "payload": {
+      "timestamp": "261228080001W",
+      "power_delivered": "-",
+      "power_returned": 0.075,
+      "voltage_l1": 231.5,
+      "voltage_l2": 230.2,
+      "voltage_l3": 229.3,
+      "current_l1": 2.8,
+      "current_l2": 3.9,
+      "current_l3": 0.0,
+      "power_delivered_l1": 0.5,
+      "power_delivered_l2": 0.75,
+      "power_delivered_l3": 0,
+      "power_returned_l1": 0,
+      "power_returned_l2": 0,
+      "power_returned_l3": 0.075
+    },
+    "reject": true
+  }
+}

@@ -1,0 +1,551 @@
+{
+  "task_id": "T053",
+  "task_key": "meter/cozify",
+  "version": "1.0.0-offline",
+  "name": "Cozify HAN Cozify HAN",
+  "brand": "Cozify HAN",
+  "model": "Cozify HAN",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/cozify",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cozify.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Official Cozify product OpenAPI link",
+      "url": "https://www.cozify.fi/products/cozify-han"
+    },
+    {
+      "name": "Official Cozify HAN 1.0 OpenAPI Apache-2.0",
+      "url": "https://cozify.github.io/docs/files/han-1.0.yaml"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Current Cozify HAN manufacturer OpenAPI GET /meter, not unlisted legacy /meter/data. Documented no-auth read on explicitly authorized isolated LAN; require HAN_METER_MESSAGE discriminator and UNIX-ms receipt timestamp. No OTA/token/settings or other endpoints.",
+  "blockers": [
+    "Raw import/export powers separate, net requires unreleased P001 weighted-term candidate or a reviewed model calculation, omitted here. Unknown legacy firmware /meter/data not used. P001 does not enforce sample age; validate stale policy before production. Approved parser uses floating timestamp conversion (known sub-microsecond rounding); platform history second granularity, no exact ms guarantee. Plain HTTP only approved LAN with fixed GET path/query allowlist."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "Current Cozify HAN manufacturer OpenAPI GET /meter, not unlisted legacy /meter/data. Documented no-auth read on explicitly authorized isolated LAN; require HAN_METER_MESSAGE discriminator and UNIX-ms receipt timestamp. No OTA/token/settings or other endpoints.",
+      "fields": [
+        {
+          "key": "grid_import_power",
+          "path": "/pi/0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "grid_export_power",
+          "path": "/pe/0",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "import_energy",
+          "path": "/ic",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "export_energy",
+          "path": "/ec",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_1",
+          "path": "/u/0",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_2",
+          "path": "/u/1",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_3",
+          "path": "/u/2",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_1",
+          "path": "/i/0",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_2",
+          "path": "/i/1",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_3",
+          "path": "/i/2",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/meter",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "grid_import_power",
+            "path": "/pi/0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "grid_export_power",
+            "path": "/pe/0",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "import_energy",
+            "path": "/ic",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "export_energy",
+            "path": "/ec",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "phase_voltage_1",
+            "path": "/u/0",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_voltage_2",
+            "path": "/u/1",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_voltage_3",
+            "path": "/u/2",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_1",
+            "path": "/i/0",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_2",
+            "path": "/i/1",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_3",
+            "path": "/i/2",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          }
+        ],
+        "timestamp_path": "/ts",
+        "timestamp_mode": "unix_ms",
+        "success_path": "/type",
+        "success_value": "HAN_METER_MESSAGE"
+      },
+      "model_draft": {
+        "name": "Cozify HAN Cozify HAN (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_power",
+            "nameI18n": {
+              "default": "grid_import_power"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_export_power",
+            "nameI18n": {
+              "default": "grid_export_power"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_energy",
+            "nameI18n": {
+              "default": "export_energy"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 9
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_import_power",
+            "data_name": "grid_import_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "grid_export_power",
+            "data_name": "grid_export_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "export_energy",
+            "data_name": "export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

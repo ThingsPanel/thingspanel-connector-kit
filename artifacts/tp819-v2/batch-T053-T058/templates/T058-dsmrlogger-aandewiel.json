@@ -1,0 +1,735 @@
+{
+  "task_id": "T058",
+  "task_key": "meter/dsmrlogger-aandewiel",
+  "version": "1.0.0-offline",
+  "name": "Aandewiel DSMRloggerAPI",
+  "brand": "Aandewiel",
+  "model": "DSMRloggerAPI",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/dsmrlogger-aandewiel",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/dsmrlogger-aandewiel.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Developer DSMR logger REST API documentation",
+      "url": "https://mrwheel-docs.gitbook.io/dsmrloggerapi/beschrijving-restapis/slimme-meter-gerelateerde-restapis"
+    },
+    {
+      "name": "Developer exact MIT firmware router",
+      "url": "https://github.com/mrWheel/DSMRloggerAPI/blob/52f374df4e54bb4685e3c91e36e20e9a23474bfc/src/restAPI.cpp"
+    },
+    {
+      "name": "Developer exact named-map serializer",
+      "url": "https://github.com/mrWheel/DSMRloggerAPI/blob/52f374df4e54bb4685e3c91e36e20e9a23474bfc/src/jsonStuff.cpp"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Developer-documented backward-compatible v0 GET /api/v0/sm/actual, stable named numeric map confirmed current MIT firmware. v1 actual dynamic-record array incompatible with stock P001 JSON pointers; no array-index guesses. Restrict to device firmware with v0 endpoint and authorized isolated LAN. DSMR time format not supported by stock P001, collector UTC only.",
+  "blockers": [
+    "Deprecated but retained v0 endpoint only, verify installed version. Net power/phase net not computed; raw directions separate. Optional missing phase omitted, required total power must be present. Device timestamp freshness cannot be verified by stock P001. Fixed read GET only, do not use firmware/config/telegram or expose user meter identifiers."
+  ],
+  "profiles": [
+    {
+      "profile": "grid",
+      "source_usage": "grid",
+      "transport": "http",
+      "notes": "Developer-documented backward-compatible v0 GET /api/v0/sm/actual, stable named numeric map confirmed current MIT firmware. v1 actual dynamic-record array incompatible with stock P001 JSON pointers; no array-index guesses. Restrict to device firmware with v0 endpoint and authorized isolated LAN. DSMR time format not supported by stock P001, collector UTC only.",
+      "fields": [
+        {
+          "key": "grid_import_power",
+          "path": "/power_delivered",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "grid_export_power",
+          "path": "/power_returned",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_1",
+          "path": "/voltage_l1",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_1",
+          "path": "/current_l1",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_import_power_1",
+          "path": "/power_delivered_l1",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_export_power_1",
+          "path": "/power_returned_l1",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_2",
+          "path": "/voltage_l2",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_2",
+          "path": "/current_l2",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_import_power_2",
+          "path": "/power_delivered_l2",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_export_power_2",
+          "path": "/power_returned_l2",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_voltage_3",
+          "path": "/voltage_l3",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_current_3",
+          "path": "/current_l3",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_import_power_3",
+          "path": "/power_delivered_l3",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "phase_export_power_3",
+          "path": "/power_returned_l3",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/v0/sm/actual",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "grid_import_power",
+            "path": "/power_delivered",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "grid_export_power",
+            "path": "/power_returned",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "phase_voltage_1",
+            "path": "/voltage_l1",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_1",
+            "path": "/current_l1",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_import_power_1",
+            "path": "/power_delivered_l1",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_export_power_1",
+            "path": "/power_returned_l1",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_voltage_2",
+            "path": "/voltage_l2",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_2",
+            "path": "/current_l2",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_import_power_2",
+            "path": "/power_delivered_l2",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_export_power_2",
+            "path": "/power_returned_l2",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_voltage_3",
+            "path": "/voltage_l3",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_current_3",
+            "path": "/current_l3",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_import_power_3",
+            "path": "/power_delivered_l3",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          },
+          {
+            "key": "phase_export_power_3",
+            "path": "/power_returned_l3",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": false
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Aandewiel DSMRloggerAPI (grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_power",
+            "nameI18n": {
+              "default": "grid_import_power"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_export_power",
+            "nameI18n": {
+              "default": "grid_export_power"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_import_power_1",
+            "nameI18n": {
+              "default": "phase_import_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_export_power_1",
+            "nameI18n": {
+              "default": "phase_export_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_import_power_2",
+            "nameI18n": {
+              "default": "phase_import_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_export_power_2",
+            "nameI18n": {
+              "default": "phase_export_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_import_power_3",
+            "nameI18n": {
+              "default": "phase_import_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 12
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_export_power_3",
+            "nameI18n": {
+              "default": "phase_export_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 13
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_import_power",
+            "data_name": "grid_import_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "grid_export_power",
+            "data_name": "grid_export_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_import_power_1",
+            "data_name": "phase_import_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_export_power_1",
+            "data_name": "phase_export_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_import_power_2",
+            "data_name": "phase_import_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_export_power_2",
+            "data_name": "phase_export_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_import_power_3",
+            "data_name": "phase_import_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "phase_export_power_3",
+            "data_name": "phase_export_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

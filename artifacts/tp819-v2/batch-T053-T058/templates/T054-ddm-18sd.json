@@ -1,0 +1,385 @@
+{
+  "task_id": "T054",
+  "task_key": "meter/ddm-18sd",
+  "version": "1.0.0-offline",
+  "name": "DDM DDM18SD",
+  "brand": "DDM",
+  "model": "DDM18SD",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/ddm-18sd",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/ddm-18sd.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Device manual scan, communication section p8",
+      "url": "https://www.re-innovation.co.uk/uploads/DDM18SD-Power-Meter-Manual.pdf"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "DDM18SD RS485 unit 1; source mbmd DDM FC04 float32 BIG. Manual confirms exact registers and float but labels instantaneous power ambiguously as kWh; no W/kW scaling assumption.",
+  "blockers": [
+    "Power unit unresolved; raw only. No reverse energy or per-phase readings, no parameter/relay writes. Verify actual unit/serial settings/revision."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-rs485",
+      "source_usage": "pv",
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "DDM18SD RS485 unit 1; source mbmd DDM FC04 float32 BIG. Manual confirms exact registers and float but labels instantaneous power ambiguously as kWh; no W/kW scaling assumption.",
+      "fields": [
+        {
+          "key": "active_power_raw",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power_raw",
+            "EquationListStr": "(active_power_raw <= 340282346638528859811704183484516925440 && active_power_raw >= -340282346638528859811704183484516925440) ? (active_power_raw * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "total_energy",
+          "register": 256,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Total active consumption counter; not direction-specific.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 256,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "total_energy",
+            "EquationListStr": "(total_energy <= 340282346638528859811704183484516925440 && total_energy >= -340282346638528859811704183484516925440) ? (total_energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power_raw",
+              "EquationListStr": "(active_power_raw <= 340282346638528859811704183484516925440 && active_power_raw >= -340282346638528859811704183484516925440) ? (active_power_raw * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 256,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "total_energy",
+              "EquationListStr": "(total_energy <= 340282346638528859811704183484516925440 && total_energy >= -340282346638528859811704183484516925440) ? (total_energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "DDM DDM18SD (pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power_raw",
+            "nameI18n": {
+              "default": "active_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "total_energy",
+            "nameI18n": {
+              "default": "total_energy"
+            },
+            "descriptionI18n": {
+              "default": "Total active consumption counter; not direction-specific."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power_raw",
+            "data_name": "active_power_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing."
+          },
+          {
+            "data_identifier": "total_energy",
+            "data_name": "total_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Total active consumption counter; not direction-specific."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-rs485",
+      "source_usage": "charge",
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "DDM18SD RS485 unit 1; source mbmd DDM FC04 float32 BIG. Manual confirms exact registers and float but labels instantaneous power ambiguously as kWh; no W/kW scaling assumption.",
+      "fields": [
+        {
+          "key": "active_power_raw",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power_raw",
+            "EquationListStr": "(active_power_raw <= 340282346638528859811704183484516925440 && active_power_raw >= -340282346638528859811704183484516925440) ? (active_power_raw * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "total_energy",
+          "register": 256,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Total active consumption counter; not direction-specific.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 256,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "total_energy",
+            "EquationListStr": "(total_energy <= 340282346638528859811704183484516925440 && total_energy >= -340282346638528859811704183484516925440) ? (total_energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power_raw",
+              "EquationListStr": "(active_power_raw <= 340282346638528859811704183484516925440 && active_power_raw >= -340282346638528859811704183484516925440) ? (active_power_raw * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 256,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "total_energy",
+              "EquationListStr": "(total_energy <= 340282346638528859811704183484516925440 && total_energy >= -340282346638528859811704183484516925440) ? (total_energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "DDM DDM18SD (charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power_raw",
+            "nameI18n": {
+              "default": "active_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "total_energy",
+            "nameI18n": {
+              "default": "total_energy"
+            },
+            "descriptionI18n": {
+              "default": "Total active consumption counter; not direction-specific."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power_raw",
+            "data_name": "active_power_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous value; power unit/scale unresolved, do not use for automation or billing."
+          },
+          {
+            "data_identifier": "total_energy",
+            "data_name": "total_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Total active consumption counter; not direction-specific."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  },
+  "third_party_mapping": {
+    "source": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/ddm18sd.go",
+    "transform": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+    "license": "LICENSE.mbmd-BSD-3-Clause",
+    "dependency": "Pinned by evcc go.mod v0.0.0-20261012103919-af19f17edbe0; facts only, no runtime dependency."
+  }
+}

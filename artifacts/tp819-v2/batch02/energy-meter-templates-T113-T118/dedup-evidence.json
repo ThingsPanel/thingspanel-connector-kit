@@ -1,0 +1,13 @@
+{
+  "authenticated_org_repos": 295,
+  "kit_prs_checked": 34,
+  "market_plugins_checked": true,
+  "market_templates_checked": true,
+  "exact_vendor_task_duplicates_found": [],
+  "reused": [
+    "modbus-protocol-plugin",
+    "thingspanel-connector-http-poll (limitations for held tasks)",
+    "stock SunSpec (unsupported 160/802, vendor alternative direct registers for T116)"
+  ],
+  "no_new_plugin_repository": true
+}

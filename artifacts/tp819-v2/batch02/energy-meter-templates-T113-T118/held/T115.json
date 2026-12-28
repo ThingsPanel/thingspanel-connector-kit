@@ -1,0 +1,24 @@
+{
+  "task_id": "T115",
+  "task_key": "meter/kostal-piko-pv",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/kostal-piko-pv",
+      "model": "Kostal Piko、Kostal Piko BA",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/kostal-piko-pv.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA_PIKO_3-20%20en-GB.pdf"
+  ],
+  "scope": "PIKO and PIKO BA dxsEntries source MIT JSON selector, individual PV power/energy and four-sample grid calculation",
+  "blocked_reason": "Vendor public exact DXS ID/units/status protocol not found. Stock P001 lacks exact selector/non-numeric identity/status conjunction and multi-endpoint composition; single index unsafe. No guess, no candidate release. Need exact vendor map, typed multi-condition gate and source sample fixture.",
+  "status": "HELD; not an executable device template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "T113",
+  "task_key": "meter/kostal-piko-legacy",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/kostal-piko-legacy",
+      "model": "Kostal Piko (legacy)",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/kostal-piko-legacy.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA_PIKO_42-101%20de-DE.pdf"
+  ],
+  "scope": "Legacy PIKO authenticated local web page PV active power",
+  "blocked_reason": "Vendor web page confirms data exists, exact HTML regex not an API; Basic auth plaintext on HTTP, NOT accepted. Stock P001 JSON only, no HTML and default zero would misreport missing. Require secure authorized adapter and fixture/firmware-specific parser.",
+  "status": "HELD; not an executable device template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

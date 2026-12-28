@@ -1,0 +1,24 @@
+{
+  "repos.json": {
+    "count": 295,
+    "matches": [
+      "thingspanel-plugin-sunspec",
+      "thingspanel-connector-fronius-solar"
+    ]
+  },
+  "prs.json": {
+    "count": 25,
+    "matches": []
+  },
+  "market-plugins.json": {
+    "count": 54,
+    "matches": [
+      "fronius-solar"
+    ]
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matches": []
+  },
+  "reuse": "Stock existing SunSpec; no duplicate Fronius SolarAPI or cloud."
+}

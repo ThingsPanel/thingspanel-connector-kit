@@ -1,0 +1,1506 @@
+{
+  "task_id": "T082",
+  "task_key": "meter/fronius-vertoplus",
+  "version": "1.0.0-offline",
+  "name": "Fronius Verto Plus",
+  "brand": "Fronius",
+  "model": "Fronius Verto Plus",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/fronius-vertoplus",
+      "model": "Fronius Verto Plus",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/fronius-vertoplus.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://manuals.fronius.com/HTML/4204260552/en-US.html",
+    "https://manuals.fronius.com/html/4204102649/en-US.html"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Read-only exact original SunSpec mapping subset; no Fronius SolarAPI/cloud duplication. Dynamic official model IDs only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-model201",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m201_1_W",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Signed grid power; vendor grid meter location required."
+        },
+        {
+          "key": "m201_1_TotWhImp",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "TotWhImp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m201_1_TotWhExp",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "TotWhExp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m201_1_AphA",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m201_1_PhVphA",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "PhVphA",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m201_1_WphA",
+          "sunspec_model_id": 201,
+          "instance": 1,
+          "point": "WphA",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 200,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Verto Plus (grid-model201)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_W",
+            "nameI18n": {
+              "default": "m201_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Signed grid power; vendor grid meter location required."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_TotWhImp",
+            "nameI18n": {
+              "default": "m201_1_TotWhImp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_TotWhExp",
+            "nameI18n": {
+              "default": "m201_1_TotWhExp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_AphA",
+            "nameI18n": {
+              "default": "m201_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_PhVphA",
+            "nameI18n": {
+              "default": "m201_1_PhVphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m201_1_WphA",
+            "nameI18n": {
+              "default": "m201_1_WphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m201_1_W",
+            "data_name": "m201_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed grid power; vendor grid meter location required."
+          },
+          {
+            "data_identifier": "m201_1_TotWhImp",
+            "data_name": "m201_1_TotWhImp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m201_1_TotWhExp",
+            "data_name": "m201_1_TotWhExp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m201_1_AphA",
+            "data_name": "m201_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m201_1_PhVphA",
+            "data_name": "m201_1_PhVphA",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m201_1_WphA",
+            "data_name": "m201_1_WphA",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-model211",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m211_1_W",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Signed grid power; vendor grid meter location required."
+        },
+        {
+          "key": "m211_1_TotWhImp",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "TotWhImp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m211_1_TotWhExp",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "TotWhExp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m211_1_AphA",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m211_1_PhVphA",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "PhVphA",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m211_1_WphA",
+          "sunspec_model_id": 211,
+          "instance": 1,
+          "point": "WphA",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 200,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Verto Plus (grid-model211)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_W",
+            "nameI18n": {
+              "default": "m211_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Signed grid power; vendor grid meter location required."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_TotWhImp",
+            "nameI18n": {
+              "default": "m211_1_TotWhImp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_TotWhExp",
+            "nameI18n": {
+              "default": "m211_1_TotWhExp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_AphA",
+            "nameI18n": {
+              "default": "m211_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_PhVphA",
+            "nameI18n": {
+              "default": "m211_1_PhVphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m211_1_WphA",
+            "nameI18n": {
+              "default": "m211_1_WphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m211_1_W",
+            "data_name": "m211_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed grid power; vendor grid meter location required."
+          },
+          {
+            "data_identifier": "m211_1_TotWhImp",
+            "data_name": "m211_1_TotWhImp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m211_1_TotWhExp",
+            "data_name": "m211_1_TotWhExp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m211_1_AphA",
+            "data_name": "m211_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m211_1_PhVphA",
+            "data_name": "m211_1_PhVphA",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m211_1_WphA",
+            "data_name": "m211_1_WphA",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-model203",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m203_1_W",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Signed grid power; vendor grid meter location required."
+        },
+        {
+          "key": "m203_1_TotWhImp",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "TotWhImp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_TotWhExp",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "TotWhExp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_AphA",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_PhVphA",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "PhVphA",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_WphA",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "WphA",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_AphB",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "AphB",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_PhVphB",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "PhVphB",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_WphB",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "WphB",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_AphC",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "AphC",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_PhVphC",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "PhVphC",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m203_1_WphC",
+          "sunspec_model_id": 203,
+          "instance": 1,
+          "point": "WphC",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 200,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Verto Plus (grid-model203)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_W",
+            "nameI18n": {
+              "default": "m203_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Signed grid power; vendor grid meter location required."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_TotWhImp",
+            "nameI18n": {
+              "default": "m203_1_TotWhImp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_TotWhExp",
+            "nameI18n": {
+              "default": "m203_1_TotWhExp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphA",
+            "nameI18n": {
+              "default": "m203_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphA",
+            "nameI18n": {
+              "default": "m203_1_PhVphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphA",
+            "nameI18n": {
+              "default": "m203_1_WphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphB",
+            "nameI18n": {
+              "default": "m203_1_AphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphB",
+            "nameI18n": {
+              "default": "m203_1_PhVphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphB",
+            "nameI18n": {
+              "default": "m203_1_WphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphC",
+            "nameI18n": {
+              "default": "m203_1_AphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphC",
+            "nameI18n": {
+              "default": "m203_1_PhVphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphC",
+            "nameI18n": {
+              "default": "m203_1_WphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m203_1_W",
+            "data_name": "m203_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed grid power; vendor grid meter location required."
+          },
+          {
+            "data_identifier": "m203_1_TotWhImp",
+            "data_name": "m203_1_TotWhImp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_TotWhExp",
+            "data_name": "m203_1_TotWhExp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_AphA",
+            "data_name": "m203_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_PhVphA",
+            "data_name": "m203_1_PhVphA",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_WphA",
+            "data_name": "m203_1_WphA",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_AphB",
+            "data_name": "m203_1_AphB",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_PhVphB",
+            "data_name": "m203_1_PhVphB",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_WphB",
+            "data_name": "m203_1_WphB",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_AphC",
+            "data_name": "m203_1_AphC",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_PhVphC",
+            "data_name": "m203_1_PhVphC",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m203_1_WphC",
+            "data_name": "m203_1_WphC",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-model213",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m213_1_W",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Signed grid power; vendor grid meter location required."
+        },
+        {
+          "key": "m213_1_TotWhImp",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "TotWhImp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_TotWhExp",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "TotWhExp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_AphA",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_PhVphA",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "PhVphA",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_WphA",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "WphA",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_AphB",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "AphB",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_PhVphB",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "PhVphB",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_WphB",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "WphB",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_AphC",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "AphC",
+          "unit": "A",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_PhVphC",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "PhVphC",
+          "unit": "V",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "m213_1_WphC",
+          "sunspec_model_id": 213,
+          "instance": 1,
+          "point": "WphC",
+          "unit": "W",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 200,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Verto Plus (grid-model213)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_W",
+            "nameI18n": {
+              "default": "m213_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Signed grid power; vendor grid meter location required."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_TotWhImp",
+            "nameI18n": {
+              "default": "m213_1_TotWhImp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_TotWhExp",
+            "nameI18n": {
+              "default": "m213_1_TotWhExp"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_AphA",
+            "nameI18n": {
+              "default": "m213_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_PhVphA",
+            "nameI18n": {
+              "default": "m213_1_PhVphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_WphA",
+            "nameI18n": {
+              "default": "m213_1_WphA"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_AphB",
+            "nameI18n": {
+              "default": "m213_1_AphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_PhVphB",
+            "nameI18n": {
+              "default": "m213_1_PhVphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_WphB",
+            "nameI18n": {
+              "default": "m213_1_WphB"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_AphC",
+            "nameI18n": {
+              "default": "m213_1_AphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_PhVphC",
+            "nameI18n": {
+              "default": "m213_1_PhVphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m213_1_WphC",
+            "nameI18n": {
+              "default": "m213_1_WphC"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m213_1_W",
+            "data_name": "m213_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed grid power; vendor grid meter location required."
+          },
+          {
+            "data_identifier": "m213_1_TotWhImp",
+            "data_name": "m213_1_TotWhImp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_TotWhExp",
+            "data_name": "m213_1_TotWhExp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_AphA",
+            "data_name": "m213_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_PhVphA",
+            "data_name": "m213_1_PhVphA",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_WphA",
+            "data_name": "m213_1_WphA",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_AphB",
+            "data_name": "m213_1_AphB",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_PhVphB",
+            "data_name": "m213_1_PhVphB",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_WphB",
+            "data_name": "m213_1_WphB",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_AphC",
+            "data_name": "m213_1_AphC",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_PhVphC",
+            "data_name": "m213_1_PhVphC",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "m213_1_WphC",
+            "data_name": "m213_1_WphC",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock Modbus/SunSpec decoder and native schema",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "PV DC model160 and battery 160/124 not supported stock; no AC substitution, no writes."
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "task_id": "T080",
+  "task_key": "meter/fronius-argeno",
+  "version": "1.0.0-offline",
+  "name": "Fronius Argeno",
+  "brand": "Fronius",
+  "model": "Fronius Argeno",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/fronius-argeno",
+      "model": "Fronius Argeno",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号 · 本地差异，禁止重建云或 Solar API",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/fronius-argeno.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://manuals.fronius.com/html/4204260547/en-US.html",
+    "https://www.fronius.com/en/information-data-act"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Read-only exact original SunSpec mapping subset; no Fronius SolarAPI/cloud duplication. Dynamic official model IDs only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-ac-model113",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m113_1_W",
+          "sunspec_model_id": 113,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "AC output power, never substitute MPPT DC"
+        },
+        {
+          "key": "m113_1_WH",
+          "sunspec_model_id": 113,
+          "instance": 1,
+          "point": "WH",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Official raw scaled Wh; kWh conversion explicit downstream."
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 1,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Argeno (pv-ac-model113)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m113_1_W",
+            "nameI18n": {
+              "default": "m113_1_W"
+            },
+            "descriptionI18n": {
+              "default": "AC output power, never substitute MPPT DC"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m113_1_WH",
+            "nameI18n": {
+              "default": "m113_1_WH"
+            },
+            "descriptionI18n": {
+              "default": "Official raw scaled Wh; kWh conversion explicit downstream."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m113_1_W",
+            "data_name": "m113_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "AC output power, never substitute MPPT DC"
+          },
+          {
+            "data_identifier": "m113_1_WH",
+            "data_name": "m113_1_WH",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official raw scaled Wh; kWh conversion explicit downstream."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-ac-model103",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m103_1_W",
+          "sunspec_model_id": 103,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "AC output power, never substitute MPPT DC"
+        },
+        {
+          "key": "m103_1_WH",
+          "sunspec_model_id": 103,
+          "instance": 1,
+          "point": "WH",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Official raw scaled Wh; kWh conversion explicit downstream."
+        }
+      ],
+      "notes": "Existing stock SunSpec stable 08d84a9f, dynamic model detection and actual unit/site configuration. Select only the model actually discovered; do not merge alternate model IDs or infer absent phases. Grid meter unit ID example 200 must match actual configured meter; no scanning/writing. Native units preserve Wh.",
+      "plugin_dependency": "thingspanel-plugin-sunspec 08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "voucher_example": {
+        "source_id": "fronius-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 1,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "model_draft": {
+        "name": "Fronius Argeno (pv-ac-model103)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_W",
+            "nameI18n": {
+              "default": "m103_1_W"
+            },
+            "descriptionI18n": {
+              "default": "AC output power, never substitute MPPT DC"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m103_1_WH",
+            "nameI18n": {
+              "default": "m103_1_WH"
+            },
+            "descriptionI18n": {
+              "default": "Official raw scaled Wh; kWh conversion explicit downstream."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m103_1_W",
+            "data_name": "m103_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "AC output power, never substitute MPPT DC"
+          },
+          {
+            "data_identifier": "m103_1_WH",
+            "data_name": "m103_1_WH",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official raw scaled Wh; kWh conversion explicit downstream."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock Modbus/SunSpec decoder and native schema",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

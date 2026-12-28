@@ -1,0 +1,12 @@
+{
+  "exact_download_sha256": {
+    "teslalogger.yaml": "252ef18b7380ee05b53dc509874f028ac532bde8c5469cd67f4e24fc34de83c9",
+    "TeslaLogger-WebServer.cs": "bb20a26823c48ad4cbb3f6fcf7754c217e49f3b5876b771a4e92f17fc2fb7a7c",
+    "TeslaLogger-CurrentJSON.cs": "01c87e68d4219002fcf7b9bb28f79686c558fd234504d639ced73b9127f7f57d",
+    "teslafi.yaml": "d0e9955eaf1679f3d5460e91576989571239138a37adafadf12f7c3ca8748537",
+    "teslamate.yaml": "db4fc02cc3058c7e3fc4e603ae8f9def4db280363b37c6c298ad261ab061e020"
+  },
+  "original_evcc": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "TeslaLogger": "331587229803658ae5262b843a7e8bb8abc49f18",
+  "TeslaMate": "24d3d14e0ef9e331bcf024163b528e2055fa158e"
+}

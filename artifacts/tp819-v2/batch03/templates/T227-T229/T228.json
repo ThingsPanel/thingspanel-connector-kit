@@ -1,0 +1,25 @@
+{
+ "task_id":"T228",
+ "status":"offline raw mapping only; deployment blocked pending owner local scoped intermediary",
+ "poll_config":{
+  "endpoint":"https://operator-readonly.example.invalid/currentjson/OWNER_SELECTED_CAR_ID",
+  "auth":{"type":"none"},
+  "interval_seconds":60,
+  "timeout_seconds":5,
+  "static_device_id":"OPERATOR_UNIQUE_REPLACE",
+  "timestamp_path":"/ts",
+  "timestamp_mode":"rfc3339",
+  "fields":[
+   {"key":"battery_soc","path":"/battery_level","unit":"%","required":true},
+   {"key":"plugged_in","path":"/plugged_in","required":true},
+   {"key":"charging","path":"/charging","required":true},
+   {"key":"battery_range_km","path":"/battery_range_km","unit":"km","required":true},
+   {"key":"odometer","path":"/odometer","unit":"km","required":true},
+   {"key":"charge_limit_soc","path":"/charge_limit_soc","unit":"%","required":true},
+   {"key":"charge_current_request","path":"/charge_current_request","unit":"A","required":false},
+   {"key":"preconditioning","path":"/is_preconditioning","required":false},
+   {"key":"battery_heater","path":"/battery_heater","required":false}
+  ]
+ },
+ "requirements":["Owner-installed TeslaLogger official Fleet-authorized only, exact source 331587229803658ae5262b843a7e8bb8abc49f18. The /currentjson/<CarID> route returns cached data without waking the vehicle. Use only exact owner-authorized numeric ID; no default ID or discovery.","Owner provides a fixed HTTPS read-only intermediary, allow solely GET cached data for exact ID and filter response to allowed fields. Existing raw response contains location and other sensitive information; no collection or retransmission. Require per-field freshness and type/range guards; serialization ts is not original vehicle time, zero defaults on startup not a real zero reading.","No direct Tesla/API authentication, cloud fallback, vehicle wake or commands, no cost/subscription."]
+}

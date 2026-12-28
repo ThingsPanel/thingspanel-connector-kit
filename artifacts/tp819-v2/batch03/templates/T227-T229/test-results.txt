@@ -1,0 +1,20 @@
+=== RUN   TestTP819T228CachedReference
+    tp819_t228_test.go:54: Exact P001 synthetic raw mapping, missing rejected; stale ts, startup zero defaults and invalid SOC accepted: external freshness/range/source filter essential
+--- PASS: TestTP819T228CachedReference (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.151s
+test_raw (__main__.TestTopicReference.test_raw) ... ok
+test_reject_missing_or_invalid (__main__.TestTopicReference.test_reject_missing_or_invalid) ... ok
+test_scope (__main__.TestTopicReference.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+=== RUN   TestTP819TeslaMateStockConverterLimitation
+2026/12/28 09:40:33 pub转换规则-原消息 teslamate/lab/cars/7/usable_battery_level   52.5
+2026/12/28 09:40:33 pub转换规则-转换后 teslamate/lab/cars/7/usable_battery_level   52.5
+    tp819_t229_test.go:14: Stock converter forwards unhandled scalar unmodified and hook lacks retained/source-time context; cannot call it native template acceptance
+--- PASS: TestTP819TeslaMateStockConverterLimitation (0.00s)
+PASS
+ok  	github.com/ThingsPanel/mqtt-converter	0.196s

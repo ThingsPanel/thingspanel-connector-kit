@@ -1,0 +1,19 @@
+{
+ "task_id":"T229",
+ "status":"offline topic mapping reference only; existing stock bridge not sufficient",
+ "source":"https://docs.teslamate.org/docs/integrations/mqtt/",
+ "expected_subscription":"only exact allowlisted topics in owner-selected namespace and positive car ID; never wildcards for all vehicles",
+ "fields":[
+  {"topic_suffix":"usable_battery_level","key":"battery_soc","type":"number","min":0,"max":100,"unit":"%"},
+  {"topic_suffix":"plugged_in","key":"plugged_in","type":"boolean"},
+  {"topic_suffix":"charging_state","key":"charging_state","type":"enum","enum":["Charging","Disconnected","Stopped","NoPower","Complete"]},
+  {"topic_suffix":"charger_actual_current","key":"charger_current_a","type":"number","min":0,"max":1000,"unit":"A"},
+  {"topic_suffix":"rated_battery_range_km","key":"rated_range_km","type":"number","min":0,"max":100000,"unit":"km"},
+  {"topic_suffix":"odometer","key":"odometer","type":"number","min":0,"max":10000000,"unit":"km"},
+  {"topic_suffix":"charge_limit_soc","key":"charge_limit_soc","type":"number","min":0,"max":100,"unit":"%"},
+  {"topic_suffix":"charge_energy_added","key":"session_energy_kwh","type":"number","min":0,"max":10000,"unit":"kWh"},
+  {"topic_suffix":"is_preconditioning","key":"preconditioning","type":"boolean"}
+ ],
+ "health_topic_suffix":"healthy",
+ "requirements":["Read-only owner-local MQTT TLS broker, separate per-tenant ACL restricted to exact car namespace and topics; no commands, publishing, car wake or direct account access.","Empty payload and retained (no source measurement timestamp) are missing; never convert to zero. Health true is necessary but not sufficient: measurement freshness needs independently confirmed owner logger source time. No 30-day TTL copied; no vehicle data presence inferred after disconnect.","CarID is local logger ID, may change if removed/readded; bind by owner-confirmed account scope and car ID, no VIN collection. No GPS/location, routes, lock or personal data by default; original location fields withheld absent explicit tenant purpose and consent."]
+}

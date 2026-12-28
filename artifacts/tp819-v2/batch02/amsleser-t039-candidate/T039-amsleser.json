@@ -1561,7 +1561,7 @@
     "source_mapping": "pinned source factual read-only mapping",
     "offline": "PASS P001 explicit integer candidate cd86adf and native model overlay",
     "publication_scope": "non-release candidate",
-    "platform": "pending official run 52196311220",
+    "platform": "PARTIAL FAIL: actual official v1.4.10 initial bind/current/history/online and stale/error/missing markers rejected; recovery current timeout, unbind not reached",
     "hardware": "not_performed",
     "release": "not_performed",
     "control": "disabled"

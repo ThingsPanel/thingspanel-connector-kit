@@ -1,0 +1,10 @@
+Exact approved source 3f4a5f419ca369aee60238ba561fdfd55ea7d662 (P001 1.0.1)
+Offline isolated loopback fixture; no hardware or platform run.
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T012/status
+=== RUN   TestTP819HTTPTemplateCases/T022/metered
+--- PASS: TestTP819HTTPTemplateCases (0.03s)
+    --- PASS: TestTP819HTTPTemplateCases/T012/status (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T022/metered (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	1.328s

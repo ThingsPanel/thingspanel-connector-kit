@@ -1,0 +1,116 @@
+{
+  "normal": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "vehicleState": 2,
+          "maxCurrent": 20,
+          "duration": 30
+        }
+      ]
+    },
+    "expected": {
+      "vehicle_state_raw": 2,
+      "current_limit_readback": 20,
+      "session_duration": 0.03
+    }
+  },
+  "zero": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "vehicleState": 0,
+          "maxCurrent": 0,
+          "duration": 0
+        }
+      ]
+    },
+    "expected": {
+      "vehicle_state_raw": 0,
+      "current_limit_readback": 0,
+      "session_duration": 0
+    }
+  },
+  "negative_numeric": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "vehicleState": -2,
+          "maxCurrent": -20,
+          "duration": -30
+        }
+      ]
+    },
+    "expected": {
+      "vehicle_state_raw": -2,
+      "current_limit_readback": -20,
+      "session_duration": -0.03
+    }
+  },
+  "missing": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "maxCurrent": 20,
+          "duration": 30
+        }
+      ]
+    },
+    "reject": true
+  },
+  "null": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "vehicleState": null,
+          "maxCurrent": 20,
+          "duration": 30
+        }
+      ]
+    },
+    "reject": true
+  },
+  "multiple_records": {
+    "payload": {
+      "type": "parameters",
+      "list": [
+        {
+          "vehicleState": 2,
+          "maxCurrent": 20,
+          "duration": 30
+        },
+        {
+          "vehicleState": 2,
+          "maxCurrent": 20,
+          "duration": 30
+        }
+      ]
+    },
+    "reject": true
+  },
+  "wrong_status": {
+    "payload": {
+      "type": "error",
+      "list": [
+        {
+          "vehicleState": 2,
+          "maxCurrent": 20,
+          "duration": 30
+        }
+      ]
+    },
+    "reject": true
+  },
+  "empty_records": {
+    "payload": {
+      "type": "parameters",
+      "list": []
+    },
+    "reject": true
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "task_id": "T152",
+  "task_key": "meter/shelly-3em",
+  "version": "1.0.0-offline",
+  "name": "Shelly 3EM Gen1",
+  "brand": "Shelly",
+  "model": "Shelly 3EM (Gen.1)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/shelly-3em",
+      "model": "Shelly 3EM (Gen.1)",
+      "policy": "免费",
+      "method": "复用 shelly-local · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/shelly-3em.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://shelly-api-docs.shelly.cloud/gen1/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Reuse approved shelly-local v1.0.1 exact e6aac8b4d46e82d8143cecf37a305630733cabab Gen1 SHEM-3. Bind logical components MAC/emeter:0,1,2 separately to one reusable native model; no relay binding, no aggregate/net energy or duplicate device. Optional voltage/current/pf only when reported. Exact CT/site orientation and firmware require owner verification, no controls or reset endpoints.",
+  "blockers": [
+    "Per-phase native models only; total grid net energy not derived. No current integration or aggregate in stock. Actual CT/firmware and platform/hardware pending.",
+    "Explicit SHELLY_ALLOWED_CIDRS; HTTP isolated LAN only, authorized credentials or verified HTTPS; no relay controls."
+  ],
+  "profiles": [
+    {
+      "profile": "gen1-phase-1",
+      "plugin_dependency": "shelly-local:1.0.1",
+      "model_code": "SHEM-3",
+      "logical_component": "emeter:0",
+      "voucher_example": {
+        "base_url": "http://192.0.2.10",
+        "interval_seconds": 30,
+        "timeout_seconds": 8
+      },
+      "fields": [
+        {
+          "key": "active_power",
+          "unit": "W",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "energy_import",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Per-phase consumed counter, not net grid energy."
+        },
+        {
+          "key": "energy_returned",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "power_factor",
+          "unit": "",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        }
+      ],
+      "notes": "Reuse approved shelly-local v1.0.1 exact e6aac8b4d46e82d8143cecf37a305630733cabab Gen1 SHEM-3. Bind logical components MAC/emeter:0,1,2 separately to one reusable native model; no relay binding, no aggregate/net energy or duplicate device. Optional voltage/current/pf only when reported. Exact CT/site orientation and firmware require owner verification, no controls or reset endpoints.",
+      "model_draft": {
+        "name": "Shelly 3EM Gen1 (phase-1)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_import",
+            "nameI18n": {
+              "default": "energy_import"
+            },
+            "descriptionI18n": {
+              "default": "Per-phase consumed counter, not net grid energy."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_returned",
+            "nameI18n": {
+              "default": "energy_returned"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_factor",
+            "nameI18n": {
+              "default": "power_factor"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "energy_import",
+            "data_name": "energy_import",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Per-phase consumed counter, not net grid energy."
+          },
+          {
+            "data_identifier": "energy_returned",
+            "data_name": "energy_returned",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "power_factor",
+            "data_name": "power_factor",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "gen1-phase-2",
+      "plugin_dependency": "shelly-local:1.0.1",
+      "model_code": "SHEM-3",
+      "logical_component": "emeter:1",
+      "voucher_example": {
+        "base_url": "http://192.0.2.10",
+        "interval_seconds": 30,
+        "timeout_seconds": 8
+      },
+      "fields": [
+        {
+          "key": "active_power",
+          "unit": "W",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "energy_import",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Per-phase consumed counter, not net grid energy."
+        },
+        {
+          "key": "energy_returned",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "power_factor",
+          "unit": "",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        }
+      ],
+      "notes": "Reuse approved shelly-local v1.0.1 exact e6aac8b4d46e82d8143cecf37a305630733cabab Gen1 SHEM-3. Bind logical components MAC/emeter:0,1,2 separately to one reusable native model; no relay binding, no aggregate/net energy or duplicate device. Optional voltage/current/pf only when reported. Exact CT/site orientation and firmware require owner verification, no controls or reset endpoints.",
+      "model_draft": {
+        "name": "Shelly 3EM Gen1 (phase-2)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_import",
+            "nameI18n": {
+              "default": "energy_import"
+            },
+            "descriptionI18n": {
+              "default": "Per-phase consumed counter, not net grid energy."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_returned",
+            "nameI18n": {
+              "default": "energy_returned"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_factor",
+            "nameI18n": {
+              "default": "power_factor"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "energy_import",
+            "data_name": "energy_import",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Per-phase consumed counter, not net grid energy."
+          },
+          {
+            "data_identifier": "energy_returned",
+            "data_name": "energy_returned",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "power_factor",
+            "data_name": "power_factor",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "gen1-phase-3",
+      "plugin_dependency": "shelly-local:1.0.1",
+      "model_code": "SHEM-3",
+      "logical_component": "emeter:2",
+      "voucher_example": {
+        "base_url": "http://192.0.2.10",
+        "interval_seconds": 30,
+        "timeout_seconds": 8
+      },
+      "fields": [
+        {
+          "key": "active_power",
+          "unit": "W",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "energy_import",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Per-phase consumed counter, not net grid energy."
+        },
+        {
+          "key": "energy_returned",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "power_factor",
+          "unit": "",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        }
+      ],
+      "notes": "Reuse approved shelly-local v1.0.1 exact e6aac8b4d46e82d8143cecf37a305630733cabab Gen1 SHEM-3. Bind logical components MAC/emeter:0,1,2 separately to one reusable native model; no relay binding, no aggregate/net energy or duplicate device. Optional voltage/current/pf only when reported. Exact CT/site orientation and firmware require owner verification, no controls or reset endpoints.",
+      "model_draft": {
+        "name": "Shelly 3EM Gen1 (phase-3)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_import",
+            "nameI18n": {
+              "default": "energy_import"
+            },
+            "descriptionI18n": {
+              "default": "Per-phase consumed counter, not net grid energy."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_returned",
+            "nameI18n": {
+              "default": "energy_returned"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_factor",
+            "nameI18n": {
+              "default": "power_factor"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "energy_import",
+            "data_name": "energy_import",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Per-phase consumed counter, not net grid energy."
+          },
+          {
+            "data_identifier": "energy_returned",
+            "data_name": "energy_returned",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "power_factor",
+            "data_name": "power_factor",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock approved plugin or Modbus decoder/request plus native ModelDraft",
+    "publication_scope": "reuse approved connector, new offline native template draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "approved_market_receipt": {
+    "plugin_id": "shelly-local",
+    "version": "1.0.1",
+    "status": "approved",
+    "source": "e6aac8b4d46e82d8143cecf37a305630733cabab",
+    "image": "ghcr.io/thingspanel/thingspanel-connector-shelly-local@sha256:efe3caf8e9de04c665fd276d1dc5f78b81395aaa13a6da09ebdd1f560e525a15"
+  }
+}

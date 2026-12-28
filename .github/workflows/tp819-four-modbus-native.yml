@@ -49,7 +49,7 @@ jobs:
           exit "$rc"
       - name: Sanitized native acceptance evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540349e92b4886f43607fa02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: TP819-four-native-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/${{ env.TP819_PROJECT }}/evidence/acceptance.txt

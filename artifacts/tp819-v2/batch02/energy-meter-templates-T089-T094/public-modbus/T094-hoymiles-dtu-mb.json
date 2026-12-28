@@ -1,0 +1,764 @@
+{
+  "task_id": "T094",
+  "task_key": "meter/hoymiles-dtu-mb",
+  "version": "1.0.0-offline",
+  "name": "Hoymiles HMT/HMS DTU-Pro-S V1.3 partial",
+  "brand": "Hoymiles",
+  "model": "Hoymiles HMT/HMS-Series with DTU PRO S / MODBUS TCP",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/hoymiles-dtu-mb",
+      "model": "Hoymiles HMT/HMS-Series with DTU PRO S / MODBUS TCP",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/hoymiles-dtu-mb.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://assets.mikrowechselrichter.eu/hoymiles-dtu-pro-s/en/modbus-documentation-hoymiles-dtu-pro-s-v_1_3.pdf",
+    "https://www.hoymiles.com/products/pro-s.html"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer V1.3 May 2026 public distributor mirror, PDF pp11–13, official product interface Modbus TCP. Two explicit slot profiles, no exact total DTU aggregation.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "No legacy 0x1000 or different DTU variants; V1.3 rows energy list uint64 but 2 regs, width contradiction, omit. Slot identity not validated by stock mapping: exact stable serial verification and freshness/data validity guard required. No formal vendor-hosted register PDF found; manufacturer doc factual map only."
+  ],
+  "profiles": [
+    {
+      "profile": "inverter-slot-1-tcp",
+      "manufacturer_model": "Hoymiles DTU-Pro-S firmware V00.00.22+",
+      "manufacturer_references": [
+        "https://assets.mikrowechselrichter.eu/hoymiles-dtu-pro-s/en/modbus-documentation-hoymiles-dtu-pro-s-v_1_3.pdf",
+        "https://www.hoymiles.com/products/pro-s.html"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "V1.3 exact FC04 single-word map for one configured inverter slot. Must verify stable serial binding out of band for this slot, no scanning, no sum across slots. On-grid PV1 only if installed and reported. Firmware and slot assignment gate.",
+      "fields": [
+        {
+          "key": "pv_ac_power",
+          "register": 14567,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14567,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_power",
+            "EquationListStr": "pv_ac_power * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_frequency",
+          "register": 14579,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14579,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_frequency",
+            "EquationListStr": "grid_frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_voltage",
+          "register": 14581,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14581,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_voltage",
+            "EquationListStr": "pv1_voltage * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_current",
+          "register": 14582,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14582,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_current",
+            "EquationListStr": "pv1_current * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_power",
+          "register": 14583,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14583,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "pv1_power * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "inverter-slot-1-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14567,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_power",
+              "EquationListStr": "pv_ac_power * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14579,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_frequency",
+              "EquationListStr": "grid_frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14581,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_voltage",
+              "EquationListStr": "pv1_voltage * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14582,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_current",
+              "EquationListStr": "pv1_current * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14583,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "pv1_power * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Hoymiles DTU-Pro-S firmware V00.00.22+ (inverter-slot-1-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_power",
+            "nameI18n": {
+              "default": "pv_ac_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_frequency",
+            "nameI18n": {
+              "default": "grid_frequency"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_voltage",
+            "nameI18n": {
+              "default": "pv1_voltage"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_current",
+            "nameI18n": {
+              "default": "pv1_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_power",
+            "data_name": "pv_ac_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_frequency",
+            "data_name": "grid_frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_voltage",
+            "data_name": "pv1_voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_current",
+            "data_name": "pv1_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "inverter-slot-2-tcp",
+      "manufacturer_model": "Hoymiles DTU-Pro-S firmware V00.00.22+",
+      "manufacturer_references": [
+        "https://assets.mikrowechselrichter.eu/hoymiles-dtu-pro-s/en/modbus-documentation-hoymiles-dtu-pro-s-v_1_3.pdf",
+        "https://www.hoymiles.com/products/pro-s.html"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "V1.3 exact FC04 single-word map for one configured inverter slot. Must verify stable serial binding out of band for this slot, no scanning, no sum across slots. On-grid PV1 only if installed and reported. Firmware and slot assignment gate.",
+      "fields": [
+        {
+          "key": "pv_ac_power",
+          "register": 14663,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14663,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_ac_power",
+            "EquationListStr": "pv_ac_power * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_frequency",
+          "register": 14675,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14675,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_frequency",
+            "EquationListStr": "grid_frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_voltage",
+          "register": 14677,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14677,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_voltage",
+            "EquationListStr": "pv1_voltage * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_current",
+          "register": 14678,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14678,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_current",
+            "EquationListStr": "pv1_current * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv1_power",
+          "register": 14679,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 14679,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "pv1_power * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "inverter-slot-2-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14663,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_ac_power",
+              "EquationListStr": "pv_ac_power * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14675,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_frequency",
+              "EquationListStr": "grid_frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14677,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_voltage",
+              "EquationListStr": "pv1_voltage * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14678,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_current",
+              "EquationListStr": "pv1_current * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 14679,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "pv1_power * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Hoymiles DTU-Pro-S firmware V00.00.22+ (inverter-slot-2-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_power",
+            "nameI18n": {
+              "default": "pv_ac_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_frequency",
+            "nameI18n": {
+              "default": "grid_frequency"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_voltage",
+            "nameI18n": {
+              "default": "pv1_voltage"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_current",
+            "nameI18n": {
+              "default": "pv1_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_power",
+            "data_name": "pv_ac_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_frequency",
+            "data_name": "grid_frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_voltage",
+            "data_name": "pv1_voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_current",
+            "data_name": "pv1_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Actual stock Modbus config/request/response codec scale/zero/exception PASS; no wire network. Stock limitations separately reproduced.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "test_sha256": "b8f45fee36ced0d6485569c59bd7457dff6b1b0fc3b0154398ae0ee47cb8491b",
+  "tasks": {
+    "T089": {
+      "profiles": 1,
+      "fields": 5,
+      "offline": "Actual stock Modbus config/request/response codec scale/zero/exception PASS; no wire network. Stock limitations separately reproduced.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "Exact 3000TL-XE firmware not verified, no claim full T089; manufacturer original V1.24 published link unavailable, mirror used for factual addresses only; obtain supported firmware-specific map from vendor. No native TCP claim."
+      ]
+    },
+    "T094": {
+      "profiles": 2,
+      "fields": 10,
+      "offline": "Actual stock Modbus config/request/response codec scale/zero/exception PASS; no wire network. Stock limitations separately reproduced.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "No legacy 0x1000 or different DTU variants; V1.3 rows energy list uint64 but 2 regs, width contradiction, omit. Slot identity not validated by stock mapping: exact stable serial verification and freshness/data validity guard required. No formal vendor-hosted register PDF found; manufacturer doc factual map only."
+      ]
+    },
+    "T093": {
+      "profiles": 1,
+      "fields": 6,
+      "offline": "Existing actual reader HTTP synthetic race PASS: field names permuted, zero/negative/missing/stale/outage/recovery, inventory shift & new schema rejected.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Current official Ahoy branch 43a9d45b returns named objects (Ac.Power) not prior positional ch; existing reader supports version 0.8 only. Firmware confirmation required; no modern schema fallback. Ahoy firmware NC license, independently implemented API interface is not a license grant for redistributing firmware or commercial usage; confirm vendor rights before commercial offering. No hardware/stock platform acceptance."
+      ]
+    },
+    "T090": {
+      "state": "BLOCKED",
+      "reason": "Manufacturer FR2_2024_03 register table is not publicly published; openHAB specifically says supplied to project, and reports signed/unsigned and address discrepancies. Official XEM470 product/commissioning docs establish only interface, not exact register facts or distribution permission. Need model/firmware specific authorized vendor point map. No config, no test or device call.",
+      "primary": "https://hager.com/de/katalog/produkt/xem470-energiemanagement-controller-flow-r2",
+      "authorized_table_gap": "https://www.openhab.org/addons/bindings/modbus.hager/#source"
+    },
+    "T091": {
+      "state": "RIGHTS BLOCKED",
+      "reason": "HomeWizard API terms personal noncommercial/non-sublicensable; explicit direct/indirect commercial revenue ban. Free template on potentially commercial platform does not establish permission. No config, no API call. Need written permission for commercial marketplace product/system.",
+      "primary": "https://api-documentation.homewizard.com/docs/introduction/"
+    },
+    "T092": {
+      "state": "RIGHTS BLOCKED",
+      "reason": "Same explicit HomeWizard terms; no configuration/API call.",
+      "primary": "https://api-documentation.homewizard.com/docs/introduction/"
+    }
+  }
+}

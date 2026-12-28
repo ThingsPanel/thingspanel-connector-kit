@@ -1,0 +1,278 @@
+{
+  "task_id": "T093",
+  "task_key": "meter/hoymiles-ahoydtu",
+  "version": "1.0.0-offline",
+  "name": "Hoymiles via AhoyDTU",
+  "brand": "Hoymiles",
+  "model": "Hoymiles HM & HMS Series (via AhoyDTU)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/hoymiles-ahoydtu",
+      "model": "Hoymiles HM & HMS Series (via AhoyDTU)",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/hoymiles-ahoydtu.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://ahoydtu.de/doku/en/restapi.html",
+    "https://github.com/ThingsPanel/thingspanel-connector-hoymiles-dtu/tree/3c383a998f1d9b42c9717bca51d3f929dff9ffd4"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Existing approved Hoymiles DTU runtime uses Ahoy 0.8 inventory, index validity/freshness, live field labels, slot detail and repeat inventory check. Reuse directly instead of P001 positional map; original read-only API interoperability only. No source/firmware redistribution; Ahoy firmware CC BY-NC-SA.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Current official Ahoy branch 43a9d45b returns named objects (Ac.Power) not prior positional ch; existing reader supports version 0.8 only. Firmware confirmation required; no modern schema fallback. Ahoy firmware NC license, independently implemented API interface is not a license grant for redistributing firmware or commercial usage; confirm vendor rights before commercial offering. No hardware/stock platform acceptance."
+  ],
+  "profiles": [
+    {
+      "profile": "ahoy-v08-inverter-readonly",
+      "plugin_dependency": "thingspanel-connector-hoymiles-dtu",
+      "existing_source": "3c383a998f1d9b42c9717bca51d3f929dff9ffd4",
+      "transport": "local-http",
+      "access_point_example": {
+        "source_id": "operator-stable-site-id",
+        "base_url": "http://dtu.example.invalid",
+        "kind": "ahoy"
+      },
+      "identity": "Discovered serial scoped to stable source_id; never bind index alone",
+      "fields": [
+        {
+          "key": "power_w",
+          "unit": "W",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        },
+        {
+          "key": "yield_total_kwh",
+          "unit": "kWh",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        },
+        {
+          "key": "voltage_v",
+          "unit": "V",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        },
+        {
+          "key": "current_a",
+          "unit": "A",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        },
+        {
+          "key": "yield_day_wh",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        },
+        {
+          "key": "temperature_c",
+          "unit": "°C",
+          "direction": "read",
+          "note": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+        }
+      ],
+      "model_draft": {
+        "name": "Hoymiles HM/HMS via AhoyDTU 0.8 (per-inverter)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_w",
+            "nameI18n": {
+              "default": "power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "yield_total_kwh",
+            "nameI18n": {
+              "default": "yield_total_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_v",
+            "nameI18n": {
+              "default": "voltage_v"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_a",
+            "nameI18n": {
+              "default": "current_a"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "yield_day_wh",
+            "nameI18n": {
+              "default": "yield_day_wh"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_w",
+            "data_name": "power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          },
+          {
+            "data_identifier": "yield_total_kwh",
+            "data_name": "yield_total_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          },
+          {
+            "data_identifier": "voltage_v",
+            "data_name": "voltage_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          },
+          {
+            "data_identifier": "current_a",
+            "data_name": "current_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          },
+          {
+            "data_identifier": "yield_day_wh",
+            "data_name": "yield_day_wh",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing Ahoy 0.8 field-name mapped source; optional if supplied, never fill zero for absence."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Existing actual reader HTTP synthetic race PASS: field names permuted, zero/negative/missing/stale/outage/recovery, inventory shift & new schema rejected.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

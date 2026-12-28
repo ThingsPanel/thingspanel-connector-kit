@@ -1,0 +1,18 @@
+{
+  "T090": {
+    "state": "BLOCKED",
+    "reason": "Manufacturer FR2_2024_03 register table is not publicly published; openHAB specifically says supplied to project, and reports signed/unsigned and address discrepancies. Official XEM470 product/commissioning docs establish only interface, not exact register facts or distribution permission. Need model/firmware specific authorized vendor point map. No config, no test or device call.",
+    "primary": "https://hager.com/de/katalog/produkt/xem470-energiemanagement-controller-flow-r2",
+    "authorized_table_gap": "https://www.openhab.org/addons/bindings/modbus.hager/#source"
+  },
+  "T091": {
+    "state": "RIGHTS BLOCKED",
+    "reason": "HomeWizard API terms personal noncommercial/non-sublicensable; explicit direct/indirect commercial revenue ban. Free template on potentially commercial platform does not establish permission. No config, no API call. Need written permission for commercial marketplace product/system.",
+    "primary": "https://api-documentation.homewizard.com/docs/introduction/"
+  },
+  "T092": {
+    "state": "RIGHTS BLOCKED",
+    "reason": "Same explicit HomeWizard terms; no configuration/API call.",
+    "primary": "https://api-documentation.homewizard.com/docs/introduction/"
+  }
+}

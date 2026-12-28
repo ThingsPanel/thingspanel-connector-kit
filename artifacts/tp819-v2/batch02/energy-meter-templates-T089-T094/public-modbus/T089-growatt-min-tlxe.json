@@ -1,0 +1,405 @@
+{
+  "task_id": "T089",
+  "task_key": "meter/growatt-min-tlxe",
+  "version": "1.0.0-offline",
+  "name": "Growatt MIN TL-X family V1.24 alternate draft",
+  "brand": "Growatt",
+  "model": "Growatt MIN 3000TL-XE (and similar MIN series)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/growatt-min-tlxe",
+      "model": "Growatt MIN 3000TL-XE (and similar MIN series)",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/growatt-min-tlxe.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://raw.githubusercontent.com/johanmeijer/grott/master/documentatie/Growatt-Inverter-Modbus-RTU-Protocol-II-V1-24-English-new.pdf",
+    "https://de.growatt.com/upload/file/MIN_2500-4600TL-X_Handbuch_DE_202306.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer-authored V1.24 protocol pp3/71/72 via public mirror, independent official TL-XE manual for interface. Pinned evcc old 35/55 FC04 conflicts with documented MIN bank; candidate tests vendor alternate only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "Exact 3000TL-XE firmware not verified, no claim full T089; manufacturer original V1.24 published link unavailable, mirror used for factual addresses only; obtain supported firmware-specific map from vendor. No native TCP claim."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-v124-min-rs485",
+      "manufacturer_model": "Growatt MIN TL-X family V1.24",
+      "manufacturer_references": [
+        "https://raw.githubusercontent.com/johanmeijer/grott/master/documentatie/Growatt-Inverter-Modbus-RTU-Protocol-II-V1-24-English-new.pdf",
+        "https://de.growatt.com/upload/file/MIN_2500-4600TL-X_Handbuch_DE_202306.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Vendor V1.24 MIN family section FC04 3000–3124 only; alternative not pinned 35/55. Operator firmware/model/register bank confirmation required before deployment; no automatic fallback or TCP transport inference.",
+      "fields": [
+        {
+          "key": "pv_ac_power_raw",
+          "register": 3023,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Manufacturer V1.24 table high/low word pair. Unsigned raw magnitude only; no reverse-flow interpretation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3023,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_ac_power_raw",
+            "EquationListStr": "pv_ac_power_raw * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "generation_total",
+          "register": 3051,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3051,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "generation_total",
+            "EquationListStr": "generation_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_frequency",
+          "register": 3025,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3025,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_frequency",
+            "EquationListStr": "ac_frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_voltage",
+          "register": 3026,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3026,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_voltage",
+            "EquationListStr": "ac_voltage * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_current",
+          "register": 3027,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3027,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_current",
+            "EquationListStr": "ac_current * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-v124-min-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3023,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_ac_power_raw",
+              "EquationListStr": "pv_ac_power_raw * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3051,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "generation_total",
+              "EquationListStr": "generation_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3025,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_frequency",
+              "EquationListStr": "ac_frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3026,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_voltage",
+              "EquationListStr": "ac_voltage * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3027,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_current",
+              "EquationListStr": "ac_current * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Growatt MIN TL-X family V1.24 (pv-v124-min-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_ac_power_raw",
+            "nameI18n": {
+              "default": "pv_ac_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Manufacturer V1.24 table high/low word pair. Unsigned raw magnitude only; no reverse-flow interpretation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "generation_total",
+            "nameI18n": {
+              "default": "generation_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_frequency",
+            "nameI18n": {
+              "default": "ac_frequency"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_voltage",
+            "nameI18n": {
+              "default": "ac_voltage"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_current",
+            "nameI18n": {
+              "default": "ac_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_ac_power_raw",
+            "data_name": "pv_ac_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Manufacturer V1.24 table high/low word pair. Unsigned raw magnitude only; no reverse-flow interpretation."
+          },
+          {
+            "data_identifier": "generation_total",
+            "data_name": "generation_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_frequency",
+            "data_name": "ac_frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_voltage",
+            "data_name": "ac_voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_current",
+            "data_name": "ac_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Actual stock Modbus config/request/response codec scale/zero/exception PASS; no wire network. Stock limitations separately reproduced.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

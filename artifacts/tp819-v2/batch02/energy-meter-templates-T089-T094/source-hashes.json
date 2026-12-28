@@ -1,0 +1,66 @@
+{
+  "growatt.pdf": {
+    "sha256": "05fc51d28adcdf332b3481d9f06d9c81beb3e9e93a6f797095bdfe11c7f80444",
+    "bytes": 755130
+  },
+  "homewizard-terms.html": {
+    "sha256": "574ee8cea3c8338f7a60327558dca546885631320a3d8281b93494131e81ffa0",
+    "bytes": 32254
+  },
+  "LICENSE": {
+    "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+    "bytes": 1090
+  },
+  "hager.pdf": {
+    "sha256": "8dfa6dce8eb9e2d78f13241f153b8747abbb25587cd90f1d7f9e8a147195f268",
+    "bytes": 3558052
+  },
+  "ahoy-rest.html": {
+    "sha256": "34e79a191d4c987774d7cace0b8a17b877fdd4b0e6de34295c0cfc048a029958",
+    "bytes": 28412
+  },
+  "hoymiles.pdf": {
+    "sha256": "80f143cd1938367bcbf02ad1024c8a9c6271626bb48112c7680dc2896397b1e2",
+    "bytes": 4331119
+  },
+  "hoymiles-ahoydtu.yaml": {
+    "sha256": "3e2a1ceb35593c7c9395dabf7de44528dca87e076b666964826434edb3b6d43c",
+    "bytes": 1307
+  },
+  "hager-flow-modbus.yaml": {
+    "sha256": "fb48b4d355e121b3ac097f728fa023feaae35ab5126d79bca4898ec362e46435",
+    "bytes": 2165
+  },
+  "hoymiles-dtu-mb.yaml": {
+    "sha256": "d164bba147f8ecf8c1b7759aa9624ee294460e8ad8c21592af4e49d1195e5482",
+    "bytes": 1051
+  },
+  "homewizard-p1.yaml": {
+    "sha256": "2b3c860f784ae4f866b6c0fde7ad8b6934707e914e80cb91f5263fdff820b5fd",
+    "bytes": 342
+  },
+  "exclusions.md": {
+    "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+    "bytes": 359
+  },
+  "evcc-hoymiles-mbtcp.go": {
+    "sha256": "0039b89ae688316cb56b0332745e4e7342d2f9e59ac5cd706a0dc776d5be8382",
+    "bytes": 4463
+  },
+  "homewizard-kwh.yaml": {
+    "sha256": "660065c982b9f0b39b843a196efc30ab378c5f9f96cd49abdea053232e4dc28c",
+    "bytes": 349
+  },
+  "growatt-min-tlxe.yaml": {
+    "sha256": "da2aa1e55dc9248b16a4adceb286f37d889117798a63d74e381bb784d3a341ef",
+    "bytes": 548
+  },
+  "ahoy-rest-source.h": {
+    "sha256": "85a89110360b2f3d3f9384e6630ae4bd63d09cacd54e23205655dccd741b4821",
+    "bytes": 64431
+  },
+  "ahoy-license": {
+    "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1",
+    "bytes": 20849
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "repos.json": {
+    "count": 295,
+    "matching_names": [
+      {
+        "name": "thingspanel-connector-hoymiles-dtu",
+        "plugin_id": null,
+        "version": null,
+        "status": null
+      }
+    ]
+  },
+  "market-plugins.json": {
+    "count": 60,
+    "matching_names": [
+      {
+        "name": "Hoymiles OpenDTU / AhoyDTU",
+        "plugin_id": "hoymiles-dtu",
+        "version": "1.0.0",
+        "status": "approved"
+      }
+    ]
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matching_names": []
+  },
+  "authenticated_PR_queries": {
+    "ahoydtu": 0,
+    "growatt": 0,
+    "hager": 0,
+    "hoymiles": 0,
+    "homewizard": 0
+  },
+  "local_named_projects": [],
+  "reuse": "Existing approved Hoymiles DTU 1.0.0 for T093 (exact source 3c383a998f1d9b42c9717bca51d3f929dff9ffd4), stock Modbus T089/T094 only; no standalone repos. Public market not private tenant records."
+}

@@ -1,0 +1,343 @@
+{
+  "synthetic_only": true,
+  "actual_official_export_to_private_market_capture": true,
+  "market_submitted": false,
+  "stock_ce_source": "333504939eac3723af937ed5e5171f3ecc3a0dc1",
+  "source_native_snapshot": {
+    "modelID": "a7596b68-b697-446f-aa72-82db7c1a02ef",
+    "publishedRevision": 1,
+    "snapshotID": "60ae8f5c-b8c1-4eb1-a16a-2b5740b1d831",
+    "checksum": "2afbfd3a9dee7bd89414c65e32079b5fe35715593a04146cc44eb42bcb5d2f70",
+    "createdAt": "2026-12-28T01:38:50.882349Z",
+    "changelog": "Isolated synthetic only",
+    "model": {
+      "name": "APsystems EZ1 (pv)",
+      "descriptionI18n": {
+        "default": "TP-819-v2 read-only offline draft; no live verification."
+      },
+      "fields": [
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv1_power",
+          "nameI18n": {
+            "default": "pv1_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W"
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv2_power",
+          "nameI18n": {
+            "default": "pv2_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W",
+          "sortOrder": 1
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv_power",
+          "nameI18n": {
+            "default": "pv_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W",
+          "sortOrder": 2
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv1_energy",
+          "nameI18n": {
+            "default": "pv1_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 3
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv2_energy",
+          "nameI18n": {
+            "default": "pv2_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 4
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv_energy",
+          "nameI18n": {
+            "default": "pv_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 5
+        }
+      ]
+    },
+    "resources": {
+      "modelID": "a7596b68-b697-446f-aa72-82db7c1a02ef",
+      "revision": 0,
+      "profile": {
+        "author": "",
+        "tags": [],
+        "cover": "",
+        "version": "",
+        "brand": "",
+        "modelNumber": ""
+      },
+      "webChartConfig": null,
+      "appChartConfig": null
+    }
+  },
+  "captured_native_package": {
+    "native_cover_url": "",
+    "source_template_id": "594b506b-a5f2-617c-130d-db6b76a09673",
+    "name": "TP819-LAB-T001 CE native package",
+    "brand": "APsystems",
+    "model": "EZ1",
+    "category": "default",
+    "author": "ThingsPanel lab only",
+    "version": "1.0.0",
+    "description": "Synthetic read-only acceptance; not a listing",
+    "device_config": {
+      "name": "TP819-LAB-T001-CE-NATIVE",
+      "device_type": "1",
+      "protocol_type": "MQTT",
+      "voucher_type": "ACCESSTOKEN",
+      "protocol_config": null,
+      "device_conn_type": "B",
+      "other_config": null,
+      "additional_info": {},
+      "auto_register": 0
+    },
+    "template_definition": {
+      "native_thing_model": "{\"contract_version\":\"1\",\"source_model_id\":\"a7596b68-b697-446f-aa72-82db7c1a02ef\",\"source_snapshot_id\":\"60ae8f5c-b8c1-4eb1-a16a-2b5740b1d831\",\"source_revision\":1,\"source_resources_revision\":0,\"source_checksum\":\"2afbfd3a9dee7bd89414c65e32079b5fe35715593a04146cc44eb42bcb5d2f70\",\"dependency_checksum\":\"672240b4a58597fcf96cd5feab97a375f2ff807a9f27f7acf42fa0e33f74fbea\",\"model\":{\"descriptionI18n\":{\"default\":\"TP-819-v2 read-only offline draft; no live verification.\"},\"fields\":[{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv1_power\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv1_power\"},\"unit\":\"W\",\"valueType\":{\"kind\":\"NUMBER\"}},{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv2_power\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv2_power\"},\"sortOrder\":1,\"unit\":\"W\",\"valueType\":{\"kind\":\"NUMBER\"}},{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv_power\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv_power\"},\"sortOrder\":2,\"unit\":\"W\",\"valueType\":{\"kind\":\"NUMBER\"}},{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv1_energy\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv1_energy\"},\"sortOrder\":3,\"unit\":\"kWh\",\"valueType\":{\"kind\":\"NUMBER\"}},{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv2_energy\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv2_energy\"},\"sortOrder\":4,\"unit\":\"kWh\",\"valueType\":{\"kind\":\"NUMBER\"}},{\"access\":{\"observe\":true,\"read\":true,\"write\":false},\"descriptionI18n\":{\"default\":\"Read-only; validate on actual equipment.\"},\"identifier\":\"pv_energy\",\"kind\":\"TELEMETRY\",\"nameI18n\":{\"default\":\"pv_energy\"},\"sortOrder\":5,\"unit\":\"kWh\",\"valueType\":{\"kind\":\"NUMBER\"}}],\"name\":\"APsystems EZ1 (pv)\"},\"resources\":{\"appChartConfig\":null,\"profile\":{\"author\":\"\",\"brand\":\"\",\"cover\":\"\",\"modelNumber\":\"\",\"tags\":[],\"version\":\"\"},\"webChartConfig\":null}}",
+      "native_thing_model_encoding": "raw-json-string-v1"
+    },
+    "plugin_dependencies": [
+      {
+        "plugin_name": "MQTT",
+        "plugin_type": "protocol",
+        "required": true
+      }
+    ]
+  },
+  "portable_poll_config": false,
+  "p001_dependency_present": false,
+  "target_native_snapshot": {
+    "modelID": "1e88d3d0-f745-48a5-9791-1fe33c9b8171",
+    "publishedRevision": 1,
+    "snapshotID": "88f5bcd8-3254-4cf9-a38b-ab10a497f87f",
+    "checksum": "ec890db9a7972ccda49c9929af3f38cb2eabaf6ee2aade21936fe020340f864e",
+    "createdAt": "2026-12-28T01:38:51.116702Z",
+    "changelog": "Imported from device-template market package",
+    "model": {
+      "name": "APsystems EZ1 (pv)",
+      "descriptionI18n": {
+        "default": "TP-819-v2 read-only offline draft; no live verification."
+      },
+      "fields": [
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv1_power",
+          "nameI18n": {
+            "default": "pv1_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W"
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv2_power",
+          "nameI18n": {
+            "default": "pv2_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W",
+          "sortOrder": 1
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv_power",
+          "nameI18n": {
+            "default": "pv_power"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "W",
+          "sortOrder": 2
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv1_energy",
+          "nameI18n": {
+            "default": "pv1_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 3
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv2_energy",
+          "nameI18n": {
+            "default": "pv2_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 4
+        },
+        {
+          "kind": "TELEMETRY",
+          "identifier": "pv_energy",
+          "nameI18n": {
+            "default": "pv_energy"
+          },
+          "descriptionI18n": {
+            "default": "Read-only; validate on actual equipment."
+          },
+          "valueType": {
+            "kind": "NUMBER"
+          },
+          "access": {
+            "read": true,
+            "write": false,
+            "observe": true
+          },
+          "unit": "kWh",
+          "sortOrder": 5
+        }
+      ]
+    },
+    "resources": {
+      "modelID": "1e88d3d0-f745-48a5-9791-1fe33c9b8171",
+      "revision": 1,
+      "profile": {
+        "author": "",
+        "tags": [],
+        "cover": "",
+        "version": "",
+        "brand": "",
+        "modelNumber": ""
+      },
+      "webChartConfig": null,
+      "appChartConfig": null
+    }
+  },
+  "target_config_id": "dfa08657-9531-8f4a-25b5-d24f414c872c",
+  "official_import_pass": true,
+  "missing_plugins": [],
+  "target_manual_service_mapping_and_actual_telemetry_pass": true
+}

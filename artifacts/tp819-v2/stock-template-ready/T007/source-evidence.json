@@ -1,0 +1,51 @@
+{
+  "T007": {
+    "sources": [
+      {
+        "file": "iammeter-1p.yaml",
+        "sha256": "bd189c99f3562bd42ec52658efcfd80e270822c1113cc9803592cdde72cd16c6",
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/iammeter-1p.yaml"
+      }
+    ],
+    "registers": [
+      {
+        "source_marker": "/api/monitorjson",
+        "line_numbers": [
+          42,
+          50,
+          59
+        ]
+      },
+      {
+        "source_marker": ".Data[2]",
+        "line_numbers": [
+          43
+        ]
+      },
+      {
+        "source_marker": ".Data[3]",
+        "line_numbers": [
+          54,
+          61
+        ]
+      },
+      {
+        "source_marker": ".Data[4]",
+        "line_numbers": [
+          52,
+          63
+        ]
+      },
+      {
+        "source_marker": ".Datas[",
+        "line_numbers": [
+          43,
+          52,
+          54,
+          61,
+          63
+        ]
+      }
+    ]
+  }
+}

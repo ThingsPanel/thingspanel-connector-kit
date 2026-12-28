@@ -1,0 +1,2113 @@
+{
+  "task_id": "T007",
+  "task_key": "meter/iammeter-1p",
+  "version": "1.0.0-offline",
+  "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p)",
+  "brand": "IAMMETER",
+  "model": "WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/iammeter-1p",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/iammeter-1p.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "IAMMETER manufacturer JSON field definition",
+      "url": "https://www.iammeter.com/newsshow/energy-meter-json-value"
+    },
+    {
+      "name": "IAMMETER manufacturer interface guide (simulator example, not live)",
+      "url": "https://simulator.iammeter.com/WEM3080/interfaces"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Response has Data for single phase or Datas for independent channel; profiles choose shape explicitly. Static device IDs must be distinct for different channel bindings; WEM2067 only two channels, WEM3080 only one, channel 3 only confirmed three-channel models.",
+  "blockers": [],
+  "profiles": [
+    {
+      "profile": "Data-ch1-grid",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Data/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Data shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Data/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Data-ch1-grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Data-ch1-pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": -1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Data/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/4",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/3",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Data shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": -1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Data/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/4"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/3"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Data-ch1-pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Data-ch1-charge",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Data/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Data/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Data shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Data/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Data/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Data-ch1-charge)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch1-grid",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/0/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/0/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch1-grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch1-pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": -1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/0/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/4",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/3",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": -1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/0/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/4"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/3"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch1-pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch1-charge",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/0/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/0/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 1; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/0/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/0/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch1-charge)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch2-grid",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/1/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 2; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/1/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch2-grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch2-pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": -1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/1/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/4",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/3",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 2; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": -1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/1/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/4"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/3"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch2-pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch2-charge",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/1/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/1/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 2; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/1/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/1/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch2-charge)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch3-grid",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/2/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 3; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/2/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch3-grid)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch3-pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": -1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/2/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/4",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/3",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 3; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": -1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/2/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/4"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/3"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch3-pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "Datas-ch3-charge",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "active_power",
+          "scale": 1,
+          "offset": 0,
+          "unit": "W",
+          "required": true,
+          "path": "/Datas/2/2",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/3",
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "return_energy",
+          "scale": 1,
+          "offset": 0,
+          "unit": "kWh",
+          "required": true,
+          "path": "/Datas/2/4",
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select exact documented Datas shape, channel 3; PV reverses active sign and uses reverse counter as generation. Confirm measurement orientation, no secret in template.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/monitorjson",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-stable-device-id",
+        "fields": [
+          {
+            "key": "active_power",
+            "scale": 1,
+            "offset": 0,
+            "unit": "W",
+            "required": true,
+            "path": "/Datas/2/2"
+          },
+          {
+            "key": "energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/3"
+          },
+          {
+            "key": "return_energy",
+            "scale": 1,
+            "offset": 0,
+            "unit": "kWh",
+            "required": true,
+            "path": "/Datas/2/4"
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p) (Datas-ch3-charge)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "return_energy",
+            "nameI18n": {
+              "default": "return_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only; validate on actual equipment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          },
+          {
+            "data_identifier": "return_energy",
+            "data_name": "return_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": ""
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_p001_local_http_mock_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

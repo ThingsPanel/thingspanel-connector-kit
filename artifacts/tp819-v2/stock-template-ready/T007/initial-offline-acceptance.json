@@ -1,0 +1,17 @@
+[
+  {
+    "task_id": "T007",
+    "name": "IAMMETER WEM3080 / WEM2067 / WEM3080T WEM3046T WEM3050T (1p)",
+    "artifact": "T007-iammeter-1p.json",
+    "sha256": "f204dcbb794f30470db428a0b3ddad4ab247d4417d90b4a34cd7be729bf58e70",
+    "profiles": 12,
+    "field_mappings": 36,
+    "result": "PASS actual P001 HTTP local mock probe + native core",
+    "source_map": "PASS pinned version marker verification",
+    "platform": "NOT PERFORMED",
+    "hardware": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "write": "disabled_not_tested",
+    "blockers": []
+  }
+]

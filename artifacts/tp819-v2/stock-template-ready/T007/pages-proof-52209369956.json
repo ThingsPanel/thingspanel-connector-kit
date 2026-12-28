@@ -1,0 +1,74 @@
+{
+  "actual_authenticated_run": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "412bc8988f2e13b54edd9679da76c6cfd01ab336",
+    "html_url": "https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52209369956",
+    "id": 52209369956,
+    "name": "TP819 P001 official signed release / Pages stock smoke (read-only)",
+    "path": ".github/workflows/tp819-v104-p001-official-smoke.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "workflow_id": 470968173
+  },
+  "artifact": {
+    "digest": "sha256:140cf194f7e90edf746ad7c36948721fbd8dcfefa5cc2505ff40facdaa401e7b",
+    "expired": false,
+    "id": 18015472286,
+    "name": "P001-official-signed-pages-52209369956-1",
+    "size_in_bytes": 1944
+  },
+  "acceptance_sha256": "e74f964599727be3736aa85a2011f5d6ff11bb571d7871ce68283b878288ed47",
+  "all_pages_default_stock_smoke_gates_verified": true,
+  "github_pages_build": {
+    "commit": "412bc8988f2e13b54edd9679da76c6cfd01ab336",
+    "created_at": "2026-12-28T02:22:37Z",
+    "error": {
+      "message": null
+    },
+    "status": "built",
+    "updated_at": "2026-12-28T02:23:20Z"
+  },
+  "root_independent_default_live_evidence_reference": {
+    "source": "root independent Dot Cloud native stock default Pages downloader check",
+    "activation_commit": "412bc8988f2e13b54edd9679da76c6cfd01ab336",
+    "github_pages_status": "built",
+    "github_pages_built_at_utc": "2026-12-28T02:23:20Z",
+    "root_proof_json_sha256": "6495b2222cf8624e9d4a436c10ec9de5822d654756f13bce4b48d47d81a9a538",
+    "official_stock_helper_sha256": "dca5af8a5666cb3f943bf979abfa8b0ad20e65f30b89ec61de2a098b5f96b033",
+    "official_public_root_sha256": "2e6b4e5f748a6145ebadf228471da257c578cff498fb0a6ea7b899eed1aeb7f3",
+    "live_default_pages_files_exact": 8,
+    "signatures_valid": 4,
+    "original_entries_preserved": 69,
+    "exact_reviewed_candidates": 26,
+    "root_agent_trust_unchanged": true
+  },
+  "markers": [
+    "PASS OFFICIAL SIGNED P001 PAGES INSTALL",
+    "official signed smoke mode pages, release plugin-connectors-v1.0.4, catalog 1.6.0",
+    "installer v1.4.10 commit a2c8b50b8caea78b704056494ee2a0445151c03b",
+    "PASS official unmodified linux/amd64 Agent SHA256 baf9c6f92c012e97fe4797d029ffd16b3484ccbbcb097ff580699ccd08473656",
+    "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+    "sha256:dffd4eaac1ee47b0268441d29ffd5a9dc06c5c2f48b1198c03fb18f57ae74463",
+    "fece13964f2f0e0ec405f0029bc621c0dc2c078dfadeda77addc0a4548f12875",
+    "PASS exact-clean-image-absent",
+    "PASS actual stock Agent catalog API preserves http-adapter 1.2.1 alongside http-poll 1.0.1",
+    "PASS exact-release-archive-byte-check",
+    "PASS missing CIDR stays pending_config without starting plugin",
+    "PASS invalid CIDR and IPv4/IPv6 /0 rejected by platform form",
+    "PASS official API install state enabled; not merely a health probe",
+    "PASS actual activated container exact source image, UID/GID 65534:65534, read-only rootfs, all caps dropped, no new privileges, explicit fixture CIDR",
+    "PASS T001 bound device discovery",
+    "PASS T001 exact current values through tenant API",
+    "PASS T001 exact history data through tenant API",
+    "PASS T001 online through tenant API",
+    "PASS T001 unbound device discovery",
+    "PASS T007 bound device discovery",
+    "PASS T007 exact current values through tenant API",
+    "PASS T007 exact history data through tenant API",
+    "PASS T007 online through tenant API",
+    "PASS T007 unbound device discovery"
+  ],
+  "scope": "actual Linux AMD64 official stock ThingsPanel v1.4.10 clean install via default signed Pages; synthetic data only, not physical hardware, real external service or every plugin platform installation"
+}

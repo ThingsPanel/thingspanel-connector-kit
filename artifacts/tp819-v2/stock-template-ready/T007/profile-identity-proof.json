@@ -1,0 +1,18 @@
+{
+  "profile_count": 12,
+  "field_count": 36,
+  "first_profile_exact_harness_comparison": {
+    "cb80cab0f874824e4af2f2d309614c023914072f": {
+      "profile": "Data-ch1-grid",
+      "map_and_legacy_model_equal": true
+    },
+    "3f4a5f419ca369aee60238ba561fdfd55ea7d662": {
+      "profile": "Data-ch1-grid",
+      "map_and_legacy_model_equal": true
+    },
+    "9d901198a61c4d81760fcc166892dd32ade1502f": {
+      "entire_kit_template_sha256_equal": true
+    }
+  },
+  "other_11_unbound_evidence": true
+}

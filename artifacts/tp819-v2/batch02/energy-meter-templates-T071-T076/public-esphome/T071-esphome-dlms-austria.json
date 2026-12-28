@@ -1,0 +1,613 @@
+{
+  "task_id": "T071",
+  "task_key": "meter/esphome-dlms-austria",
+  "version": "1.0.0-offline",
+  "name": "ESPHome DLMS Meter Austria",
+  "brand": "ESPHome",
+  "model": "ESPHome DLMS Meter Austria",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/esphome-dlms-austria",
+      "model": "ESPHome DLMS Meter Austria",
+      "policy": "免费",
+      "method": "复用 ESPHome，按实体映射，不重复建 DLMS 连接器",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/esphome-dlms-austria.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://esphome.io/components/sensor/dlms_meter/",
+    "https://esphome.io/components/api/",
+    "https://esphome.io/web-api/index.html"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Exact pinned evcc source identifies nine sensors. Existing authenticated org repo thingspanel-plugin-esphome d9ffacc150159e1448fce87bfc48a924e0540755 maps each Native API entity to separate logical device with value/unit. No new DLMS runtime, no HTTP fallback, no key acquisition. The object/name labels are hints; operator must select matching actual discovered stable key and verify unit.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Native API must be enabled with authorized credentials where required; no scanning or direct smart meter DLMS requests. Existing integration emits per-entity raw value; no atomic net power subtraction and no automatic Wh->kWh conversion. Native profile is raw Wh only; task-level aggregated grid record remains held. Firmware-specific web path split irrelevant to native API. Hardware and stock platform deployment untested."
+  ],
+  "profiles": [
+    {
+      "profile": "active_power_taken_from_grid",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "active_power_taken_from_grid",
+        "entity_name_hint": "Active power taken from grid",
+        "unit_required": "W",
+        "obis_reference": "1.0.1.7.0.255",
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "W",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (active_power_taken_from_grid)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "active_power_put_into_grid",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "active_power_put_into_grid",
+        "entity_name_hint": "Active power put into grid",
+        "unit_required": "W",
+        "obis_reference": "1.0.2.7.0.255",
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "W",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (active_power_put_into_grid)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "active_energy_taken_from_grid",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "active_energy_taken_from_grid",
+        "entity_name_hint": "Active energy taken from grid",
+        "unit_required": "Wh",
+        "obis_reference": "1.0.1.8.0.255",
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (active_energy_taken_from_grid)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "current_l1",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "current_l1",
+        "entity_name_hint": "Current L1",
+        "unit_required": "A",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "A",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (current_l1)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "current_l2",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "current_l2",
+        "entity_name_hint": "Current L2",
+        "unit_required": "A",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "A",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (current_l2)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "current_l3",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "current_l3",
+        "entity_name_hint": "Current L3",
+        "unit_required": "A",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "A",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (current_l3)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "voltage_l1",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "voltage_l1",
+        "entity_name_hint": "Voltage L1",
+        "unit_required": "V",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "V",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (voltage_l1)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "voltage_l2",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "voltage_l2",
+        "entity_name_hint": "Voltage L2",
+        "unit_required": "V",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "V",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (voltage_l2)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "voltage_l3",
+      "transport": "esphome-native-api",
+      "plugin_dependency": "thingspanel-plugin-esphome",
+      "entity_selector": {
+        "object_id_hint": "voltage_l3",
+        "entity_name_hint": "Voltage L3",
+        "unit_required": "V",
+        "obis_reference": null,
+        "binding_id": "select discovered sensor:<key>; never hardcode fixture key"
+      },
+      "fields": [
+        {
+          "key": "value",
+          "unit": "V",
+          "direction": "read",
+          "note": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+        }
+      ],
+      "model_draft": {
+        "name": "ESPHome DLMS Meter Austria (voltage_l3)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "value",
+            "nameI18n": {
+              "default": "value"
+            },
+            "descriptionI18n": {
+              "default": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "value",
+            "data_name": "value",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual discovered Native API sensor, value in source unit; unit mismatch requires operator correction, no silent scaling."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "actual ESPHome protobuf registry Discover/Collect PASS (9 raw entities, zero, missing/NaN, outage/recovery)",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS schema via authorized backend overlay"
+  }
+}

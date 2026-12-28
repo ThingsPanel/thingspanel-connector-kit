@@ -1,0 +1,27 @@
+{
+  "repos.json": {
+    "count": 295,
+    "matching_names": [
+      "thingspanel-plugin-esphome"
+    ]
+  },
+  "market-plugins.json": {
+    "count": 47,
+    "matching_names": []
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matching_names": []
+  },
+  "authenticated_PR_exact_queries": {
+    "fox-ess-avocado": 0,
+    "ferroamp": 0,
+    "7m24": 0,
+    "esphome": 0,
+    "solakon": 0,
+    "7m38": 0,
+    "ecotracker": 0
+  },
+  "local_named_projects": [],
+  "reuse": "ESPHome native existing exact repo d9ffacc..., P001 exact 3f4a5f4, stock Modbus bc604b09. No other exact provider names. Marketplace public directory only, tenant-private items not inspected."
+}

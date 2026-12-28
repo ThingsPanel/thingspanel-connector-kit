@@ -1,0 +1,484 @@
+{
+  "task_id": "T072",
+  "task_key": "meter/everhome-ecotracker",
+  "version": "1.0.0-offline",
+  "name": "Everhome EcoTracker",
+  "brand": "Everhome",
+  "model": "Everhome Ecotracker",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/everhome-ecotracker",
+      "model": "Everhome Ecotracker",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/everhome-ecotracker.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://support.everhome.cloud/en-US/kb/article/36/ecotracker-local-api"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official vendor local HTTP GET /v1/json. Task baseline power and optional meter supported counters/phase values separate; source agePower unit not documented, no false freshness assertion.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "AgePower freshness unit unavailable; require explicit external freshness/availability policy before deployment; no fabricated meter fields, no auth or TLS invented, local network only."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-core",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "grid_power",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "Positive import, negative feed-in per vendor."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://ecotracker.example.invalid/v1/json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-configured-ecotracker-id",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/power",
+            "unit": "W"
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Local HTTP server enabled; vendor no auth on endpoint. Operator approved target CIDR and no public exposure. Optional modes only if every configured field is explicitly present; no fabrication.",
+      "model_draft": {
+        "name": "Everhome EcoTracker (grid-core)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Positive import, negative feed-in per vendor."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Positive import, negative feed-in per vendor."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-meter-counters-optional",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "grid_power",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "import_energy",
+          "path": "/energyCounterIn",
+          "unit": "kWh",
+          "scale": 0.001,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "export_energy",
+          "path": "/energyCounterOut",
+          "unit": "kWh",
+          "scale": 0.001,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://ecotracker.example.invalid/v1/json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-configured-ecotracker-id",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/power",
+            "unit": "W"
+          },
+          {
+            "key": "import_energy",
+            "path": "/energyCounterIn",
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "export_energy",
+            "path": "/energyCounterOut",
+            "unit": "kWh",
+            "scale": 0.001
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Local HTTP server enabled; vendor no auth on endpoint. Operator approved target CIDR and no public exposure. Optional modes only if every configured field is explicitly present; no fabrication.",
+      "model_draft": {
+        "name": "Everhome EcoTracker (grid-meter-counters-optional)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_energy",
+            "nameI18n": {
+              "default": "export_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "export_energy",
+            "data_name": "export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-three-phase-optional",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "grid_power",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "power_l1",
+          "path": "/powerPhase1",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "power_l2",
+          "path": "/powerPhase2",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "power_l3",
+          "path": "/powerPhase3",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://ecotracker.example.invalid/v1/json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-configured-ecotracker-id",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/power",
+            "unit": "W"
+          },
+          {
+            "key": "power_l1",
+            "path": "/powerPhase1",
+            "unit": "W"
+          },
+          {
+            "key": "power_l2",
+            "path": "/powerPhase2",
+            "unit": "W"
+          },
+          {
+            "key": "power_l3",
+            "path": "/powerPhase3",
+            "unit": "W"
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Local HTTP server enabled; vendor no auth on endpoint. Operator approved target CIDR and no public exposure. Optional modes only if every configured field is explicitly present; no fabrication.",
+      "model_draft": {
+        "name": "Everhome EcoTracker (grid-three-phase-optional)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "actual P001 GET loopback synthetic power/optional field profiles, negative/zero/missing/null/outage/recovery PASS",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS schema via authorized backend overlay"
+  }
+}

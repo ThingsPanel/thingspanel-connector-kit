@@ -1,0 +1,118 @@
+{
+  "grid-core": {
+    "normal": {
+      "payload": {
+        "power": -345
+      },
+      "expected": {
+        "grid_power": -345
+      }
+    },
+    "zero": {
+      "payload": {
+        "power": 0
+      },
+      "expected": {
+        "grid_power": 0
+      }
+    },
+    "missing": {
+      "payload": {},
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "power": null
+      },
+      "reject": true
+    }
+  },
+  "grid-meter-counters-optional": {
+    "normal": {
+      "payload": {
+        "power": -345,
+        "energyCounterIn": 82000,
+        "energyCounterOut": 12000
+      },
+      "expected": {
+        "grid_power": -345,
+        "import_energy": 82.0,
+        "export_energy": 12.0
+      }
+    },
+    "zero": {
+      "payload": {
+        "power": 0,
+        "energyCounterIn": 0,
+        "energyCounterOut": 0
+      },
+      "expected": {
+        "grid_power": 0,
+        "import_energy": 0.0,
+        "export_energy": 0.0
+      }
+    },
+    "missing": {
+      "payload": {
+        "energyCounterIn": 82000,
+        "energyCounterOut": 12000
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "power": -345,
+        "energyCounterIn": 82000,
+        "energyCounterOut": null
+      },
+      "reject": true
+    }
+  },
+  "grid-three-phase-optional": {
+    "normal": {
+      "payload": {
+        "power": -33,
+        "powerPhase1": -12,
+        "powerPhase2": 45,
+        "powerPhase3": -66
+      },
+      "expected": {
+        "grid_power": -33,
+        "power_l1": -12,
+        "power_l2": 45,
+        "power_l3": -66
+      }
+    },
+    "zero": {
+      "payload": {
+        "power": 0,
+        "powerPhase1": 0,
+        "powerPhase2": 0,
+        "powerPhase3": 0
+      },
+      "expected": {
+        "grid_power": 0,
+        "power_l1": 0,
+        "power_l2": 0,
+        "power_l3": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "powerPhase1": -12,
+        "powerPhase2": 45,
+        "powerPhase3": -66
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "power": -33,
+        "powerPhase1": -12,
+        "powerPhase2": 45,
+        "powerPhase3": null
+      },
+      "reject": true
+    }
+  }
+}

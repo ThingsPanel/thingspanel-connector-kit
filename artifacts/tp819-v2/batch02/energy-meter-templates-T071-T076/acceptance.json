@@ -1,0 +1,93 @@
+{
+  "test_sha256": "7469b3a8bc97d90976b70bea99120b29f4faa660de8f3941310550e3e44372f3",
+  "tasks": {
+    "T071": {
+      "profiles": 9,
+      "fields": 9,
+      "offline": "actual ESPHome protobuf registry Discover/Collect PASS (9 raw entities, zero, missing/NaN, outage/recovery)",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Native API must be enabled with authorized credentials where required; no scanning or direct smart meter DLMS requests. Existing integration emits per-entity raw value; no atomic net power subtraction and no automatic Wh->kWh conversion. Native profile is raw Wh only; task-level aggregated grid record remains held. Firmware-specific web path split irrelevant to native API. Hardware and stock platform deployment untested."
+      ]
+    },
+    "T072": {
+      "profiles": 3,
+      "fields": 8,
+      "offline": "actual P001 GET loopback synthetic power/optional field profiles, negative/zero/missing/null/outage/recovery PASS",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "AgePower freshness unit unavailable; require explicit external freshness/availability policy before deployment; no fabricated meter fields, no auth or TLS invented, local network only."
+      ]
+    },
+    "T073": {
+      "profiles": 3,
+      "fields": 13,
+      "offline": "actual stock Modbus configuration/request/response codec, signed/zero/scale/sentinel/exception PASS; known short PDU and derived-write limits reproduced; no wire connection",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "Battery power unit in RevD kWh inconsistent with power label and upstream kW; direction of cumulative 6064/6068 disagrees with pins; omit both until vendor/real hardware confirms. Voltage section example vs table offset discrepancy hardware gate."
+      ]
+    },
+    "T074": {
+      "profiles": 3,
+      "fields": 9,
+      "offline": "actual stock Modbus configuration/request/response codec, signed/zero/scale/sentinel/exception PASS; known short PDU and derived-write limits reproduced; no wire connection",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "Actual RTU-capable stock gateway and meter wiring/serial/variant/word-order confirmation required."
+      ]
+    },
+    "T075": {
+      "profiles": 3,
+      "fields": 36,
+      "offline": "actual stock Modbus configuration/request/response codec, signed/zero/scale/sentinel/exception PASS; known short PDU and derived-write limits reproduced; no wire connection",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "Actual RTU-capable stock gateway and meter wiring/serial/variant/word-order confirmation required."
+      ]
+    },
+    "T076": {
+      "profiles": 3,
+      "fields": 12,
+      "offline": "actual stock Modbus configuration/request/response codec, signed/zero/scale/sentinel/exception PASS; known short PDU and derived-write limits reproduced; no wire connection",
+      "native_model": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "blocked_scope": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "FoxESS Avocado, MQ2200 and Tepto Avocado Pro same firmware/map not independently verified; excluded. No RTU mode claim. SOC 39424 absent in vendor document; no guessed replacement. Word-order hardware verification required."
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "LICENSE": {
+    "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+    "bytes": 1090
+  },
+  "esphome-dlms-austria.yaml": {
+    "sha256": "30814c97dc8175dc2af197e353452bb1397f2d2fa12db313b9e9157b8136c1e0",
+    "bytes": 3825
+  },
+  "esphome-dlms.html": {
+    "sha256": "aa1aef14f46ddfe5fdaa4df00f0c8e4862e5ab767d00326eb180fcac5b7de268",
+    "bytes": 333358
+  },
+  "esphome-web.html": {
+    "sha256": "3ef4e0ef96b01c012c575dd8d795d1aa71df545f19a84c175cac6d714e955b9c",
+    "bytes": 310006
+  },
+  "everhome-ecotracker.yaml": {
+    "sha256": "f031b5a51ae77c4cfa8b83345bf1d3d078a2127ac943dbb6e7d4a48e838a7d97",
+    "bytes": 283
+  },
+  "everhome.html": {
+    "sha256": "69813ad77f034cb999f164d59cf130a954c3958bed52e628ac7dcb1b28732b62",
+    "bytes": 69338
+  },
+  "exclusions.md": {
+    "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+    "bytes": 359
+  },
+  "ferroamp-energyhub.yaml": {
+    "sha256": "2fa487159dfd0736455d6608aac79627d92d0087adb0b062c7d60a9860afe30c",
+    "bytes": 7225
+  },
+  "ferroamp.pdf": {
+    "sha256": "32e3e9df28b3e6d3dad4de76c445e949146cd7994caa089a7b794c71ade7d888",
+    "bytes": 140349
+  },
+  "finder-7m24.yaml": {
+    "sha256": "4709ed11f5c8aa9c519d56955b4d6d627d2b6aae7b0aa96c557213cbd739b640",
+    "bytes": 452
+  },
+  "finder-7m38.yaml": {
+    "sha256": "eb0ad78a244203bac051b478bbd6957e66b50b80b8891975379f3ead58a212b4",
+    "bytes": 742
+  },
+  "finder.pdf": {
+    "sha256": "7c7c1fb3c8e2f709ebb755b58069a4a21067f6a1d1c6ef2b6ab3b9f916ecef80",
+    "bytes": 861095
+  },
+  "finder7m24.go": {
+    "sha256": "7bc67101ad7c090fb9ebf9c97024ed211f8c8c1241197f7f7dffc8551cefbd55",
+    "bytes": 2289
+  },
+  "finder7m38.go": {
+    "sha256": "8ad3ce9d8cccf6d3b168edfe23bd151c712c533bdb9a32fcb5f587382f71c06f",
+    "bytes": 2985
+  },
+  "fox-ess-avocado.yaml": {
+    "sha256": "f12159c43443c1b42adab880cc5e071d2ece07ed72b26bff9797585a91b9bc74",
+    "bytes": 7891
+  },
+  "solakon.html": {
+    "sha256": "0956f585ac17f5217ce6ac37c2613b7793a1fb970adfd3524234312e70b70c57",
+    "bytes": 169373
+  },
+  "solakon.pdf": {
+    "sha256": "eb20ef79dfe3b48db0d987de2054e995294bae2e6a9e33ac5cca53a7c7624c53",
+    "bytes": 1372973
+  }
+}

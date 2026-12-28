@@ -1,0 +1,1007 @@
+{
+  "task_id": "T073",
+  "task_key": "meter/ferroamp-energyhub",
+  "version": "1.0.0-offline",
+  "name": "Ferroamp EnergyHub",
+  "brand": "Ferroamp",
+  "model": "Ferroamp EnergyHub",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/ferroamp-energyhub",
+      "model": "Ferroamp EnergyHub",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/ferroamp-energyhub.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://ferroamp.com/wp-content/uploads/2023/04/Ferroamp-Modbus-TCP-Specification-RevD-2.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "RevD sections 3, 6.2, 6.5, 6.7 source; FC04 low-word IEEE754, address from table.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "Battery power unit in RevD kWh inconsistent with power label and upstream kW; direction of cumulative 6064/6068 disagrees with pins; omit both until vendor/real hardware confirms. Voltage section example vs table offset discrepancy hardware gate."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-ct-tcp",
+      "manufacturer_model": "Ferroamp EnergyHub",
+      "manufacturer_references": [
+        "https://ferroamp.com/wp-content/uploads/2023/04/Ferroamp-Modbus-TCP-Specification-RevD-2.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Ethernet-only Modbus enabled by authorized installer. RevD FC04 low-word first, no write commands.",
+      "fields": [
+        {
+          "key": "grid_active_power",
+          "register": 3100,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Grid CT measured signed raw kW times 1000; verify CT orientation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3100,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_active_power",
+            "EquationListStr": "(grid_active_power >= -340282346638528859811704183484516925440 && grid_active_power <= 340282346638528859811704183484516925440) ? (grid_active_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_import_energy",
+          "register": 3068,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3068,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_import_energy",
+            "EquationListStr": "(grid_import_energy >= -340282346638528859811704183484516925440 && grid_import_energy <= 340282346638528859811704183484516925440) ? (grid_import_energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_export_energy",
+          "register": 3064,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3064,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_export_energy",
+            "EquationListStr": "(grid_export_energy >= -340282346638528859811704183484516925440 && grid_export_energy <= 340282346638528859811704183484516925440) ? (grid_export_energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_active_current_l1",
+          "register": 3112,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Signed active current, not RMS magnitude.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3112,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_active_current_l1",
+            "EquationListStr": "(grid_active_current_l1 >= -340282346638528859811704183484516925440 && grid_active_current_l1 <= 340282346638528859811704183484516925440) ? (grid_active_current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_active_current_l2",
+          "register": 3116,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Signed active current, not RMS magnitude.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3116,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_active_current_l2",
+            "EquationListStr": "(grid_active_current_l2 >= -340282346638528859811704183484516925440 && grid_active_current_l2 <= 340282346638528859811704183484516925440) ? (grid_active_current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_active_current_l3",
+          "register": 3120,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Signed active current, not RMS magnitude.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3120,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_active_current_l3",
+            "EquationListStr": "(grid_active_current_l3 >= -340282346638528859811704183484516925440 && grid_active_current_l3 <= 340282346638528859811704183484516925440) ? (grid_active_current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_voltage_l1",
+          "register": 2032,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "RevD table exact wire offset; introductory example differs by one; verify actual firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2032,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_voltage_l1",
+            "EquationListStr": "(grid_voltage_l1 >= -340282346638528859811704183484516925440 && grid_voltage_l1 <= 340282346638528859811704183484516925440) ? (grid_voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_voltage_l2",
+          "register": 2036,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "RevD table exact wire offset; introductory example differs by one; verify actual firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2036,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_voltage_l2",
+            "EquationListStr": "(grid_voltage_l2 >= -340282346638528859811704183484516925440 && grid_voltage_l2 <= 340282346638528859811704183484516925440) ? (grid_voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_voltage_l3",
+          "register": 2040,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "RevD table exact wire offset; introductory example differs by one; verify actual firmware.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2040,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_voltage_l3",
+            "EquationListStr": "(grid_voltage_l3 >= -340282346638528859811704183484516925440 && grid_voltage_l3 <= 340282346638528859811704183484516925440) ? (grid_voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "grid-ct-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3100,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_active_power",
+              "EquationListStr": "(grid_active_power >= -340282346638528859811704183484516925440 && grid_active_power <= 340282346638528859811704183484516925440) ? (grid_active_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3068,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_import_energy",
+              "EquationListStr": "(grid_import_energy >= -340282346638528859811704183484516925440 && grid_import_energy <= 340282346638528859811704183484516925440) ? (grid_import_energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3064,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_export_energy",
+              "EquationListStr": "(grid_export_energy >= -340282346638528859811704183484516925440 && grid_export_energy <= 340282346638528859811704183484516925440) ? (grid_export_energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3112,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_active_current_l1",
+              "EquationListStr": "(grid_active_current_l1 >= -340282346638528859811704183484516925440 && grid_active_current_l1 <= 340282346638528859811704183484516925440) ? (grid_active_current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3116,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_active_current_l2",
+              "EquationListStr": "(grid_active_current_l2 >= -340282346638528859811704183484516925440 && grid_active_current_l2 <= 340282346638528859811704183484516925440) ? (grid_active_current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3120,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_active_current_l3",
+              "EquationListStr": "(grid_active_current_l3 >= -340282346638528859811704183484516925440 && grid_active_current_l3 <= 340282346638528859811704183484516925440) ? (grid_active_current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2032,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_voltage_l1",
+              "EquationListStr": "(grid_voltage_l1 >= -340282346638528859811704183484516925440 && grid_voltage_l1 <= 340282346638528859811704183484516925440) ? (grid_voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2036,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_voltage_l2",
+              "EquationListStr": "(grid_voltage_l2 >= -340282346638528859811704183484516925440 && grid_voltage_l2 <= 340282346638528859811704183484516925440) ? (grid_voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2040,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_voltage_l3",
+              "EquationListStr": "(grid_voltage_l3 >= -340282346638528859811704183484516925440 && grid_voltage_l3 <= 340282346638528859811704183484516925440) ? (grid_voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Ferroamp EnergyHub (grid-ct-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_active_power",
+            "nameI18n": {
+              "default": "grid_active_power"
+            },
+            "descriptionI18n": {
+              "default": "Grid CT measured signed raw kW times 1000; verify CT orientation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_energy",
+            "nameI18n": {
+              "default": "grid_import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_export_energy",
+            "nameI18n": {
+              "default": "grid_export_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_active_current_l1",
+            "nameI18n": {
+              "default": "grid_active_current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Signed active current, not RMS magnitude."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_active_current_l2",
+            "nameI18n": {
+              "default": "grid_active_current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Signed active current, not RMS magnitude."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_active_current_l3",
+            "nameI18n": {
+              "default": "grid_active_current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Signed active current, not RMS magnitude."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l1",
+            "nameI18n": {
+              "default": "grid_voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l2",
+            "nameI18n": {
+              "default": "grid_voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l3",
+            "nameI18n": {
+              "default": "grid_voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_active_power",
+            "data_name": "grid_active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Grid CT measured signed raw kW times 1000; verify CT orientation."
+          },
+          {
+            "data_identifier": "grid_import_energy",
+            "data_name": "grid_import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_export_energy",
+            "data_name": "grid_export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_active_current_l1",
+            "data_name": "grid_active_current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed active current, not RMS magnitude."
+          },
+          {
+            "data_identifier": "grid_active_current_l2",
+            "data_name": "grid_active_current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed active current, not RMS magnitude."
+          },
+          {
+            "data_identifier": "grid_active_current_l3",
+            "data_name": "grid_active_current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed active current, not RMS magnitude."
+          },
+          {
+            "data_identifier": "grid_voltage_l1",
+            "data_name": "grid_voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+          },
+          {
+            "data_identifier": "grid_voltage_l2",
+            "data_name": "grid_voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+          },
+          {
+            "data_identifier": "grid_voltage_l3",
+            "data_name": "grid_voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "RevD table exact wire offset; introductory example differs by one; verify actual firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-raw-tcp",
+      "manufacturer_model": "Ferroamp EnergyHub",
+      "manufacturer_references": [
+        "https://ferroamp.com/wp-content/uploads/2023/04/Ferroamp-Modbus-TCP-Specification-RevD-2.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "RevD solar section read-only, actual solar string installation required.",
+      "fields": [
+        {
+          "key": "solar_output_power",
+          "register": 5100,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5100,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "solar_output_power",
+            "EquationListStr": "(solar_output_power >= -340282346638528859811704183484516925440 && solar_output_power <= 340282346638528859811704183484516925440) ? (solar_output_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "solar_energy",
+          "register": 5064,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5064,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "solar_energy",
+            "EquationListStr": "(solar_energy >= -340282346638528859811704183484516925440 && solar_energy <= 340282346638528859811704183484516925440) ? (solar_energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "pv-raw-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5100,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "solar_output_power",
+              "EquationListStr": "(solar_output_power >= -340282346638528859811704183484516925440 && solar_output_power <= 340282346638528859811704183484516925440) ? (solar_output_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5064,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "solar_energy",
+              "EquationListStr": "(solar_energy >= -340282346638528859811704183484516925440 && solar_energy <= 340282346638528859811704183484516925440) ? (solar_energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Ferroamp EnergyHub (pv-raw-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "solar_output_power",
+            "nameI18n": {
+              "default": "solar_output_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "solar_energy",
+            "nameI18n": {
+              "default": "solar_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "solar_output_power",
+            "data_name": "solar_output_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "solar_energy",
+            "data_name": "solar_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-soc-capacity-only-tcp",
+      "manufacturer_model": "Ferroamp EnergyHub",
+      "manufacturer_references": [
+        "https://ferroamp.com/wp-content/uploads/2023/04/Ferroamp-Modbus-TCP-Specification-RevD-2.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "RevD aggregate battery SOC+capacity only; no guessed battery energy direction or output power.",
+      "fields": [
+        {
+          "key": "battery_soc",
+          "register": 6016,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            -1
+          ],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6016,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "battery_rated_capacity",
+          "register": 6008,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6008,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "battery_rated_capacity",
+            "EquationListStr": "(battery_rated_capacity >= -340282346638528859811704183484516925440 && battery_rated_capacity <= 340282346638528859811704183484516925440) ? (battery_rated_capacity * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "battery-soc-capacity-only-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6016,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6008,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "battery_rated_capacity",
+              "EquationListStr": "(battery_rated_capacity >= -340282346638528859811704183484516925440 && battery_rated_capacity <= 340282346638528859811704183484516925440) ? (battery_rated_capacity * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Ferroamp EnergyHub (battery-soc-capacity-only-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_rated_capacity",
+            "nameI18n": {
+              "default": "battery_rated_capacity"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_rated_capacity",
+            "data_name": "battery_rated_capacity",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "actual stock Modbus configuration/request/response codec, signed/zero/scale/sentinel/exception PASS; known short PDU and derived-write limits reproduced; no wire connection",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS schema via authorized backend overlay"
+  }
+}

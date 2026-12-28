@@ -1,0 +1,594 @@
+{
+  "task_id": "T040",
+  "task_key": "meter/anker-solix-solarbank-max-ac",
+  "version": "1.0.0-offline",
+  "name": "Anker SOLIX Solarbank Max AC",
+  "brand": "Anker",
+  "model": "Anker SOLIX Solarbank Max AC",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/anker-solix-solarbank-max-ac",
+      "model": "Anker SOLIX Solarbank Max AC",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/anker-solix-solarbank-max-ac.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://support.ankersolix.com/s/article/Anker-SOLIX-Modbus-Protocol",
+    "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000039871/en_US/000039871.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Vendor official V1.0.0 dated 2026-10-26; Max AC excludes direct PV 10002, use thirdparty PV 10004 only. Official battery charge/discharge energy 10022/10024, upstream 10262/10264 omitted. Port 502, unit 1; no control or mode change.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes; require transport enforcement and validated response proxy before deployment. No native direct mode equivalence claim.",
+    "Confirm firmware-specific official energy values with real device; undocumented upstream energy addresses and unsupported AC local PV omitted."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-tcpip",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor official V1.0.0 dated 2026-10-26; Max AC excludes direct PV 10002, use thirdparty PV 10004 only. Official battery charge/discharge energy 10022/10024, upstream 10262/10264 omitted. Port 502, unit 1; no control or mode change.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 10012,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Positive import, negative export",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10012,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10012,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Anker SOLIX Solarbank Max AC (grid-tcpip)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Positive import, negative export"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Positive import, negative export"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-tcpip",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor official V1.0.0 dated 2026-10-26; Max AC excludes direct PV 10002, use thirdparty PV 10004 only. Official battery charge/discharge energy 10022/10024, upstream 10262/10264 omitted. Port 502, unit 1; no control or mode change.",
+      "fields": [
+        {
+          "key": "third_party_pv_power",
+          "register": 10004,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "AC model; direct PV register not supported",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10004,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "third_party_pv_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_generation_energy",
+          "register": 10018,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10018,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_generation_energy",
+            "EquationListStr": "pv_generation_energy * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10004,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "third_party_pv_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10018,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_generation_energy",
+              "EquationListStr": "pv_generation_energy * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Anker SOLIX Solarbank Max AC (pv-tcpip)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "third_party_pv_power",
+            "nameI18n": {
+              "default": "third_party_pv_power"
+            },
+            "descriptionI18n": {
+              "default": "AC model; direct PV register not supported"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_generation_energy",
+            "nameI18n": {
+              "default": "pv_generation_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "third_party_pv_power",
+            "data_name": "third_party_pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "AC model; direct PV register not supported"
+          },
+          {
+            "data_identifier": "pv_generation_energy",
+            "data_name": "pv_generation_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-tcpip",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor official V1.0.0 dated 2026-10-26; Max AC excludes direct PV 10002, use thirdparty PV 10004 only. Official battery charge/discharge energy 10022/10024, upstream 10262/10264 omitted. Port 502, unit 1; no control or mode change.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 10008,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Positive discharge, negative charge",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10008,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 10014,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10014,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_charge_energy",
+          "register": 10022,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Official vendor map; not upstream undocumented 10262",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10022,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "battery_charge_energy",
+            "EquationListStr": "battery_charge_energy * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_discharge_energy",
+          "register": 10024,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Official vendor map; not upstream undocumented 10264",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10024,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "battery_discharge_energy",
+            "EquationListStr": "battery_discharge_energy * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10008,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10014,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10022,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "battery_charge_energy",
+              "EquationListStr": "battery_charge_energy * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10024,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "battery_discharge_energy",
+              "EquationListStr": "battery_discharge_energy * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Anker SOLIX Solarbank Max AC (battery-tcpip)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Positive discharge, negative charge"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_charge_energy",
+            "nameI18n": {
+              "default": "battery_charge_energy"
+            },
+            "descriptionI18n": {
+              "default": "Official vendor map; not upstream undocumented 10262"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_discharge_energy",
+            "nameI18n": {
+              "default": "battery_discharge_energy"
+            },
+            "descriptionI18n": {
+              "default": "Official vendor map; not upstream undocumented 10264"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Positive discharge, negative charge"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_charge_energy",
+            "data_name": "battery_charge_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official vendor map; not upstream undocumented 10262"
+          },
+          {
+            "data_identifier": "battery_discharge_energy",
+            "data_name": "battery_discharge_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official vendor map; not upstream undocumented 10264"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual pinned stock decoder and native schema overlay",
+    "publication_scope": "free read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

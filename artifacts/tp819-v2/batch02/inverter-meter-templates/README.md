@@ -1,0 +1,12 @@
+# TP819-v2 T037/T038/T040 read-only inverter template drafts
+
+3 tasks, 12 profiles, 56 field configurations, free, no new plugin repository. Real stock Modbus decoder and native ModelDraft overlays passed offline using exact stock Modbus bc604b09f31aaeb49a4fe587094c11886f64614b; authorized native schema 3b1377269b15d02d6ca272e60b5503ca4fc32b8e. Not actual platform import/acceptance, not physical devices, not published. All sources evcc fixed 458a0261dd771587cf944ce4dc2971eade9f9942 MIT, license/exclusions preserved; vendor reference facts only, no vendor PDF redistributed.
+
+- T037 Afore Hybrid: RS485 FC04, grid/solar/battery, 13 fields. Vendor manual/product brochure confirms Modbus RTU transport, not specific register table. Pin the matching exact model and firmware/vendor table before actual installation or publication. Read only, no equipment configuration.
+- T038 Alpha ESS Storion SMILE: 6 profiles, 36 fields, actual V1.23 manufacturer handbook read-table cross-check from public mirror and V2.1 official indexed docs; RTU/TCP, verify selected model. PV external meter and individual MPPT raw values kept distinct; don't infer aggregate; unavailable channels must be removed before use. No battery dispatch, limits or settings.
+- T040 Anker SOLIX Solarbank Max AC: 3 profiles, 7 fields FC04, exact official V1.0.0 2026-10-26 public protocol. The official Max AC map explicitly excludes 10002: only thirdparty PV 10004. Vendor confirms energy 10022/10024, not upstream undocumented 10262/10264. Firmware verify before deployment. No operating mode, backup SoC, setpoint or any control commands.
+- T039 AMSleser deferred in this draft: official data.json documents numeric /hm=1 recent, 2 waiting/stale, 3 error. P001 1.0.1 string-only success_path rejects numeric valid status; numeric typed feature candidate and fixture required, no ungated template.
+
+Stock gateway limitation is reproduced, not passed as a safety gate: short self-consistent response may panic decoder, read FC03/04 commands may derive writes. Require validated response transport and FC03/04-only wire deny writes + tenant policy; serial request encoder and TCP response fixture tested, no serial hardware claim. Native model read-only is not transport write isolation.
+
+Run `MODBUS_REPO=/exact/checkout ENCORE_DIR=/authorized/backend/encore-api ./verify.sh`, using Go overlays and no modified or distributed backend source. No physical equipment or production access.

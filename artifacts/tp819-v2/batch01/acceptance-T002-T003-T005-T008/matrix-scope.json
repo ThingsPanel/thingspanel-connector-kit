@@ -1,0 +1,114 @@
+{
+  "upstream_template_commit": "7ae512dee0bbe3044890bf4f58e355d9f92a22ca",
+  "base_harness": "3424cf340a6827ff146d6b4847a1b1aedc809459",
+  "base_ci_run": "52203824048",
+  "tasks": [
+    {
+      "task_id": "T002",
+      "source_template": "artifacts/tp819-v2/batch01/templates/T002-deye-hybrid-3p.json",
+      "source_sha256": "98f524f782315dea6601cc3352a79655d9fb50827a7ade343d07f06fb9eef559",
+      "profile": "lv-any-bank1-rs485",
+      "field_raw_pairs": {
+        "pv_input_power_1": [
+          0,
+          420
+        ],
+        "pv_input_power_2": [
+          1100,
+          1210
+        ],
+        "battery_soc": [
+          45,
+          48
+        ]
+      },
+      "reference": [
+        "https://studylib.net/doc/27796769/modbus-rtu-3plv-hv-protocol-v104-1743500248044946"
+      ],
+      "scope": "Manufacturer-authored V1.04 publicly indexed mirror confirms LV PV1/2 power RO 1 W and battery SOC 1%; source MIT. Exact Deye LV model/firmware and Sunsynk not independently established, no real deployment. Omit 625 low word/grid currents/voltage, all other bank/energy/write points; source model sign/scale may differ."
+    },
+    {
+      "task_id": "T003",
+      "source_template": "artifacts/tp819-v2/batch01/templates/T003-goodwe-hybrid.json",
+      "source_sha256": "2dcbb343aa81c20df70649be325e3b2b20dae9e9b70a018a8f6d4dee6388c150",
+      "profile": "standard-grid-bank1-tcpip",
+      "field_raw_pairs": {
+        "grid_power": [
+          -1234,
+          2345
+        ],
+        "grid_phase_power_1": [
+          0,
+          -555
+        ],
+        "grid_voltage_1": [
+          2300,
+          2310
+        ],
+        "grid_current_1": [
+          0,
+          25
+        ],
+        "pv_input_power_1": [
+          0,
+          1250
+        ],
+        "pv_input_power_2": [
+          1100,
+          1200
+        ]
+      },
+      "reference": [
+        "https://br.goodwe.com/Ftp/EN/Downloads/GW_Third-Party-EMS-Protocol_MODBUS-EN.pdf",
+        "https://community.goodwe.com/static/images/2023-05-06322243.pdf"
+      ],
+      "scope": "Official simplified protocol V0.1.13 2026-11-30 corroborates selected RO S32 and U16 meter values, PV1/2 W U32. Official TCP model/ARM>=25 plus approved LAN module conditions. Source 36017 float energy .001 not corroborated; excluded, remaining fields/older revisions untested. Raw sign source transform -1 checked only synthetic, physical meter orientation pending; no UDP/SunSpec duplication."
+    },
+    {
+      "task_id": "T005",
+      "source_template": "artifacts/tp819-v2/batch01/templates/T005-huawei-sun2000-hybrid.json",
+      "source_sha256": "03a12deda5a01aaee4de4128169268dd325ca4d6be8799cec36f82a5fe715e0f",
+      "profile": "battery-rs485",
+      "field_raw_pairs": {
+        "battery_power": [
+          -800,
+          900
+        ],
+        "battery_soc": [
+          450,
+          470
+        ]
+      },
+      "reference": [
+        "https://community.symcon.de/uploads/short-url/g80bOFCOJbpY2zKvpaA30EdGNDK.pdf"
+      ],
+      "scope": "Huawei-authored Solar Inverter Modbus Interface Definitions Issue02 2021-08-12 public mirror, RO 37760 percent/10 and 37765 S32 W; source sign transform synthetic only and actual sign/firmware must be checked. Manufacturer copyright notice forbids copying, only factual reference. Older table total energy /10 conflicts source /100; omitted 37780/82 and all other profiles. No cloud, Smart Dongle control or battery writes."
+    },
+    {
+      "task_id": "T008",
+      "source_template": "artifacts/tp819-v2/batch01/templates/T008-sungrow-hybrid.json",
+      "source_sha256": "a69895629878803ff337e806da08f90249cbf0fc0cc73fbb17c320bb6377cddc",
+      "profile": "pv-tcpip",
+      "field_raw_pairs": {
+        "pv_dc_power": [
+          0,
+          1234
+        ],
+        "pv_energy": [
+          72345,
+          72355
+        ],
+        "rated_power": [
+          50,
+          50
+        ]
+      },
+      "reference": [
+        "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=Sungrow_Hybrid_Modbus_Protocol.pdf&id_pk=444",
+        "https://info-support.sungrowpower.com/application/pdf/2025/07/17/SHRT%20User%20Manual.pdf"
+      ],
+      "scope": "Manufacturer public protocol mirror RO one-based nominal power 5001, DC power 5017/18, total PV generation 13003/04; PDU offsets in immutable template. FC04 and CDAB; authorized local SH RT gateway only, firmware may disable native LAN default, no configuration change. All grid/battery other profiles and commands excluded."
+    }
+  ],
+  "proof_scope": "stock actual synthetic acceptance only; no platform acceptance result until CI artifact verified; no portable native package import or hardware"
+}

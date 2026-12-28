@@ -3,7 +3,30 @@ from lab_api import *
 import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
-MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T004','grid-rs485'),('T004','pv-rs485'),('T004','charge-rs485')]
+MATRIX=[('T002','lv-any-bank1-rs485'),('T003','standard-grid-bank1-tcpip'),('T005','battery-rs485'),('T008','pv-tcpip')]
+# Strict subset of the immutable first-batch profiles, no template source
+# modification. Manufacturer references and excluded fields documented separately.
+VALUES={
+ 'T002':{'pv_input_power_1':(0,420),'pv_input_power_2':(1100,1210),'battery_soc':(45,48)},
+ 'T003':{'grid_power':(-1234,2345),'grid_phase_power_1':(0,-555),'grid_voltage_1':(2300,2310),'grid_current_1':(0,25),'pv_input_power_1':(0,1250),'pv_input_power_2':(1100,1200)},
+ 'T005':{'battery_power':(-800,900),'battery_soc':(450,470)},
+ 'T008':{'pv_dc_power':(0,1234),'pv_energy':(72345,72355),'rated_power':(50,50)}
+}
+def subset(profile,task):
+    import copy
+    p=copy.deepcopy(profile)
+    keys=set(VALUES[task])
+    p['fields']=[f for f in p['fields'] if f['key'] in keys]
+    assert {f['key'] for f in p['fields']}==keys
+    pc=p['device_config']['protocol_config']
+    pc['CommandRawList']=[c for c in pc['CommandRawList'] if c['DataIdentifierListStr'] in keys]
+    assert len(pc['CommandRawList'])==len(keys)
+    assert all(c['FunctionCode'] in (3,4) for c in pc['CommandRawList'])
+    legacy=p['legacy_thing_model']
+    legacy['telemetry']=[f for f in legacy['telemetry'] if f['data_identifier'] in keys]
+    assert len(legacy['telemetry'])==len(keys) and not legacy['commands'] and not legacy['attributes']
+    p['task']=task
+    return p
 def wait(label, fn, timeout=180):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
@@ -55,18 +78,18 @@ def crc16(buf):
     return struct.pack('<H',crc)
 
 def fixture(profile,recovery=False):
-    # integer raw samples with high word nonzero for swapped 32-bit fields.
+    # Deliberately distinct manufacturer-plausible synthetic raw values:
+    # signed negatives, good zeros, scaled U16s, switched 32-bit energy words.
     maps={}; expected={}
-    for i,f in enumerate(profile['fields']):
+    for f in profile['fields']:
         n=f['quantity'];kind=f['data_type']
+        raw=VALUES[profile['task']][f['key']][1 if recovery else 0]
+        assert raw not in f.get('invalid_raw_values',[])
         if kind=='float32':
             assert n==2
-            raw=0.0 if f['key']=='phase_current_1' else (-(10+i+.25) if 'power' in f['key'] else 10+i+.25)
-            if recovery and raw!=0:raw=raw+1.0
             data=struct.pack('>f',raw)
         else:
-            raw=(65536+10+i if n==2 else 10+i)+(1 if recovery else 0)
-            data=raw.to_bytes(2*n,'big')
+            data=raw.to_bytes(2*n,'big',signed=kind in ('int16','int32'))
         if f['word_order']=='CDAB':
             assert n==2;data=data[2:]+data[:2]
         else:assert f['word_order']=='BIG'
@@ -121,7 +144,7 @@ def main():
     rows=[]
     for task,pname in MATRIX:
         f=next(root.glob('batch*/templates/'+task+'-*.json'))
-        p=next(p for p in json.loads(f.read_text())['profiles'] if p['profile']==pname)
+        p=subset(next(p for p in json.loads(f.read_text())['profiles'] if p['profile']==pname),task)
         label=task+'-'+pname;name='TP819-LAB-'+label
         tid=create('/api/v1/device/template',tenant,name,{'name':name,'description':'Synthetic read-only fixture; not hardware'},'/api/v1/device/template')
         for field in p['legacy_thing_model']['telemetry']:api('POST','/api/v1/device/model/telemetry',tenant,{**field,'device_template_id':tid})
@@ -199,7 +222,16 @@ def main():
         for _,g,*_ in rows:g.stop.set()
         for t in threads:t.join(5)
         time.sleep(18)
-        for label,_,gid,*_ in rows:broker_evidence(label,'after-disconnect',gid)
+        for label,g,gid,did,*_ in rows:
+            broker_evidence(label,'after-disconnect',gid)
+            # A disconnected fixture cannot supply new measurements. Verify the
+            # platform retains the last measured data, rather than synthesizing zeros.
+            got=api('GET','/api/v1/telemetry/datas/current/'+did,tenant)
+            vals={r['key']:r['value'] for r in got if r.get('device_id')==did and r.get('ts') is not None}
+            if all(eq(vals.get(k),v) for k,v in g.expected.items()):
+                print('PASS '+label+' disconnected-last-value',flush=True)
+            else:
+                print('FAIL_GATE '+label+' disconnected-last-value',flush=True);lifecycle_failures.append(label)
         refreshed=[]
         for label,g,gid,did,cc,gc,tid,dn,gn in rows:
             new=Gateway(ip,g.voucher,g.profile,recovery=True)

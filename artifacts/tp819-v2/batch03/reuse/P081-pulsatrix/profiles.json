@@ -1,0 +1,159 @@
+{
+  "task_id": "P081",
+  "fee": "免费（原收费候选的未收费基础只读范围）",
+  "reuse_connector": "http-poll",
+  "functional_connector_commit": "cb80cab0f874824e4af2f2d309614c023914072f",
+  "test_branch_commit": "d89987faa4c84250e578d21f667c39bb6e60a1cf",
+  "platform_run": "https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52193873181",
+  "source_refs": [
+    "https://docs.pulsatrix.com/docs/rest-ws-api/",
+    "https://docs.pulsatrix.com/docs/controller/rest-ws-api/v1-charging",
+    "https://docs.pulsatrix.com/docs/controller/rest-ws-api/v1-transaction/"
+  ],
+  "profiles": [
+    {
+      "profile": "P081_CHARGING",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/v1/charging",
+        "interval_seconds": 15,
+        "static_device_id": "OWNER-REPLACE-P081-CHARGING",
+        "fields": [
+          {
+            "key": "power",
+            "path": "/lastActivePower",
+            "unit": "W"
+          },
+          {
+            "key": "energy",
+            "path": "/energyImported",
+            "unit": "kWh"
+          },
+          {
+            "key": "frequency",
+            "path": "/frequency",
+            "unit": "Hz"
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltage/0",
+            "unit": "V"
+          },
+          {
+            "key": "current_l1",
+            "path": "/amperage/0",
+            "unit": "A"
+          }
+        ],
+        "auth": {
+          "type": "none"
+        }
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power",
+            "data_name": "power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "frequency",
+            "data_name": "frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "required_auth": "Tenant-configured Basic/Bearer (vendor admin-enabled); none only in vendor-confirmed isolated deployment"
+    },
+    {
+      "profile": "P081_TRANSACTION",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/v1/transaction",
+        "interval_seconds": 15,
+        "static_device_id": "OWNER-REPLACE-P081-TRANSACTION",
+        "fields": [
+          {
+            "key": "state",
+            "path": "/state"
+          },
+          {
+            "key": "vehicle_status",
+            "path": "/vehicleStatus"
+          },
+          {
+            "key": "controller_status",
+            "path": "/chargeControllerStatus"
+          }
+        ],
+        "auth": {
+          "type": "none"
+        }
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "state",
+            "data_name": "state",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "vehicle_status",
+            "data_name": "vehicle_status",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "controller_status",
+            "data_name": "controller_status",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Read only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "required_auth": "Tenant-configured Basic/Bearer (vendor admin-enabled); none only in vendor-confirmed isolated deployment"
+    }
+  ],
+  "status": "本地模拟测试通过；官方隔离平台验收已启动待结果；真机及发布未执行"
+}

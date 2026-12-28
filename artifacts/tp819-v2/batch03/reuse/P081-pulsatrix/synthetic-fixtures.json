@@ -1,0 +1,38 @@
+{
+  "P081_CHARGING": {
+    "body": {
+      "lastActivePower": 2300,
+      "energyImported": 11.5,
+      "frequency": 50,
+      "voltage": [
+        230,
+        231,
+        229
+      ],
+      "amperage": [
+        10,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "power": 2300,
+      "energy": 11.5,
+      "frequency": 50,
+      "voltage_l1": 230,
+      "current_l1": 10
+    }
+  },
+  "P081_TRANSACTION": {
+    "body": {
+      "state": "Charging",
+      "vehicleStatus": "C",
+      "chargeControllerStatus": "C2"
+    },
+    "expected": {
+      "state": "Charging",
+      "vehicle_status": "C",
+      "controller_status": "C2"
+    }
+  }
+}

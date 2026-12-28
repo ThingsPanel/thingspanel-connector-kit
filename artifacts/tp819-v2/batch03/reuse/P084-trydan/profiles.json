@@ -1,0 +1,96 @@
+{
+  "task_id": "P084",
+  "fee": "免费（原收费候选的未收费基础只读范围）",
+  "reuse_connector": "http-poll",
+  "functional_connector_commit": "cb80cab0f874824e4af2f2d309614c023914072f",
+  "test_branch_commit": "d89987faa4c84250e578d21f667c39bb6e60a1cf",
+  "platform_run": "https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52193873181",
+  "source_refs": [
+    "https://v2charge.com/support/integrations-api-mcp/",
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGA_7Z4YaSMZeHRTnAP6z_82dVPmM33NxJhvsDBEFn8LyWjX-RX_fkR7KCErqAE4aGFvPrUufooHoM/pubhtml#gid=1147522182"
+  ],
+  "profiles": [
+    {
+      "profile": "P084_TRYDAN",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/RealTimeData",
+        "interval_seconds": 15,
+        "device_id_path": "/ID",
+        "fields": [
+          {
+            "key": "charge_state",
+            "path": "/ChargeState"
+          },
+          {
+            "key": "power",
+            "path": "/ChargePower",
+            "unit": "W"
+          },
+          {
+            "key": "session_energy",
+            "path": "/ChargeEnergy",
+            "unit": "kWh"
+          },
+          {
+            "key": "charge_time",
+            "path": "/ChargeTime",
+            "unit": "s"
+          },
+          {
+            "key": "slave_error",
+            "path": "/SlaveError"
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "charge_state",
+            "data_name": "charge_state",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "power",
+            "data_name": "power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "session_energy",
+            "data_name": "session_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "charge_time",
+            "data_name": "charge_time",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "slave_error",
+            "data_name": "slave_error",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "required_auth": "No vendor-documented auth in HTTP local interface; authorized isolated device only"
+    }
+  ],
+  "status": "本地模拟测试通过；官方隔离平台验收已启动待结果；真机及发布未执行"
+}

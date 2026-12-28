@@ -1,0 +1,19 @@
+{
+  "P084_TRYDAN": {
+    "body": {
+      "ID": "SYNTH-P084",
+      "ChargeState": 2,
+      "ChargePower": 3800,
+      "ChargeEnergy": 8.4,
+      "ChargeTime": 3600,
+      "SlaveError": 0
+    },
+    "expected": {
+      "charge_state": 2,
+      "power": 3800,
+      "session_energy": 8.4,
+      "charge_time": 3600,
+      "slave_error": 0
+    }
+  }
+}

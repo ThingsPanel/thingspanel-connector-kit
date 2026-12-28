@@ -1,0 +1,95 @@
+{
+  "grid-raw": {
+    "normal": {
+      "payload": {
+        "FData": {
+          "PGrid": -321
+        }
+      },
+      "expected": {
+        "grid_power": -321
+      }
+    },
+    "zero": {
+      "payload": {
+        "FData": {
+          "PGrid": 0
+        }
+      },
+      "expected": {
+        "grid_power": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "FData": {}
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "FData": {
+          "PGrid": null
+        }
+      },
+      "reject": true
+    }
+  },
+  "battery-raw": {
+    "normal": {
+      "payload": {
+        "FData": {
+          "IBat": -1.2,
+          "VBat": 175.5
+        },
+        "SData": {
+          "SoC": 23
+        }
+      },
+      "expected": {
+        "battery_current_raw": -1.2,
+        "battery_voltage_raw": 175.5,
+        "battery_soc_raw": 23
+      }
+    },
+    "zero": {
+      "payload": {
+        "FData": {
+          "IBat": 0,
+          "VBat": 0
+        },
+        "SData": {
+          "SoC": 0
+        }
+      },
+      "expected": {
+        "battery_current_raw": 0,
+        "battery_voltage_raw": 0,
+        "battery_soc_raw": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "FData": {
+          "VBat": 175.5
+        },
+        "SData": {
+          "SoC": 23
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "FData": {
+          "IBat": null,
+          "VBat": 175.5
+        },
+        "SData": {
+          "SoC": 23
+        }
+      },
+      "reject": true
+    }
+  }
+}

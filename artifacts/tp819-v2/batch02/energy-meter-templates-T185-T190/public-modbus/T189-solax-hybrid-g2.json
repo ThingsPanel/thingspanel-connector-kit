@@ -1,0 +1,381 @@
+{
+  "task_id": "T189",
+  "task_key": "meter/solax-hybrid-g2",
+  "version": "1.0.0-offline",
+  "name": "SolaX X3 Hybrid G2",
+  "brand": "SolaX",
+  "model": "Solax X3 Hybrid G2",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solax-hybrid-g2",
+      "model": "Solax X3 Hybrid G2",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solax-hybrid-g2.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://kb.solaxpower.com/support/detail/40289f01880935d501880983b5390068"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Conditional source-only old Hybrid G2 raw PV strings and battery1 power/SOC; manufacturer G2 support confirms model, exact G2 register table not independently obtained. G3/G4 protocol is not interchangeable. Source grid 192 and solar energy148 disputed/uncertain, held rather than assuming G3/G4 or different AC yield. No TCP or control.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence.",
+    "Manufacturer exact G2 register map missing. Deployment held; no G3/G4 map substitution."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-raw-rtu",
+      "manufacturer_model": "SolaX X3 Hybrid G2",
+      "manufacturer_references": [
+        "https://kb.solaxpower.com/support/detail/40289f01880935d501880983b5390068"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Conditional source-only old Hybrid G2 raw PV strings and battery1 power/SOC; manufacturer G2 support confirms model, exact G2 register table not independently obtained. G3/G4 protocol is not interchangeable. Source grid 192 and solar energy148 disputed/uncertain, held rather than assuming G3/G4 or different AC yield. No TCP or control.",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "register": 10,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv2_power",
+          "register": 11,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 11,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv2_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-raw-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 11,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv2_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X3 Hybrid G2 (pv-raw-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery1-rtu",
+      "manufacturer_model": "SolaX X3 Hybrid G2",
+      "manufacturer_references": [
+        "https://kb.solaxpower.com/support/detail/40289f01880935d501880983b5390068"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Conditional source-only old Hybrid G2 raw PV strings and battery1 power/SOC; manufacturer G2 support confirms model, exact G2 register table not independently obtained. G3/G4 protocol is not interchangeable. Source grid 192 and solar energy148 disputed/uncertain, held rather than assuming G3/G4 or different AC yield. No TCP or control.",
+      "fields": [
+        {
+          "key": "battery1_power",
+          "register": 22,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 22,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery1_power",
+            "EquationListStr": "battery1_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 28,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor unsigned percent, range 0–100.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 28,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery1-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 22,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery1_power",
+              "EquationListStr": "battery1_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 28,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X3 Hybrid G2 (battery1-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery1_power",
+            "nameI18n": {
+              "default": "battery1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor unsigned percent, range 0–100."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery1_power",
+            "data_name": "battery1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor unsigned percent, range 0–100."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock request/decoder/HTTP synthetic and native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Manufacturer exact G2 map missing; deployment held. Grid 192/phase 130–134, PV energy148 and TCP unsupported until verified. No user mode/controls."
+  ]
+}

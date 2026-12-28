@@ -1,0 +1,765 @@
+{
+  "task_id": "T187",
+  "task_key": "meter/solax-g2",
+  "version": "1.0.0-offline",
+  "name": "SolaX X3-MIC/PRO G2",
+  "brand": "SolaX",
+  "model": "SolaX X3-MIC/PRO G2",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solax-g2",
+      "model": "Solax X3-MIC G2、Solax X3-PRO G2、Qcells Q.VOLT P5T-X、Qcells Q.VOLT P17T-X",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solax-g2.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://github.com/user-attachments/files/24698493/SolaX.Power.MIC-G2.three.phase.inverter.Modbus-RTU.comms.protocol.V1.9.pdf",
+    "https://kb.solaxpower.com/solution/detail/ff8080818407e2a701840a22dec20032"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer-authored MIC-G2/Pro-G2 V1.9 public mirror exact FC04 read points, low-word first CDAB for 32bit; 16-bit BIG. Only SolaX X3-MIC/PRO G2, Qcells exact maps held. Direct RTU 9600 example source; TCP only qualified monitoring module not tested. Raw AC inverter output, not DC PV. No controls.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence.",
+    "Exact OEM generation, firmware and commissioning rights/transport to verify. No vendor protocol PDF redistributed."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-rtu",
+      "manufacturer_model": "SolaX X3-MIC/PRO G2",
+      "manufacturer_references": [
+        "https://github.com/user-attachments/files/24698493/SolaX.Power.MIC-G2.three.phase.inverter.Modbus-RTU.comms.protocol.V1.9.pdf",
+        "https://kb.solaxpower.com/solution/detail/ff8080818407e2a701840a22dec20032"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored MIC-G2/Pro-G2 V1.9 public mirror exact FC04 read points, low-word first CDAB for 32bit; 16-bit BIG. Only SolaX X3-MIC/PRO G2, Qcells exact maps held. Direct RTU 9600 example source; TCP only qualified monitoring module not tested. Raw AC inverter output, not DC PV. No controls.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 1083,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1083,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_consumption_energy",
+          "register": 1087,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1087,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "grid_consumption_energy",
+            "EquationListStr": "grid_consumption_energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1083,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1087,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "grid_consumption_energy",
+              "EquationListStr": "grid_consumption_energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X3-MIC/PRO G2 (grid-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_consumption_energy",
+            "nameI18n": {
+              "default": "grid_consumption_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_consumption_energy",
+            "data_name": "grid_consumption_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-ac-rtu",
+      "manufacturer_model": "SolaX X3-MIC/PRO G2",
+      "manufacturer_references": [
+        "https://github.com/user-attachments/files/24698493/SolaX.Power.MIC-G2.three.phase.inverter.Modbus-RTU.comms.protocol.V1.9.pdf",
+        "https://kb.solaxpower.com/solution/detail/ff8080818407e2a701840a22dec20032"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored MIC-G2/Pro-G2 V1.9 public mirror exact FC04 read points, low-word first CDAB for 32bit; 16-bit BIG. Only SolaX X3-MIC/PRO G2, Qcells exact maps held. Direct RTU 9600 example source; TCP only qualified monitoring module not tested. Raw AC inverter output, not DC PV. No controls.",
+      "fields": [
+        {
+          "key": "ac_output_power",
+          "register": 1038,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1038,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_output_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "yield_total",
+          "register": 1059,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1059,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "yield_total",
+            "EquationListStr": "yield_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_current_l1",
+          "register": 1034,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1034,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_current_l1",
+            "EquationListStr": "ac_current_l1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_current_l2",
+          "register": 1035,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1035,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_current_l2",
+            "EquationListStr": "ac_current_l2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_current_l3",
+          "register": 1036,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1036,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_current_l3",
+            "EquationListStr": "ac_current_l3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_voltage_l1",
+          "register": 1028,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1028,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_voltage_l1",
+            "EquationListStr": "ac_voltage_l1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_voltage_l2",
+          "register": 1029,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1029,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_voltage_l2",
+            "EquationListStr": "ac_voltage_l2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "ac_voltage_l3",
+          "register": 1030,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1030,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "ac_voltage_l3",
+            "EquationListStr": "ac_voltage_l3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-ac-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1038,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_output_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1059,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "yield_total",
+              "EquationListStr": "yield_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1034,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_current_l1",
+              "EquationListStr": "ac_current_l1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1035,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_current_l2",
+              "EquationListStr": "ac_current_l2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1036,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_current_l3",
+              "EquationListStr": "ac_current_l3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1028,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_voltage_l1",
+              "EquationListStr": "ac_voltage_l1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1029,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_voltage_l2",
+              "EquationListStr": "ac_voltage_l2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1030,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "ac_voltage_l3",
+              "EquationListStr": "ac_voltage_l3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X3-MIC/PRO G2 (pv-ac-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_output_power",
+            "nameI18n": {
+              "default": "ac_output_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "yield_total",
+            "nameI18n": {
+              "default": "yield_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_current_l1",
+            "nameI18n": {
+              "default": "ac_current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_current_l2",
+            "nameI18n": {
+              "default": "ac_current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_current_l3",
+            "nameI18n": {
+              "default": "ac_current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_voltage_l1",
+            "nameI18n": {
+              "default": "ac_voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_voltage_l2",
+            "nameI18n": {
+              "default": "ac_voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "ac_voltage_l3",
+            "nameI18n": {
+              "default": "ac_voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "ac_output_power",
+            "data_name": "ac_output_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "yield_total",
+            "data_name": "yield_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_current_l1",
+            "data_name": "ac_current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_current_l2",
+            "data_name": "ac_current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_current_l3",
+            "data_name": "ac_current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_voltage_l1",
+            "data_name": "ac_voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_voltage_l2",
+            "data_name": "ac_voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "ac_voltage_l3",
+            "data_name": "ac_voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock request/decoder/HTTP synthetic and native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Qcells Q.VOLT P5T-X/P17T-X exact manufacturer OEM and TCP module held; physical firmware/meter required."
+  ]
+}

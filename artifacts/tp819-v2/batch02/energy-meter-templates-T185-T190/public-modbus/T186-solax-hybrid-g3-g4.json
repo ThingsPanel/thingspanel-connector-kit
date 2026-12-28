@@ -1,0 +1,1536 @@
+{
+  "task_id": "T186",
+  "task_key": "meter/solax",
+  "version": "1.0.0-offline",
+  "name": "SolaX X1/X3 Hybrid G3/G4",
+  "brand": "SolaX",
+  "model": "SolaX X1/X3 Hybrid G3/G4",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solax",
+      "model": "Solax Hybrid X1/X3 G3/G4、Qcells Q.HOME ESS HYB-G3",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solax.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://forum.iobroker.net/assets/uploads/files/1714638171684-hybrid.x1.x3-g3.modbustcp.rtu.v3.21.english.pdf",
+    "https://community.symcon.de/uploads/short-url/oXEOAOO6ec7RmBAj2hmcFJpoXS8.pdf",
+    "https://kb.solaxpower.com/solution/detail/ff8080818407e2a701840a22dec20032"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence.",
+    "Exact OEM generation, firmware and commissioning rights/transport to verify. No vendor protocol PDF redistributed."
+  ],
+  "profiles": [
+    {
+      "profile": "g3-grid-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G3",
+      "manufacturer_references": [
+        "https://forum.iobroker.net/assets/uploads/files/1714638171684-hybrid.x1.x3-g3.modbustcp.rtu.v3.21.english.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 70,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 70,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g3-grid-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 70,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G3 (g3-grid-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g3-pv-2-installed-mppt-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G3",
+      "manufacturer_references": [
+        "https://forum.iobroker.net/assets/uploads/files/1714638171684-hybrid.x1.x3-g3.modbustcp.rtu.v3.21.english.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution. Only confirmed two MPPT; no guessed raw total across separate reads.",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "register": 10,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv2_power",
+          "register": 11,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 11,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv2_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "solar_energy_total",
+          "register": 148,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 148,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "solar_energy_total",
+            "EquationListStr": "solar_energy_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g3-pv-2-installed-mppt-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 11,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv2_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 148,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "solar_energy_total",
+              "EquationListStr": "solar_energy_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G3 (g3-pv-2-installed-mppt-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "solar_energy_total",
+            "nameI18n": {
+              "default": "solar_energy_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "solar_energy_total",
+            "data_name": "solar_energy_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g3-battery1-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G3",
+      "manufacturer_references": [
+        "https://forum.iobroker.net/assets/uploads/files/1714638171684-hybrid.x1.x3-g3.modbustcp.rtu.v3.21.english.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution. Only storage unit1; verify connected battery.",
+      "fields": [
+        {
+          "key": "battery1_power",
+          "register": 22,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 22,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery1_power",
+            "EquationListStr": "battery1_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 28,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor unsigned percent, range 0–100.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 28,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g3-battery1-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 22,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery1_power",
+              "EquationListStr": "battery1_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 28,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G3 (g3-battery1-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery1_power",
+            "nameI18n": {
+              "default": "battery1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor unsigned percent, range 0–100."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery1_power",
+            "data_name": "battery1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor unsigned percent, range 0–100."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g4-grid-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G4",
+      "manufacturer_references": [
+        "https://community.symcon.de/uploads/short-url/oXEOAOO6ec7RmBAj2hmcFJpoXS8.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 70,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 70,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g4-grid-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 70,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G4 (g4-grid-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g4-grid-three-phase-rtu",
+      "manufacturer_model": "SolaX X3 Hybrid G4 with three-phase meter",
+      "manufacturer_references": [
+        "https://community.symcon.de/uploads/short-url/oXEOAOO6ec7RmBAj2hmcFJpoXS8.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 70,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 70,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_l1",
+          "register": 206,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 206,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l1",
+            "EquationListStr": "grid_current_l1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_l2",
+          "register": 207,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 207,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l2",
+            "EquationListStr": "grid_current_l2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_l3",
+          "register": 208,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 208,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_current_l3",
+            "EquationListStr": "grid_current_l3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_voltage_l1",
+          "register": 202,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 202,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_voltage_l1",
+            "EquationListStr": "grid_voltage_l1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_voltage_l2",
+          "register": 203,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 203,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_voltage_l2",
+            "EquationListStr": "grid_voltage_l2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_voltage_l3",
+          "register": 204,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 204,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_voltage_l3",
+            "EquationListStr": "grid_voltage_l3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g4-grid-three-phase-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 70,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 206,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l1",
+              "EquationListStr": "grid_current_l1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 207,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l2",
+              "EquationListStr": "grid_current_l2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 208,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_current_l3",
+              "EquationListStr": "grid_current_l3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 202,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_voltage_l1",
+              "EquationListStr": "grid_voltage_l1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 203,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_voltage_l2",
+              "EquationListStr": "grid_voltage_l2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 204,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_voltage_l3",
+              "EquationListStr": "grid_voltage_l3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X3 Hybrid G4 with three-phase meter (g4-grid-three-phase-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l1",
+            "nameI18n": {
+              "default": "grid_current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l2",
+            "nameI18n": {
+              "default": "grid_current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_l3",
+            "nameI18n": {
+              "default": "grid_current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l1",
+            "nameI18n": {
+              "default": "grid_voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l2",
+            "nameI18n": {
+              "default": "grid_voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_l3",
+            "nameI18n": {
+              "default": "grid_voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor feed-in positive; source reverses to import-positive. Verify external CT/meter orientation."
+          },
+          {
+            "data_identifier": "grid_current_l1",
+            "data_name": "grid_current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_current_l2",
+            "data_name": "grid_current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_current_l3",
+            "data_name": "grid_current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_voltage_l1",
+            "data_name": "grid_voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_voltage_l2",
+            "data_name": "grid_voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "grid_voltage_l3",
+            "data_name": "grid_voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g4-pv-2-installed-mppt-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G4",
+      "manufacturer_references": [
+        "https://community.symcon.de/uploads/short-url/oXEOAOO6ec7RmBAj2hmcFJpoXS8.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution. Only confirmed two MPPT; no guessed raw total across separate reads.",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "register": 10,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv2_power",
+          "register": 11,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 11,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv2_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "solar_energy_total",
+          "register": 148,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 148,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "solar_energy_total",
+            "EquationListStr": "solar_energy_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g4-pv-2-installed-mppt-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 11,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv2_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 148,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "solar_energy_total",
+              "EquationListStr": "solar_energy_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G4 (g4-pv-2-installed-mppt-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "solar_energy_total",
+            "nameI18n": {
+              "default": "solar_energy_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "solar_energy_total",
+            "data_name": "solar_energy_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "g4-battery1-rtu",
+      "manufacturer_model": "SolaX X1/X3 Hybrid G4",
+      "manufacturer_references": [
+        "https://community.symcon.de/uploads/short-url/oXEOAOO6ec7RmBAj2hmcFJpoXS8.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Manufacturer-authored public mirrored G3 V3.21 and G4 V3.29 FC04 exact read portions; 32-bit low word first CDAB, 16-bit BIG, sign per source. Separate G3/G4 models, X3-only G4 phase meter when physically present. Direct RTU only: vendor TCP through specific monitoring module, not interchangeable. Grid net energy intentionally omitted per phase-summing limitation. No battery/curtailer control, no vendor document redistribution. Only storage unit1; verify connected battery.",
+      "fields": [
+        {
+          "key": "battery1_power",
+          "register": 22,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 22,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery1_power",
+            "EquationListStr": "battery1_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 28,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor unsigned percent, range 0–100.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 28,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "g4-battery1-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 22,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery1_power",
+              "EquationListStr": "battery1_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 28,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SolaX X1/X3 Hybrid G4 (g4-battery1-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery1_power",
+            "nameI18n": {
+              "default": "battery1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor unsigned percent, range 0–100."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery1_power",
+            "data_name": "battery1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor unsigned percent, range 0–100."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock request/decoder/HTTP synthetic and native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Qcells Q.HOME ESS HYB-G3 exact OEM equivalence held, MPPT3 292 and battery2 297/301 not in acquired exact read table, gen6 Wh scaling excluded, G3 CE/CA fields unconfirmed and TCP module held. No control."
+  ]
+}

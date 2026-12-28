@@ -1,0 +1,25 @@
+{
+  "task_id": "T190",
+  "task_key": "meter/solax-inverter-cloud",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/solax-inverter-cloud",
+      "model": "Solax Inverter (Cloud)",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solax-inverter-cloud.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": true
+    }
+  ],
+  "manufacturer_references": [
+    "https://solaxpowerservice.zendesk.com/hc/en-001/articles/15428897574543-How-can-I-get-the-TokenID-of-SolaX-API",
+    "https://developer.solaxcloud.com/home",
+    "https://global.solaxcloud.com/blue/4/user_api/2024/SolaXCloud_User_API_V2.pdf"
+  ],
+  "blocked_reason": "Official SolaX now recommends developer portal, old API V2 closed for new customers; pinned source uses legacy query-token GET, no safe new account entitlement. Official older V2 POST/token differs; new developer portal credential/token lifetime and exact schema require approved authorized access and rights. Source polls no more than 150s and data may be >5min old; stock P001 lacks documented Boolean success and freshness gates/auth flow. No hardcoded/query credential, no old token retrieval workaround, no live cloud calls. PV AC power distinct, never implement low-value zero threshold without fresh device result. No separate Solax connector repo.",
+  "status": "HELD; no executable template; no code/platform/hardware/market acceptance",
+  "no_new_plugin_repo": true
+}

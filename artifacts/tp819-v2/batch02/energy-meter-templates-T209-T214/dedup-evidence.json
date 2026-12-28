@@ -1,0 +1,16 @@
+{
+  "authenticated_org_repos": 295,
+  "kit_prs_checked": 54,
+  "market_plugins_checked": true,
+  "market_templates_checked": true,
+  "local_kit_checked": true,
+  "reused": [
+    "existing stock Modbus",
+    "existing P001"
+  ],
+  "related_distinct": [
+    "approved volkszaehler-ws 1.0.1 WebSocket push transport distinct from HTTP middleware/vzlogger",
+    "T209 AC load service only, not Victron grid/PV/battery templates"
+  ],
+  "no_new_plugin_repository": true
+}

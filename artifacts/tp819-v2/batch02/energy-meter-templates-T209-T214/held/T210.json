@@ -1,0 +1,24 @@
+{
+  "task_id": "T210",
+  "task_key": "meter/victron-vrm",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/victron-vrm",
+      "model": "Azimut Energy",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/victron-vrm.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": true
+    }
+  ],
+  "manufacturer_references": [
+    "https://vrm-api-docs.victronenergy.com/",
+    "https://vrm-api-docs.victronenergy.com/docs/docs/openapi.yaml"
+  ],
+  "blocked_reason": "Manufacturer official VRM current OpenAPI documents x-authorization Token access flow, but legacy /installations/{site}/widgets/BatterySummary schema/endpoint not in current public OpenAPI. Distinct from existing local Victron mapping; require owner-authorized installation/site/battery instance entitlement, exact BatterySummary response codes/units/timestamp/freshness gate and confirmed Azimut Energy equivalence. Stock P001 can send custom header but cannot multiply V*I or enforce source age/SOC range/status conjunction. No credential/token creation, live cloud endpoint request or fallback/default zero. No controls despite source capability.",
+  "status": "HELD; no executable template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

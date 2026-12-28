@@ -1,0 +1,1490 @@
+{
+  "grid-power": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "active_power": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "active_power": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021301",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "import-energy": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "import_energy": 0.0125,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "import_energy": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021302",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "export-energy": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "export_energy": 0.0125,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "export_energy": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021303",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-1-current": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l1": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l1": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021313",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-1-power": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l1": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l1": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021314",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-1-voltage": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l1": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l1": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021315",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-2-current": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l2": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l2": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021316",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-2-power": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l2": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l2": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021317",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-2-voltage": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l2": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l2": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021318",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-3-current": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l3": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "current_l3": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021319",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-3-power": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l3": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "power_l3": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021320",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  },
+  "phase-3-voltage": {
+    "normal": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l3": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": [
+              [
+                1760000123456,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "voltage_l3": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": [
+              [
+                1760000123456,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": []
+          }
+        ]
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": [
+              [
+                null,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    },
+    "multiple_channels": {
+      "payload": {
+        "data": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000021321",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          },
+          {
+            "uuid": "wrong-channel",
+            "tuples": [
+              [
+                1760000123456,
+                12.5
+              ]
+            ]
+          }
+        ]
+      },
+      "reject": true
+    }
+  }
+}

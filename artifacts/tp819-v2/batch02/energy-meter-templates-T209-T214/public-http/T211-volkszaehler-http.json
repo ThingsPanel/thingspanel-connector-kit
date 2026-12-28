@@ -1,0 +1,165 @@
+{
+  "task_id": "T211",
+  "task_key": "meter/volkszaehler-http",
+  "version": "1.0.0-offline",
+  "name": "Volkszähler HTTP",
+  "brand": "Volkszähler",
+  "model": "Volkszähler HTTP API",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/volkszaehler-http",
+      "model": "Volkszähler HTTP API",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/volkszaehler-http.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://wiki.volkszaehler.org/software/frontends/frontend",
+    "https://wiki.volkszaehler.org/software/middleware/tools/meterohneverbrauch"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Owner-authorized local read-only channel-specific API. Existing approved volkszaehler-ws WebSocket is distinct push transport; P001 stock HTTP reuse. Pinned middleware /api/data/<uuid>.json?from=now single exact channel. T212 reuses T211 mapping twice separate import/export logical devices; no stock cross-endpoint aggregate, no fabricated net.",
+  "blockers": [
+    "Physical meter and platform not verified.",
+    "Use exact owner channel UUID, authorized local path and units/scale, no live calls or default fallback."
+  ],
+  "profiles": [
+    {
+      "profile": "signed-grid-power",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid/api/data/00000000-0000-4000-8000-000000021101.json?from=now",
+        "records_path": "",
+        "static_device_id": "signed-grid-power-00000000-0000-4000-8000-000000021101",
+        "interval_seconds": 15,
+        "success_path": "/data/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021101",
+        "timestamp_path": "/data/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "active_power",
+            "path": "/data/tuples/0/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/data/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "active_power",
+          "path": "/data/tuples/0/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/data/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "Volkszähler (signed-grid-power)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock protocol decoder/request/HTTP synthetic and native ModelDraft",
+    "publication_scope": "conditional offline read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Source age cut-off and tuple window/actual channel metadata required; stock only stores timestamp, cannot prevent stale/replayed telemetry. No unfiltered positional selector or cross-channel net."
+  ]
+}

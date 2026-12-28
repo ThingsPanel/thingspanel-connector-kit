@@ -1,0 +1,1474 @@
+{
+  "task_id": "T213",
+  "task_key": "meter/vzlogger",
+  "version": "1.0.0-offline",
+  "name": "vzlogger scoped channels",
+  "brand": "vzlogger",
+  "model": "vzlogger",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/vzlogger",
+      "model": "vzlogger",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/vzlogger.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://wiki.volkszaehler.org/software/controller/vzlogger/vzlogger_conf_parameter",
+    "https://github.com/volkszaehler/vzlogger/blob/master/etc/vzlogger.conf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Owner-authorized local read-only channel-specific API. Existing approved volkszaehler-ws WebSocket is distinct push transport; P001 stock HTTP reuse. Official vzlogger channel-specific GET /<uuid> rather than unfiltered root selection. Single channel and identity gate; no cross-channel sum. Pinned source default energy scale .001 only Wh channels, override after exact commissioning.",
+  "blockers": [
+    "Physical meter and platform not verified.",
+    "Use exact owner channel UUID, authorized local path and units/scale, no live calls or default fallback."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-power",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021301",
+        "records_path": "/data",
+        "static_device_id": "grid-power-00000000-0000-4000-8000-000000021301",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021301",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "active_power",
+            "path": "/tuples/0/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "active_power",
+          "path": "/tuples/0/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (grid-power)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "import-energy",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021302",
+        "records_path": "/data",
+        "static_device_id": "import-energy-00000000-0000-4000-8000-000000021302",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021302",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "import_energy",
+            "path": "/tuples/0/1",
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "import_energy",
+          "path": "/tuples/0/1",
+          "unit": "kWh",
+          "scale": 0.001,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (import-energy)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "export-energy",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021303",
+        "records_path": "/data",
+        "static_device_id": "export-energy-00000000-0000-4000-8000-000000021303",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021303",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "export_energy",
+            "path": "/tuples/0/1",
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "export_energy",
+          "path": "/tuples/0/1",
+          "unit": "kWh",
+          "scale": 0.001,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (export-energy)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_energy",
+            "nameI18n": {
+              "default": "export_energy"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "export_energy",
+            "data_name": "export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-1-current",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021313",
+        "records_path": "/data",
+        "static_device_id": "phase-1-current-00000000-0000-4000-8000-000000021313",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021313",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "current_l1",
+            "path": "/tuples/0/1",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "current_l1",
+          "path": "/tuples/0/1",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-1-current)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-1-power",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021314",
+        "records_path": "/data",
+        "static_device_id": "phase-1-power-00000000-0000-4000-8000-000000021314",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021314",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "power_l1",
+            "path": "/tuples/0/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "power_l1",
+          "path": "/tuples/0/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-1-power)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-1-voltage",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021315",
+        "records_path": "/data",
+        "static_device_id": "phase-1-voltage-00000000-0000-4000-8000-000000021315",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021315",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "voltage_l1",
+            "path": "/tuples/0/1",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "voltage_l1",
+          "path": "/tuples/0/1",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-1-voltage)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-2-current",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021316",
+        "records_path": "/data",
+        "static_device_id": "phase-2-current-00000000-0000-4000-8000-000000021316",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021316",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "current_l2",
+            "path": "/tuples/0/1",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "current_l2",
+          "path": "/tuples/0/1",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-2-current)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-2-power",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021317",
+        "records_path": "/data",
+        "static_device_id": "phase-2-power-00000000-0000-4000-8000-000000021317",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021317",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "power_l2",
+            "path": "/tuples/0/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "power_l2",
+          "path": "/tuples/0/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-2-power)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-2-voltage",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021318",
+        "records_path": "/data",
+        "static_device_id": "phase-2-voltage-00000000-0000-4000-8000-000000021318",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021318",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "voltage_l2",
+            "path": "/tuples/0/1",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "voltage_l2",
+          "path": "/tuples/0/1",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-2-voltage)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-3-current",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021319",
+        "records_path": "/data",
+        "static_device_id": "phase-3-current-00000000-0000-4000-8000-000000021319",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021319",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "current_l3",
+            "path": "/tuples/0/1",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "current_l3",
+          "path": "/tuples/0/1",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-3-current)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-3-power",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021320",
+        "records_path": "/data",
+        "static_device_id": "phase-3-power-00000000-0000-4000-8000-000000021320",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021320",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "power_l3",
+            "path": "/tuples/0/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "power_l3",
+          "path": "/tuples/0/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-3-power)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "phase-3-voltage",
+      "transport": "http",
+      "poll_config": {
+        "endpoint": "http://meter.example.invalid:8081/00000000-0000-4000-8000-000000021321",
+        "records_path": "/data",
+        "static_device_id": "phase-3-voltage-00000000-0000-4000-8000-000000021321",
+        "interval_seconds": 15,
+        "success_path": "/data/0/uuid",
+        "success_value": "00000000-0000-4000-8000-000000021321",
+        "timestamp_path": "/tuples/0/0",
+        "timestamp_mode": "unix_ms",
+        "fields": [
+          {
+            "key": "voltage_l3",
+            "path": "/tuples/0/1",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp_ms",
+            "path": "/tuples/0/0",
+            "unit": "ms",
+            "scale": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "voltage_l3",
+          "path": "/tuples/0/1",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Selected unique owner-authorized channel; raw source scaling."
+        },
+        {
+          "key": "source_timestamp_ms",
+          "path": "/tuples/0/0",
+          "unit": "ms",
+          "scale": 1,
+          "direction": "read",
+          "note": "Source tuple epoch ms; not poll time."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Use unique owner-authorized channel UUID in both endpoint and success_value; replace synthetic asset identity as well. No index-only discovery. Source timestamp retained; stock timestamp parser does not enforce freshness or prevent replay. Require exact channel type/units, single/latest tuple and source age gate before deployment. No cloud, Internet exposure or live credentials. Separate logical channel device, not atomic aggregate.",
+      "model_draft": {
+        "name": "vzlogger (phase-3-voltage)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Selected unique owner-authorized channel; raw source scaling."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp_ms",
+            "nameI18n": {
+              "default": "source_timestamp_ms"
+            },
+            "descriptionI18n": {
+              "default": "Source tuple epoch ms; not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "ms",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Selected unique owner-authorized channel; raw source scaling."
+          },
+          {
+            "data_identifier": "source_timestamp_ms",
+            "data_name": "source_timestamp_ms",
+            "unit": "ms",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source tuple epoch ms; not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock protocol decoder/request/HTTP synthetic and native ModelDraft",
+    "publication_scope": "conditional offline read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Source age cut-off and tuple window/actual channel metadata required; stock only stores timestamp, cannot prevent stale/replayed telemetry. No unfiltered positional selector or cross-channel net."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "signed-grid-power": {
+    "normal": {
+      "payload": {
+        "data": {
+          "uuid": "00000000-0000-4000-8000-000000021101",
+          "tuples": [
+            [
+              1760000123456,
+              12.5
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "active_power": 12.5,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "zero": {
+      "payload": {
+        "data": {
+          "uuid": "00000000-0000-4000-8000-000000021101",
+          "tuples": [
+            [
+              1760000123456,
+              0
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "active_power": 0,
+        "source_timestamp_ms": 1760000123456
+      }
+    },
+    "wrong_uuid": {
+      "payload": {
+        "data": {
+          "uuid": "wrong-channel",
+          "tuples": [
+            [
+              1760000123456,
+              12.5
+            ]
+          ]
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "data": {
+          "uuid": "00000000-0000-4000-8000-000000021101",
+          "tuples": [
+            [
+              1760000123456,
+              null
+            ]
+          ]
+        }
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "data": {
+          "uuid": "00000000-0000-4000-8000-000000021101",
+          "tuples": []
+        }
+      },
+      "reject": true
+    },
+    "bad_timestamp": {
+      "payload": {
+        "data": {
+          "uuid": "00000000-0000-4000-8000-000000021101",
+          "tuples": [
+            [
+              null,
+              12.5
+            ]
+          ]
+        }
+      },
+      "reject": true
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "task_id": "T002",
+  "task_key": "meter/deye-hybrid-3p",
+  "version": "1.0.0-offline",
+  "name": "Deye / Sunsynk 3-phase hybrid inverter",
+  "brand": "Deye / Sunsynk",
+  "model": "3-phase hybrid inverter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/deye-hybrid-3p",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/deye-hybrid-3p.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    },
+    {
+      "source": "curtailer/deye-hybrid-3p",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/deye-hybrid-3p.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [
+    "https://studylib.net/doc/27796769/modbus-rtu-3plv-hv-protocol-v104-1743500248044946"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "PV channels and storage / firmware variants share one template. Local Modbus existing gateway; no new driver. LIMITED SCOPE: only retained profile/fields were selected in CI52206039859; see scoped README before use. Original OEM aliases are unverified.",
+  "blockers": [
+    "Limit power control and generator port omitted pending authorization and model-specific readback."
+  ],
+  "profiles": [
+    {
+      "profile": "lv-any-bank1-rs485",
+      "source_usage": "lv-any-bank1-rs485",
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Select documented lv and firmware any; storage bank 1; check installed PV channel count before enabling.",
+      "fields": [
+        {
+          "key": "pv_input_power_1",
+          "register": 672,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 672,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_input_power_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_input_power_2",
+          "register": 673,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 673,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "pv_input_power_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 588,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 588,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [
+        {
+          "key": "pv_power",
+          "formula": "sum(pv_input_power_1..4)",
+          "unit": "W",
+          "reason": "Raw component channels only; platform aggregate not verified."
+        }
+      ],
+      "blocked_fields": [
+        "GEN-port 32-bit word is noncontiguous and excluded; write/curtailment disabled."
+      ],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "lv-any-bank1-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 672,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_input_power_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 673,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "pv_input_power_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 588,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Deye / Sunsynk 3-phase hybrid inverter (lv-any-bank1-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power_1",
+            "nameI18n": {
+              "default": "pv_input_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power_2",
+            "nameI18n": {
+              "default": "pv_input_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 16
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_input_power_1",
+            "data_name": "pv_input_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "pv_input_power_2",
+            "data_name": "pv_input_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "passed_official_stock_v1410_synthetic_selected_profile_only_CI52206039859",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "Actual fixture child heartbeat 120s, poll 15s; choose authorized tenant/device-specific profile separately; synthetic last-value and gateway lifecycle tested only.",
+    "write_supported": false
+  }
+}

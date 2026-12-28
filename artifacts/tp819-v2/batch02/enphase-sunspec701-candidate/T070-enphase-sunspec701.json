@@ -1,0 +1,379 @@
+{
+  "task_id": "T070",
+  "task_key": "meter/enphase-modbus",
+  "version": "1.0.0-offline",
+  "name": "Enphase IQ Gateway SunSpec 701",
+  "brand": "Enphase",
+  "model": "Enphase IQ Gateway (Modbus)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/enphase-modbus",
+      "model": "Enphase IQ Gateway (Modbus)",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/enphase-modbus.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://github.com/sunspec/models/blob/90b4a331dcca1d6eac69c1bead952fddcc5852e0/json/model_701.json",
+    "https://sunspec.org/wp-content/uploads/2025/01/SunSpec-Device-Information-Model-Specificiation-V1-2-1.pdf",
+    "https://sunspec.org/sunspec-modbus-700-series-der-information-models-are-now-approved/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Candidate existing SunSpec read-only feature, pinned official model exact; source 701 meter only, not authorized curtailer.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
+    "Existing stable SunSpec does not support 701; candidate branch not merged or released.",
+    "Integer precision guard omits uint64 raw or scaled values above 2^53-1, all ones sentinel omitted; zero valid."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-model701-dynamic",
+      "transport": "tcpip",
+      "fields": [
+        {
+          "key": "m701_1_W",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Signed DER injection/absorption as official SunSpec; preserve raw orientation."
+        },
+        {
+          "key": "m701_1_TotWhInj",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "TotWhInj",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Official uint64, SF applied. Unit Wh preserved; downstream conversion to kWh only explicitly."
+        },
+        {
+          "key": "m701_1_AL1",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "AL1",
+          "unit": "A",
+          "direction": "read",
+          "note": "Current phase 1, missing omitted"
+        },
+        {
+          "key": "m701_1_AL2",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "AL2",
+          "unit": "A",
+          "direction": "read",
+          "note": "Current phase 2, missing omitted"
+        },
+        {
+          "key": "m701_1_AL3",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "AL3",
+          "unit": "A",
+          "direction": "read",
+          "note": "Current phase 3, missing omitted"
+        },
+        {
+          "key": "m701_1_VL1",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "VL1",
+          "unit": "V",
+          "direction": "read",
+          "note": "Voltage phase 1, missing omitted"
+        },
+        {
+          "key": "m701_1_VL2",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "VL2",
+          "unit": "V",
+          "direction": "read",
+          "note": "Voltage phase 2, missing omitted"
+        },
+        {
+          "key": "m701_1_VL3",
+          "sunspec_model_id": 701,
+          "instance": 1,
+          "point": "VL3",
+          "unit": "V",
+          "direction": "read",
+          "note": "Voltage phase 3, missing omitted"
+        }
+      ],
+      "connector_dependency": "thingspanel-plugin-sunspec non-release candidate 15d38c4d981e282b40690efd6fa7ee69318617d1",
+      "voucher_example": {
+        "source_id": "enphase-site-replace-id",
+        "host": "192.0.2.10",
+        "port": 502,
+        "unit_id": 1,
+        "base_address": -1,
+        "timeout_ms": 3000,
+        "max_registers": 125
+      },
+      "notes": "Dynamic model-chain discovery only, exact official model length153; first model instance mapping, verify actual device unit ID, support enabled and actual schema, no fixed offsets or model writes.",
+      "model_draft": {
+        "name": "Enphase IQ Gateway SunSpec 701 (pv-model701-dynamic)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_W",
+            "nameI18n": {
+              "default": "m701_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Signed DER injection/absorption as official SunSpec; preserve raw orientation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_TotWhInj",
+            "nameI18n": {
+              "default": "m701_1_TotWhInj"
+            },
+            "descriptionI18n": {
+              "default": "Official uint64, SF applied. Unit Wh preserved; downstream conversion to kWh only explicitly."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_AL1",
+            "nameI18n": {
+              "default": "m701_1_AL1"
+            },
+            "descriptionI18n": {
+              "default": "Current phase 1, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_AL2",
+            "nameI18n": {
+              "default": "m701_1_AL2"
+            },
+            "descriptionI18n": {
+              "default": "Current phase 2, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_AL3",
+            "nameI18n": {
+              "default": "m701_1_AL3"
+            },
+            "descriptionI18n": {
+              "default": "Current phase 3, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_VL1",
+            "nameI18n": {
+              "default": "m701_1_VL1"
+            },
+            "descriptionI18n": {
+              "default": "Voltage phase 1, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_VL2",
+            "nameI18n": {
+              "default": "m701_1_VL2"
+            },
+            "descriptionI18n": {
+              "default": "Voltage phase 2, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m701_1_VL3",
+            "nameI18n": {
+              "default": "m701_1_VL3"
+            },
+            "descriptionI18n": {
+              "default": "Voltage phase 3, missing omitted"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m701_1_W",
+            "data_name": "m701_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed DER injection/absorption as official SunSpec; preserve raw orientation."
+          },
+          {
+            "data_identifier": "m701_1_TotWhInj",
+            "data_name": "m701_1_TotWhInj",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official uint64, SF applied. Unit Wh preserved; downstream conversion to kWh only explicitly."
+          },
+          {
+            "data_identifier": "m701_1_AL1",
+            "data_name": "m701_1_AL1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current phase 1, missing omitted"
+          },
+          {
+            "data_identifier": "m701_1_AL2",
+            "data_name": "m701_1_AL2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current phase 2, missing omitted"
+          },
+          {
+            "data_identifier": "m701_1_AL3",
+            "data_name": "m701_1_AL3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current phase 3, missing omitted"
+          },
+          {
+            "data_identifier": "m701_1_VL1",
+            "data_name": "m701_1_VL1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage phase 1, missing omitted"
+          },
+          {
+            "data_identifier": "m701_1_VL2",
+            "data_name": "m701_1_VL2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage phase 2, missing omitted"
+          },
+          {
+            "data_identifier": "m701_1_VL3",
+            "data_name": "m701_1_VL3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage phase 3, missing omitted"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS candidate actual synthetic FC03 TCP chain and native overlay",
+    "publication_scope": "free read-only non-release candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Curtailer source item not implemented; no limit-power controls or write capability.",
+    "Vendor support must enable actual Modbus and allow approved client; firmware model701 length/points verified only synthetic.",
+    "No other 700 model or hardware/platform/release claims; no fixed vendor offsets."
+  ]
+}

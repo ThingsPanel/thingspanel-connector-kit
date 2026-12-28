@@ -1,0 +1,7 @@
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T070
+    tp819_t070_test.go:21: 1 profiles, 8 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T070 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.325s

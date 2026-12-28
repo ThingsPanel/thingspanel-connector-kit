@@ -92,5 +92,6 @@
       "required_auth": "No vendor-documented auth in HTTP local interface; authorized isolated device only"
     }
   ],
-  "status": "本地模拟测试通过；官方隔离平台验收已启动待结果；真机及发布未执行"
+  "status": "本地模拟测试通过；官方 v1.4.10 隔离平台合成验收通过；真机与正式发布未执行",
+  "acceptance_artifact_sha256": "f27bf4ac6329b43ef357f0b82766b4bbe699b1498d3e273860698b08878e3c35"
 }

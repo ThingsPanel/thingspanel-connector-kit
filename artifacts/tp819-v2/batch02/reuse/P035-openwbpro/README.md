@@ -6,4 +6,4 @@
 2026-12-28 cloud verification: independently downloaded official Go 1.22.12 checksum-verified package; exact P001 cb80cab0 unchanged except added local replay test. Charging/idle/V2G (negative W), expected bool/zero/Wh scaling/phase/timestamp/serial discovery, missing required power, null import total, omitted optional phases: all PASS. Race PASS, vet PASS, existing Go suite PASS. Initial unix_s enum was corrected to actual P001 unix enum before final tests. No Mosquitto or Docker in cloud; this profile has not been run through actual MQTT or official platform. Source docs and synthetic fixtures bundled, no third-party code or credentials.
 
 ## 官方 v1.4.10 fresh stack 容量限制
-原始完整 21 字段配置 P035-openwbpro-local.json 为扩展点位草稿，fresh 平台凭证长度不足，不能直接安装。请参考 voucher-limit-review.md，五个必需字段精简版 P035-openwbpro-core-five-required.json 等待平台复测；不代表可选扩展字段已验收。
+原始完整 21 字段配置 P035-openwbpro-local.json 为扩展点位草稿，fresh 平台凭证长度不足，不能直接安装。请参考 voucher-limit-review.md，五个必需字段精简版 P035-openwbpro-core-five-required.json 已通过官方 v1.4.10 合成设备平台 CI 52191089645 的发现、绑定、当前值、历史、在线与解绑；不代表可选扩展字段已验收。

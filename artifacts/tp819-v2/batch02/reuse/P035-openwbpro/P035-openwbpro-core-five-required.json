@@ -96,5 +96,5 @@
       "scope": "required core five fields only; extended optional field config is >999-char actual service_access.voucher cap and remains unverified on platform"
     }
   ],
-  "platform_scope": "v1.4.10 fresh schema bound check: only five required fields, optional extended profile blocked; platform run pending"
+  "platform_scope": "v1.4.10 actual synthetic core five passed CI 52191089645 stock Agent discovery/binding/current/history/online/unbind; optional extended fields blocked; not physical hardware"
 }

@@ -1,0 +1,321 @@
+{
+  "task_id": "T142",
+  "task_key": "meter/sax",
+  "version": "1.0.0-offline",
+  "name": "SAX Power Home (Plus)",
+  "brand": "SAX",
+  "model": "SAX SAX Power Home (Plus)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/sax",
+      "model": "SAX SAX Power Home (Plus)",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sax.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://sax-power.net/wp-content/uploads/2026/11/Installationsanleitung_58kWh_EN.pdf",
+    "https://www.tinkerunity.org/applications/core/interface/file/attachment.php?id=4467&key=750546176921f27a0dcf4038c293f4cb"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official SAX installation manual 2026 sections12.2–12.3 confirms exact FC03 unit64 and register46–48; public SAX interface note and pinned evcc offset16384. Native structured bias expression validated. No control.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "Do not activate Basic mode merely for monitoring (mode waits for external setpoints). Only preconfigured safe operator-authorized installation; remote-control state must remain unchanged. The offset reference is a public mirror; latest official table confirms addresses/types not bias, firmware/offset/sign/hardware verification required. Extended SunSpec not claimed."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-basic-read-only",
+      "manufacturer_model": "SAX Power Home (Plus)",
+      "manufacturer_references": [
+        "https://sax-power.net/wp-content/uploads/2026/11/Installationsanleitung_58kWh_EN.pdf",
+        "https://www.tinkerunity.org/applications/core/interface/file/attachment.php?id=4467&key=750546176921f27a0dcf4038c293f4cb"
+      ],
+      "transport": "tcpip",
+      "default_slave": 64,
+      "notes": "Existing authorized Basic mode only, with connected smart meter. Never switch mode, issue setpoints, alter power limit or enable remote control. Basic mode expects external setpoints; do not activate it for monitoring.",
+      "fields": [
+        {
+          "key": "smart_meter_power_raw",
+          "register": 48,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 48,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "smart_meter_power_raw",
+            "EquationListStr": "smart_meter_power_raw - 16384",
+            "DecimalPlacesListStr": ""
+          },
+          "offset": -16384
+        }
+      ],
+      "device_config": {
+        "name": "grid-basic-read-only",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 48,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "smart_meter_power_raw",
+              "EquationListStr": "smart_meter_power_raw - 16384",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SAX Power Home (Plus) (grid-basic-read-only)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "smart_meter_power_raw",
+            "nameI18n": {
+              "default": "smart_meter_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "smart_meter_power_raw",
+            "data_name": "smart_meter_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-basic-read-only",
+      "manufacturer_model": "SAX Power Home (Plus)",
+      "manufacturer_references": [
+        "https://sax-power.net/wp-content/uploads/2026/11/Installationsanleitung_58kWh_EN.pdf",
+        "https://www.tinkerunity.org/applications/core/interface/file/attachment.php?id=4467&key=750546176921f27a0dcf4038c293f4cb"
+      ],
+      "transport": "tcpip",
+      "default_slave": 64,
+      "notes": "Existing authorized Basic mode only, monitor independently; no writes/heartbeat/setpoint. Sign orientation and zero-bias confirm with actual firmware.",
+      "fields": [
+        {
+          "key": "storage_power_raw",
+          "register": 47,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 47,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "storage_power_raw",
+            "EquationListStr": "storage_power_raw - 16384",
+            "DecimalPlacesListStr": ""
+          },
+          "offset": -16384
+        },
+        {
+          "key": "battery_soc",
+          "register": 46,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor measured SOC in percent.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 46,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-basic-read-only",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 47,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "storage_power_raw",
+              "EquationListStr": "storage_power_raw - 16384",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 46,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "SAX Power Home (Plus) (battery-basic-read-only)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "storage_power_raw",
+            "nameI18n": {
+              "default": "storage_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor measured SOC in percent."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "storage_power_raw",
+            "data_name": "storage_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw unsigned bias 16384 per pinned evcc and public SAX interface note; preserve signed result only, verify real orientation and firmware."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor measured SOC in percent."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Actual stock Modbus config/PDU codec, signed/zero/scale/offset/missing/sentinel and exceptions as applicable PASS; stock short-PDU/write derivation reproduced. Native model schema PASS, no wire/physical/platform.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

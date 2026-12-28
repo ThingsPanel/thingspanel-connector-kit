@@ -1,0 +1,18 @@
+{
+  "T137": {
+    "state": "RIGHTS/AUTH BLOCKED",
+    "reason": "Pinned Q.HOME ESS G3 EU/US cloud legacy tokenId-in-query endpoint is different from official Qcells Developer API; official developer onboarding requires subscription tier, customer representative, OAuth2 client credentials and scoped asset permission; no exact rights/credentials/legacy schema established. Generic HTTP reader must not embed credentials in query, or assume refresh/region mapping. 150s fetch/5min staleness per upstream, unsuitable for control. No provider call, credentials or config.",
+    "primary": "https://qcellsapi-portal.es.qcells.com/api-manual",
+    "onboarding": "https://qcellsapi-portal.es.qcells.com/getting-started"
+  },
+  "T138": {
+    "state": "SOURCE/MEASUREMENT BLOCKED",
+    "reason": "Official REL261 product description confirms hardware but exact third-party EMS register protocol/firmware/authorization not publicly supplied; pinned PCS point 30135 represents applied setpoint, not independent measured power, and separate BMS unit SOC needs authorized map. Do not expose setpoint as telemetry or enable Remote Management. No config or test.",
+    "primary": "https://www.rochenergy.com/odm/liquid-cooling-cabinet-outdoor/"
+  },
+  "T139": {
+    "state": "SOURCE/TRANSPORT BLOCKED",
+    "reason": "Official H1 model manual explains serial RS232 and RS485 pins, not documented point map/native TCP; pinned H1 grid 0x40A1 explicitly undocumented. Vendor-provided H1 protocol referenced in public forum but actual file not available without authenticated access; no authority to obtain/reuse private materials, cannot copy H2 family map. Need H1 firmware-specific vendor-authorized point map and transport. No config or test.",
+    "primary": "https://img.saj-electric.com/file/6.0004.0518-10%20H1%20Series%20User%20Manual-2021-05-24-V1.2-20210703021538234.pdf"
+  }
+}

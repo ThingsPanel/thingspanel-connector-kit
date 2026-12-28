@@ -1,0 +1,155 @@
+{
+  "version": "TP-819-v2",
+  "tasks": [
+    {
+      "kind": "设备模板",
+      "key": "meter/qcells-hybrid-cloud",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "meter/qcells-hybrid-cloud",
+          "model": "Qcells Hybrid-Inverter (Cloud)",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/qcells-hybrid-cloud.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": true
+        }
+      ],
+      "id": "T137",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/roche-energy-rel261",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/roche-energy-rel261",
+          "model": "Roche Energy REL261",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/roche-energy-rel261.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T138",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/saj-h1",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/saj-h1",
+          "model": "SAJ H1 Series Hybrid Solar Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/saj-h1.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T139",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/saj-h2",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/saj-h2",
+          "model": "SAJ H2 Series Hybrid Solar Inverter、Ampere Ampere.StoragePro",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/saj-h2.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T140",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/saj-r5",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/saj-r5",
+          "model": "SAJ R5 Series Solar Inverter",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/saj-r5.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T141",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/sax",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/sax",
+          "model": "SAX SAX Power Home (Plus)",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sax.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T142",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    }
+  ]
+}

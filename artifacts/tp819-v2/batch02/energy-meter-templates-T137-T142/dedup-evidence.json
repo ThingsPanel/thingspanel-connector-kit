@@ -1,0 +1,23 @@
+{
+  "repos.json": {
+    "count": 295,
+    "matching_names": []
+  },
+  "market-plugins.json": {
+    "count": 60,
+    "matching_names": []
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matching_names": []
+  },
+  "authenticated_PR_queries": {
+    "roche": 0,
+    "rel261": 0,
+    "saj": 0,
+    "qcells": 0,
+    "sax": 0
+  },
+  "local_named_projects": [],
+  "reuse": "Only standard Modbus reader and P001 as assigned; no exact independent repo or marketplace model. Public directory only, tenant assets not inspected."
+}

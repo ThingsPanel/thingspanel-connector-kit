@@ -1,0 +1,419 @@
+{
+  "task_id": "T154",
+  "task_key": "meter/siemens-junelight",
+  "version": "1.0.0-offline",
+  "name": "Siemens Junelight Smart Battery",
+  "brand": "Siemens",
+  "model": "Siemens Junelight Smart Battery",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/siemens-junelight",
+      "model": "Siemens Junelight Smart Battery",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/siemens-junelight.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://akkudoktor.net/uploads/short-url/7oTEoxSXw9zdaheKuTfdXIAv5Sd.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Pinned source exact FC03 and publicly mirrored FAQ from owner forum corroborate Int32 addresses, but vendor direct origin/rights unresolved. Conditional factual MIT source map only. Loxone/openWB server mode must already be owner-authorized; never change installer mode or gain technician credentials. Grid/PV/battery powers raw signed; actual direction to verify. No controls.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence.",
+    "Exact manufacturer firmware and rights/model scope incomplete; no deployment or release until confirmed."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-tcp",
+      "manufacturer_model": "Siemens Junelight Smart Battery",
+      "manufacturer_references": [
+        "https://akkudoktor.net/uploads/short-url/7oTEoxSXw9zdaheKuTfdXIAv5Sd.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Pinned source exact FC03 and publicly mirrored FAQ from owner forum corroborate Int32 addresses, but vendor direct origin/rights unresolved. Conditional factual MIT source map only. Loxone/openWB server mode must already be owner-authorized; never change installer mode or gain technician credentials. Grid/PV/battery powers raw signed; actual direction to verify. No controls.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 14,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Siemens Junelight Smart Battery (grid-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-tcp",
+      "manufacturer_model": "Siemens Junelight Smart Battery",
+      "manufacturer_references": [
+        "https://akkudoktor.net/uploads/short-url/7oTEoxSXw9zdaheKuTfdXIAv5Sd.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Pinned source exact FC03 and publicly mirrored FAQ from owner forum corroborate Int32 addresses, but vendor direct origin/rights unresolved. Conditional factual MIT source map only. Loxone/openWB server mode must already be owner-authorized; never change installer mode or gain technician credentials. Grid/PV/battery powers raw signed; actual direction to verify. No controls.",
+      "fields": [
+        {
+          "key": "pv_power",
+          "register": 16,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Siemens Junelight Smart Battery (pv-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-tcp",
+      "manufacturer_model": "Siemens Junelight Smart Battery",
+      "manufacturer_references": [
+        "https://akkudoktor.net/uploads/short-url/7oTEoxSXw9zdaheKuTfdXIAv5Sd.pdf"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Pinned source exact FC03 and publicly mirrored FAQ from owner forum corroborate Int32 addresses, but vendor direct origin/rights unresolved. Conditional factual MIT source map only. Loxone/openWB server mode must already be owner-authorized; never change installer mode or gain technician credentials. Grid/PV/battery powers raw signed; actual direction to verify. No controls.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 6,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 6,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 8,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            -1,
+            101
+          ],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 8,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 6,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 8,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Siemens Junelight Smart Battery (battery-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock approved plugin or Modbus decoder/request plus native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Vendor authorized direct protocol/installer mode confirmation missing; deployment held."
+  ]
+}

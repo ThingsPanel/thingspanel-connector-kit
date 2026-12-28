@@ -1,0 +1,551 @@
+{
+  "task_id": "T150",
+  "task_key": "meter/sermatec-hybrid",
+  "version": "1.0.0-offline",
+  "name": "Sermatec SMT-5K-TL-LV",
+  "brand": "Sermatec",
+  "model": "Sermatec SMT-5K-TL-LV",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/sermatec-hybrid",
+      "model": "Sermatec SMT-5K-TL-LV Hybrid Inverter、Sermatec SMT-10K-TL-LV Hybrid Inverter",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sermatec-hybrid.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://fortepowertech.com.au/wp-content/uploads/2019/12/SMT-5K-All-Documents-1219.pdf",
+    "https://github.com/sermatec-opensource/docs"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Exact pinned MIT source FC03 and MIT community protocol docs corroborate map; OEM-authored 5K datasheet supports RS485 but exact manufacturer register table and 10K equivalence not independently obtained. Conditional source fixture; deployment held. Signed grid inversion per source, no PV sum or battery V*I across separate samples, no commands.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence.",
+    "Exact manufacturer firmware and rights/model scope incomplete; no deployment or release until confirmed."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-rtu",
+      "manufacturer_model": "Sermatec SMT-5K-TL-LV",
+      "manufacturer_references": [
+        "https://fortepowertech.com.au/wp-content/uploads/2019/12/SMT-5K-All-Documents-1219.pdf",
+        "https://github.com/sermatec-opensource/docs"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Exact pinned MIT source FC03 and MIT community protocol docs corroborate map; OEM-authored 5K datasheet supports RS485 but exact manufacturer register table and 10K equivalence not independently obtained. Conditional source fixture; deployment held. Signed grid inversion per source, no PV sum or battery V*I across separate samples, no commands.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 16407,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16407,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16407,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Sermatec SMT-5K-TL-LV (grid-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-rtu-raw",
+      "manufacturer_model": "Sermatec SMT-5K-TL-LV",
+      "manufacturer_references": [
+        "https://fortepowertech.com.au/wp-content/uploads/2019/12/SMT-5K-All-Documents-1219.pdf",
+        "https://github.com/sermatec-opensource/docs"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Exact pinned MIT source FC03 and MIT community protocol docs corroborate map; OEM-authored 5K datasheet supports RS485 but exact manufacturer register table and 10K equivalence not independently obtained. Conditional source fixture; deployment held. Signed grid inversion per source, no PV sum or battery V*I across separate samples, no commands.",
+      "fields": [
+        {
+          "key": "pv1_power",
+          "register": 16386,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16386,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pv1_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv2_power",
+          "register": 16389,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16389,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "pv2_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-rtu-raw",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16386,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pv1_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16389,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "pv2_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Sermatec SMT-5K-TL-LV (pv-rtu-raw)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv1_power",
+            "nameI18n": {
+              "default": "pv1_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv2_power",
+            "nameI18n": {
+              "default": "pv2_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv1_power",
+            "data_name": "pv1_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv2_power",
+            "data_name": "pv2_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-rtu-raw",
+      "manufacturer_model": "Sermatec SMT-5K-TL-LV",
+      "manufacturer_references": [
+        "https://fortepowertech.com.au/wp-content/uploads/2019/12/SMT-5K-All-Documents-1219.pdf",
+        "https://github.com/sermatec-opensource/docs"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Exact pinned MIT source FC03 and MIT community protocol docs corroborate map; OEM-authored 5K datasheet supports RS485 but exact manufacturer register table and 10K equivalence not independently obtained. Conditional source fixture; deployment held. Signed grid inversion per source, no PV sum or battery V*I across separate samples, no commands.",
+      "fields": [
+        {
+          "key": "battery_voltage",
+          "register": 12288,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 12288,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_voltage",
+            "EquationListStr": "battery_voltage * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_current",
+          "register": 12289,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 12289,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "battery_current",
+            "EquationListStr": "battery_current * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 12291,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor unsigned percent, range 0–100.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 12291,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-rtu-raw",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 12288,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_voltage",
+              "EquationListStr": "battery_voltage * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 12289,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "battery_current",
+              "EquationListStr": "battery_current * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 12291,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Sermatec SMT-5K-TL-LV (battery-rtu-raw)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_voltage",
+            "nameI18n": {
+              "default": "battery_voltage"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_current",
+            "nameI18n": {
+              "default": "battery_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor unsigned percent, range 0–100."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_voltage",
+            "data_name": "battery_voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_current",
+            "data_name": "battery_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor unsigned percent, range 0–100."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock approved plugin or Modbus decoder/request plus native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "10K exact OEM map/firmware not confirmed; no TCP, no control."
+  ]
+}

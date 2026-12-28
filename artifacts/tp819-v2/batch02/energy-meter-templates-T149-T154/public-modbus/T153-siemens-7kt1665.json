@@ -1,0 +1,1057 @@
+{
+  "task_id": "T153",
+  "task_key": "meter/siemens-7kt1665",
+  "version": "1.0.0-offline",
+  "name": "Siemens 7KT1665 / 7KT1666 MID",
+  "brand": "Siemens",
+  "model": "Siemens 7KT1665、Siemens 7KT1666 (MID)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/siemens-7kt1665",
+      "model": "Siemens 7KT1665、Siemens 7KT1666 (MID)",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/siemens-7kt1665.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://cache.industry.siemens.com/dl/files/827/109759827/att_1150736/v2/MAN_2514284147-07_en_en-US.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official Siemens 7KT16 equipment manual 07/2023 section 6.4.3 three-phase 80A 7KT1665/1666 MID, vendor table one-based and pinned source PDU addresses minus one. Vendor 58 labelled Average Active power, not total; preserve exact. Source block 1-12 grouped FC04 uint32 with separate fixed voltage/current scales. RTU only, gateway needs independent validation, no direct TCP. No write, MID data only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-rtu",
+      "manufacturer_model": "Siemens 7KT1665 / 7KT1666 MID",
+      "manufacturer_references": [
+        "https://cache.industry.siemens.com/dl/files/827/109759827/att_1150736/v2/MAN_2514284147-07_en_en-US.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Official Siemens 7KT16 equipment manual 07/2023 section 6.4.3 three-phase 80A 7KT1665/1666 MID, vendor table one-based and pinned source PDU addresses minus one. Vendor 58 labelled Average Active power, not total; preserve exact. Source block 1-12 grouped FC04 uint32 with separate fixed voltage/current scales. RTU only, gateway needs independent validation, no direct TCP. No write, MID data only.",
+      "fields": [
+        {
+          "key": "average_active_power",
+          "register": 57,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 57,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "average_active_power",
+            "EquationListStr": "average_active_power * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "import_energy",
+          "register": 6687,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6687,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "import_energy",
+            "EquationListStr": "import_energy * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l1",
+          "register": 1,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "voltage_l1 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l2",
+          "register": 3,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "voltage_l2 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l3",
+          "register": 5,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "voltage_l3 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l1",
+          "register": 7,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 7,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "current_l1 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l2",
+          "register": 9,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 9,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "current_l2 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l3",
+          "register": 11,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 11,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "current_l3 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 57,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "average_active_power",
+              "EquationListStr": "average_active_power * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6687,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "import_energy",
+              "EquationListStr": "import_energy * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1,
+              "Quantity": 12,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "voltage_l1,voltage_l2,voltage_l3,current_l1,current_l2,current_l3",
+              "EquationListStr": "voltage_l1 * (0.01),voltage_l2 * (0.01),voltage_l3 * (0.01),current_l1 * (0.0001),current_l2 * (0.0001),current_l3 * (0.0001)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Siemens 7KT1665 / 7KT1666 MID (grid-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "average_active_power",
+            "nameI18n": {
+              "default": "average_active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "average_active_power",
+            "data_name": "average_active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "grouped_read": {
+        "FunctionCode": 4,
+        "StartingAddress": 1,
+        "Quantity": 12,
+        "Endianess": "BIG",
+        "Interval": 15,
+        "DataType": "uint32",
+        "DataIdentifierListStr": "voltage_l1,voltage_l2,voltage_l3,current_l1,current_l2,current_l3",
+        "EquationListStr": "voltage_l1 * (0.01),voltage_l2 * (0.01),voltage_l3 * (0.01),current_l1 * (0.0001),current_l2 * (0.0001),current_l3 * (0.0001)",
+        "DecimalPlacesListStr": ""
+      }
+    },
+    {
+      "profile": "charge-rtu",
+      "manufacturer_model": "Siemens 7KT1665 / 7KT1666 MID",
+      "manufacturer_references": [
+        "https://cache.industry.siemens.com/dl/files/827/109759827/att_1150736/v2/MAN_2514284147-07_en_en-US.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "Official Siemens 7KT16 equipment manual 07/2023 section 6.4.3 three-phase 80A 7KT1665/1666 MID, vendor table one-based and pinned source PDU addresses minus one. Vendor 58 labelled Average Active power, not total; preserve exact. Source block 1-12 grouped FC04 uint32 with separate fixed voltage/current scales. RTU only, gateway needs independent validation, no direct TCP. No write, MID data only.",
+      "fields": [
+        {
+          "key": "average_active_power",
+          "register": 57,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 57,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "average_active_power",
+            "EquationListStr": "average_active_power * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "import_energy",
+          "register": 6687,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 6687,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "import_energy",
+            "EquationListStr": "import_energy * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l1",
+          "register": 1,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 1,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "voltage_l1 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l2",
+          "register": 3,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "voltage_l2 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage_l3",
+          "register": 5,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "voltage_l3 * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l1",
+          "register": 7,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 7,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "current_l1 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l2",
+          "register": 9,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 9,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "current_l2 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current_l3",
+          "register": 11,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "A",
+          "scale": 0.0001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 11,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "current_l3 * (0.0001)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "charge-rtu",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 57,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "average_active_power",
+              "EquationListStr": "average_active_power * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 6687,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "import_energy",
+              "EquationListStr": "import_energy * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 1,
+              "Quantity": 12,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "voltage_l1,voltage_l2,voltage_l3,current_l1,current_l2,current_l3",
+              "EquationListStr": "voltage_l1 * (0.01),voltage_l2 * (0.01),voltage_l3 * (0.01),current_l1 * (0.0001),current_l2 * (0.0001),current_l3 * (0.0001)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Siemens 7KT1665 / 7KT1666 MID (charge-rtu)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "average_active_power",
+            "nameI18n": {
+              "default": "average_active_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy",
+            "nameI18n": {
+              "default": "import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "average_active_power",
+            "data_name": "average_active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "grouped_read": {
+        "FunctionCode": 4,
+        "StartingAddress": 1,
+        "Quantity": 12,
+        "Endianess": "BIG",
+        "Interval": 15,
+        "DataType": "uint32",
+        "DataIdentifierListStr": "voltage_l1,voltage_l2,voltage_l3,current_l1,current_l2,current_l3",
+        "EquationListStr": "voltage_l1 * (0.01),voltage_l2 * (0.01),voltage_l3 * (0.01),current_l1 * (0.0001),current_l2 * (0.0001),current_l3 * (0.0001)",
+        "DecimalPlacesListStr": ""
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock approved plugin or Modbus decoder/request plus native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Exact firmware/offset confirmation and Modbus RTU gateway behavior, hardware and publication held; no writes."
+  ]
+}

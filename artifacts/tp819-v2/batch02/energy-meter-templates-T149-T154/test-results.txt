@@ -1,0 +1,225 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T149
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:192: 3 profiles, 10 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T150
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:192: 3 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T154
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:23:10+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:192: 3 profiles, 4 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.02s)
+    --- PASS: TestTP819ReadOnlyTemplates/T149 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T150 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T154 (0.00s)
+=== RUN   TestTP819StockDecoderLimit
+    tp819_temp_test.go:221: KNOWN LIMITATION: self-consistent short PDU passes stock MBAP parser and decoder panics; require gateway validation before deployment
+    tp819_temp_test.go:231: KNOWN LIMITATION: FC03 and FC02 read commands can derive FC06/FC05 writes via stock command API; prohibit at transport and tenant policy
+--- PASS: TestTP819StockDecoderLimit (0.00s)
+=== RUN   TestTP819SiemensGroupedRead
+=== RUN   TestTP819SiemensGroupedRead/grid-rtu
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：4"
+=== RUN   TestTP819SiemensGroupedRead/charge-rtu
+time="2026-12-28T09:23:10+08:00" level=info msg="功能码：4"
+--- PASS: TestTP819SiemensGroupedRead (0.00s)
+    --- PASS: TestTP819SiemensGroupedRead/grid-rtu (0.00s)
+    --- PASS: TestTP819SiemensGroupedRead/charge-rtu (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.320s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T149
+    tp819_temp_test.go:21: 3 profiles, 10 native fields validated
+=== RUN   TestTP819NativeDrafts/T150
+    tp819_temp_test.go:21: 3 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T153
+    tp819_temp_test.go:21: 2 profiles, 16 native fields validated
+=== RUN   TestTP819NativeDrafts/T154
+    tp819_temp_test.go:21: 3 profiles, 4 native fields validated
+--- PASS: TestTP819NativeDrafts (0.03s)
+    --- PASS: TestTP819NativeDrafts/T149 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T150 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T153 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T154 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.663s
+=== RUN   TestBothModelPollAndFailClosed
+--- PASS: TestBothModelPollAndFailClosed (0.01s)
+=== RUN   TestDataErrorsAndUnitModes
+=== RUN   TestDataErrorsAndUnitModes/soc-range
+=== RUN   TestDataErrorsAndUnitModes/missing-energy
+=== RUN   TestDataErrorsAndUnitModes/energy-null-status
+=== RUN   TestDataErrorsAndUnitModes/explicit-error
+=== RUN   TestDataErrorsAndUnitModes/bad-p1-state
+=== RUN   TestDataErrorsAndUnitModes/missing-p1
+=== RUN   TestDataErrorsAndUnitModes/v-scale
+--- PASS: TestDataErrorsAndUnitModes (0.03s)
+    --- PASS: TestDataErrorsAndUnitModes/soc-range (0.01s)
+    --- PASS: TestDataErrorsAndUnitModes/missing-energy (0.01s)
+    --- PASS: TestDataErrorsAndUnitModes/energy-null-status (0.00s)
+    --- PASS: TestDataErrorsAndUnitModes/explicit-error (0.00s)
+    --- PASS: TestDataErrorsAndUnitModes/bad-p1-state (0.00s)
+    --- PASS: TestDataErrorsAndUnitModes/missing-p1 (0.00s)
+    --- PASS: TestDataErrorsAndUnitModes/v-scale (0.01s)
+=== RUN   TestTP819SessyP1Template
+--- PASS: TestTP819SessyP1Template (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-sessy-local	0.258s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T151
+    tp819_temp_test.go:21: 1 profiles, 16 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T151 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.166s
+=== RUN   TestSourceProfilesAndDirection
+=== RUN   TestSourceProfilesAndDirection/gen1relay
+=== RUN   TestSourceProfilesAndDirection/gen1pm
+=== RUN   TestSourceProfilesAndDirection/gen1multi
+=== RUN   TestSourceProfilesAndDirection/gen1em
+=== RUN   TestSourceProfilesAndDirection/switch
+=== RUN   TestSourceProfilesAndDirection/switchbare
+=== RUN   TestSourceProfilesAndDirection/multi
+=== RUN   TestSourceProfilesAndDirection/pm1
+=== RUN   TestSourceProfilesAndDirection/em1
+=== RUN   TestSourceProfilesAndDirection/em
+--- PASS: TestSourceProfilesAndDirection (0.02s)
+    --- PASS: TestSourceProfilesAndDirection/gen1relay (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/gen1pm (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/gen1multi (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/gen1em (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/switch (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/switchbare (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/multi (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/pm1 (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/em1 (0.00s)
+    --- PASS: TestSourceProfilesAndDirection/em (0.00s)
+=== RUN   TestFreeModelAllowlistAndNoPaid
+--- PASS: TestFreeModelAllowlistAndNoPaid (0.06s)
+=== RUN   TestTP819Shelly3EMTemplate
+--- PASS: TestTP819Shelly3EMTemplate (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-shelly-local	0.526s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T152
+    tp819_temp_test.go:21: 3 profiles, 18 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T152 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.190s

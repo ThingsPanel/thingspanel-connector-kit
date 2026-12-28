@@ -1,0 +1,199 @@
+TP819 Modbus template platform acceptance: Linux x86_64 GitHub-hosted Docker Engine, no registry/market publication, synthetic fixtures only
+source 3424cf340a6827ff146d6b4847a1b1aedc809459
+installer v1.4.10 commit a2c8b50b8caea78b704056494ee2a0445151c03b (frontend 1.4.10; backend/encore/broker 1.4.9)
+START fetch-official-release
+PASS fetch-official-release
+PASS pinned release tag/commit a2c8b50b8caea78b704056494ee2a0445151c03b
+START prepare-isolated-stack
+PASS prepare-isolated-stack
+START native-prepare
+PASS native-prepare
+PASS Compose isolation (loopback only; private DB/Redis/network)
+PASS native Linux private file ownership (broker 1883:1883; root-only notification identities)
+START pull-official-images
+PASS pull-official-images
+START native-bootstrap
+PASS native-bootstrap
+START start-official-stack
+PASS start-official-stack
+START verify-official-platform
+PASS verify-official-platform
+PASS actual platform Web/native APIs, scheduler, notification authentication, backend API v1.4.9
+START official-signed-catalog
+PASS official-signed-catalog
+START official-agent-download
+PASS official-agent-download
+PASS official unmodified linux/amd64 Agent SHA256 baf9c6f92c012e97fe4797d029ffd16b3484ccbbcb097ff580699ccd08473656 (release plugin-connectors-v1.0.2; architecture-specific binary, no embedded VCS revision)
+START download-official-modbus
+PASS download-official-modbus
+START load-official-modbus
+PASS load-official-modbus
+PASS exact official Modbus image and signed catalog
+START start-official-agent
+PASS start-official-agent
+START start-official-scope-watcher
+PASS start-official-scope-watcher
+GATE_MODBUS catalog present
+GATE_MODBUS accepted yes
+GATE_MODBUS state installing
+GATE_MODBUS state enabled
+GATE_MODBUS activated exact-image
+PASS install-official-modbus
+START stop-install-scope-watcher
+PASS stop-install-scope-watcher
+PASS T006-pv-rs485 heartbeat-config
+PASS T006-pv-rs485 template-and-binding
+PASS T006-pv-tcpip heartbeat-config
+PASS T006-pv-tcpip template-and-binding
+PASS T004-grid-rs485 heartbeat-config
+PASS T004-grid-rs485 template-and-binding
+PASS T004-pv-rs485 heartbeat-config
+PASS T004-pv-rs485 template-and-binding
+PASS T004-charge-rs485 heartbeat-config
+PASS T004-charge-rs485 template-and-binding
+PASS T006-pv-rs485 wire-requests
+PASS T006-pv-rs485 current
+PASS T006-pv-rs485 history
+PASS T006-pv-rs485 online
+PASS T006-pv-tcpip wire-requests
+PASS T006-pv-tcpip current
+PASS T006-pv-tcpip history
+PASS T006-pv-tcpip online
+PASS T004-grid-rs485 wire-requests
+PASS T004-grid-rs485 current
+PASS T004-grid-rs485 history
+PASS T004-grid-rs485 online
+PASS T004-pv-rs485 wire-requests
+PASS T004-pv-rs485 current
+PASS T004-pv-rs485 history
+PASS T004-pv-rs485 online
+PASS T004-charge-rs485 wire-requests
+PASS T004-charge-rs485 current
+PASS T004-charge-rs485 history
+PASS T004-charge-rs485 online
+PASS T006-pv-rs485 reconnect-wire
+PASS T006-pv-rs485 reconnect-current
+PASS T006-pv-rs485 reconnect-history
+PASS T006-pv-rs485 gateway-online
+PASS T006-pv-tcpip reconnect-wire
+PASS T006-pv-tcpip reconnect-current
+PASS T006-pv-tcpip reconnect-history
+PASS T006-pv-tcpip gateway-online
+PASS T004-grid-rs485 reconnect-wire
+PASS T004-grid-rs485 reconnect-current
+PASS T004-grid-rs485 reconnect-history
+PASS T004-grid-rs485 gateway-online
+PASS T004-pv-rs485 reconnect-wire
+PASS T004-pv-rs485 reconnect-current
+PASS T004-pv-rs485 reconnect-history
+PASS T004-pv-rs485 gateway-online
+PASS T004-charge-rs485 reconnect-wire
+PASS T004-charge-rs485 reconnect-current
+PASS T004-charge-rs485 reconnect-history
+PASS T004-charge-rs485 gateway-online
+PASS T006-pv-rs485 gateway-offline-transition
+PASS T006-pv-tcpip gateway-offline-transition
+PASS T004-grid-rs485 gateway-offline-transition
+PASS T004-pv-rs485 gateway-offline-transition
+PASS T004-charge-rs485 gateway-offline-transition
+PASS T006-pv-rs485 cleanup
+PASS T006-pv-tcpip cleanup
+PASS T004-grid-rs485 cleanup
+PASS T004-pv-rs485 cleanup
+PASS T004-charge-rs485 cleanup
+ONLINE_DIAG T006-pv-rs485 gateway=offline child=online
+ONLINE_DIAG T006-pv-tcpip gateway=offline child=online
+ONLINE_DIAG T004-grid-rs485 gateway=offline child=online
+ONLINE_DIAG T004-pv-rs485 gateway=offline child=online
+ONLINE_DIAG T004-charge-rs485 gateway=offline child=online
+CLEANUP_GATE START T006-pv-rs485 child-device
+CLEANUP_GATE PASS T006-pv-rs485 child-device
+CLEANUP_GATE START T006-pv-rs485 gateway-device
+CLEANUP_GATE PASS T006-pv-rs485 gateway-device
+CLEANUP_GATE START T006-pv-rs485 child-config
+CLEANUP_GATE PASS T006-pv-rs485 child-config
+CLEANUP_GATE START T006-pv-rs485 gateway-config
+CLEANUP_GATE PASS T006-pv-rs485 gateway-config
+CLEANUP_GATE START T006-pv-rs485 template
+CLEANUP_GATE PASS T006-pv-rs485 template
+CLEANUP_GATE START T006-pv-tcpip child-device
+CLEANUP_GATE PASS T006-pv-tcpip child-device
+CLEANUP_GATE START T006-pv-tcpip gateway-device
+CLEANUP_GATE PASS T006-pv-tcpip gateway-device
+CLEANUP_GATE START T006-pv-tcpip child-config
+CLEANUP_GATE PASS T006-pv-tcpip child-config
+CLEANUP_GATE START T006-pv-tcpip gateway-config
+CLEANUP_GATE PASS T006-pv-tcpip gateway-config
+CLEANUP_GATE START T006-pv-tcpip template
+CLEANUP_GATE PASS T006-pv-tcpip template
+CLEANUP_GATE START T004-grid-rs485 child-device
+CLEANUP_GATE PASS T004-grid-rs485 child-device
+CLEANUP_GATE START T004-grid-rs485 gateway-device
+CLEANUP_GATE PASS T004-grid-rs485 gateway-device
+CLEANUP_GATE START T004-grid-rs485 child-config
+CLEANUP_GATE PASS T004-grid-rs485 child-config
+CLEANUP_GATE START T004-grid-rs485 gateway-config
+CLEANUP_GATE PASS T004-grid-rs485 gateway-config
+CLEANUP_GATE START T004-grid-rs485 template
+CLEANUP_GATE PASS T004-grid-rs485 template
+CLEANUP_GATE START T004-pv-rs485 child-device
+CLEANUP_GATE PASS T004-pv-rs485 child-device
+CLEANUP_GATE START T004-pv-rs485 gateway-device
+CLEANUP_GATE PASS T004-pv-rs485 gateway-device
+CLEANUP_GATE START T004-pv-rs485 child-config
+CLEANUP_GATE PASS T004-pv-rs485 child-config
+CLEANUP_GATE START T004-pv-rs485 gateway-config
+CLEANUP_GATE PASS T004-pv-rs485 gateway-config
+CLEANUP_GATE START T004-pv-rs485 template
+CLEANUP_GATE PASS T004-pv-rs485 template
+CLEANUP_GATE START T004-charge-rs485 child-device
+CLEANUP_GATE PASS T004-charge-rs485 child-device
+CLEANUP_GATE START T004-charge-rs485 gateway-device
+CLEANUP_GATE PASS T004-charge-rs485 gateway-device
+CLEANUP_GATE START T004-charge-rs485 child-config
+CLEANUP_GATE PASS T004-charge-rs485 child-config
+CLEANUP_GATE START T004-charge-rs485 gateway-config
+CLEANUP_GATE PASS T004-charge-rs485 gateway-config
+CLEANUP_GATE START T004-charge-rs485 template
+CLEANUP_GATE PASS T004-charge-rs485 template
+BROKER_DIAG T006-pv-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T006-pv-tcpip before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T004-grid-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T004-pv-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T004-charge-rs485 before-reconnect status=unknown fresh=false connections=zero route=active
+BROKER_DIAG T006-pv-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T006-pv-tcpip after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-grid-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-pv-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-charge-rs485 after-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T006-pv-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T006-pv-tcpip after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T004-grid-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T004-pv-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T004-charge-rs485 after-reconnect status=online fresh=true connections=positive route=active
+BROKER_DIAG T006-pv-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T006-pv-tcpip final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-grid-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-pv-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+BROKER_DIAG T004-charge-rs485 final-disconnect status=offline fresh=true connections=zero route=active
+PASS PLATFORM ACCEPTANCE (five synthetic gateway profiles; gateway online and ordered cleanup required; no physical hardware or formal release)
+automation-scheduler running healthy
+backend running healthy
+broker-owner running healthy
+encore-api running 
+frontend running 
+mosquitto running 
+notification-aliyunsms running 
+notification-aliyunvoice running 
+notification-core running 
+notification-dingtalk running 
+notification-gateway running 
+notification-manager running 
+notification-smtp running 
+notification-unipush running 
+notification-webhook running 
+notification-wecom running 
+postgres running healthy
+redis running healthy
+thingsvis-server running healthy
+thingsvis-studio running healthy

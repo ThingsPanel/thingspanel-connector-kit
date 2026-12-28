@@ -588,7 +588,7 @@
   "status": {
     "source_mapping": "verified factual read-only pinned source",
     "offline": "passed actual P001 driver and native schema overlays",
-    "platform": "initial CI install/reachability and T012 binding passed; T022 service access failed; compact voucher retry pending",
+    "platform": "PASS official v1.4.10 Linux synthetic fixture full acceptance, CI 52194401565 exact test branch",
     "hardware": "not_performed",
     "release": "not_performed",
     "control": "disabled",

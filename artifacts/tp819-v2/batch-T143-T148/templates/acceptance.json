@@ -1,0 +1,34 @@
+{
+  "task_ids": [
+    "T143",
+    "T144",
+    "T145",
+    "T146",
+    "T147",
+    "T148"
+  ],
+  "fee": "\u514d\u8d39",
+  "profiles": 12,
+  "field_configs": 119,
+  "actual_stock_modbus_offline_pass": [
+    "T143",
+    "T144",
+    "T145",
+    "T148"
+  ],
+  "actual_native_validation_pass": [
+    "T143",
+    "T144",
+    "T145",
+    "T148"
+  ],
+  "blocked_before_configuration": [
+    "T146",
+    "T147"
+  ],
+  "official_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_submitted",
+  "production": "blocked",
+  "control": "excluded"
+}

@@ -1,0 +1,32 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T143
+    tp819_offline_overlay_test.go:87: 4 profiles, 39 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T144
+    tp819_offline_overlay_test.go:87: 5 profiles, 58 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T145
+    tp819_offline_overlay_test.go:87: 2 profiles, 20 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T148
+    tp819_offline_overlay_test.go:87: 1 profiles, 2 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.07s)
+    --- PASS: TestTP819ReadOnlyTemplates/T143 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T144 (0.03s)
+    --- PASS: TestTP819ReadOnlyTemplates/T145 (0.03s)
+    --- PASS: TestTP819ReadOnlyTemplates/T148 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.920s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T143
+    tp819_offline_overlay_test.go:21: 4 profiles, 39 native fields validated
+=== RUN   TestTP819NativeDrafts/T144
+    tp819_offline_overlay_test.go:21: 5 profiles, 58 native fields validated
+=== RUN   TestTP819NativeDrafts/T145
+    tp819_offline_overlay_test.go:21: 2 profiles, 20 native fields validated
+=== RUN   TestTP819NativeDrafts/T148
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+--- PASS: TestTP819NativeDrafts (0.01s)
+    --- PASS: TestTP819NativeDrafts/T143 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T144 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T145 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T148 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.451s

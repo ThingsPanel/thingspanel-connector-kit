@@ -1,0 +1,217 @@
+{
+  "task_id": "T148",
+  "task_key": "meter/senergy",
+  "version": "1.0.0-offline",
+  "name": "Senergy / SolarMax SE 4/5/6KTL-S1/G2 / SP series",
+  "brand": "Senergy / SolarMax",
+  "model": "SE 4/5/6KTL-S1/G2 / SP series",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/senergy",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/senergy.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Manufacturer support/model listing",
+      "url": "https://www.senergytec.com/support/"
+    },
+    {
+      "name": "Manufacturer installation manual",
+      "url": "https://www.senergytec.com/wp-content/uploads/2022/08/SE-2-3-3.6-4-5-6KTL.pdf"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Pinned evcc MIT source only Senergy SE 4/5/6KTL-S1/G2 and SolarMax SP, FC03 TCP 502 unit1; manufacturer exact public register table and scales not obtained. Preserve raw unsigned 32-bit values without interpreting W/kWh or applying sign. No protocol assumption across unrelated SolarMax series.",
+  "blockers": [
+    "Evidence insufficient to normalize power/energy. No real device use, verify manufacturer exact native TCP, registers and gains. T149 hybrid/T182 SMT/T183 storage separate."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-tcpip",
+      "source_usage": "pv",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Pinned evcc MIT source only Senergy SE 4/5/6KTL-S1/G2 and SolarMax SP, FC03 TCP 502 unit1; manufacturer exact public register table and scales not obtained. Preserve raw unsigned 32-bit values without interpreting W/kWh or applying sign. No protocol assumption across unrelated SolarMax series.",
+      "fields": [
+        {
+          "key": "pac_raw",
+          "register": 4151,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw source register; scale/unit/word order not independently vendor verified.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 4151,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pac_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "total_raw",
+          "register": 4129,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw source total; scale/unit/word order unverified, not billing.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 4129,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "total_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 4151,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pac_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 4129,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "total_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Senergy / SolarMax SE 4/5/6KTL-S1/G2 / SP series (pv-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pac_raw",
+            "nameI18n": {
+              "default": "pac_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw source register; scale/unit/word order not independently vendor verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "total_raw",
+            "nameI18n": {
+              "default": "total_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw source total; scale/unit/word order unverified, not billing."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pac_raw",
+            "data_name": "pac_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw source register; scale/unit/word order not independently vendor verified."
+          },
+          {
+            "data_identifier": "total_raw",
+            "data_name": "total_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw source total; scale/unit/word order unverified, not billing."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

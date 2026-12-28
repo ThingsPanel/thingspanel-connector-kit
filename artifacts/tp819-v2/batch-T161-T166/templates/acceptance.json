@@ -1,0 +1,44 @@
+{
+  "task_ids": [
+    "T161",
+    "T162",
+    "T163",
+    "T164",
+    "T165",
+    "T166"
+  ],
+  "fee": "\u514d\u8d39",
+  "profiles": 8,
+  "field_configs": 28,
+  "actual_stock_modbus_offline_pass": [
+    "T161",
+    "T162",
+    "T163",
+    "T164",
+    "T165",
+    "T166"
+  ],
+  "actual_native_validation_pass": [
+    "T161",
+    "T162",
+    "T163",
+    "T164",
+    "T165",
+    "T166"
+  ],
+  "manufacturer_source_verifier_pass": [
+    "T161",
+    "T163",
+    "T165",
+    "T166"
+  ],
+  "manufacturer_model_evidence_partial": [
+    "T162",
+    "T164"
+  ],
+  "official_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_submitted",
+  "production": "blocked",
+  "control": "excluded"
+}

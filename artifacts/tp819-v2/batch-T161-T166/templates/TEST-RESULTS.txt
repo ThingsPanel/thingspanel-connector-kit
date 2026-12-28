@@ -1,0 +1,48 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T161
+    tp819_offline_overlay_test.go:87: 3 profiles, 17 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T162
+    tp819_offline_overlay_test.go:87: 1 profiles, 2 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T163
+    tp819_offline_overlay_test.go:87: 1 profiles, 3 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T164
+    tp819_offline_overlay_test.go:87: 1 profiles, 2 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T165
+    tp819_offline_overlay_test.go:87: 1 profiles, 2 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T166
+    tp819_offline_overlay_test.go:87: 1 profiles, 2 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T161 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T162 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T163 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T164 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T165 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T166 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.343s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T161
+    tp819_offline_overlay_test.go:21: 3 profiles, 17 native fields validated
+=== RUN   TestTP819NativeDrafts/T162
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+=== RUN   TestTP819NativeDrafts/T163
+    tp819_offline_overlay_test.go:21: 1 profiles, 3 native fields validated
+=== RUN   TestTP819NativeDrafts/T164
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+=== RUN   TestTP819NativeDrafts/T165
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+=== RUN   TestTP819NativeDrafts/T166
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T161 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T162 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T163 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T164 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T165 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T166 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.323s
+T161: 17 official V11 RO/count/type fields; 30581 U32 and 30967 absent verified
+T163: 3 official exact SBS25 RO/count/type, units kWh/% verified
+T165/T166: official SI and WebBox read-only selected registers confirmed
+SMA general address/function/data types confirmed, no write mapping emitted

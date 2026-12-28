@@ -1,0 +1,72 @@
+[
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/cfos.go",
+    "header_sha256": "93ecb18c50f2ab23bd8d22bb0acf664c9be42fc17ff0715fd6e01693887d973e",
+    "header_bytes": 832,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sigenergy-evdc.go",
+    "header_sha256": "e8bae694a0ce410c7af5ee904ec5e18ab0f3da7051bba3b2d51ff948f6a23cc1",
+    "header_bytes": 842,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sma-modbus.go",
+    "header_sha256": "0c73e6a3ee943879d9529bb2cf7a09e9d1c7d4e74197ecb8c4dd2a9d1380ae0d",
+    "header_bytes": 839,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/solax.go",
+    "header_sha256": "21fb916bb59c8d7a7508f5ef6411c6bd30849c2eca2884cb9b0f38b4aa4efbd5",
+    "header_bytes": 833,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/timxon.go",
+    "header_sha256": "21fb916bb59c8d7a7508f5ef6411c6bd30849c2eca2884cb9b0f38b4aa4efbd5",
+    "header_bytes": 833,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/versicharge.go",
+    "header_sha256": "61ea6d7a38da6f989473080cd74e80985dd7f6ff814e8b23582bc7cbd4703520",
+    "header_bytes": 880,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/vestel.go",
+    "header_sha256": "3e6d5ddaa90a09c93703f9a74b13bcf732522ccf3f1b292944afa22ce84c0460",
+    "header_bytes": 840,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/voltie.go",
+    "header_sha256": "4632463702fbc0f3708f357f0784b9ea74bc201bcd9a06f5350511bde60e8d90",
+    "header_bytes": 839,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/webasto-next.go",
+    "header_sha256": "78db01e985a90bcc10150c9e3439e72fdd8e3a484e01f76709f0d3120beea971",
+    "header_bytes": 830,
+    "not_mit": true,
+    "rights_reserved": true
+  },
+  {
+    "source": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/weidmüller.go",
+    "header_sha256": "4632463702fbc0f3708f357f0784b9ea74bc201bcd9a06f5350511bde60e8d90",
+    "header_bytes": 839,
+    "not_mit": true,
+    "rights_reserved": true
+  }
+]

@@ -1,0 +1,287 @@
+[
+  {
+    "kind": "设备模板",
+    "key": "charger/sigenergy-evdc",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/sigenergy-evdc",
+        "model": "Sigenergy EVDC",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/sigenergy-evdc.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sigenergy-evdc.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T284",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/smaecharger",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表 · 本地差异，禁止重建云或 Solar API",
+    "items": [
+      {
+        "source": "charger/smaecharger",
+        "model": "SMA eCharger (Modbus)",
+        "policy": "收费候选",
+        "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/smaecharger.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sma-modbus.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T285",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/solax",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/solax",
+        "model": "Solax X3-EVC、Tigo GO EV Charger、Qcells Q.HOME EDRIVE A",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/solax.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/solax.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T286",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/solax-g2",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/solax-g2",
+        "model": "Solax X3-HAC、Qcells Q.HOME EDRIVE G2",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/solax-g2.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/solax.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T287",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/timxon",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/timxon",
+        "model": "TIMXON A0、TIMXON D0、TIMXON E0、TIMXON E1、TIMXON G0、TIMXON H0",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/timxon.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/timxon.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T288",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/versicharge",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/versicharge",
+        "model": "Siemens Versicharge GEN3",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/versicharge.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/versicharge.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T289",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/vestel",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/vestel",
+        "model": "Ampure Unite、Vestel EVC04 Home Smart、Vestel Connect Plus、Webasto Unite、E.ON Drive vBox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/vestel.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/vestel.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T290",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/voltie",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/voltie",
+        "model": "Voltie",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/voltie.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/voltie.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T291",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/webasto-next",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/webasto-next",
+        "model": "Ampure NEXT、Webasto NEXT",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/webasto-next.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/webasto-next.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T292",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "charger/weidmueller",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/weidmüller",
+        "model": "Weidmüller AC Smart",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/weidmüller.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/weidmüller.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "id": "T293",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  },
+  {
+    "kind": "设备模板",
+    "key": "meter/cfos",
+    "fee": "收费候选",
+    "extra": "",
+    "repo": "",
+    "stage": "03",
+    "how": "Modbus 点表",
+    "items": [
+      {
+        "source": "charger/cfos",
+        "model": "cFos Power Brain、cFos Power Brain Solar",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/cfos.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/cfos.go",
+        "category": "充电与负载",
+        "cloud": false
+      },
+      {
+        "source": "meter/cfos",
+        "model": "cFos PowerBrain Meter",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cfos.yaml",
+        "license": "",
+        "category": "计量与光储",
+        "cloud": false
+      }
+    ],
+    "id": "T294",
+    "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+    "state": "未派发",
+    "dependency": "Modbus 点表"
+  }
+]

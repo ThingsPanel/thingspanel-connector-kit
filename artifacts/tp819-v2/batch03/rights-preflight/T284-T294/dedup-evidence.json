@@ -1,0 +1,46 @@
+{
+  "github_repo_count": 295,
+  "market_plugin_count": 63,
+  "market_template_count": 16,
+  "snapshot_note": "Authenticated repository and market snapshots from immediately previous T241-T250 review, fresh exact brand PR searches for this batch. No claim of continuously current listing.",
+  "relevant_repo_names": [],
+  "market_name_or_id_matches": {
+    "market-plugins": [],
+    "market-templates": []
+  },
+  "fresh_brand_pr": {
+    "pr-smaecharger": 0,
+    "pr-vestel": 0,
+    "pr-voltie": 0,
+    "pr-cfos": 0,
+    "pr-versicharge": 0,
+    "pr-webasto": 0,
+    "pr-solax": 0,
+    "pr-weidmueller": 0,
+    "pr-sigenergy": 0,
+    "pr-timxon": 0
+  },
+  "existing_modbus": {
+    "repo": "https://github.com/ThingsPanel/modbus-protocol-plugin",
+    "commit": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+    "license": "Apache-2.0"
+  },
+  "existing_ocpp": {
+    "repo": "https://github.com/ThingsPanel/thingspanel-plugin-ocpp",
+    "commit": "a3215e1b2970424751b807570e2343a8aa8944a9",
+    "license": "Apache-2.0",
+    "limit": "Monitoring subset, not complete CSMS; cannot read another CSMS or replace active backend."
+  },
+  "overlap_task_ids": [
+    "T156",
+    "T186",
+    "T187",
+    "T188",
+    "T189",
+    "T190",
+    "T283",
+    "T290",
+    "T292"
+  ],
+  "note": "Overlap families or prior free meter/cloud task are not duplicate exact charger mappings. Do not build cloud or duplicate meter path. T294 original single row combines charger and meter."
+}

@@ -1,0 +1,780 @@
+{
+  "task_id": "T171",
+  "task_key": "meter/smartstuff-dsmr",
+  "version": "1.0.0-offline",
+  "name": "Smartstuff DSMR P1 Dongle v5",
+  "brand": "Smartstuff",
+  "model": "Smartstuff DSMR P1 Dongle",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/smartstuff-dsmr",
+      "model": "Smartstuff DSMR P1 Dongle",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/smartstuff-dsmr.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://docs.smart-stuff.nl/geavanceerd/api-overzicht",
+    "https://install.smart-stuff.nl/p1e/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official current v5 DSMR-API firmware documents GET /api/v2/sm/actual JSON; exact pinned evcc field units. Only reported values, required missing/null rejected. Separate raw delivered/returned, no stock weighted subtraction. Select 3-phase only when all present. Existing approved dsmr-local TCP/Homey WS does not implement REST, not duplicate. If Basic Auth enabled use owner-authorized TLS-validating proxy or exact secure LAN context; no default credentials or bypass. Freshness cutoff and actual firmware/auth needed.",
+  "blockers": [
+    "Exact device firmware, source age and auth/access not physically verified; no stale guarantee.",
+    "Only documented/read source GET in isolated authorized LAN, no controls, no cloud or Internet exposure."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-basic-raw",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "power_delivered",
+          "path": "/power_delivered/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Raw separate grid import power, no fabricated net."
+        },
+        {
+          "key": "power_returned",
+          "path": "/power_returned/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Raw separate grid export power, no fabricated net."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://device.example.invalid/api/v2/sm/actual",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "smartstuff-dsmr-grid-basic-raw-replace-id",
+        "fields": [
+          {
+            "key": "power_delivered",
+            "path": "/power_delivered/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "power_returned",
+            "path": "/power_returned/value",
+            "unit": "W",
+            "scale": 1000
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Official current v5 DSMR-API firmware documents GET /api/v2/sm/actual JSON; exact pinned evcc field units. Only reported values, required missing/null rejected. Separate raw delivered/returned, no stock weighted subtraction. Select 3-phase only when all present. Existing approved dsmr-local TCP/Homey WS does not implement REST, not duplicate. If Basic Auth enabled use owner-authorized TLS-validating proxy or exact secure LAN context; no default credentials or bypass. Freshness cutoff and actual firmware/auth needed.",
+      "model_draft": {
+        "name": "Smartstuff DSMR P1 Dongle v5 (grid-basic-raw)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_delivered",
+            "nameI18n": {
+              "default": "power_delivered"
+            },
+            "descriptionI18n": {
+              "default": "Raw separate grid import power, no fabricated net."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_returned",
+            "nameI18n": {
+              "default": "power_returned"
+            },
+            "descriptionI18n": {
+              "default": "Raw separate grid export power, no fabricated net."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_delivered",
+            "data_name": "power_delivered",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw separate grid import power, no fabricated net."
+          },
+          {
+            "data_identifier": "power_returned",
+            "data_name": "power_returned",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw separate grid export power, no fabricated net."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "grid-three-phase-raw",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "power_delivered",
+          "path": "/power_delivered/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Raw separate grid import power, no fabricated net."
+        },
+        {
+          "key": "power_returned",
+          "path": "/power_returned/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Raw separate grid export power, no fabricated net."
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/voltage_l1/value",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l1",
+          "path": "/current_l1/value",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_delivered_l1",
+          "path": "/power_delivered_l1/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_returned_l1",
+          "path": "/power_returned_l1/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/voltage_l2/value",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l2",
+          "path": "/current_l2/value",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_delivered_l2",
+          "path": "/power_delivered_l2/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_returned_l2",
+          "path": "/power_returned_l2/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/voltage_l3/value",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l3",
+          "path": "/current_l3/value",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_delivered_l3",
+          "path": "/power_delivered_l3/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_returned_l3",
+          "path": "/power_returned_l3/value",
+          "unit": "W",
+          "scale": 1000,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://device.example.invalid/api/v2/sm/actual",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "smartstuff-dsmr-grid-three-phase-raw-replace-id",
+        "fields": [
+          {
+            "key": "power_delivered",
+            "path": "/power_delivered/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "power_returned",
+            "path": "/power_returned/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltage_l1/value",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l1",
+            "path": "/current_l1/value",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_delivered_l1",
+            "path": "/power_delivered_l1/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "power_returned_l1",
+            "path": "/power_returned_l1/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/voltage_l2/value",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l2",
+            "path": "/current_l2/value",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_delivered_l2",
+            "path": "/power_delivered_l2/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "power_returned_l2",
+            "path": "/power_returned_l2/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/voltage_l3/value",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l3",
+            "path": "/current_l3/value",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_delivered_l3",
+            "path": "/power_delivered_l3/value",
+            "unit": "W",
+            "scale": 1000
+          },
+          {
+            "key": "power_returned_l3",
+            "path": "/power_returned_l3/value",
+            "unit": "W",
+            "scale": 1000
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Official current v5 DSMR-API firmware documents GET /api/v2/sm/actual JSON; exact pinned evcc field units. Only reported values, required missing/null rejected. Separate raw delivered/returned, no stock weighted subtraction. Select 3-phase only when all present. Existing approved dsmr-local TCP/Homey WS does not implement REST, not duplicate. If Basic Auth enabled use owner-authorized TLS-validating proxy or exact secure LAN context; no default credentials or bypass. Freshness cutoff and actual firmware/auth needed.",
+      "model_draft": {
+        "name": "Smartstuff DSMR P1 Dongle v5 (grid-three-phase-raw)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_delivered",
+            "nameI18n": {
+              "default": "power_delivered"
+            },
+            "descriptionI18n": {
+              "default": "Raw separate grid import power, no fabricated net."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_returned",
+            "nameI18n": {
+              "default": "power_returned"
+            },
+            "descriptionI18n": {
+              "default": "Raw separate grid export power, no fabricated net."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_delivered_l1",
+            "nameI18n": {
+              "default": "power_delivered_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_returned_l1",
+            "nameI18n": {
+              "default": "power_returned_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_delivered_l2",
+            "nameI18n": {
+              "default": "power_delivered_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_returned_l2",
+            "nameI18n": {
+              "default": "power_returned_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_delivered_l3",
+            "nameI18n": {
+              "default": "power_delivered_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 12
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_returned_l3",
+            "nameI18n": {
+              "default": "power_returned_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 13
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_delivered",
+            "data_name": "power_delivered",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw separate grid import power, no fabricated net."
+          },
+          {
+            "data_identifier": "power_returned",
+            "data_name": "power_returned",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw separate grid export power, no fabricated net."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_delivered_l1",
+            "data_name": "power_delivered_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_returned_l1",
+            "data_name": "power_returned_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_delivered_l2",
+            "data_name": "power_delivered_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_returned_l2",
+            "data_name": "power_returned_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_delivered_l3",
+            "data_name": "power_delivered_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_returned_l3",
+            "data_name": "power_returned_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual exact stock protocol fixture and native ModelDraft",
+    "publication_scope": "conditional offline read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Net power subtraction unsupported stock; source age enforcement and actual unit schema must be verified; older firmware held."
+  ]
+}

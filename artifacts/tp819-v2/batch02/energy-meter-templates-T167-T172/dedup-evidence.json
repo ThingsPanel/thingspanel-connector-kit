@@ -1,0 +1,16 @@
+{
+  "authenticated_org_repos": 295,
+  "kit_prs_checked": 48,
+  "market_plugins_checked": true,
+  "market_templates_checked": true,
+  "local_kit_artifact_paths_checked": true,
+  "exact_vendor_task_duplicates_found": [],
+  "reused": [
+    "existing Modbus",
+    "existing P001"
+  ],
+  "related_distinct": [
+    "dsmr-local approved 1.0.1 TCP/Homey WebSocket; Smartstuff REST GET distinct, use P001 without new repo"
+  ],
+  "no_new_plugin_repository": true
+}

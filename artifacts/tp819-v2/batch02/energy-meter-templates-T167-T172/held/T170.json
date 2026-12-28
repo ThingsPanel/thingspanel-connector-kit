@@ -1,0 +1,26 @@
+{
+  "task_id": "T170",
+  "task_key": "meter/smartfox-em2",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/smartfox-em2",
+      "model": "Smartfox Pro、Smartfox Pro 2、Smartfox Pro Light、Smartfox Pro Light 2、Smartfox Light",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/smartfox-em2.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://smartfox.at/support/",
+    "https://smartfox.at/en/agbs/",
+    "https://smartfox.at/downloads/anleitungen/"
+  ],
+  "scope": "Smartfox Pro/Pro2/Pro Light/Pro Light2/Light EM2 values.xml",
+  "blocked_reason": "Exact pinned source GET values.xml returns XML with named attributes, unit suffixes and dynamic inverter selection; stock P001 JSON-only cannot represent. Vendor exact local XML API/auth firmware contract not acquired. No generic Modbus alternate point table acquired, no default zero, no cloud/control. Actual stock XML rejection diagnostic only.",
+  "status": "HELD; no executable template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "T167",
+  "task_key": "meter/smart-me",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/smart-me",
+      "model": "smart-me 3-Phase Meter Telstar、smart-me 3-Phase Meter Telstar CT",
+      "policy": "免费",
+      "method": "Modbus 点表 · 本地差异，禁止重建云或 Solar API",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/smart-me.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://wiki.smart-me.com/en/schnittstellen/modbus-tcp",
+    "https://wiki.smart-me.com/en/planung/cloud-lizenzen"
+  ],
+  "scope": "Telstar/CT local Modbus",
+  "blocked_reason": "Vendor updated Dec24 explicitly requires Professional subscription to enable Modbus TCP; original free template policy does not grant paid external subscription or activation. Actual owner entitlement/permission required. Pinned source mixed signed/unsigned/uint64 block 8195 quantity40 with >=2s request requirement cannot be represented safely by stock homogeneous command; no uint64 truncation or multiple fast requests.",
+  "status": "HELD; no executable template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

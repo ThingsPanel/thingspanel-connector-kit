@@ -1,0 +1,770 @@
+{
+  "task_id": "T169",
+  "task_key": "meter/smartfox",
+  "version": "1.0.0-offline",
+  "name": "Smartfox Reg / Reg extended",
+  "brand": "Smartfox",
+  "model": "Smartfox Reg / Reg extended only conditional",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/smartfox",
+      "model": "Smartfox Box、Smartfox Reg、Smartfox Reg extended",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/smartfox.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://smartfox.at/support/",
+    "https://smartfox.at/wp-content/uploads/2022/12/Anleitung-Installations-Bedienungsanleitung-SMARTFOX-S0-Monitoring.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Pinned MIT /all old JSON source-only conditional for Reg/Reg extended; vendor official webserver docs but no exact published JSON point table; device/firmware authorization and identity/phase/inverter/aux availability to verify. Box exact model support not reproduced. No EM2/Pro XML conflation. No deployment until owner firmware/map corroboration.",
+  "blockers": [
+    "Exact device firmware, source age and auth/access not physically verified; no stale guarantee.",
+    "Only documented/read source GET in isolated authorized LAN, no controls, no cloud or Internet exposure.",
+    "No vendor exact old JSON contract; no deployment until independently validated firmware/authorization."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-three-phase",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "grid_power",
+          "path": "/power_io",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "grid_import_energy",
+          "path": "/energy_in",
+          "unit": "kWh",
+          "scale": 0.001,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/voltages/0",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l1",
+          "path": "/currents/0",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_l1",
+          "path": "/powers/0",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/voltages/1",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l2",
+          "path": "/currents/1",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_l2",
+          "path": "/powers/1",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/voltages/2",
+          "unit": "V",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "current_l3",
+          "path": "/currents/2",
+          "unit": "A",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "power_l3",
+          "path": "/powers/2",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://device.example.invalid/all",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "smartfox-grid-three-phase-replace-id",
+        "fields": [
+          {
+            "key": "grid_power",
+            "path": "/power_io",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "grid_import_energy",
+            "path": "/energy_in",
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltages/0",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l1",
+            "path": "/currents/0",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_l1",
+            "path": "/powers/0",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/voltages/1",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l2",
+            "path": "/currents/1",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_l2",
+            "path": "/powers/1",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/voltages/2",
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "current_l3",
+            "path": "/currents/2",
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "power_l3",
+            "path": "/powers/2",
+            "unit": "W",
+            "scale": 1
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Pinned MIT /all old JSON source-only conditional for Reg/Reg extended; vendor official webserver docs but no exact published JSON point table; device/firmware authorization and identity/phase/inverter/aux availability to verify. Box exact model support not reproduced. No EM2/Pro XML conflation. No deployment until owner firmware/map corroboration.",
+      "model_draft": {
+        "name": "Smartfox Reg / Reg extended (grid-three-phase)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_import_energy",
+            "nameI18n": {
+              "default": "grid_import_energy"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "grid_import_energy",
+            "data_name": "grid_import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-first-configured-inverter",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "pv_power_first",
+          "path": "/PvPower/0",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "pv_energy_first",
+          "path": "/PvEnergy/0",
+          "unit": "kWh",
+          "scale": 0.001,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://device.example.invalid/all",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "smartfox-pv-first-configured-inverter-replace-id",
+        "fields": [
+          {
+            "key": "pv_power_first",
+            "path": "/PvPower/0",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "pv_energy_first",
+            "path": "/PvEnergy/0",
+            "unit": "kWh",
+            "scale": 0.001
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Pinned MIT /all old JSON source-only conditional for Reg/Reg extended; vendor official webserver docs but no exact published JSON point table; device/firmware authorization and identity/phase/inverter/aux availability to verify. Box exact model support not reproduced. No EM2/Pro XML conflation. No deployment until owner firmware/map corroboration.",
+      "model_draft": {
+        "name": "Smartfox Reg / Reg extended (pv-first-configured-inverter)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power_first",
+            "nameI18n": {
+              "default": "pv_power_first"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_energy_first",
+            "nameI18n": {
+              "default": "pv_energy_first"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power_first",
+            "data_name": "pv_power_first",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "pv_energy_first",
+            "data_name": "pv_energy_first",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "aux-meter",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "aux_power",
+          "path": "/power_sf",
+          "unit": "W",
+          "scale": 1,
+          "direction": "read",
+          "note": "Exact pinned read-only source value."
+        },
+        {
+          "key": "aux_day_energy",
+          "path": "/day_energy_sf",
+          "unit": "kWh",
+          "scale": 0.001,
+          "direction": "read",
+          "note": "Day-specific counter only, never lifetime."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://device.example.invalid/all",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "smartfox-aux-meter-replace-id",
+        "fields": [
+          {
+            "key": "aux_power",
+            "path": "/power_sf",
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "aux_day_energy",
+            "path": "/day_energy_sf",
+            "unit": "kWh",
+            "scale": 0.001
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Pinned MIT /all old JSON source-only conditional for Reg/Reg extended; vendor official webserver docs but no exact published JSON point table; device/firmware authorization and identity/phase/inverter/aux availability to verify. Box exact model support not reproduced. No EM2/Pro XML conflation. No deployment until owner firmware/map corroboration.",
+      "model_draft": {
+        "name": "Smartfox Reg / Reg extended (aux-meter)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "aux_power",
+            "nameI18n": {
+              "default": "aux_power"
+            },
+            "descriptionI18n": {
+              "default": "Exact pinned read-only source value."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "aux_day_energy",
+            "nameI18n": {
+              "default": "aux_day_energy"
+            },
+            "descriptionI18n": {
+              "default": "Day-specific counter only, never lifetime."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "aux_power",
+            "data_name": "aux_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact pinned read-only source value."
+          },
+          {
+            "data_identifier": "aux_day_energy",
+            "data_name": "aux_day_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Day-specific counter only, never lifetime."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual exact stock protocol fixture and native ModelDraft",
+    "publication_scope": "conditional offline read-only draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Smartfox Box exact endpoint availability unresolved. No cloud, control, XML or unsupported absolute aggregate."
+  ]
+}

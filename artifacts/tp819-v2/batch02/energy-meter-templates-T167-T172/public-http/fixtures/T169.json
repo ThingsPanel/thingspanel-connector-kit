@@ -1,0 +1,199 @@
+{
+  "grid-three-phase": {
+    "normal": {
+      "payload": {
+        "power_io": -1234,
+        "energy_in": 76543,
+        "voltages": [
+          229,
+          230,
+          231
+        ],
+        "currents": [
+          1.25,
+          0,
+          3.5
+        ],
+        "powers": [
+          -400,
+          0,
+          123
+        ]
+      },
+      "expected": {
+        "grid_power": -1234,
+        "grid_import_energy": 76.543,
+        "voltage_l1": 229,
+        "current_l1": 1.25,
+        "power_l1": -400,
+        "voltage_l2": 230,
+        "current_l2": 0,
+        "power_l2": 0,
+        "voltage_l3": 231,
+        "current_l3": 3.5,
+        "power_l3": 123
+      }
+    },
+    "zero": {
+      "payload": {
+        "power_io": 0,
+        "energy_in": 0,
+        "voltages": [
+          0,
+          0,
+          0
+        ],
+        "currents": [
+          0,
+          0,
+          0
+        ],
+        "powers": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "grid_power": 0,
+        "grid_import_energy": 0.0,
+        "voltage_l1": 0,
+        "current_l1": 0,
+        "power_l1": 0,
+        "voltage_l2": 0,
+        "current_l2": 0,
+        "power_l2": 0,
+        "voltage_l3": 0,
+        "current_l3": 0,
+        "power_l3": 0
+      }
+    },
+    "null": {
+      "payload": {
+        "power_io": null,
+        "energy_in": 76543,
+        "voltages": [
+          229,
+          230,
+          231
+        ],
+        "currents": [
+          1.25,
+          0,
+          3.5
+        ],
+        "powers": [
+          -400,
+          0,
+          123
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "energy_in": 76543,
+        "voltages": [
+          229,
+          230,
+          231
+        ],
+        "currents": [
+          1.25,
+          0,
+          3.5
+        ],
+        "powers": [
+          -400,
+          0,
+          123
+        ]
+      },
+      "reject": true
+    }
+  },
+  "pv-first-configured-inverter": {
+    "normal": {
+      "payload": {
+        "PvPower": [
+          543
+        ],
+        "PvEnergy": [
+          12345
+        ]
+      },
+      "expected": {
+        "pv_power_first": 543,
+        "pv_energy_first": 12.345
+      }
+    },
+    "zero": {
+      "payload": {
+        "PvPower": [
+          0
+        ],
+        "PvEnergy": [
+          0
+        ]
+      },
+      "expected": {
+        "pv_power_first": 0,
+        "pv_energy_first": 0.0
+      }
+    },
+    "null": {
+      "payload": {
+        "PvPower": [
+          null
+        ],
+        "PvEnergy": [
+          12345
+        ]
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "PvEnergy": [
+          12345
+        ]
+      },
+      "reject": true
+    }
+  },
+  "aux-meter": {
+    "normal": {
+      "payload": {
+        "power_sf": 512,
+        "day_energy_sf": 1234
+      },
+      "expected": {
+        "aux_power": 512,
+        "aux_day_energy": 1.234
+      }
+    },
+    "zero": {
+      "payload": {
+        "power_sf": 0,
+        "day_energy_sf": 0
+      },
+      "expected": {
+        "aux_power": 0,
+        "aux_day_energy": 0.0
+      }
+    },
+    "null": {
+      "payload": {
+        "power_sf": null,
+        "day_energy_sf": 1234
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "day_energy_sf": 1234
+      },
+      "reject": true
+    }
+  }
+}

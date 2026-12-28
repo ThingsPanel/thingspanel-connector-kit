@@ -1,0 +1,330 @@
+{
+  "grid-basic-raw": {
+    "normal": {
+      "payload": {
+        "power_delivered": {
+          "value": 1.25,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        }
+      },
+      "expected": {
+        "power_delivered": 1250.0,
+        "power_returned": 750.0
+      }
+    },
+    "zero": {
+      "payload": {
+        "power_delivered": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0,
+          "unit": "kW"
+        }
+      },
+      "expected": {
+        "power_delivered": 0,
+        "power_returned": 0
+      }
+    },
+    "null": {
+      "payload": {
+        "power_delivered": {
+          "value": null,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        }
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        }
+      },
+      "reject": true
+    }
+  },
+  "grid-three-phase-raw": {
+    "normal": {
+      "payload": {
+        "power_delivered": {
+          "value": 1.25,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        },
+        "voltage_l1": {
+          "value": 231,
+          "unit": "V"
+        },
+        "current_l1": {
+          "value": 1.5,
+          "unit": "A"
+        },
+        "power_delivered_l1": {
+          "value": 1.1,
+          "unit": "kW"
+        },
+        "power_returned_l1": {
+          "value": 1.2,
+          "unit": "kW"
+        },
+        "voltage_l2": {
+          "value": 232,
+          "unit": "V"
+        },
+        "current_l2": {
+          "value": 2.5,
+          "unit": "A"
+        },
+        "power_delivered_l2": {
+          "value": 2.1,
+          "unit": "kW"
+        },
+        "power_returned_l2": {
+          "value": 2.2,
+          "unit": "kW"
+        },
+        "voltage_l3": {
+          "value": 233,
+          "unit": "V"
+        },
+        "current_l3": {
+          "value": 3.5,
+          "unit": "A"
+        },
+        "power_delivered_l3": {
+          "value": 3.1,
+          "unit": "kW"
+        },
+        "power_returned_l3": {
+          "value": 3.2,
+          "unit": "kW"
+        }
+      },
+      "expected": {
+        "power_delivered": 1250.0,
+        "power_returned": 750.0,
+        "voltage_l1": 231,
+        "current_l1": 1.5,
+        "power_delivered_l1": 1100.0,
+        "power_returned_l1": 1200.0,
+        "voltage_l2": 232,
+        "current_l2": 2.5,
+        "power_delivered_l2": 2100.0,
+        "power_returned_l2": 2200.0,
+        "voltage_l3": 233,
+        "current_l3": 3.5,
+        "power_delivered_l3": 3100.0,
+        "power_returned_l3": 3200.0
+      }
+    },
+    "zero": {
+      "payload": {
+        "power_delivered": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "voltage_l1": {
+          "value": 0,
+          "unit": "V"
+        },
+        "current_l1": {
+          "value": 0,
+          "unit": "A"
+        },
+        "power_delivered_l1": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "power_returned_l1": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "voltage_l2": {
+          "value": 0,
+          "unit": "V"
+        },
+        "current_l2": {
+          "value": 0,
+          "unit": "A"
+        },
+        "power_delivered_l2": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "power_returned_l2": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "voltage_l3": {
+          "value": 0,
+          "unit": "V"
+        },
+        "current_l3": {
+          "value": 0,
+          "unit": "A"
+        },
+        "power_delivered_l3": {
+          "value": 0,
+          "unit": "kW"
+        },
+        "power_returned_l3": {
+          "value": 0,
+          "unit": "kW"
+        }
+      },
+      "expected": {
+        "power_delivered": 0,
+        "power_returned": 0,
+        "voltage_l1": 0,
+        "current_l1": 0,
+        "power_delivered_l1": 0,
+        "power_returned_l1": 0,
+        "voltage_l2": 0,
+        "current_l2": 0,
+        "power_delivered_l2": 0,
+        "power_returned_l2": 0,
+        "voltage_l3": 0,
+        "current_l3": 0,
+        "power_delivered_l3": 0,
+        "power_returned_l3": 0
+      }
+    },
+    "null": {
+      "payload": {
+        "power_delivered": {
+          "value": null,
+          "unit": "kW"
+        },
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        },
+        "voltage_l1": {
+          "value": 231,
+          "unit": "V"
+        },
+        "current_l1": {
+          "value": 1.5,
+          "unit": "A"
+        },
+        "power_delivered_l1": {
+          "value": 1.1,
+          "unit": "kW"
+        },
+        "power_returned_l1": {
+          "value": 1.2,
+          "unit": "kW"
+        },
+        "voltage_l2": {
+          "value": 232,
+          "unit": "V"
+        },
+        "current_l2": {
+          "value": 2.5,
+          "unit": "A"
+        },
+        "power_delivered_l2": {
+          "value": 2.1,
+          "unit": "kW"
+        },
+        "power_returned_l2": {
+          "value": 2.2,
+          "unit": "kW"
+        },
+        "voltage_l3": {
+          "value": 233,
+          "unit": "V"
+        },
+        "current_l3": {
+          "value": 3.5,
+          "unit": "A"
+        },
+        "power_delivered_l3": {
+          "value": 3.1,
+          "unit": "kW"
+        },
+        "power_returned_l3": {
+          "value": 3.2,
+          "unit": "kW"
+        }
+      },
+      "reject": true
+    },
+    "missing": {
+      "payload": {
+        "power_returned": {
+          "value": 0.75,
+          "unit": "kW"
+        },
+        "voltage_l1": {
+          "value": 231,
+          "unit": "V"
+        },
+        "current_l1": {
+          "value": 1.5,
+          "unit": "A"
+        },
+        "power_delivered_l1": {
+          "value": 1.1,
+          "unit": "kW"
+        },
+        "power_returned_l1": {
+          "value": 1.2,
+          "unit": "kW"
+        },
+        "voltage_l2": {
+          "value": 232,
+          "unit": "V"
+        },
+        "current_l2": {
+          "value": 2.5,
+          "unit": "A"
+        },
+        "power_delivered_l2": {
+          "value": 2.1,
+          "unit": "kW"
+        },
+        "power_returned_l2": {
+          "value": 2.2,
+          "unit": "kW"
+        },
+        "voltage_l3": {
+          "value": 233,
+          "unit": "V"
+        },
+        "current_l3": {
+          "value": 3.5,
+          "unit": "A"
+        },
+        "power_delivered_l3": {
+          "value": 3.1,
+          "unit": "kW"
+        },
+        "power_returned_l3": {
+          "value": 3.2,
+          "unit": "kW"
+        }
+      },
+      "reject": true
+    }
+  }
+}

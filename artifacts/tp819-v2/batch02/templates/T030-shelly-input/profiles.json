@@ -52,7 +52,7 @@
           }
         ]
       },
-      "status": "candidate extension; not released"
+      "status": "official v1.4.10 stock-Agent representative synthetic component passed discovery/bind/current/history/online/unbind; not released or hardware"
     },
     {
       "profile": "plusi4",
@@ -98,7 +98,7 @@
           }
         ]
       },
-      "status": "candidate extension; not released"
+      "status": "official v1.4.10 stock-Agent representative synthetic component passed discovery/bind/current/history/online/unbind; not released or hardware"
     },
     {
       "profile": "plusi4dc",
@@ -144,7 +144,7 @@
           }
         ]
       },
-      "status": "candidate extension; not released"
+      "status": "official v1.4.10 stock-Agent representative synthetic component passed discovery/bind/current/history/online/unbind; not released or hardware"
     },
     {
       "profile": "i4g3",
@@ -190,7 +190,9 @@
           }
         ]
       },
-      "status": "candidate extension; not released"
+      "status": "official v1.4.10 stock-Agent representative synthetic component passed discovery/bind/current/history/online/unbind; not released or hardware"
     }
-  ]
+  ],
+  "platform_ci": "52193504552",
+  "asset_sha256": "3ffede26b25137ed4415a8e8eefc67cb5354c9dec386f3400fdfc3560316fbd4"
 }

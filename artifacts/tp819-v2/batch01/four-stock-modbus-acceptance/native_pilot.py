@@ -12,8 +12,13 @@ def stage(label, fn):
 def uuid_ok(s):return isinstance(s,str) and bool(uuid.UUID(s))
 def hex_ok(s):return isinstance(s,str) and bool(re.fullmatch(r'(?:sha256:)?[0-9a-fA-F]{64}',s))
 def pick_provider(providers,protocol,params):
+ # Exact documented native child provider identities, not a different direct provider.
+ expected={'MODBUS_RTU':'3843b3ff-6288-4f96-861a-3e7c29aa1bf8','MODBUS_TCP':'d992483c-0bdd-5425-ba0e-c33014c4d3c7'}[protocol]
+ matching=[p for p in providers if p.get('id')==expected]
+ if not matching: raise LookupError('official child provider absent')
  hits=[]
- for p in providers:
+ for p in matching:
+  if not re.fullmatch(r'1\.0\.2(?:[-+].+)?',p.get('version','')):continue
   schema=p['configurationSchema']
   if ('subdevice' not in p['deviceKinds'] or protocol not in p['protocols'] or schema.get('x-access-mode')!='protocol_connector' or schema.get('x-connection-direction') not in ('device_to_platform','platform_to_device')):continue
   props=schema.get('properties',{});required=set(schema.get('required',[]))
@@ -31,11 +36,11 @@ def main():
   assert isinstance(result['items'],list) and result['total']==len(result['items'])
   return result['items']
  ps=stage('provider-catalog',providers)
+ blocked=[]
  # Four representative profiles; native package validation distinct from prior 12-profile wire tests.
  for task,name in [('T004','grid-rs485'),('T006','pv-rs485'),('T009','pv-tcpip'),('T010','grid-rs485')]:
   doc=json.loads(next(root.glob(task+'-*.json')).read_text());profile=next(x for x in doc['profiles'] if x['profile']==name)
   label=task+'-'+name; model=profile['model_draft']; params=profile['device_config']['protocol_config'];proto=profile['device_config']['protocol_type']
-  provider=stage(label+'-provider',lambda:pick_provider(ps,proto,params))
   def create_model():
    x=api('POST','/api/v2/thing-model-commands/create',tenant,{'model':model},headers={'Idempotency-Key':'tp819-four-model-'+label})
    assert uuid_ok(x['modelID']) and x['draftRevision']>=1
@@ -55,6 +60,11 @@ def main():
    assert {f['identifier']:(f['unit'],f['access']) for f in x['model']['fields']}==want
    return x
   snap=stage(label+'-snapshot',snapshot)
+  # Continue independent model snapshots when the stock UI's own provider is absent.
+  # Do not register providers, alter backend, invent parameters, or try alternate IDs.
+  try: provider=stage(label+'-provider',lambda:pick_provider(ps,proto,params))
+  except (LookupError,AssertionError):
+   blocked.append(label);continue
   ref={'modelId':mid,'publishedRevision':rev}
   cfg={'deviceKind':'subdevice','model':ref,'access':{'mode':'protocol_connector','protocol':proto,'providerId':provider['id'],'providerVersion':provider['version'],'schemaDigest':provider['schemaDigest'],'parameters':params,'credentialPolicy':{'kind':'none','autoRegister':False},'onlinePolicy':{'mode':'activity','timeoutSeconds':60},'connectionDirection':provider['configurationSchema']['x-connection-direction'],'serviceInstanceId':None},'topicMappings':[],'processingScripts':[],'customFieldDefinitions':[]}
   body={'name':'TP819 native lab '+label,'description':'Synthetic lab, no publication','brand':doc['brand'],'productName':doc['name'],'modelNumber':doc['model'],'configuration':cfg}
@@ -80,5 +90,6 @@ def main():
    m=x['modelPackage'];assert m['modelID']==mid and m['publishedRevision']==rev and m['snapshotID']==snap['snapshotID'] and m['checksum']==snap['checksum']
    return x
   stage(label+'-native-export',export)
+ if blocked:raise RuntimeError('one or more exact stock provider gates held')
  print('NATIVE PASS four-representative-native-export-no-market',flush=True)
 if __name__=='__main__':main()

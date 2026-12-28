@@ -1,0 +1,57 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T097
+    tp819_offline_overlay_test.go:84: 3 profiles, 14 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T098
+    tp819_offline_overlay_test.go:84: 2 profiles, 5 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T100
+    tp819_offline_overlay_test.go:84: 3 profiles, 7 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T097 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T098 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T100 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.108s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T095
+    tp819_offline_overlay_test.go:21: 1 profiles, 2 native fields validated
+=== RUN   TestTP819NativeDrafts/T096
+    tp819_offline_overlay_test.go:21: 1 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T097
+    tp819_offline_overlay_test.go:21: 3 profiles, 14 native fields validated
+=== RUN   TestTP819NativeDrafts/T098
+    tp819_offline_overlay_test.go:21: 2 profiles, 5 native fields validated
+=== RUN   TestTP819NativeDrafts/T099
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T100
+    tp819_offline_overlay_test.go:21: 3 profiles, 7 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T095 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T096 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T097 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T098 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T099 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T100 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.098s
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T095/pv
+=== RUN   TestTP819HTTPTemplateCases/T099/grid
+=== RUN   TestTP819HTTPTemplateCases/T099/pv
+=== RUN   TestTP819HTTPTemplateCases/T099/charge
+--- PASS: TestTP819HTTPTemplateCases (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T095/pv (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T099/grid (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T099/pv (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T099/charge (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.135s
+=== RUN   TestOpen
+--- PASS: TestOpen (0.00s)
+=== RUN   TestStale
+--- PASS: TestStale (0.00s)
+=== RUN   TestRedirect
+--- PASS: TestRedirect (0.00s)
+=== RUN   TestTP819OpenDTUNativeMapping
+--- PASS: TestTP819OpenDTUNativeMapping (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-hoymiles-dtu	0.357s

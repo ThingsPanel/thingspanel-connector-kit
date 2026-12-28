@@ -1,0 +1,39 @@
+{
+  "task_ids": [
+    "T095",
+    "T096",
+    "T097",
+    "T098",
+    "T099",
+    "T100"
+  ],
+  "fee": "\u514d\u8d39",
+  "profiles": 13,
+  "field_configs": 70,
+  "actual_stock_modbus_offline_pass": [
+    "T097",
+    "T098",
+    "T100"
+  ],
+  "actual_stock_http_offline_pass": [
+    "T095",
+    "T099"
+  ],
+  "existing_hoymiles_reader_offline_pass": [
+    "T096"
+  ],
+  "actual_native_validation_pass": [
+    "T095",
+    "T096",
+    "T097",
+    "T098",
+    "T099",
+    "T100"
+  ],
+  "official_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_submitted",
+  "production": "blocked",
+  "control": "excluded",
+  "note": "T095 stale numeric guard unavailable; T097/98 64-bit omitted, T100 FC04 stock direct unavailable; no production use."
+}

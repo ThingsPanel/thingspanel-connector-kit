@@ -1,0 +1,175 @@
+{
+  "task_id": "T095",
+  "task_key": "meter/hoymiles-dtugateway",
+  "version": "1.0.0-offline",
+  "name": "Hoymiles HMS (dtuGateway ESP32)",
+  "brand": "Hoymiles HMS",
+  "model": "(dtuGateway ESP32)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/hoymiles-dtugateway",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/hoymiles-dtugateway.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Exact open firmware serializer",
+      "url": "https://github.com/ohAnd/dtuGateway/blob/bdb67dbf19318b12c103fa15904f48f096a5af50/src/base/webserver.cpp"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Only ESP32 dtuGateway exact Apache firmware API GET /api/data.json; distinct from OpenDTU/Ahoy. The firmware emits string '--' for true numeric zero, so reject rather than fabricate measurement. Firmware numeric uptime flag and local clock are NOT supported by P001 string gate; no production usage until stale gate reviewed.",
+  "blockers": [
+    "Stale numeric data indistinguishable from fresh via stock P001; numeric zero is serialized '--' and withheld. Validate exact firmware units; no installer power-limit or control. Offline only."
+  ],
+  "profiles": [
+    {
+      "profile": "pv",
+      "source_usage": "pv",
+      "transport": "http",
+      "notes": "Only ESP32 dtuGateway exact Apache firmware API GET /api/data.json; distinct from OpenDTU/Ahoy. The firmware emits string '--' for true numeric zero, so reject rather than fabricate measurement. Firmware numeric uptime flag and local clock are NOT supported by P001 string gate; no production usage until stale gate reviewed.",
+      "fields": [
+        {
+          "key": "pv_power_w",
+          "path": "/grid/p",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        },
+        {
+          "key": "pv_total_energy_kwh",
+          "path": "/grid/tE",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "cb80cab0f874824e4af2f2d309614c023914072f",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/api/data.json",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "pv_power_w",
+            "path": "/grid/p",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "pv_total_energy_kwh",
+            "path": "/grid/tE",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "Hoymiles HMS (dtuGateway ESP32) (pv)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power_w",
+            "nameI18n": {
+              "default": "pv_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_total_energy_kwh",
+            "nameI18n": {
+              "default": "pv_total_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power_w",
+            "data_name": "pv_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          },
+          {
+            "data_identifier": "pv_total_energy_kwh",
+            "data_name": "pv_total_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

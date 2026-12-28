@@ -1,0 +1,450 @@
+{
+  "task_id": "T098",
+  "task_key": "meter/huawei-smartlogger",
+  "version": "1.0.0-offline",
+  "name": "Huawei SmartLogger",
+  "brand": "Huawei",
+  "model": "SmartLogger",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/huawei-smartlogger",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/huawei-smartlogger.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [
+    {
+      "source": "curtailer/huawei-smartlogger",
+      "reason": "read-only scope"
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "Huawei SmartLogger3000 manual",
+      "url": "https://info.support.huawei.com/Energy/info/en_US/solar/docView/EDOC1100108365"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Huawei SmartLogger unit 0 TCP only per pinned source; exact model/firmware register table must be confirmed. Configured installer-owned isolated network, no cloud or curtailers. Stock timing and address must be verified.",
+  "blockers": [
+    "All 64-bit totals excluded. No removed storage usage. No limit control or configuration changes. Pinned connect delay 1s not encoded by field config; verify actual hardware and read scheduler."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-tcpip",
+      "source_usage": "grid",
+      "transport": "tcpip",
+      "default_slave": 0,
+      "notes": "Huawei SmartLogger unit 0 TCP only per pinned source; exact model/firmware register table must be confirmed. Configured installer-owned isolated network, no cloud or curtailers. Stock timing and address must be verified.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 32278,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32278,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 32272,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "phase_current_1 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 32274,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32274,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "phase_current_2 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 32276,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32276,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "phase_current_3 * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "grid-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32278,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "phase_current_1 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32274,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "phase_current_2 * (0.1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32276,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "phase_current_3 * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ],
+          "SlaveID": 0
+        }
+      },
+      "model_draft": {
+        "name": "Huawei SmartLogger (grid-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-tcpip",
+      "source_usage": "pv",
+      "transport": "tcpip",
+      "default_slave": 0,
+      "notes": "Huawei SmartLogger unit 0 TCP only per pinned source; exact model/firmware register table must be confirmed. Configured installer-owned isolated network, no cloud or curtailers. Stock timing and address must be verified.",
+      "fields": [
+        {
+          "key": "pv_input_power",
+          "register": 40521,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Input power, not assumed AC export.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40521,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "pv_input_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40521,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "pv_input_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ],
+          "SlaveID": 0
+        }
+      },
+      "model_draft": {
+        "name": "Huawei SmartLogger (pv-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power",
+            "nameI18n": {
+              "default": "pv_input_power"
+            },
+            "descriptionI18n": {
+              "default": "Input power, not assumed AC export."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_input_power",
+            "data_name": "pv_input_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Input power, not assumed AC export."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

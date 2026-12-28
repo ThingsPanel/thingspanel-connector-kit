@@ -1,0 +1,63 @@
+{
+  "evcc_revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "source_hashes": {
+    "hoymiles-dtugateway.yaml": "d25ea5cea7f5e1fc713f0eed97ef2b8f20a8fc520653b365606b243ecf804a38",
+    "hoymiles-opendtu.yaml": "3956ac4d53b98a7e827480d2b2c34b1e02fe2ceccfc163c3c5dd712452a74ae3",
+    "huawei-emma.yaml": "c71374104d79286437eb0fc45b730da2b63e6d12263e0d5bfdc49b16713e56e6",
+    "huawei-smartlogger.yaml": "d46c2c3138743e2f5aa6aec7206d3b50d577133864bc2fd12c2ba22fb249de12",
+    "ibc-homeone.yaml": "4837f5c8f27f55c621c83171750ae2b1dedc80273dd7d82f3333b9accfdce5ad",
+    "iammeter-3p.yaml": "fd8372aa831f37c7b0543a8db1ef9af4fe6a5ee2da38912b17a9ab20982844fd"
+  },
+  "license_sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+  "exclusions_sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+  "register_semantics_sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8",
+  "dtuGateway_revision": "bdb67dbf19318b12c103fa15904f48f096a5af50",
+  "dtuGateway_webserver_sha256": "1e430b3fddf8a134779c50b30926dacb3fcb84afde30c6975b676ee35f73c9a1",
+  "dtuGateway_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "dedup": {
+    "authenticated_org_repo_count": 295,
+    "authenticated_kit_pr_count": 28,
+    "authenticated_autoconfig_paths": 46,
+    "market_template_count": 16,
+    "existing_approved_openDTU_plugin": "hoymiles-dtu 1.0.0 exact 3c383a998f1d9b42c9717bca51d3f929dff9ffd4; reuse only; no duplicate runtime",
+    "existing_market_plugin_count": 60
+  },
+  "task_scope": [
+    {
+      "id": "T095",
+      "task_key": "meter/hoymiles-dtugateway",
+      "profiles": 1,
+      "fields": 2
+    },
+    {
+      "id": "T096",
+      "task_key": "meter/hoymiles-opendtu",
+      "profiles": 1,
+      "fields": 6
+    },
+    {
+      "id": "T097",
+      "task_key": "meter/huawei-emma",
+      "profiles": 3,
+      "fields": 14
+    },
+    {
+      "id": "T098",
+      "task_key": "meter/huawei-smartlogger",
+      "profiles": 2,
+      "fields": 5
+    },
+    {
+      "id": "T099",
+      "task_key": "meter/iammeter-3p",
+      "profiles": 3,
+      "fields": 36
+    },
+    {
+      "id": "T100",
+      "task_key": "meter/ibc-homeone",
+      "profiles": 3,
+      "fields": 7
+    }
+  ]
+}

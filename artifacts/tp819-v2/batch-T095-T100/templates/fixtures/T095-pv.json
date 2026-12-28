@@ -1,0 +1,43 @@
+{
+  "normal": {
+    "payload": {
+      "grid": {
+        "p": 1250,
+        "tE": 45.25
+      }
+    },
+    "expected": {
+      "pv_power_w": 1250,
+      "pv_total_energy_kwh": 45.25
+    }
+  },
+  "zero_energy": {
+    "payload": {
+      "grid": {
+        "p": 19,
+        "tE": 0
+      }
+    },
+    "expected": {
+      "pv_power_w": 19,
+      "pv_total_energy_kwh": 0
+    }
+  },
+  "zero_string": {
+    "payload": {
+      "grid": {
+        "p": "--",
+        "tE": 45
+      }
+    },
+    "reject": true
+  },
+  "missing": {
+    "payload": {
+      "grid": {
+        "p": 1
+      }
+    },
+    "reject": true
+  }
+}

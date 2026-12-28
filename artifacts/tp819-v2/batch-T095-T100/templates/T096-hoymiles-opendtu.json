@@ -1,0 +1,285 @@
+{
+  "task_id": "T096",
+  "task_key": "meter/hoymiles-opendtu",
+  "version": "1.0.0-offline",
+  "name": "Hoymiles HM/HMS (OpenDTU)",
+  "brand": "Hoymiles HM/HMS",
+  "model": "(OpenDTU)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/hoymiles-opendtu",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/hoymiles-opendtu.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Existing approved exact reader",
+      "url": "https://github.com/ThingsPanel/thingspanel-connector-hoymiles-dtu/blob/3c383a998f1d9b42c9717bca51d3f929dff9ffd4/client.go"
+    },
+    {
+      "name": "OpenDTU public web API",
+      "url": "https://www.opendtu.solar/firmware/web_api/"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Reuse approved existing Hoymiles DTU connector, exact 3c383a998f1d9b42c9717bca51d3f929dff9ffd4. Config kind=opendtu, unique source_id and operator origin, optional operator authorized basic credentials; per-inverter identity and data_age<=120s and unit check. No station aggregate, missing values absent.",
+  "blockers": [
+    "Station total/aggregate skipped, source template's all-inverters freshness predicate and max power rating not supported by this per-inverter model. No controls or firmware distribution."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-per-inverter",
+      "source_usage": "pv",
+      "transport": "existing_connector",
+      "notes": "Reuse approved existing Hoymiles DTU connector, exact 3c383a998f1d9b42c9717bca51d3f929dff9ffd4. Config kind=opendtu, unique source_id and operator origin, optional operator authorized basic credentials; per-inverter identity and data_age<=120s and unit check. No station aggregate, missing values absent.",
+      "fields": [
+        {
+          "key": "power_w",
+          "unit": "W",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        },
+        {
+          "key": "voltage_v",
+          "unit": "V",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        },
+        {
+          "key": "current_a",
+          "unit": "A",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        },
+        {
+          "key": "yield_day_wh",
+          "unit": "Wh",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        },
+        {
+          "key": "yield_total_kwh",
+          "unit": "kWh",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        },
+        {
+          "key": "temperature_c",
+          "unit": "°C",
+          "note": "Existing approved reader telemetry; source identity is per inverter.",
+          "direction": "read"
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-hoymiles-dtu",
+      "plugin_dependency_source": "3c383a998f1d9b42c9717bca51d3f929dff9ffd4",
+      "voucher_example": {
+        "kind": "opendtu",
+        "source_id": "replace-with-site-approved-unique-id",
+        "base_url": "http://192.0.2.10"
+      },
+      "model_draft": {
+        "name": "Hoymiles HM/HMS (OpenDTU) (pv-per-inverter)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_w",
+            "nameI18n": {
+              "default": "power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_v",
+            "nameI18n": {
+              "default": "voltage_v"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_a",
+            "nameI18n": {
+              "default": "current_a"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "yield_day_wh",
+            "nameI18n": {
+              "default": "yield_day_wh"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "yield_total_kwh",
+            "nameI18n": {
+              "default": "yield_total_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved reader telemetry; source identity is per inverter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 5
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_w",
+            "data_name": "power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          },
+          {
+            "data_identifier": "voltage_v",
+            "data_name": "voltage_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          },
+          {
+            "data_identifier": "current_a",
+            "data_name": "current_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          },
+          {
+            "data_identifier": "yield_day_wh",
+            "data_name": "yield_day_wh",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          },
+          {
+            "data_identifier": "yield_total_kwh",
+            "data_name": "yield_total_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved reader telemetry; source identity is per inverter."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

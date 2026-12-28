@@ -1,0 +1,78 @@
+P001 freshness candidate T053 real platform acceptance: approved base 3f4a5f419ca369aee60238ba561fdfd55ea7d662; Linux x86_64 GitHub-hosted Docker Engine, no registry/market publication, synthetic fixtures only
+source 5eb86cd79c5019568bef627dcec40cb67d681616
+installer v1.4.10 commit a2c8b50b8caea78b704056494ee2a0445151c03b (frontend 1.4.10; backend/encore/broker 1.4.9)
+START fetch-official-release
+PASS fetch-official-release
+PASS pinned release tag/commit a2c8b50b8caea78b704056494ee2a0445151c03b
+START prepare-isolated-stack
+PASS prepare-isolated-stack
+START native-prepare
+PASS native-prepare
+PASS Compose isolation (loopback only; private DB/Redis/network)
+PASS native Linux private file ownership (broker 1883:1883; root-only notification identities)
+START pull-official-images
+PASS pull-official-images
+START native-bootstrap
+PASS native-bootstrap
+START start-official-stack
+PASS start-official-stack
+START verify-official-platform
+PASS verify-official-platform
+PASS actual platform Web/native APIs, scheduler, notification authentication, backend API v1.4.9
+START official-signed-catalog
+PASS official-signed-catalog
+START official-agent-download
+PASS official-agent-download
+PASS official unmodified linux/amd64 Agent SHA256 baf9c6f92c012e97fe4797d029ffd16b3484ccbbcb097ff580699ccd08473656 (release plugin-connectors-v1.0.2; architecture-specific binary, no embedded VCS revision)
+START build-local-image
+PASS build-local-image
+PASS local image sha256:f289fe774b48ca9ef704735f59a49444a8076203777121902e2a7ed24e9b6968 linux/amd64; UID/GID 65534:65534; no labels/volumes/onbuild/cmd
+START lab-signing-key
+PASS lab-signing-key
+START lab-public-root
+PASS lab-public-root
+START lab-sign-catalog
+PASS lab-sign-catalog
+START lab-verify-catalog
+PASS lab-verify-catalog
+START build-simulator
+PASS build-simulator
+START start-simulator
+PASS start-simulator
+START start-official-agent
+PASS start-official-agent
+PASS catalog exposes required CIDR operator field without default
+PASS missing CIDR stays pending_config without starting plugin
+PASS invalid CIDR and IPv4/IPv6 /0 rejected by platform form
+PASS explicit isolated fixture CIDR accepted via official config API
+actual installation API state {'id': '0f6fb9fb-254e-4163-9e88-26d7e9587224', 'plugin_id': 'http-poll', 'state': 'installing', 'desired': 'enabled', 'health': '', 'version': '1.0.1', 'generation': 0, 'op_step': '', 'error_code': ''}
+actual installation API state {'id': '0f6fb9fb-254e-4163-9e88-26d7e9587224', 'plugin_id': 'http-poll', 'state': 'enabled', 'desired': 'enabled', 'health': 'ok', 'version': '1.0.1', 'generation': 1, 'op_step': '', 'error_code': ''}
+Agent activation ledger {'generation': 1, 'start_intent': True, 'started': True, 'stop_intent': False, 'revoked': False}
+Docker same ID True running True started_at 2026-12-28T02:03:47.611086737Z
+P001 direct container health True
+PASS official API install state enabled; not merely a health probe
+START exact-runtime-policy
+PASS exact-runtime-policy
+PASS actual activated container exact source image, UID/GID 65534:65534, read-only rootfs, all caps dropped, no new privileges, explicit fixture CIDR
+START actual-tenant-discovery-bind
+FAIL actual-tenant-discovery-bind exit=1 (private logs withheld; no later acceptance gates claimed)
+automation-scheduler running healthy
+backend running healthy
+broker-owner running healthy
+encore-api running 
+frontend running 
+mosquitto running 
+notification-aliyunsms running 
+notification-aliyunvoice running 
+notification-core running 
+notification-dingtalk running 
+notification-gateway running 
+notification-manager running 
+notification-smtp running 
+notification-unipush running 
+notification-webhook running 
+notification-wecom running 
+postgres running healthy
+redis running healthy
+thingsvis-server running healthy
+thingsvis-studio running healthy

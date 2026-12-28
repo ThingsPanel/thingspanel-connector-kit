@@ -1,0 +1,107 @@
+P001 freshness candidate T053 real platform acceptance: approved base 3f4a5f419ca369aee60238ba561fdfd55ea7d662; Linux x86_64 GitHub-hosted Docker Engine, no registry/market publication, synthetic fixtures only
+source e2364180da9819f1523f6927dd6a91a78179f6aa
+installer v1.4.10 commit a2c8b50b8caea78b704056494ee2a0445151c03b (frontend 1.4.10; backend/encore/broker 1.4.9)
+START fetch-official-release
+PASS fetch-official-release
+PASS pinned release tag/commit a2c8b50b8caea78b704056494ee2a0445151c03b
+START prepare-isolated-stack
+PASS prepare-isolated-stack
+START native-prepare
+PASS native-prepare
+PASS Compose isolation (loopback only; private DB/Redis/network)
+PASS native Linux private file ownership (broker 1883:1883; root-only notification identities)
+START pull-official-images
+PASS pull-official-images
+START native-bootstrap
+PASS native-bootstrap
+START start-official-stack
+PASS start-official-stack
+START verify-official-platform
+PASS verify-official-platform
+PASS actual platform Web/native APIs, scheduler, notification authentication, backend API v1.4.9
+START official-signed-catalog
+PASS official-signed-catalog
+START official-agent-download
+PASS official-agent-download
+PASS official unmodified linux/amd64 Agent SHA256 baf9c6f92c012e97fe4797d029ffd16b3484ccbbcb097ff580699ccd08473656 (release plugin-connectors-v1.0.2; architecture-specific binary, no embedded VCS revision)
+START build-local-image
+PASS build-local-image
+PASS local image sha256:f208d81cc85d5a4789e7f9118b1cbbcf0a6503464f80e3f8e1e6469b74a7045a linux/amd64; UID/GID 65534:65534; no labels/volumes/onbuild/cmd
+START lab-signing-key
+PASS lab-signing-key
+START lab-public-root
+PASS lab-public-root
+START lab-sign-catalog
+PASS lab-sign-catalog
+START lab-verify-catalog
+PASS lab-verify-catalog
+START build-simulator
+PASS build-simulator
+START start-simulator
+PASS start-simulator
+START start-official-agent
+PASS start-official-agent
+PASS catalog exposes required CIDR operator field without default
+PASS missing CIDR stays pending_config without starting plugin
+PASS invalid CIDR and IPv4/IPv6 /0 rejected by platform form
+PASS explicit isolated fixture CIDR accepted via official config API
+actual installation API state {'id': '446d98ba-115c-406c-aa09-0288b7336d2c', 'plugin_id': 'http-poll', 'state': 'installing', 'desired': 'enabled', 'health': '', 'version': '1.0.1', 'generation': 0, 'op_step': '', 'error_code': ''}
+actual installation API state {'id': '446d98ba-115c-406c-aa09-0288b7336d2c', 'plugin_id': 'http-poll', 'state': 'enabled', 'desired': 'enabled', 'health': 'ok', 'version': '1.0.1', 'generation': 1, 'op_step': '', 'error_code': ''}
+Agent activation ledger {'generation': 1, 'start_intent': True, 'started': True, 'stop_intent': False, 'revoked': False}
+Docker same ID True running True started_at 2026-12-28T02:10:04.42676404Z
+P001 direct container health True
+PASS official API install state enabled; not merely a health probe
+START exact-runtime-policy
+PASS exact-runtime-policy
+PASS actual activated container exact source image, UID/GID 65534:65534, read-only rootfs, all caps dropped, no new privileges, explicit fixture CIDR
+START actual-tenant-discovery-bind
+PASS T053 bind registry and voucher form
+PASS T053 bind voucher within 999 bytes
+PASS T053 bind exact template config
+PASS T053 bind service access
+PASS T053 bind external identity discovery
+PASS T053 bind ten read-only model fields
+PASS T053 bind model config
+PASS T053 bind actual device
+DIAG T053 baseline simulator GET count 1
+PASS actual-tenant-discovery-bind
+START refresh-broker-scope
+PASS refresh-broker-scope
+PASS T053 bound device discovery
+PASS T053 exact current values through tenant API
+PASS T053 exact history data through tenant API
+PASS T053 online through tenant API
+PASS T053 actual plugin poll stale
+PASS T053 rejects stale current timestamp/history unchanged
+PASS T053 actual plugin poll future
+PASS T053 rejects future current timestamp/history unchanged
+PASS T053 actual plugin poll missing
+PASS T053 rejects missing current timestamp/history unchanged
+PASS T053 actual plugin poll recovery
+PASS T053 recovered current values
+PASS T053 recovered history data
+PASS T053 recovered online state
+PASS T053 unbound device discovery
+PASS actual-readback-unbind
+PASS T053 ten-field fresh-only fixture: real tenant discovery and device binding, current & history data, online status, unbind verified
+PASS PLATFORM ACCEPTANCE (synthetic-device test); native portable import, physical hardware and formal release NOT tested
+automation-scheduler running healthy
+backend running healthy
+broker-owner running healthy
+encore-api running 
+frontend running 
+mosquitto running 
+notification-aliyunsms running 
+notification-aliyunvoice running 
+notification-core running 
+notification-dingtalk running 
+notification-gateway running 
+notification-manager running 
+notification-smtp running 
+notification-unipush running 
+notification-webhook running 
+notification-wecom running 
+postgres running healthy
+redis running healthy
+thingsvis-server running healthy
+thingsvis-studio running healthy

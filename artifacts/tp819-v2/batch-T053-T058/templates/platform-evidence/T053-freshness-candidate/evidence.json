@@ -1,0 +1,72 @@
+{
+  "task_id": "T053",
+  "original_stock_template_commit": "854abbce0bface42204a90c03673c387a96b2002",
+  "candidate_pr": "https://github.com/ThingsPanel/thingspanel-connector-http-poll/pull/3",
+  "approved_base": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+  "tested_candidate": "e2364180da9819f1523f6927dd6a91a78179f6aa",
+  "runtime_feature_source": "5eb86cd79c5019568bef627dcec40cb67d681616",
+  "approved_image_unchanged": true,
+  "candidate_local_linux_amd64_config": "sha256:f208d81cc85d5a4789e7f9118b1cbbcf0a6503464f80e3f8e1e6469b74a7045a",
+  "candidate_public_image": false,
+  "source_schema": {
+    "url": "https://cozify.github.io/docs/files/han-1.0.yaml",
+    "sha256": "dbc0cfc7c6bb8df859ea6e4712e980dc8c4b8e3d3767d3249f958b149d176f80",
+    "method": "GET /meter",
+    "timestamp": "HAN reader receipt time, integer epoch milliseconds, not physical meter measurement time"
+  },
+  "synthetic_voucher": {
+    "freshness": {
+      "mode": "timestamp",
+      "max_age_seconds": 20
+    },
+    "timestamp_path": "/ts",
+    "timestamp_mode": "unix_ms",
+    "success_path": "/type",
+    "success_value": "HAN_METER_MESSAGE",
+    "max_age_seconds_scope": "lab only; real setting must use documented exact firmware/cadence and trusted clock",
+    "compact_voucher_bytes": 932,
+    "original_voucher_bytes": 1229,
+    "stock_database_limit": 999,
+    "compact_equivalence": "Only existing defaults scale=1, offset=0, required=true, auth none omitted; preserve optional false/unit/paths; Go full and absent-optional sample equivalence test PASS"
+  },
+  "runs": [
+    {
+      "id": 52206127524,
+      "conclusion": "failure",
+      "source": "5eb86cd79c5019568bef627dcec40cb67d681616",
+      "actual_failure": "actual-tenant-discovery-bind after official runtime activation; specific API stage was withheld. 1229-byte voucher exceeded stock 999 schema; likely cause, not direct first-run diagnosis.",
+      "artifact": "52206127524-failed.txt",
+      "artifact_sha256": "b749674e6792886c04e48fa45e21a3e449c368fc38a920dc9af9b164200a18b2"
+    },
+    {
+      "id": 52206820072,
+      "conclusion": "cancelled",
+      "source": "e03c88e28e37e89ad9b0a9de5ea05a30cf22e5f8",
+      "reason": "Cancelled redundant diagnostic-only run after exact length/schema discovery; never treated as acceptance.",
+      "artifact": "52206820072-cancelled.json",
+      "artifact_sha256": "cbecf01e54c656770865b5b93d0ff75637630024252a019dcea14c1e7fc8b00b"
+    },
+    {
+      "id": 52206918195,
+      "conclusion": "success",
+      "source": "e2364180da9819f1523f6927dd6a91a78179f6aa",
+      "artifact": "52206918195-passed.txt",
+      "artifact_sha256": "267ae8324ba0821e5a6e9b6a3edcdd2cc4657284be4b876966d7faab954a2477"
+    }
+  ],
+  "assertions": [
+    "go test ./...; go vet ./...; go test -race ./... with unchanged non-gated regressions",
+    "strict optional timestamp and relative age mode tests (missing/null/wrong type/future/overflow/stale; exact boundaries; no stale publication; expired cached sample)",
+    "actual official v1.4.10 installer and unmodified Agent, runner-built exact candidate, CIDR/UID/GID policy",
+    "real 10-field read-only discovery/bind/current/history/online",
+    "actual synthetic stale, future and missing timestamp polls: values and last-known current timestamp unchanged and poison history absent",
+    "fresh recovery current/history/online and unbind"
+  ],
+  "limitations": [
+    "unreleased candidate only; original stock template and approved P001 public image unchanged",
+    "age-mode full platform not tested (Go tests only)",
+    "native portable package import not tested; actual tenant model created with official APIs",
+    "no physical equipment, production, signed release, or market publishing",
+    "source origin/clock assumed trustworthy; not anti-replay or physical sample-age attestation"
+  ]
+}

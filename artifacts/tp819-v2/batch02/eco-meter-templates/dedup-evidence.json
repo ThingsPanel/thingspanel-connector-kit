@@ -1,0 +1,23 @@
+{
+  "repos.json": {
+    "count": 277,
+    "matches": [
+      "thingspanel-plugin-sunspec"
+    ]
+  },
+  "prs.json": {
+    "count": 21,
+    "matches": []
+  },
+  "market-plugins.json": {
+    "count": 47,
+    "matches": []
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matches": [
+      "Eastron SDM630Modbus 三相电能表（Modbus RTU 子设备）"
+    ]
+  },
+  "reuse": "Existing SunSpec 08d84a9f... explicitly does not support 701; candidate extension separate, no new repo."
+}

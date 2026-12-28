@@ -1,0 +1,223 @@
+{
+  "pv-production-meter": {
+    "normal": {
+      "payload": {
+        "wattsNow": 345,
+        "wattHoursLifetime": 88000
+      },
+      "expected": {
+        "active_power": 345,
+        "lifetime_energy": 88.0
+      }
+    },
+    "zero": {
+      "payload": {
+        "wattsNow": 0,
+        "wattHoursLifetime": 0
+      },
+      "expected": {
+        "active_power": 0,
+        "lifetime_energy": 0.0
+      }
+    },
+    "missing": {
+      "payload": {
+        "wattHoursLifetime": 88000
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "wattsNow": null,
+        "wattHoursLifetime": 88000
+      },
+      "reject": true
+    }
+  },
+  "grid-aggregate-raw": {
+    "normal": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "grid": {
+            "agg_p_mw": -123456
+          }
+        }
+      },
+      "expected": {
+        "grid_power": -123.456,
+        "source_last_update": 1760000123
+      }
+    },
+    "zero": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "grid": {
+            "agg_p_mw": 0
+          }
+        }
+      },
+      "expected": {
+        "grid_power": 0.0,
+        "source_last_update": 1760000123
+      }
+    },
+    "missing": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "grid": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "grid": {
+            "agg_p_mw": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "auth_state_failed": {
+      "payload": {
+        "connection": {
+          "auth_state": "failed"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "grid": {
+            "agg_p_mw": -123456
+          }
+        }
+      },
+      "reject": true
+    },
+    "missing_timestamp": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "grid": {
+            "agg_p_mw": -123456
+          }
+        }
+      },
+      "reject": true
+    }
+  },
+  "iq-battery-aggregate-raw": {
+    "normal": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "enc_agg_soc": 72,
+          "storage": {
+            "agg_p_mw": -345678
+          }
+        }
+      },
+      "expected": {
+        "battery_power": -345.678,
+        "iq_battery_soc": 72,
+        "source_last_update": 1760000123
+      }
+    },
+    "zero": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "enc_agg_soc": 0,
+          "storage": {
+            "agg_p_mw": 0
+          }
+        }
+      },
+      "expected": {
+        "battery_power": 0.0,
+        "iq_battery_soc": 0,
+        "source_last_update": 1760000123
+      }
+    },
+    "missing": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "enc_agg_soc": 72,
+          "storage": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "enc_agg_soc": 72,
+          "storage": {
+            "agg_p_mw": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "auth_state_failed": {
+      "payload": {
+        "connection": {
+          "auth_state": "failed"
+        },
+        "meters": {
+          "last_update": 1760000123,
+          "enc_agg_soc": 72,
+          "storage": {
+            "agg_p_mw": -345678
+          }
+        }
+      },
+      "reject": true
+    },
+    "missing_timestamp": {
+      "payload": {
+        "connection": {
+          "auth_state": "ok"
+        },
+        "meters": {
+          "enc_agg_soc": 72,
+          "storage": {
+            "agg_p_mw": -345678
+          }
+        }
+      },
+      "reject": true
+    }
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "batch02/http-templates/T012-evsewifi.json": "337e659b24b5f97bbd3574a931cf484a448f1901a4d025441ea5e10724614ec5",
-  "batch02/http-templates/T022-smartwb.json": "0eccdf3d68de936945283b9d6d195cdb4c7a11b0f0e4394c74bb3cf25a099b2c",
-  "batch02/http-templates/fixtures/T012.json": "9a02acded5627d875e08a7adc574f91301e129664b1bf129cae847368d1482d7",
-  "batch02/http-templates/fixtures/T022.json": "4a00e44f399025c7ea519845ccb87ecb8c3d5ecd44ba2593a2eabe20b389cac0",
-  "batch02/http-templates/acceptance.json": "117dcaf546f9ad6970ddf7307a7fcb7b7e3cb80fb8d3a7ce9aa23b279070bf73",
-  "stock-template-ready/T012-T022/T012-T022-linux-ci-52194401565.txt": "090bfd59751e695735a753046515b4ecba569a5ecbaeeafe7c75827c322d7d1b",
-  "stock-template-ready/T012-T022/approved-source-offline.txt": "ac0581b3e0097cef59e951422f6a34a0ee832de76ac5d4d44cbfcf432bd3c412"
-}

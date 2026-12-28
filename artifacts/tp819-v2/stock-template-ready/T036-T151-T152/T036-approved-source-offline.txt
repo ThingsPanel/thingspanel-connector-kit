@@ -1,8 +1,0 @@
-Exact source: 3f4a5f419ca369aee60238ba561fdfd55ea7d662 (approved P001 1.0.1)
-Local synthetic loopback HTTP fixture; standard stock source; no actual hardware/platform run.
-=== RUN   TestTP819HTTPTemplateCases
-=== RUN   TestTP819HTTPTemplateCases/T036/raw-import-export
---- PASS: TestTP819HTTPTemplateCases (0.01s)
-    --- PASS: TestTP819HTTPTemplateCases/T036/raw-import-export (0.01s)
-PASS
-ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.507s

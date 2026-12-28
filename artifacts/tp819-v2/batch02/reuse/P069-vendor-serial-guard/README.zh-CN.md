@@ -1,5 +1,5 @@
 # P069 Zendure SolarFlow 2400 AC / Pro 免费本地模板增量
-**仅离线配置草稿，复用批准 P001 1.0.1，不建新独立插件、不修改 P001/后端、不发布。** 原 P069 raw battery 三字段和平台合成证据已有，见 Kit PR#5。本次新增业主确认序列号报文匹配门禁、两个可选数值字段（电池电压、电池包数），保留旧字段名，不重复绑定旧 profile。
+**配置候选（通过隔离平台合成验收），复用批准 P001 1.0.1，不建新独立插件、不修改 P001/后端、不发布。** 原 P069 raw battery 三字段和平台合成证据已有，见 Kit PR#5。本次新增业主确认序列号报文匹配门禁、两个可选数值字段（电池电压、电池包数），保留旧字段名，不重复绑定旧 profile。
 
 ## 官方证据 / 精确范围
 - [厂商 zenSDK 固定文档](https://github.com/Zendure/zenSDK/tree/9b683892e84b8ffeb905ed52c066ea9b3ebc42c8)明确支持 SolarFlow 2400 AC、2400 Pro 和只读 GET /properties/report；[字段表](https://github.com/Zendure/zenSDK/blob/9b683892e84b8ffeb905ed52c066ea9b3ebc42c8/docs/en_properties.md)确认放电/充电字段 W、SOC %、BatVolt 0.01 V、packNum 数量。厂商公开文档无明确许可证，仅用接口事实和引用。
@@ -22,6 +22,9 @@ success_path=/sn, success_value=业主确认序列号，是批准 stock P001 单
 ## 使用、安装及验收
 1. 已批准 P001 1.0.1 source 3f4a5f419ca369aee60238ba561fdfd55ea7d662 保持不变。voucher.example.json 使用 .invalid 域名和占位 SN，不可直接部署。
 2. 后续有独立授权才可使用 configure.py --model 'SolarFlow 2400 AC' --host <业主确认RFC1918/ULA地址> --serial <业主确认SN> --alias <资产别名> --out private-voucher.json。仅离线生成0600私有紧凑文件，不发送请求、不覆盖，<=999字节。真实序列号仅在私有配置，不提交GitHub。绝不开放管理/后端网络或扩大租户权限。
-3. T-P069-serial-guard-battery.json 含 native draft 与 legacy read-only telemetry。verify.sh 对已存在精确P001及native validator仅使用测试 overlay，不修改源码。实际Go race 通过：错/缺序列号拒绝、正/零、可选缺失及无效、必需SOC缺测、HTTP故障/恢复、stock CIDR guard；native 5 fields PASS。未真实平台导入/新配置验收，不影响先前P069既有平台合成证据；无镜像/真实设备/市场/生产操作。
+3. T-P069-serial-guard-battery.json 含 native draft 与 legacy read-only telemetry。verify.sh 对已存在精确P001及native validator仅使用测试 overlay，不修改源码。实际Go race 通过：错/缺序列号拒绝、正/零、可选缺失及无效、必需SOC缺测、HTTP故障/恢复、stock CIDR guard；native 5 fields PASS。随后官方默认Pages隔离平台合成验收通过；未正式导入资源中心模板、未进行真机或生产操作。
 
 P063/P068 新核权仍阻塞，见 blocked-tasks.md。
+
+## 实际隔离平台补充证据（2026-12-28）
+[单次 CI 52219461019](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52219461019) 使用原批准且正式签名 P001 1.0.1 的未修改 AMD64 镜像，官方默认 Pages 取签名目录、从干净状态 on-demand 实装并验证档案 SHA256、UID/GID/CIDR。新模板文件确切 SHA256 b9199c6b2741a2adce45d473835433348657f248f961daaf5a12a0ade6f897a9；五字段均在隔离租户建旧版只读模型、发现/绑定、实际 current/history、online、解绑通过；同一端点仅改预期 SN 的负例拒绝发现，正例复查通过。实际 artifact SHA256 1870033e88b2a822890f67ced7db18412e47e03b5c9ee601933c1546e5e5218b（本目录 platform-52219461019）。不意味着原模型硬件身份/所有固件通过，不是正式模板导入或市场发布。没有修改原 P001/后端、发布镜像、访问真实设备或外部服务；未合并任何安装器测试分支。

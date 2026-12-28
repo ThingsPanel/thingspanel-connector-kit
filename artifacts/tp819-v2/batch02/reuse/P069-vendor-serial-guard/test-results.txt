@@ -12,3 +12,5 @@ ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	1.462s
 PASS
 ok  	encore.app/thingmodel	0.342s
 PASS offline renderer: explicit RFC1918/ULA model/serial; private 0600; compact <=999 bytes; refuses public endpoint and overwrite; no network requests
+
+PASS actual unchanged official P001 signed default Pages v1.4.10 isolated synthetic platform run 52219461019; five-field current/history/online/unbind + negative serial mismatch discovery; evidence platform-52219461019/acceptance.txt SHA256 1870033e88b2a822890f67ced7db18412e47e03b5c9ee601933c1546e5e5218b. Hardware/market not tested.

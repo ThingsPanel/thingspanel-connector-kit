@@ -1,0 +1,1498 @@
+{
+  "task_id": "T129",
+  "task_key": "meter/orno-we514-515",
+  "version": "1.0.0-offline",
+  "name": "meter/orno-we514-515",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/orno-we514_515",
+      "model": "ORNO OR-WE-514、ORNO OR-WE-515",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/orno-we514_515.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://files.orno.pl/support/Others/ORNO/ORWE514_5902560322385/OR-WE-514_rejestry.pdf",
+    "https://files.orno.pl/support/Others/ORNO/ORWE515_5902560322392/OR-WE-515_rejestry.pdf",
+    "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno1p.go"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "dependency_license": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Exact vendor PDFs are identical; models kept distinct. Read-only source map and synthetic test, scope unresolved.",
+  "blockers": [
+    "Active power signedness discrepancy between manufacturer LONG vs upstream unsigned; do not deploy until device/firmware validation.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "orno-we514-pv-rs485",
+      "manufacturer_model": "ORNO OR-WE-514",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE514_5902560322385/OR-WE-514_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno1p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RTU 9600 N81 source, confirm actual. Vendor signed LONG vs pinned mbmd unsigned for power explicitly held; this is vendor spec synthetic draft only.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 320,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 320,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "energy",
+          "register": 40960,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Cumulative unsigned active energy",
+          "source_location": "OR-WE-514 register document p.3; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40960,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage",
+          "register": 305,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Voltage",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 305,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "voltage",
+            "EquationListStr": "voltage * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current",
+          "register": 313,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Current, no sign assumption",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 313,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current",
+            "EquationListStr": "current * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "frequency",
+          "register": 304,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Frequency",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 304,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "frequency",
+            "EquationListStr": "frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "orno-we514-pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 320,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40960,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 305,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "voltage",
+              "EquationListStr": "voltage * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 313,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "current",
+              "EquationListStr": "current * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 304,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "frequency",
+              "EquationListStr": "frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-514 (orno-we514-pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Cumulative unsigned active energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Current, no sign assumption"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "frequency",
+            "nameI18n": {
+              "default": "frequency"
+            },
+            "descriptionI18n": {
+              "default": "Frequency"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Cumulative unsigned active energy"
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage"
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current, no sign assumption"
+          },
+          {
+            "data_identifier": "frequency",
+            "data_name": "frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Frequency"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we514-charge-rs485",
+      "manufacturer_model": "ORNO OR-WE-514",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE514_5902560322385/OR-WE-514_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno1p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RTU 9600 N81 source, confirm actual. Vendor signed LONG vs pinned mbmd unsigned for power explicitly held; this is vendor spec synthetic draft only.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 320,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 320,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "energy",
+          "register": 40960,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Cumulative unsigned active energy",
+          "source_location": "OR-WE-514 register document p.3; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40960,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage",
+          "register": 305,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Voltage",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 305,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "voltage",
+            "EquationListStr": "voltage * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current",
+          "register": 313,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Current, no sign assumption",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 313,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current",
+            "EquationListStr": "current * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "frequency",
+          "register": 304,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Frequency",
+          "source_location": "OR-WE-514 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 304,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "frequency",
+            "EquationListStr": "frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "orno-we514-charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 320,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40960,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 305,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "voltage",
+              "EquationListStr": "voltage * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 313,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "current",
+              "EquationListStr": "current * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 304,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "frequency",
+              "EquationListStr": "frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-514 (orno-we514-charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Cumulative unsigned active energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Current, no sign assumption"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "frequency",
+            "nameI18n": {
+              "default": "frequency"
+            },
+            "descriptionI18n": {
+              "default": "Frequency"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Cumulative unsigned active energy"
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage"
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current, no sign assumption"
+          },
+          {
+            "data_identifier": "frequency",
+            "data_name": "frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Frequency"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we515-pv-rs485",
+      "manufacturer_model": "ORNO OR-WE-515",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE515_5902560322392/OR-WE-515_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno1p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RTU 9600 N81 source, confirm actual. Vendor signed LONG vs pinned mbmd unsigned for power explicitly held; this is vendor spec synthetic draft only.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 320,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 320,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "energy",
+          "register": 40960,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Cumulative unsigned active energy",
+          "source_location": "OR-WE-515 register document p.3; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40960,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage",
+          "register": 305,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Voltage",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 305,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "voltage",
+            "EquationListStr": "voltage * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current",
+          "register": 313,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Current, no sign assumption",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 313,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current",
+            "EquationListStr": "current * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "frequency",
+          "register": 304,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Frequency",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 304,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "frequency",
+            "EquationListStr": "frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "orno-we515-pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 320,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40960,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 305,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "voltage",
+              "EquationListStr": "voltage * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 313,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "current",
+              "EquationListStr": "current * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 304,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "frequency",
+              "EquationListStr": "frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-515 (orno-we515-pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Cumulative unsigned active energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Current, no sign assumption"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "frequency",
+            "nameI18n": {
+              "default": "frequency"
+            },
+            "descriptionI18n": {
+              "default": "Frequency"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Cumulative unsigned active energy"
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage"
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current, no sign assumption"
+          },
+          {
+            "data_identifier": "frequency",
+            "data_name": "frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Frequency"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we515-charge-rs485",
+      "manufacturer_model": "ORNO OR-WE-515",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE515_5902560322392/OR-WE-515_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno1p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RTU 9600 N81 source, confirm actual. Vendor signed LONG vs pinned mbmd unsigned for power explicitly held; this is vendor spec synthetic draft only.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 320,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 320,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "energy",
+          "register": 40960,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Cumulative unsigned active energy",
+          "source_location": "OR-WE-515 register document p.3; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40960,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "energy * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "voltage",
+          "register": 305,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Voltage",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 305,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "voltage",
+            "EquationListStr": "voltage * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "current",
+          "register": 313,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Current, no sign assumption",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 313,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "current",
+            "EquationListStr": "current * (0.001)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "frequency",
+          "register": 304,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "Hz",
+          "scale": 0.01,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Frequency",
+          "source_location": "OR-WE-515 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 304,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "frequency",
+            "EquationListStr": "frequency * (0.01)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "orno-we515-charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 320,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40960,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "energy * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 305,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "voltage",
+              "EquationListStr": "voltage * (0.01)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 313,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "current",
+              "EquationListStr": "current * (0.001)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 304,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "frequency",
+              "EquationListStr": "frequency * (0.01)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-515 (orno-we515-charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Cumulative unsigned active energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage",
+            "nameI18n": {
+              "default": "voltage"
+            },
+            "descriptionI18n": {
+              "default": "Voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current",
+            "nameI18n": {
+              "default": "current"
+            },
+            "descriptionI18n": {
+              "default": "Current, no sign assumption"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "frequency",
+            "nameI18n": {
+              "default": "frequency"
+            },
+            "descriptionI18n": {
+              "default": "Frequency"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Hz",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor LONG 0.001kW; BSD implementation unsigned; signed interpretation provisional until actual firmware check"
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Cumulative unsigned active energy"
+          },
+          {
+            "data_identifier": "voltage",
+            "data_name": "voltage",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Voltage"
+          },
+          {
+            "data_identifier": "current",
+            "data_name": "current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Current, no sign assumption"
+          },
+          {
+            "data_identifier": "frequency",
+            "data_name": "frequency",
+            "unit": "Hz",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Frequency"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS exact stock read-only config/decoder and native model overlay (synthetic, no import)",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

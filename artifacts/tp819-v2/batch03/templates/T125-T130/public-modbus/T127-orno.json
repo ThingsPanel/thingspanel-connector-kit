@@ -1,0 +1,5028 @@
+{
+  "task_id": "T127",
+  "task_key": "meter/orno",
+  "version": "1.0.0-offline",
+  "name": "meter/orno",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/orno",
+      "model": "ORNO OR-WE-516、ORNO OR-WE-517",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/orno.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://files.orno.pl/support/Others/ORNO/ORWE516_5902560322415/OR-WE-516_rejestry.pdf",
+    "https://files.orno.pl/support/Others/ORNO/ORWE517_5902560322422/OR-WE-517_rejestry.pdf",
+    "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "dependency_license": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "T127 complete source-backed offline profiles only; source family BSD factual format/scale corroborates vendor, explicit partial acceptance.",
+  "blockers": [
+    "516 sheet lacks units and has conflicting parity; require actual firmware confirmation; energy labels preserve raw forward/reverse, no automatic import/export or current sign assumptions.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "orno-we516-grid-rs485",
+      "manufacturer_model": "ORNO OR-WE-516",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE516_5902560322415/OR-WE-516_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we516-grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-516 (orno-we516-grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we516-pv-rs485",
+      "manufacturer_model": "ORNO OR-WE-516",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE516_5902560322415/OR-WE-516_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we516-pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-516 (orno-we516-pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we516-charge-rs485",
+      "manufacturer_model": "ORNO OR-WE-516",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE516_5902560322415/OR-WE-516_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-516 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we516-charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-516 (orno-we516-charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we517-grid-rs485",
+      "manufacturer_model": "ORNO OR-WE-517",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE517_5902560322422/OR-WE-517_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we517-grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-517 (orno-we517-grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we517-pv-rs485",
+      "manufacturer_model": "ORNO OR-WE-517",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE517_5902560322422/OR-WE-517_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (-1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we517-pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (-1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-517 (orno-we517-pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "orno-we517-charge-rs485",
+      "manufacturer_model": "ORNO OR-WE-517",
+      "manufacturer_references": [
+        "https://files.orno.pl/support/Others/ORNO/ORWE517_5902560322422/OR-WE-517_rejestry.pdf",
+        "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/meters/rs485/orno3p.go"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 RTU only; verify actual baud/parity. 516 register sheet says none parity, family manual + original profile specify even; 517 table even. No parity silently autoapplied. 516 missing units in exact register sheet, 517 and pinned BSD same family agree. No writes.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 28,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW -> W; PV sign reversal only after CT orientation verified",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 28,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_forward",
+          "register": 264,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Forward counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 264,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_forward",
+            "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy_reverse",
+          "register": 272,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Reverse counter, not arbitrary net energy",
+          "source_location": "OR-WE-517 register document p.2; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 272,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy_reverse",
+            "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l1",
+          "register": 14,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 14,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l1",
+            "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l1",
+          "register": 22,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 22,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l1",
+            "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l1",
+          "register": 30,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 30,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l1",
+            "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l2",
+          "register": 16,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 16,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l2",
+            "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l2",
+          "register": 24,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 24,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l2",
+            "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l2",
+          "register": 32,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 32,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l2",
+            "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "voltage_l3",
+          "register": 18,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Phase voltage",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 18,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "voltage_l3",
+            "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "current_l3",
+          "register": 26,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw phase current, no invented sign inversion",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 26,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "current_l3",
+            "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "power_l3",
+          "register": 34,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1000,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw kW to W, profile sign only after physical direction verification",
+          "source_location": "OR-WE-517 register document p.1; model-scoped BSD mbmd corroboration",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 34,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "power_l3",
+            "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "orno-we517-charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 28,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 264,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_forward",
+              "EquationListStr": "(energy_forward >= -340282346638528859811704183484516925440 && energy_forward <= 340282346638528859811704183484516925440) ? (energy_forward * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 272,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy_reverse",
+              "EquationListStr": "(energy_reverse >= -340282346638528859811704183484516925440 && energy_reverse <= 340282346638528859811704183484516925440) ? (energy_reverse * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 14,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l1",
+              "EquationListStr": "(voltage_l1 >= -340282346638528859811704183484516925440 && voltage_l1 <= 340282346638528859811704183484516925440) ? (voltage_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 22,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l1",
+              "EquationListStr": "(current_l1 >= -340282346638528859811704183484516925440 && current_l1 <= 340282346638528859811704183484516925440) ? (current_l1 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 30,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l1",
+              "EquationListStr": "(power_l1 >= -340282346638528859811704183484516925440 && power_l1 <= 340282346638528859811704183484516925440) ? (power_l1 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 16,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l2",
+              "EquationListStr": "(voltage_l2 >= -340282346638528859811704183484516925440 && voltage_l2 <= 340282346638528859811704183484516925440) ? (voltage_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 24,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l2",
+              "EquationListStr": "(current_l2 >= -340282346638528859811704183484516925440 && current_l2 <= 340282346638528859811704183484516925440) ? (current_l2 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 32,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l2",
+              "EquationListStr": "(power_l2 >= -340282346638528859811704183484516925440 && power_l2 <= 340282346638528859811704183484516925440) ? (power_l2 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 18,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "voltage_l3",
+              "EquationListStr": "(voltage_l3 >= -340282346638528859811704183484516925440 && voltage_l3 <= 340282346638528859811704183484516925440) ? (voltage_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 26,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "current_l3",
+              "EquationListStr": "(current_l3 >= -340282346638528859811704183484516925440 && current_l3 <= 340282346638528859811704183484516925440) ? (current_l3 * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 34,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "power_l3",
+              "EquationListStr": "(power_l3 >= -340282346638528859811704183484516925440 && power_l3 <= 340282346638528859811704183484516925440) ? (power_l3 * (1000)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "ORNO OR-WE-517 (orno-we517-charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_forward",
+            "nameI18n": {
+              "default": "energy_forward"
+            },
+            "descriptionI18n": {
+              "default": "Forward counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy_reverse",
+            "nameI18n": {
+              "default": "energy_reverse"
+            },
+            "descriptionI18n": {
+              "default": "Reverse counter, not arbitrary net energy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l1",
+            "nameI18n": {
+              "default": "power_l1"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l2",
+            "nameI18n": {
+              "default": "power_l2"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Phase voltage"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw phase current, no invented sign inversion"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_l3",
+            "nameI18n": {
+              "default": "power_l3"
+            },
+            "descriptionI18n": {
+              "default": "Raw kW to W, profile sign only after physical direction verification"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW -> W; PV sign reversal only after CT orientation verified"
+          },
+          {
+            "data_identifier": "energy_forward",
+            "data_name": "energy_forward",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Forward counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "energy_reverse",
+            "data_name": "energy_reverse",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reverse counter, not arbitrary net energy"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Phase voltage"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw phase current, no invented sign inversion"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw kW to W, profile sign only after physical direction verification"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS exact stock read-only config/decoder and native model overlay (synthetic, no import)",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

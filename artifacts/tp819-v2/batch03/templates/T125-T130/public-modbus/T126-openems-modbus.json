@@ -1,0 +1,622 @@
+{
+  "task_id": "T126",
+  "task_key": "meter/openems-modbus",
+  "version": "1.0.0-offline",
+  "name": "meter/openems-modbus",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/openems-modbus",
+      "model": "OpenEMS Modbus-API、FENECON Modbus-API",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/openems-modbus.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://docs.fenecon.de/en/fems/fems-app/interfaces/App_ModbusTCP_read_access.html",
+    "https://openems.github.io/openems.io/openems/latest/edge/controller.d/io.openems.edge.controller.api.modbus.html"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "dependency_license": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0c8fa404813d70428d620db44a622/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "P033 existing REST connector is distinct. Read-only standard Modbus/TCP reusable; not paid write app.",
+  "blockers": [
+    "Partial only FEMS documented _sum profile; generic OpenEMS dynamic component order and exported exact customer table required, not covered; FC choices corroborated by scoped original template, independently confirm with owner export.",
+    "Physical device/gateway installation, exact firmware, platform binding, history/reconnect unverified. Stock decoder short self-consistent PDU panic and write derivation known; require validated read-only transport (deny every non-FC03/04), tenant policy and operator authorization. No live or production."
+  ],
+  "profiles": [
+    {
+      "profile": "fems-grid-tcp",
+      "manufacturer_model": "FENECON FEMS _sum reference",
+      "manufacturer_references": [
+        "https://docs.fenecon.de/en/fems/fems-app/interfaces/App_ModbusTCP_read_access.html",
+        "https://openems.github.io/openems.io/openems/latest/edge/controller.d/io.openems.edge.controller.api.modbus.html"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "FEMS read access preinstalled; default unit 1/port 502, owner-exported register table and FC support must match all fields before any connection; no control, no write app; no fixed arbitrary OpenEMS maps.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 315,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Signed grid connection power; verify direction against exported protocol",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 315,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "(grid_power >= -340282346638528859811704183484516925440 && grid_power <= 340282346638528859811704183484516925440) ? (grid_power * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_buy_energy",
+          "register": 359,
+          "source_encoding": "float64",
+          "data_type": "float64",
+          "word_order": "BIG",
+          "quantity": 4,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Wh -> kWh, cumulative buy",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 359,
+            "Quantity": 4,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float64",
+            "DataIdentifierListStr": "grid_buy_energy",
+            "EquationListStr": "(grid_buy_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && grid_buy_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (grid_buy_energy * (0.001)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "grid_sell_energy",
+          "register": 363,
+          "source_encoding": "float64",
+          "data_type": "float64",
+          "word_order": "BIG",
+          "quantity": 4,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Wh -> kWh, cumulative sell",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 363,
+            "Quantity": 4,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float64",
+            "DataIdentifierListStr": "grid_sell_energy",
+            "EquationListStr": "(grid_sell_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && grid_sell_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (grid_sell_energy * (0.001)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "fems-grid-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 315,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "(grid_power >= -340282346638528859811704183484516925440 && grid_power <= 340282346638528859811704183484516925440) ? (grid_power * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 359,
+              "Quantity": 4,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float64",
+              "DataIdentifierListStr": "grid_buy_energy",
+              "EquationListStr": "(grid_buy_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && grid_buy_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (grid_buy_energy * (0.001)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 363,
+              "Quantity": 4,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float64",
+              "DataIdentifierListStr": "grid_sell_energy",
+              "EquationListStr": "(grid_sell_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && grid_sell_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (grid_sell_energy * (0.001)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "FENECON FEMS _sum reference (fems-grid-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Signed grid connection power; verify direction against exported protocol"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_buy_energy",
+            "nameI18n": {
+              "default": "grid_buy_energy"
+            },
+            "descriptionI18n": {
+              "default": "Wh -> kWh, cumulative buy"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_sell_energy",
+            "nameI18n": {
+              "default": "grid_sell_energy"
+            },
+            "descriptionI18n": {
+              "default": "Wh -> kWh, cumulative sell"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed grid connection power; verify direction against exported protocol"
+          },
+          {
+            "data_identifier": "grid_buy_energy",
+            "data_name": "grid_buy_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Wh -> kWh, cumulative buy"
+          },
+          {
+            "data_identifier": "grid_sell_energy",
+            "data_name": "grid_sell_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Wh -> kWh, cumulative sell"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "fems-pv-tcp",
+      "manufacturer_model": "FENECON FEMS _sum reference",
+      "manufacturer_references": [
+        "https://docs.fenecon.de/en/fems/fems-app/interfaces/App_ModbusTCP_read_access.html",
+        "https://openems.github.io/openems.io/openems/latest/edge/controller.d/io.openems.edge.controller.api.modbus.html"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "FEMS read access preinstalled; default unit 1/port 502, owner-exported register table and FC support must match all fields before any connection; no control, no write app; no fixed arbitrary OpenEMS maps.",
+      "fields": [
+        {
+          "key": "pv_power",
+          "register": 327,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "PV generation aggregate, not device setpoint",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 327,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "pv_power",
+            "EquationListStr": "(pv_power >= -340282346638528859811704183484516925440 && pv_power <= 340282346638528859811704183484516925440) ? (pv_power * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "pv_energy",
+          "register": 367,
+          "source_encoding": "float64",
+          "data_type": "float64",
+          "word_order": "BIG",
+          "quantity": 4,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.001,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Wh -> kWh cumulative PV aggregate",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 367,
+            "Quantity": 4,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float64",
+            "DataIdentifierListStr": "pv_energy",
+            "EquationListStr": "(pv_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && pv_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (pv_energy * (0.001)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "fems-pv-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 327,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "pv_power",
+              "EquationListStr": "(pv_power >= -340282346638528859811704183484516925440 && pv_power <= 340282346638528859811704183484516925440) ? (pv_power * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 367,
+              "Quantity": 4,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float64",
+              "DataIdentifierListStr": "pv_energy",
+              "EquationListStr": "(pv_energy >= -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && pv_energy <= 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ? (pv_energy * (0.001)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "FENECON FEMS _sum reference (fems-pv-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_power",
+            "nameI18n": {
+              "default": "pv_power"
+            },
+            "descriptionI18n": {
+              "default": "PV generation aggregate, not device setpoint"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_energy",
+            "nameI18n": {
+              "default": "pv_energy"
+            },
+            "descriptionI18n": {
+              "default": "Wh -> kWh cumulative PV aggregate"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_power",
+            "data_name": "pv_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "PV generation aggregate, not device setpoint"
+          },
+          {
+            "data_identifier": "pv_energy",
+            "data_name": "pv_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Wh -> kWh cumulative PV aggregate"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "fems-battery-tcp",
+      "manufacturer_model": "FENECON FEMS _sum reference",
+      "manufacturer_references": [
+        "https://docs.fenecon.de/en/fems/fems-app/interfaces/App_ModbusTCP_read_access.html",
+        "https://openems.github.io/openems.io/openems/latest/edge/controller.d/io.openems.edge.controller.api.modbus.html"
+      ],
+      "transport": "tcp",
+      "default_slave": 1,
+      "notes": "FEMS read access preinstalled; default unit 1/port 502, owner-exported register table and FC support must match all fields before any connection; no control, no write app; no fixed arbitrary OpenEMS maps.",
+      "fields": [
+        {
+          "key": "battery_power",
+          "register": 415,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Signed actual battery AC output, not EssActivePower including PV",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 415,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "battery_power",
+            "EquationListStr": "(battery_power >= -340282346638528859811704183484516925440 && battery_power <= 340282346638528859811704183484516925440) ? (battery_power * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "battery_soc",
+          "register": 302,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "SOC 0..100; reject undefined values",
+          "source_location": "FEMS Read Access Table 2; exact 0-based register per owner export; original task FC choice",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 302,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "fems-battery-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 415,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "battery_power",
+              "EquationListStr": "(battery_power >= -340282346638528859811704183484516925440 && battery_power <= 340282346638528859811704183484516925440) ? (battery_power * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 302,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? (battery_soc * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "FENECON FEMS _sum reference (fems-battery-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 source-backed read-only offline draft; not install/platform accepted"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power",
+            "nameI18n": {
+              "default": "battery_power"
+            },
+            "descriptionI18n": {
+              "default": "Signed actual battery AC output, not EssActivePower including PV"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "SOC 0..100; reject undefined values"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power",
+            "data_name": "battery_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed actual battery AC output, not EssActivePower including PV"
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "SOC 0..100; reject undefined values"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "factual register facts; source notice preserved",
+    "offline": "PASS exact stock read-only config/decoder and native model overlay (synthetic, no import)",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

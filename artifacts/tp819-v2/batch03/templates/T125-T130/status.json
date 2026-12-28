@@ -1,0 +1,75 @@
+{
+  "checked": "2026-12-28",
+  "stock_modbus": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+  "native_backend": "3b1377269b15d02d6ca272e60b5503ca4fc32b8e",
+  "test_sha256": "d8e6d7683b33436ea95315592acd476edc10b80ec0785fe22b17d55fae4408bf",
+  "market_plugins": 60,
+  "market_templates": 16,
+  "repo_match": {
+    "niko": 0,
+    "orno": 0,
+    "openems": "P033 REST only"
+  },
+  "tasks": [
+    {
+      "id": "T125",
+      "status": "blocked",
+      "profiles": 0,
+      "fields": 0,
+      "native_test": false,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    },
+    {
+      "id": "T126",
+      "status": "offline_draft_partial",
+      "profiles": 3,
+      "fields": 7,
+      "native_test": true,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    },
+    {
+      "id": "T127",
+      "status": "offline_draft_partial",
+      "profiles": 6,
+      "fields": 72,
+      "native_test": true,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    },
+    {
+      "id": "T128",
+      "status": "offline_draft",
+      "profiles": 2,
+      "fields": 10,
+      "native_test": true,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    },
+    {
+      "id": "T129",
+      "status": "offline_draft_partial",
+      "profiles": 4,
+      "fields": 20,
+      "native_test": true,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    },
+    {
+      "id": "T130",
+      "status": "offline_draft_partial",
+      "profiles": 6,
+      "fields": 36,
+      "native_test": true,
+      "platform": false,
+      "hardware": false,
+      "market": false
+    }
+  ]
+}

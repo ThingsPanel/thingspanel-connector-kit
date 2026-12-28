@@ -1,0 +1,241 @@
+{
+  "task_id": "T159",
+  "version": "1.0.0-offline-mapping",
+  "existing_connector": "https://github.com/ThingsPanel/thingspanel-plugin-esphome",
+  "exact_source": "d9ffacc150159e1448fce87bfc48a924e0540755",
+  "transport": "owner-enabled Native API; not HTTP or DLMS",
+  "fields": [
+    {
+      "key": "power_import",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Consumed",
+        "power_consumed"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_export",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Produced",
+        "power_produced"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "current_l1",
+      "semantic": "phase current magnitude",
+      "candidate_names": [
+        "Current Phase 1",
+        "current_phase_1"
+      ],
+      "accepted_units": [
+        "A"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_import_l1",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Consumed Phase 1",
+        "power_consumed_phase_1"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_export_l1",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Produced Phase 1",
+        "power_produced_phase_1"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "current_l2",
+      "semantic": "phase current magnitude",
+      "candidate_names": [
+        "Current Phase 2",
+        "current_phase_2"
+      ],
+      "accepted_units": [
+        "A"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_import_l2",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Consumed Phase 2",
+        "power_consumed_phase_2"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_export_l2",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Produced Phase 2",
+        "power_produced_phase_2"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "current_l3",
+      "semantic": "phase current magnitude",
+      "candidate_names": [
+        "Current Phase 3",
+        "current_phase_3"
+      ],
+      "accepted_units": [
+        "A"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_import_l3",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Consumed Phase 3",
+        "power_consumed_phase_3"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "power_export_l3",
+      "semantic": "directional power magnitude",
+      "candidate_names": [
+        "Power Produced Phase 3",
+        "power_produced_phase_3"
+      ],
+      "accepted_units": [
+        "kW",
+        "W"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "energy_import_tariff1",
+      "semantic": "separate tariff cumulative energy",
+      "candidate_names": [
+        "Energy Consumed Tariff 1",
+        "energy_consumed_tariff_1"
+      ],
+      "accepted_units": [
+        "kWh"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "energy_import_tariff2",
+      "semantic": "separate tariff cumulative energy",
+      "candidate_names": [
+        "Energy Consumed Tariff 2",
+        "energy_consumed_tariff_2"
+      ],
+      "accepted_units": [
+        "kWh"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "energy_export_tariff1",
+      "semantic": "separate tariff cumulative energy",
+      "candidate_names": [
+        "Energy Produced Tariff 1",
+        "energy_produced_tariff_1"
+      ],
+      "accepted_units": [
+        "kWh"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    },
+    {
+      "key": "energy_export_tariff2",
+      "semantic": "separate tariff cumulative energy",
+      "candidate_names": [
+        "Energy Produced Tariff 2",
+        "energy_produced_tariff_2"
+      ],
+      "accepted_units": [
+        "kWh"
+      ],
+      "selector": "operator-confirm discovered numeric sensor key; no hardcoded key",
+      "raw_only": true
+    }
+  ],
+  "model_template": {
+    "kind": "sensor",
+    "telemetry": [
+      {
+        "identifier": "value",
+        "data_type": "Number",
+        "read_write_flag": "R"
+      },
+      {
+        "identifier": "unit",
+        "data_type": "String",
+        "read_write_flag": "R"
+      }
+    ],
+    "attributes": [],
+    "commands": [],
+    "events": []
+  },
+  "limitations": [
+    "Names are candidate labels from original MIT and manufacturer DSMR field names, not actual discovered IDs; match only an unambiguous operator-selected key with exact expected units. Each entity is separate logical device. Missing phase => missing not zero. No automatic cross-device net/tariff sums or W conversion; unit is raw connector output.",
+    "Actual firmware and model variant must be checked. Non ESPHome firmware not supported."
+  ],
+  "status": {
+    "offline": "PASS raw synthetic snapshot only; mapping names and units require owner confirmation",
+    "platform": "not_performed",
+    "release": "not_performed",
+    "hardware": "not_performed",
+    "control": "disabled"
+  }
+}

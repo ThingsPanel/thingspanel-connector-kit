@@ -1,0 +1,15 @@
+{
+  "exact_download_sha256": {
+    "sma-datamanager.yaml": "b2f7c1859606698449c4823ad5fed099368d0d745416fa84dedd9db8c4af46cb",
+    "slimmelezer.yaml": "4c603ba835b4208703ec1e946072db094bbb0c0877ca2b58f9aa012416672151",
+    "sigenergy.yaml": "beb453bc215308d7993a0eadb796775a583fbae94aac579f1e2149d7cd775fef",
+    "slimmelezer-luxembourg.yaml": "788ce8264768e9a31e25f5f78ca0797f195f13b0fe1e74d66086845ac1332615",
+    "slimmelezer-v2.yaml": "8fe506280b466e7243692c1a51b438dff3ff90abf20312a936624205a1b0d0f6",
+    "siemens-pac2200.yaml": "b0476c3500fbec3da6b731bda82f062c8df94af3cafbb32d68cc5c5e382062d4",
+    "sma-homemanager.yaml": "bdfd52f516100516c473e0beb6a521c2c4715d3c6cd090ac32cd4169c2f52484",
+    "pac.go": "bc9130fdbdd622a4cc06789a2fb99316c12d24c519020eb1a8fb8efda0275ebe",
+    "sma.pdf": "9d98ea73eed39bb0c8fa7732c4bdc49d6b734e941353e5a3631a6b9e8a836e1c"
+  },
+  "siemens_pdf": "official indexed primary source read; direct 403",
+  "sigenergy_pdf": "official indexed primary source read; direct 404"
+}

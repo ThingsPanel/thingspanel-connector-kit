@@ -1,0 +1,5 @@
+PASS tuple pointers, explicit hypothetical kWh, Unix-ms UTC half-open, zero, gap
+PASS null/duplicate/overlap/missing value reject
+LIMITATION signed energy accepted; source-specific solar nonnegative guard required
+PASS wrong synthetic token rejected and no token echo
+PASS local fixture only; no vendor or platform acceptance

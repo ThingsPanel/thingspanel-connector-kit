@@ -1,0 +1,10 @@
+=== RUN   TestD002D016D017GenericSyntheticOnly
+=== RUN   TestD002D016D017GenericSyntheticOnly/D002
+=== RUN   TestD002D016D017GenericSyntheticOnly/D016
+=== RUN   TestD002D016D017GenericSyntheticOnly/D017
+--- PASS: TestD002D016D017GenericSyntheticOnly (0.01s)
+    --- PASS: TestD002D016D017GenericSyntheticOnly/D002 (0.01s)
+    --- PASS: TestD002D016D017GenericSyntheticOnly/D016 (0.00s)
+    --- PASS: TestD002D016D017GenericSyntheticOnly/D017 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.458s

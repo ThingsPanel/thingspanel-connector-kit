@@ -1,0 +1,77 @@
+[
+  {
+    "kind": "服务配置",
+    "key": "amber",
+    "fee": "免费",
+    "extra": "",
+    "repo": "",
+    "stage": "02",
+    "how": "能源数据源 · price · 核对区域、时区、单位、使用权和限流",
+    "items": [
+      {
+        "source": "tariff/amber",
+        "model": "Amber Electric",
+        "policy": "免费",
+        "method": "能源数据源 · price · 核对区域、时区、单位、使用权和限流",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/tariff/amber.yaml",
+        "license": "",
+        "category": "电价与预测",
+        "cloud": true
+      }
+    ],
+    "id": "D002",
+    "accept": "配置加载、授权、跨日、时区、单位、缺失区间、接口限流与缓存。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-energy-data"
+  },
+  {
+    "kind": "服务配置",
+    "key": "energypriceforecast",
+    "fee": "免费",
+    "extra": "",
+    "repo": "",
+    "stage": "02",
+    "how": "能源数据源 · price · 核对区域、时区、单位、使用权和限流",
+    "items": [
+      {
+        "source": "tariff/energypriceforecast",
+        "model": "Energy Price Forecast EU Predicted spot prices",
+        "policy": "免费",
+        "method": "能源数据源 · price · 核对区域、时区、单位、使用权和限流",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/tariff/energypriceforecast.yaml",
+        "license": "",
+        "category": "电价与预测",
+        "cloud": true
+      }
+    ],
+    "id": "D016",
+    "accept": "配置加载、授权、跨日、时区、单位、缺失区间、接口限流与缓存。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-energy-data"
+  },
+  {
+    "kind": "服务配置",
+    "key": "energypriceforecast-co2",
+    "fee": "免费",
+    "extra": "",
+    "repo": "",
+    "stage": "02",
+    "how": "能源数据源 · co2 · 核对区域、时区、单位、使用权和限流",
+    "items": [
+      {
+        "source": "tariff/energypriceforecast-co2",
+        "model": "Energy Price Forecast EU CO₂",
+        "policy": "免费",
+        "method": "能源数据源 · co2 · 核对区域、时区、单位、使用权和限流",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/tariff/energypriceforecast-co2.yaml",
+        "license": "",
+        "category": "电价与预测",
+        "cloud": true
+      }
+    ],
+    "id": "D017",
+    "accept": "配置加载、授权、跨日、时区、单位、缺失区间、接口限流与缓存。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-energy-data"
+  }
+]

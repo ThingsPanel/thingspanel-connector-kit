@@ -1,0 +1,31 @@
+{
+  "evcc_commit": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "amber_doc_commit": "8fbd19ad2bcf58bbf9c69071a839958cad5b04ee",
+  "files": {
+    "amber.yaml": {
+      "sha256": "7c79d6bc19e5ae2d9fce63e7d1973859df30344aaf0274281e4f159ff15eb467",
+      "bytes": 487
+    },
+    "energyforecast.yaml": {
+      "sha256": "6c01386c7feefcc69335b3fac34dd7f7f5679152f77630d62644e395ccd2f461",
+      "bytes": 1592
+    },
+    "energypriceforecast.yaml": {
+      "sha256": "ac381f22e6e177362b8e603e194fef6810dd6ce36599dcdffd56615a632d9029",
+      "bytes": 3057
+    },
+    "energypriceforecast-co2.yaml": {
+      "sha256": "9435491cd375687284a5dc016d5ab636b2b160da355d9dcd313c5897011a914b",
+      "bytes": 1771
+    },
+    "amber-swagger.json": {
+      "sha256": "1f80cddf9ed6f9ed093bf329f6227f915d643a25ecf13565584379db2265fcaa",
+      "bytes": 33727
+    },
+    "epf-openapi.json": {
+      "sha256": "6036f1f66352cd5d8f2b66d2cddde0d2103332ba48db8a777aaa2cef7c534866",
+      "bytes": 45319
+    }
+  },
+  "note": "Only hashes, no redistribution of source documents or customer data"
+}

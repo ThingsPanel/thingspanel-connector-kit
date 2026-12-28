@@ -1,0 +1,28 @@
+{
+  "authenticated_org_repo_count": 295,
+  "provider_repo_matches": [],
+  "existing_p014": [
+    "thingspanel-connector-energy-data"
+  ],
+  "public_market_counts": {
+    "plugins": 60,
+    "templates": 16
+  },
+  "provider_name_exact_matches_market": [],
+  "existing_market_runtime": [
+    {
+      "plugin_id": "energy-data",
+      "name": "能源服务时序（只读）",
+      "version": "1.0.1",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-energy-data"
+    }
+  ],
+  "exact_pr_queries": {
+    "amber": [],
+    "energyforecast": [],
+    "energypriceforecast": [],
+    "energypriceforecast-co2": []
+  },
+  "previous_D015_rights_preflight": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/24",
+  "note": "Exact provider names; no tenant private inventory queried"
+}

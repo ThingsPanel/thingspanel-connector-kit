@@ -1,0 +1,1213 @@
+{
+  "task_id": "T025",
+  "task_key": "charger/stiebel-wpmsystem",
+  "version": "1.0.0-offline",
+  "name": "Stiebel Eltron WPMsystem SG Ready",
+  "brand": "Stiebel Eltron",
+  "model": "Stiebel Eltron WPMsystem (SG Ready)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/stiebel-wpmsystem",
+      "model": "Stiebel Eltron WPMsystem (SG Ready)",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel-wpmsystem.yaml",
+      "license": "",
+      "category": "供热",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.stiebel-eltron.de/static/ste/docportal/commissioning/DM0000040850-hhc.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+  "blockers": [
+    "Actual platform Modbus gateway, physical firmware/wire address, vendor-specific compatibility not verified.",
+    "Direct TCP projection of stock plugin only permits FC03; these FC04/02 profiles require compatible existing gateway (not direct mode), operator read-only ACL and downstream read-only proxy.",
+    "Optional power register not confirmed in retrieved manufacturer manual; do not enable by default.",
+    "Stock driver exact bc604b09: self-consistent short PDU can pass MBAP parse and panic decoder; FC04/02 can derive FC06/05 writes if command route invoked. Require independent gateway length/function/identity validation and deny writes at transport; no deployment under unsafe conditions."
+  ],
+  "profiles": [
+    {
+      "profile": "status-only",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "status-only",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron WPMsystem SG Ready (status-only)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "warmwater",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "dhw_temperature",
+          "register": 521,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 522 domestic hot water measured temperature.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 521,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "dhw_temperature",
+            "EquationListStr": "(dhw_temperature == -32768) ? 'invalid' : (dhw_temperature * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "dhw_temperature_setpoint_readback",
+          "register": 522,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 523, input register readback only, cannot set target.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 522,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "dhw_temperature_setpoint_readback",
+            "EquationListStr": "(dhw_temperature_setpoint_readback == -32768) ? 'invalid' : (dhw_temperature_setpoint_readback * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "warmwater",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 521,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "dhw_temperature",
+              "EquationListStr": "(dhw_temperature == -32768) ? 'invalid' : (dhw_temperature * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 522,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "dhw_temperature_setpoint_readback",
+              "EquationListStr": "(dhw_temperature_setpoint_readback == -32768) ? 'invalid' : (dhw_temperature_setpoint_readback * (0.1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron WPMsystem SG Ready (warmwater)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "dhw_temperature",
+            "nameI18n": {
+              "default": "dhw_temperature"
+            },
+            "descriptionI18n": {
+              "default": "Printed 522 domestic hot water measured temperature."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "dhw_temperature_setpoint_readback",
+            "nameI18n": {
+              "default": "dhw_temperature_setpoint_readback"
+            },
+            "descriptionI18n": {
+              "default": "Printed 523, input register readback only, cannot set target."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          },
+          {
+            "data_identifier": "dhw_temperature",
+            "data_name": "dhw_temperature",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 522 domestic hot water measured temperature."
+          },
+          {
+            "data_identifier": "dhw_temperature_setpoint_readback",
+            "data_name": "dhw_temperature_setpoint_readback",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 523, input register readback only, cannot set target."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "buffer",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "buffer_temperature",
+          "register": 517,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 518 buffer temperature.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 517,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "buffer_temperature",
+            "EquationListStr": "(buffer_temperature == -32768) ? 'invalid' : (buffer_temperature * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "buffer_setpoint_readback",
+          "register": 518,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 519 read-only setpoint readback.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 518,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "buffer_setpoint_readback",
+            "EquationListStr": "(buffer_setpoint_readback == -32768) ? 'invalid' : (buffer_setpoint_readback * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "buffer",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 517,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "buffer_temperature",
+              "EquationListStr": "(buffer_temperature == -32768) ? 'invalid' : (buffer_temperature * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 518,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "buffer_setpoint_readback",
+              "EquationListStr": "(buffer_setpoint_readback == -32768) ? 'invalid' : (buffer_setpoint_readback * (0.1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron WPMsystem SG Ready (buffer)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "buffer_temperature",
+            "nameI18n": {
+              "default": "buffer_temperature"
+            },
+            "descriptionI18n": {
+              "default": "Printed 518 buffer temperature."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "buffer_setpoint_readback",
+            "nameI18n": {
+              "default": "buffer_setpoint_readback"
+            },
+            "descriptionI18n": {
+              "default": "Printed 519 read-only setpoint readback."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          },
+          {
+            "data_identifier": "buffer_temperature",
+            "data_name": "buffer_temperature",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 518 buffer temperature."
+          },
+          {
+            "data_identifier": "buffer_setpoint_readback",
+            "data_name": "buffer_setpoint_readback",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 519 read-only setpoint readback."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "warmwater-inverter-power-verified",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "dhw_temperature",
+          "register": 521,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 522 domestic hot water measured temperature.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 521,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "dhw_temperature",
+            "EquationListStr": "(dhw_temperature == -32768) ? 'invalid' : (dhw_temperature * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "dhw_temperature_setpoint_readback",
+          "register": 522,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 523, input register readback only, cannot set target.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 522,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "dhw_temperature_setpoint_readback",
+            "EquationListStr": "(dhw_temperature_setpoint_readback == -32768) ? 'invalid' : (dhw_temperature_setpoint_readback * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "inverter_power_hp1",
+          "register": 3679,
+          "source_encoding": "int16nan",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [
+            -32768,
+            32767
+          ],
+          "direction": "read",
+          "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3679,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "inverter_power_hp1",
+            "EquationListStr": "(inverter_power_hp1 == -32768 || inverter_power_hp1 == 32767) ? 'invalid' : (inverter_power_hp1 * (100))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "warmwater-inverter-power-verified",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 521,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "dhw_temperature",
+              "EquationListStr": "(dhw_temperature == -32768) ? 'invalid' : (dhw_temperature * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 522,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "dhw_temperature_setpoint_readback",
+              "EquationListStr": "(dhw_temperature_setpoint_readback == -32768) ? 'invalid' : (dhw_temperature_setpoint_readback * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3679,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "inverter_power_hp1",
+              "EquationListStr": "(inverter_power_hp1 == -32768 || inverter_power_hp1 == 32767) ? 'invalid' : (inverter_power_hp1 * (100))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron WPMsystem SG Ready (warmwater-inverter-power-verified)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "dhw_temperature",
+            "nameI18n": {
+              "default": "dhw_temperature"
+            },
+            "descriptionI18n": {
+              "default": "Printed 522 domestic hot water measured temperature."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "dhw_temperature_setpoint_readback",
+            "nameI18n": {
+              "default": "dhw_temperature_setpoint_readback"
+            },
+            "descriptionI18n": {
+              "default": "Printed 523, input register readback only, cannot set target."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "inverter_power_hp1",
+            "nameI18n": {
+              "default": "inverter_power_hp1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          },
+          {
+            "data_identifier": "dhw_temperature",
+            "data_name": "dhw_temperature",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 522 domestic hot water measured temperature."
+          },
+          {
+            "data_identifier": "dhw_temperature_setpoint_readback",
+            "data_name": "dhw_temperature_setpoint_readback",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 523, input register readback only, cannot set target."
+          },
+          {
+            "data_identifier": "inverter_power_hp1",
+            "data_name": "inverter_power_hp1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "availability": "conditional; manufacturer register support, firmware and scale verify before any deployment"
+    },
+    {
+      "profile": "buffer-inverter-power-verified",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Base temperature and raw state from vendor documentation; optional inverter power profile only when register 3680/3679, scale and firmware independently confirmed. Not confirmed by retrieved public vendor manual; currently synthetic candidate, not general compatibility. No register unlock, no write.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "buffer_temperature",
+          "register": 517,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 518 buffer temperature.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 517,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "buffer_temperature",
+            "EquationListStr": "(buffer_temperature == -32768) ? 'invalid' : (buffer_temperature * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "buffer_setpoint_readback",
+          "register": 518,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768
+          ],
+          "direction": "read",
+          "note": "Printed 519 read-only setpoint readback.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 518,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "buffer_setpoint_readback",
+            "EquationListStr": "(buffer_setpoint_readback == -32768) ? 'invalid' : (buffer_setpoint_readback * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "inverter_power_hp1",
+          "register": 3679,
+          "source_encoding": "int16nan",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 100,
+          "invalid_raw_values": [
+            -32768,
+            32767
+          ],
+          "direction": "read",
+          "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 3679,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "inverter_power_hp1",
+            "EquationListStr": "(inverter_power_hp1 == -32768 || inverter_power_hp1 == 32767) ? 'invalid' : (inverter_power_hp1 * (100))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "buffer-inverter-power-verified",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 517,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "buffer_temperature",
+              "EquationListStr": "(buffer_temperature == -32768) ? 'invalid' : (buffer_temperature * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 518,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "buffer_setpoint_readback",
+              "EquationListStr": "(buffer_setpoint_readback == -32768) ? 'invalid' : (buffer_setpoint_readback * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 3679,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "inverter_power_hp1",
+              "EquationListStr": "(inverter_power_hp1 == -32768 || inverter_power_hp1 == 32767) ? 'invalid' : (inverter_power_hp1 * (100))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron WPMsystem SG Ready (buffer-inverter-power-verified)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "buffer_temperature",
+            "nameI18n": {
+              "default": "buffer_temperature"
+            },
+            "descriptionI18n": {
+              "default": "Printed 518 buffer temperature."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "buffer_setpoint_readback",
+            "nameI18n": {
+              "default": "buffer_setpoint_readback"
+            },
+            "descriptionI18n": {
+              "default": "Printed 519 read-only setpoint readback."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "inverter_power_hp1",
+            "nameI18n": {
+              "default": "inverter_power_hp1"
+            },
+            "descriptionI18n": {
+              "default": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          },
+          {
+            "data_identifier": "buffer_temperature",
+            "data_name": "buffer_temperature",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 518 buffer temperature."
+          },
+          {
+            "data_identifier": "buffer_setpoint_readback",
+            "data_name": "buffer_setpoint_readback",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed 519 read-only setpoint readback."
+          },
+          {
+            "data_identifier": "inverter_power_hp1",
+            "data_name": "inverter_power_hp1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "availability": "conditional; manufacturer register support, firmware and scale verify before any deployment"
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned upstream factual read set, vendor scope limits recorded",
+    "offline": "actual pinned Modbus request/parser normal/zero/sign/sentinel/short-header/exception and current native schema passed, known malformed PDU and write-derivation limitations recorded",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; not device sample timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement rather than fabricated zero; guard known sentinel and verify actual decoder malformed-response behavior",
+    "write_supported": false
+  }
+}

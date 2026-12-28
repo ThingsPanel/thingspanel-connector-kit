@@ -1,0 +1,487 @@
+{
+  "upstream": [
+    {
+      "file": "templates/definition/charger/stiebel-lwa.yaml",
+      "sha256": "c63b5591b32368e3a7d2d8beefe6832acf26a601cfe50a9efd8cbed8525eef0a",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel-lwa.yaml",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "templates/definition/charger/stiebel-wpm.yaml",
+      "sha256": "9e941cc41c2e8dd4b9e79fce6874ef747df1ba80ae33a5429500845bb8abf786",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel-wpm.yaml",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "templates/definition/charger/stiebel-wpmsystem.yaml",
+      "sha256": "6d4cbb6e3d5f031ad599f224fc0f7b9e721a2500a21d66c96fe0c01911d37265",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel-wpmsystem.yaml",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "templates/definition/charger/stiebel.tpl",
+      "sha256": "a5777ffc79d1ca7174540bcedbb57f066ec3010b6275af7053dba32a1ae7447d",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel.tpl",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "templates/definition/charger/heatpumpswitch.tpl",
+      "sha256": "db817982e9fa8df9ac1f6769053327610c45d17c88ede0b34cad7a2af7f59762",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/heatpumpswitch.tpl",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "templates/definition/hems/fnn-modbus.yaml",
+      "sha256": "9a95f3fcc54e846adf76d7c8ea54dcec0fe582539dbabec251c161375255fa90",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/hems/fnn-modbus.yaml",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "util/modbus/register.go",
+      "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    },
+    {
+      "file": "LICENSES/exclusions.md",
+      "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+      "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "scope": "only factual read fields/reference; no executable or write logic copied"
+    }
+  ],
+  "fields": [
+    {
+      "task": "T023",
+      "profile": "status-only",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T023",
+      "profile": "warmwater",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T023",
+      "profile": "warmwater",
+      "key": "dhw_temperature",
+      "wire_address": 15,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768,
+        -600,
+        -500
+      ],
+      "note": "Printed register 16, LWZ substitute -60/-50 °C sensor errors rejected; not a control target.",
+      "evidence": "stiebel-lwa.yaml temp 15"
+    },
+    {
+      "task": "T024",
+      "profile": "status-only",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "warmwater",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "warmwater",
+      "key": "dhw_temperature",
+      "wire_address": 521,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 522 domestic hot water measured temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "warmwater",
+      "key": "dhw_temperature_setpoint_readback",
+      "wire_address": 522,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 523, input register readback only, cannot set target.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "buffer",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "buffer",
+      "key": "buffer_temperature",
+      "wire_address": 517,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 518 buffer temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T024",
+      "profile": "buffer",
+      "key": "buffer_setpoint_readback",
+      "wire_address": 518,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 519 read-only setpoint readback.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "status-only",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater",
+      "key": "dhw_temperature",
+      "wire_address": 521,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 522 domestic hot water measured temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater",
+      "key": "dhw_temperature_setpoint_readback",
+      "wire_address": 522,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 523, input register readback only, cannot set target.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer",
+      "key": "buffer_temperature",
+      "wire_address": 517,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 518 buffer temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer",
+      "key": "buffer_setpoint_readback",
+      "wire_address": 518,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 519 read-only setpoint readback.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater-inverter-power-verified",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater-inverter-power-verified",
+      "key": "dhw_temperature",
+      "wire_address": 521,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 522 domestic hot water measured temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater-inverter-power-verified",
+      "key": "dhw_temperature_setpoint_readback",
+      "wire_address": 522,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 523, input register readback only, cannot set target.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "warmwater-inverter-power-verified",
+      "key": "inverter_power_hp1",
+      "wire_address": 3679,
+      "function_code": 4,
+      "source_encoding": "int16nan",
+      "scale": 100,
+      "sentinel_reject": [
+        -32768,
+        32767
+      ],
+      "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer-inverter-power-verified",
+      "key": "sg_ready_state_raw",
+      "wire_address": 5000,
+      "function_code": 4,
+      "source_encoding": "uint16",
+      "scale": 1,
+      "sentinel_reject": [
+        32768
+      ],
+      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer-inverter-power-verified",
+      "key": "buffer_temperature",
+      "wire_address": 517,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 518 buffer temperature.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer-inverter-power-verified",
+      "key": "buffer_setpoint_readback",
+      "wire_address": 518,
+      "function_code": 4,
+      "source_encoding": "int16",
+      "scale": 0.1,
+      "sentinel_reject": [
+        -32768
+      ],
+      "note": "Printed 519 read-only setpoint readback.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T025",
+      "profile": "buffer-inverter-power-verified",
+      "key": "inverter_power_hp1",
+      "wire_address": 3679,
+      "function_code": 4,
+      "source_encoding": "int16nan",
+      "scale": 100,
+      "sentinel_reject": [
+        -32768,
+        32767
+      ],
+      "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
+      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
+    },
+    {
+      "task": "T029",
+      "profile": "two-input",
+      "key": "di1_raw",
+      "wire_address": 0,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    },
+    {
+      "task": "T029",
+      "profile": "two-input",
+      "key": "di2_raw",
+      "wire_address": 1,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    },
+    {
+      "task": "T029",
+      "profile": "four-input",
+      "key": "di1_raw",
+      "wire_address": 0,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    },
+    {
+      "task": "T029",
+      "profile": "four-input",
+      "key": "di2_raw",
+      "wire_address": 1,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    },
+    {
+      "task": "T029",
+      "profile": "four-input",
+      "key": "di3_raw",
+      "wire_address": 2,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    },
+    {
+      "task": "T029",
+      "profile": "four-input",
+      "key": "di4_raw",
+      "wire_address": 3,
+      "function_code": 2,
+      "source_encoding": "bool8",
+      "scale": 1,
+      "sentinel_reject": [],
+      "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+      "evidence": "fnn-modbus.yaml dynamic input-1"
+    }
+  ],
+  "vendor_reference": "Official Stiebel DM0000040850-hhc: scope/0x8000, WPM read registers 518,519,522,523, LWZ/LWA register 16 and sensor errors, SG state 5001. 3680 not confirmed in fetched official document; conditional pinned upstream candidate only."
+}

@@ -1,0 +1,316 @@
+{
+  "task_id": "T023",
+  "task_key": "charger/stiebel-lwa",
+  "version": "1.0.0-offline",
+  "name": "Stiebel Eltron LWA/LWZ and Tecalor THZ SG Ready",
+  "brand": "Stiebel Eltron/Tecalor",
+  "model": "Stiebel Eltron LWA/LWZ (SG Ready)、Tecalor THZ (SG Ready)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/stiebel-lwa",
+      "model": "Stiebel Eltron LWA/LWZ (SG Ready)、Tecalor THZ (SG Ready)",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/stiebel-lwa.yaml",
+      "license": "",
+      "category": "供热",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.stiebel-eltron.de/static/ste/docportal/commissioning/DM0000040850-hhc.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Compatible authorized ISG with Modbus TCP/IP extension enabled; manufacturer compatibility and sensor availability required. No writes/SG Ready modes set.",
+  "blockers": [
+    "Actual platform Modbus gateway, physical firmware/wire address, vendor-specific compatibility not verified.",
+    "Direct TCP projection of stock plugin only permits FC03; these FC04/02 profiles require compatible existing gateway (not direct mode), operator read-only ACL and downstream read-only proxy.",
+    "Stock driver exact bc604b09: self-consistent short PDU can pass MBAP parse and panic decoder; FC04/02 can derive FC06/05 writes if command route invoked. Require independent gateway length/function/identity validation and deny writes at transport; no deployment under unsafe conditions."
+  ],
+  "profiles": [
+    {
+      "profile": "status-only",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Compatible authorized ISG with Modbus TCP/IP extension enabled; manufacturer compatibility and sensor availability required. No writes/SG Ready modes set.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "status-only",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron LWA/LWZ and Tecalor THZ SG Ready (status-only)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "warmwater",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Compatible authorized ISG with Modbus TCP/IP extension enabled; manufacturer compatibility and sensor availability required. No writes/SG Ready modes set.",
+      "fields": [
+        {
+          "key": "sg_ready_state_raw",
+          "register": 5000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [
+            32768
+          ],
+          "direction": "read",
+          "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 5000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "sg_ready_state_raw",
+            "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "dhw_temperature",
+          "register": 15,
+          "source_encoding": "int16",
+          "data_type": "int16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "°C",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            -32768,
+            -600,
+            -500
+          ],
+          "direction": "read",
+          "note": "Printed register 16, LWZ substitute -60/-50 °C sensor errors rejected; not a control target.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 15,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int16",
+            "DataIdentifierListStr": "dhw_temperature",
+            "EquationListStr": "(dhw_temperature == -32768 || dhw_temperature == -600 || dhw_temperature == -500) ? 'invalid' : (dhw_temperature * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "warmwater",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 5000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "sg_ready_state_raw",
+              "EquationListStr": "(sg_ready_state_raw == 32768) ? 'invalid' : (sg_ready_state_raw * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 15,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int16",
+              "DataIdentifierListStr": "dhw_temperature",
+              "EquationListStr": "(dhw_temperature == -32768 || dhw_temperature == -600 || dhw_temperature == -500) ? 'invalid' : (dhw_temperature * (0.1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Stiebel Eltron LWA/LWZ and Tecalor THZ SG Ready (warmwater)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "sg_ready_state_raw",
+            "nameI18n": {
+              "default": "sg_ready_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "dhw_temperature",
+            "nameI18n": {
+              "default": "dhw_temperature"
+            },
+            "descriptionI18n": {
+              "default": "Printed register 16, LWZ substitute -60/-50 °C sensor errors rejected; not a control target."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "sg_ready_state_raw",
+            "data_name": "sg_ready_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state."
+          },
+          {
+            "data_identifier": "dhw_temperature",
+            "data_name": "dhw_temperature",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Printed register 16, LWZ substitute -60/-50 °C sensor errors rejected; not a control target."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned upstream factual read set, vendor scope limits recorded",
+    "offline": "actual pinned Modbus request/parser normal/zero/sign/sentinel/short-header/exception and current native schema passed, known malformed PDU and write-derivation limitations recorded",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; not device sample timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement rather than fabricated zero; guard known sentinel and verify actual decoder malformed-response behavior",
+    "write_supported": false
+  }
+}

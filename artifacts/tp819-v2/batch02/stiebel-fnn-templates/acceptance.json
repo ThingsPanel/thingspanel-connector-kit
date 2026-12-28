@@ -1,0 +1,46 @@
+[
+  {
+    "task_id": "T024",
+    "artifact": "T024-stiebel-wpm.json",
+    "sha256": "d44df5f3d7052d556e20ab14782406ce33804e7e182cf21ba9549cc924988b3a",
+    "profiles": 3,
+    "field_mappings": 7,
+    "offline": "exact pin parser/encoder and actual native schema passed for specified fixtures; known decoder limitation reproduced",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  },
+  {
+    "task_id": "T023",
+    "artifact": "T023-stiebel-lwa.json",
+    "sha256": "c23b030d3302a689e95a170d34dc46ad6f518ec8922095d9fa823fc4ccc0f2d9",
+    "profiles": 2,
+    "field_mappings": 3,
+    "offline": "exact pin parser/encoder and actual native schema passed for specified fixtures; known decoder limitation reproduced",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  },
+  {
+    "task_id": "T025",
+    "artifact": "T025-stiebel-wpmsystem.json",
+    "sha256": "a96ec3d70e2129a5616bf955f6a3871544daa9c77eb5f56edf71c7b553b12e7a",
+    "profiles": 5,
+    "field_mappings": 15,
+    "offline": "exact pin parser/encoder and actual native schema passed for specified fixtures; known decoder limitation reproduced",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  },
+  {
+    "task_id": "T029",
+    "artifact": "T029-fnn-modbus.json",
+    "sha256": "035f308c510683ce4262e94f2824531b16f8542659d156e887af7e0825086b45",
+    "profiles": 2,
+    "field_mappings": 6,
+    "offline": "exact pin parser/encoder and actual native schema passed for specified fixtures; known decoder limitation reproduced",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  }
+]

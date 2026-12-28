@@ -1,0 +1,501 @@
+{
+  "task_id": "T029",
+  "task_key": "hems/fnn-modbus",
+  "version": "1.0.0-offline",
+  "name": "FNN Modbus discrete input monitoring",
+  "brand": "generic multi-vendor",
+  "model": "Modbus digital input (Discrete Input)、Ebyte ME31-AXXX8000、Ebyte ME31-AXXX4040、Waveshare Modbus POE ETH IO 8CH、Moxa ioLogik E1210、Moxa ioLogik E1212、Moxa ioLogik E1213、Moxa ioLogik E1214、Moxa ioLogik E1242、Advantech ADAM-6050、Advantech ADAM-6051、Advantech ADAM-6052、WAGO 750-352",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "hems/fnn-modbus",
+      "model": "Modbus digital input (Discrete Input)、Ebyte ME31-AXXX8000、Ebyte ME31-AXXX4040、Waveshare Modbus POE ETH IO 8CH、Moxa ioLogik E1210、Moxa ioLogik E1212、Moxa ioLogik E1213、Moxa ioLogik E1214、Moxa ioLogik E1242、Advantech ADAM-6050、Advantech ADAM-6051、Advantech ADAM-6052、WAGO 750-352",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/hems/fnn-modbus.yaml",
+      "license": "",
+      "category": "家庭能源",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://docs.waveshare.com/Modbus_POE_ETH_IO_8CH",
+    "https://docs.evcc.io/en/external-limit/waveshare-modbus-poe-eth-io-8ch/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+  "blockers": [
+    "Actual platform Modbus gateway, physical firmware/wire address, vendor-specific compatibility not verified.",
+    "Direct TCP projection of stock plugin only permits FC03; these FC04/02 profiles require compatible existing gateway (not direct mode), operator read-only ACL and downstream read-only proxy.",
+    "Stock driver exact bc604b09: self-consistent short PDU can pass MBAP parse and panic decoder; FC04/02 can derive FC06/05 writes if command route invoked. Require independent gateway length/function/identity validation and deny writes at transport; no deployment under unsafe conditions."
+  ],
+  "profiles": [
+    {
+      "profile": "two-input",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+      "fields": [
+        {
+          "key": "di1_raw",
+          "register": 0,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 0,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di1_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "di2_raw",
+          "register": 1,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 1,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di2_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "two-input",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 0,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di1_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 1,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di2_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "FNN Modbus discrete input monitoring (two-input)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di1_raw",
+            "nameI18n": {
+              "default": "di1_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di2_raw",
+            "nameI18n": {
+              "default": "di2_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "di1_raw",
+            "data_name": "di1_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          },
+          {
+            "data_identifier": "di2_raw",
+            "data_name": "di2_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "four-input",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+      "fields": [
+        {
+          "key": "di1_raw",
+          "register": 0,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 0,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di1_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "di2_raw",
+          "register": 1,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 1,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di2_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "di3_raw",
+          "register": 2,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 2,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di3_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "di4_raw",
+          "register": 3,
+          "source_encoding": "bool8",
+          "data_type": "coil",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 2,
+          "unit": "",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics.",
+          "command": {
+            "FunctionCode": 2,
+            "StartingAddress": 3,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "coil",
+            "DataIdentifierListStr": "di4_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "four-input",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 0,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di1_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 1,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di2_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 2,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di3_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 2,
+              "StartingAddress": 3,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "coil",
+              "DataIdentifierListStr": "di4_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "FNN Modbus discrete input monitoring (four-input)",
+        "descriptionI18n": {
+          "default": "TP819 read-only local monitoring; synthetic draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di1_raw",
+            "nameI18n": {
+              "default": "di1_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di2_raw",
+            "nameI18n": {
+              "default": "di2_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di3_raw",
+            "nameI18n": {
+              "default": "di3_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "di4_raw",
+            "nameI18n": {
+              "default": "di4_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "di1_raw",
+            "data_name": "di1_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          },
+          {
+            "data_identifier": "di2_raw",
+            "data_name": "di2_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          },
+          {
+            "data_identifier": "di3_raw",
+            "data_name": "di3_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          },
+          {
+            "data_identifier": "di4_raw",
+            "data_name": "di4_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw discrete input 0/1 only; verify physical wiring/polarity, no FNN control semantics."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned upstream factual read set, vendor scope limits recorded",
+    "offline": "actual pinned Modbus request/parser normal/zero/sign/sentinel/short-header/exception and current native schema passed, known malformed PDU and write-derivation limitations recorded",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; not device sample timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement rather than fabricated zero; guard known sentinel and verify actual decoder malformed-response behavior",
+    "write_supported": false
+  }
+}

@@ -164,5 +164,6 @@ matrix_rc=$?
 set -e
 grep -E '^(PASS|FAIL_GATE) (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) (heartbeat-config|template-and-binding|wire-requests|current|history|online|cleanup)$' "$BASE/private/matrix.log" >> "$E" || true
 grep -E '^ONLINE_DIAG (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) gateway=(online|offline|other) child=(online|offline|other)$' "$BASE/private/matrix.log" >> "$E" || true
+grep -E '^CLEANUP_GATE (START|PASS|FAIL|CODE) (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) (child-device|gateway-device|child-config|gateway-config|template)( (RuntimeError|AssertionError|KeyError|ValueError|TimeoutError|URLError|TypeError|OtherError|(none|[0-9]{3}) [0-9]{1,9}))?$' "$BASE/private/matrix.log" >> "$E" || true
 if ((matrix_rc)); then exit "$matrix_rc"; fi
 note 'PASS PLATFORM ACCEPTANCE (four synthetic gateway profiles; no physical hardware or formal release)'

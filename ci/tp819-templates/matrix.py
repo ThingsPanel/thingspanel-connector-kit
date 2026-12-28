@@ -1,6 +1,6 @@
 """Read-only synthetic fixture gate. All mutations target the fresh isolated lab tenant."""
 from lab_api import *
-import socket, struct, threading, subprocess, ipaddress, math, sys
+import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
 MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T020','status-tcpip'),('T021','status-rs485')]
@@ -171,8 +171,26 @@ def main():
     finally:
         for _,g,*_ in rows:g.stop.set()
         for t in threads:t.join(5)
+    def clean(label,phase,endpoint,object_id,list_endpoint,name):
+        # Each target is an ID freshly created by this isolated test. Preserve
+        # dependency order (child, gateway, configs, template), never retry a
+        # possibly committed DELETE; verify each absence by tenant list read.
+        print('CLEANUP_GATE START '+label+' '+phase,flush=True)
+        try:
+            api('DELETE',endpoint+object_id,tenant)
+            wait(label+' '+phase+'-absent',lambda:not any(x.get('id')==object_id for x in api('GET',list_endpoint,tenant,query={'name':name,'page':1,'page_size':20})['list']),90)
+        except Exception as exc:
+            name=type(exc).__name__
+            safe_name=name if name in ('RuntimeError','AssertionError','KeyError','ValueError','TimeoutError','URLError','TypeError') else 'OtherError'
+            print('CLEANUP_GATE FAIL '+label+' '+phase+' '+safe_name,flush=True)
+            if isinstance(exc,RuntimeError):
+                code=re.search(r'(?:HTTP ([0-9]{3}), code |returned code )([0-9]{1,9})$',str(exc))
+                if code:print('CLEANUP_GATE CODE '+label+' '+phase+' '+(code.group(1) or 'none')+' '+code.group(2),flush=True)
+            raise
+        print('CLEANUP_GATE PASS '+label+' '+phase,flush=True)
     for label,g,gid,did,cc,gc,tid,dn,gn in rows:
-        for endpoint,id in [('/api/v1/device/',did),('/api/v1/device/',gid),('/api/v1/device_config/',cc),('/api/v1/device_config/',gc),('/api/v1/device/template/',tid)]:
-            api('DELETE',endpoint+id,tenant)
-        wait(label+' cleanup',lambda:all(not any(r.get('id')==id for r in api('GET','/api/v1/device/list',tenant,query={'name':nm,'page':1,'page_size':10})['list']) for nm,id in [(dn,did),(gn,gid)]),90)
+        name='TP819-LAB-'+label
+        for phase,endpoint,oid,list_endpoint,nm in [('child-device','/api/v1/device/',did,'/api/v1/device/list',dn),('gateway-device','/api/v1/device/',gid,'/api/v1/device/list',gn),('child-config','/api/v1/device_config/',cc,'/api/v1/device_config',name+'-child-cfg'),('gateway-config','/api/v1/device_config/',gc,'/api/v1/device_config',name+'-gateway-cfg'),('template','/api/v1/device/template/',tid,'/api/v1/device/template',name)]:
+            clean(label,phase,endpoint,oid,list_endpoint,nm)
+        print('PASS '+label+' cleanup',flush=True)
 if __name__=='__main__':main()

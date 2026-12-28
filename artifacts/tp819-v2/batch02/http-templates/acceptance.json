@@ -1,0 +1,24 @@
+[
+  {
+    "task_id": "T012",
+    "artifact": "T012-evsewifi.json",
+    "sha256": "db2bb26961b3e6c1596cea8d517e82010f7072040b9a1d4deb24529a29fcaaa9",
+    "profiles": 1,
+    "field_mappings": 3,
+    "offline": "passed actual P001 driver and actual native schema overlay",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  },
+  {
+    "task_id": "T022",
+    "artifact": "T022-smartwb.json",
+    "sha256": "ae002dc4e2855b1ccc0083759dfaa3eff2057de2bf2a79c7b534aab15868f6a3",
+    "profiles": 1,
+    "field_mappings": 12,
+    "offline": "passed actual P001 driver and actual native schema overlay",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed"
+  }
+]

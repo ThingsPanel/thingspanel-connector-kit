@@ -1,0 +1,222 @@
+{
+  "task_id": "T012",
+  "task_key": "charger/evsewifi",
+  "version": "1.0.0-offline",
+  "name": "EVSE-WiFi",
+  "brand": "EVSE-WiFi",
+  "model": "EVSE-WiFi",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/evsewifi",
+      "model": "EVSE-WiFi",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/evsewifi.yaml",
+      "license": "",
+      "category": "充电与负载",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.smartwb.de/dokumentation-evse-wifi-1-0/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "No meter claim. Do not change remote/always-active mode.",
+  "blockers": [
+    "Hardware/firmware and physical data unverified. Require explicit local network authorization; plain HTTP only trusted isolated LAN.",
+    "Use path/query allowlist proxy fixed GET /getParameters without query; reject all other methods/paths; generic P001 GET allowlist covers destination only. Never include mutating GET endpoints. No actual user credentials or RFID/user identifiers collected."
+  ],
+  "profiles": [
+    {
+      "profile": "status",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "vehicle_state_raw",
+          "path": "/vehicleState",
+          "unit": "",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw numeric vehicle state, no control or derived status."
+        },
+        {
+          "key": "current_limit_readback",
+          "path": "/maxCurrent",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Device maximum charging current readback, not measured current."
+        },
+        {
+          "key": "session_duration",
+          "path": "/duration",
+          "unit": "s",
+          "scale": 0.001,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Session time from device milliseconds."
+        }
+      ],
+      "notes": "No meter claim. Do not change remote/always-active mode.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/getParameters",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "/list",
+        "static_device_id": "evsewifi-replace-with-stable-site-id",
+        "fields": [
+          {
+            "key": "vehicle_state_raw",
+            "path": "/vehicleState",
+            "unit": "",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "current_limit_readback",
+            "path": "/maxCurrent",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "session_duration",
+            "path": "/duration",
+            "unit": "s",
+            "scale": 0.001,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "success_path": "/type",
+        "success_value": "parameters"
+      },
+      "model_draft": {
+        "name": "EVSE-WiFi (status)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only template draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "vehicle_state_raw",
+            "nameI18n": {
+              "default": "vehicle_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw numeric vehicle state, no control or derived status."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_limit_readback",
+            "nameI18n": {
+              "default": "current_limit_readback"
+            },
+            "descriptionI18n": {
+              "default": "Device maximum charging current readback, not measured current."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "session_duration",
+            "nameI18n": {
+              "default": "session_duration"
+            },
+            "descriptionI18n": {
+              "default": "Session time from device milliseconds."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "vehicle_state_raw",
+            "data_name": "vehicle_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw numeric vehicle state, no control or derived status."
+          },
+          {
+            "data_identifier": "current_limit_readback",
+            "data_name": "current_limit_readback",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device maximum charging current readback, not measured current."
+          },
+          {
+            "data_identifier": "session_duration",
+            "data_name": "session_duration",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Session time from device milliseconds."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified factual read-only pinned source",
+    "offline": "passed actual P001 driver and native schema overlays",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "publication_scope": "draft may publish only free read-only mappings"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp claim",
+    "good_zero": "retain",
+    "failure": "no measurement; no fabricated zero",
+    "write_supported": false
+  }
+}

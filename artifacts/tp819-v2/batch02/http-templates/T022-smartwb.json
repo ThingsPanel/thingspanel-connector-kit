@@ -1,0 +1,636 @@
+{
+  "task_id": "T022",
+  "task_key": "charger/smartwb",
+  "version": "1.0.0-offline",
+  "name": "smartWB",
+  "brand": "smartWB",
+  "model": "smartWB",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/smartwb",
+      "model": "smartWB",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/smartwb.yaml",
+      "license": "",
+      "category": "充电与负载",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.smartwb.de/wp-content/uploads/2022/11/20220527_API-Dokumentation.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Select only smartWB with actual installed meter and firmware exposing all configured fields.",
+  "blockers": [
+    "Hardware/firmware and physical data unverified. Require explicit local network authorization; plain HTTP only trusted isolated LAN.",
+    "Use path/query allowlist proxy fixed GET /getParameters without query; reject all other methods/paths; generic P001 GET allowlist covers destination only. Never include mutating GET endpoints. No actual user credentials or RFID/user identifiers collected."
+  ],
+  "profiles": [
+    {
+      "profile": "metered",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "vehicle_state_raw",
+          "path": "/vehicleState",
+          "unit": "",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw numeric vehicle state, no control or derived status."
+        },
+        {
+          "key": "current_limit_readback",
+          "path": "/maxCurrent",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Device maximum charging current readback, not measured current."
+        },
+        {
+          "key": "session_duration",
+          "path": "/duration",
+          "unit": "s",
+          "scale": 0.001,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Session time from device milliseconds."
+        },
+        {
+          "key": "active_power",
+          "path": "/actualPower",
+          "unit": "W",
+          "scale": 1000,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Metered charging power, source kW."
+        },
+        {
+          "key": "meter_energy",
+          "path": "/meterReading",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Meter reading, only when actual meter is installed."
+        },
+        {
+          "key": "session_energy",
+          "path": "/energy",
+          "unit": "kWh",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Energy for current session."
+        },
+        {
+          "key": "current_l1",
+          "path": "/currentP1",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l1",
+          "path": "/voltageP1",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "current_l2",
+          "path": "/currentP2",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l2",
+          "path": "/voltageP2",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "current_l3",
+          "path": "/currentP3",
+          "unit": "A",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        },
+        {
+          "key": "voltage_l3",
+          "path": "/voltageP3",
+          "unit": "V",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": ""
+        }
+      ],
+      "notes": "Select only smartWB with actual installed meter and firmware exposing all configured fields.",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/getParameters",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "/list",
+        "static_device_id": "smartwb-replace-with-stable-site-id",
+        "fields": [
+          {
+            "key": "vehicle_state_raw",
+            "path": "/vehicleState",
+            "unit": "",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "current_limit_readback",
+            "path": "/maxCurrent",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "session_duration",
+            "path": "/duration",
+            "unit": "s",
+            "scale": 0.001,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "active_power",
+            "path": "/actualPower",
+            "unit": "W",
+            "scale": 1000,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "meter_energy",
+            "path": "/meterReading",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "session_energy",
+            "path": "/energy",
+            "unit": "kWh",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "current_l1",
+            "path": "/currentP1",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltageP1",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "current_l2",
+            "path": "/currentP2",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/voltageP2",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "current_l3",
+            "path": "/currentP3",
+            "unit": "A",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/voltageP3",
+            "unit": "V",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          }
+        ],
+        "success_path": "/type",
+        "success_value": "parameters"
+      },
+      "model_draft": {
+        "name": "smartWB (metered)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only template draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "vehicle_state_raw",
+            "nameI18n": {
+              "default": "vehicle_state_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw numeric vehicle state, no control or derived status."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_limit_readback",
+            "nameI18n": {
+              "default": "current_limit_readback"
+            },
+            "descriptionI18n": {
+              "default": "Device maximum charging current readback, not measured current."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "session_duration",
+            "nameI18n": {
+              "default": "session_duration"
+            },
+            "descriptionI18n": {
+              "default": "Session time from device milliseconds."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Metered charging power, source kW."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "meter_energy",
+            "nameI18n": {
+              "default": "meter_energy"
+            },
+            "descriptionI18n": {
+              "default": "Meter reading, only when actual meter is installed."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "session_energy",
+            "nameI18n": {
+              "default": "session_energy"
+            },
+            "descriptionI18n": {
+              "default": "Energy for current session."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1",
+            "nameI18n": {
+              "default": "current_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1",
+            "nameI18n": {
+              "default": "voltage_l1"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2",
+            "nameI18n": {
+              "default": "current_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2",
+            "nameI18n": {
+              "default": "voltage_l2"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3",
+            "nameI18n": {
+              "default": "current_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3",
+            "nameI18n": {
+              "default": "voltage_l3"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source numeric value; never convert missing to zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "vehicle_state_raw",
+            "data_name": "vehicle_state_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw numeric vehicle state, no control or derived status."
+          },
+          {
+            "data_identifier": "current_limit_readback",
+            "data_name": "current_limit_readback",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device maximum charging current readback, not measured current."
+          },
+          {
+            "data_identifier": "session_duration",
+            "data_name": "session_duration",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Session time from device milliseconds."
+          },
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Metered charging power, source kW."
+          },
+          {
+            "data_identifier": "meter_energy",
+            "data_name": "meter_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Meter reading, only when actual meter is installed."
+          },
+          {
+            "data_identifier": "session_energy",
+            "data_name": "session_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Energy for current session."
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source numeric value; never convert missing to zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified factual read-only pinned source",
+    "offline": "passed actual P001 driver and native schema overlays",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "publication_scope": "draft may publish only free read-only mappings"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp claim",
+    "good_zero": "retain",
+    "failure": "no measurement; no fabricated zero",
+    "write_supported": false
+  }
+}

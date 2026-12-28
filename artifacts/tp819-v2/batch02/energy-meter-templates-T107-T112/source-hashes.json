@@ -1,0 +1,58 @@
+{
+  "keba-kecontact.yaml": {
+    "sha256": "05575c39b3cd840edee3970a2be150234754d76f5252c5fd39b57ab90e25175c",
+    "bytes": 2003
+  },
+  "keba.xlsx": {
+    "sha256": "516522ee402ba8a56e6c3102ec9036acb6ffebe32c3f4a1d76e23eaca3f056f5",
+    "bytes": 80641
+  },
+  "janitza-b2x.pdf": {
+    "sha256": "b2bc091ea4cec74566e0f15ba3adef691d66d97c02be724e5480d948ccaec485",
+    "bytes": 4603747
+  },
+  "kaco-nh3-curtailer.yaml": {
+    "sha256": "f4a4eb08ca0eca077a42a6867b87ef83b84813aed883f4855989b5913f2fbe6b",
+    "bytes": 1997
+  },
+  "janitza.yaml": {
+    "sha256": "477dc52e0a435510ac53c24556f528bdb69fddaf5dca77fca0df97a94a019dba",
+    "bytes": 841
+  },
+  "LICENSE": {
+    "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+    "bytes": 1090
+  },
+  "kaco.pdf": {
+    "sha256": "d99d5c681e6cb84481e32359f60607479596eb4b789ccfe9617d59380193995c",
+    "bytes": 19367459
+  },
+  "kaco-nh3.yaml": {
+    "sha256": "bd1b6e1f64a55f030b69dd0648df9b465c86c8df7161d4e6ac2b66a834ca2f22",
+    "bytes": 14169
+  },
+  "kostal-ksem.yaml": {
+    "sha256": "5051f1ce18dc1e6d8fbb817a74ec2cbed999608f7b3f125ec0d33add4e084c58",
+    "bytes": 2015
+  },
+  "exclusions.md": {
+    "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+    "bytes": 359
+  },
+  "kostal-ksem-inverter.yaml": {
+    "sha256": "ce70f69a04b395b991fef1aab0947ca5b25a235df33b4650ae4b78e106e947e8",
+    "bytes": 1021
+  },
+  "janitza-umg.pdf": {
+    "sha256": "f3438ef574876ab1693a7bb0fef5ea505df82892debc1688bea15d25c9223a32",
+    "bytes": 459933
+  },
+  "kostal-piko-hybrid.yaml": {
+    "sha256": "d753e55ee0d0813f66f57951a7a7e7506be543362c7cbcd716a508142ba45849",
+    "bytes": 2435
+  },
+  "ksem.pdf": {
+    "sha256": "1bd9a850dd89524648fae1aaecd55b007eadb5b4db7af7cfebc83c8cf0cacb90",
+    "bytes": 342345
+  }
+}

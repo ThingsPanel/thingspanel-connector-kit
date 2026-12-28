@@ -1,0 +1,152 @@
+{
+  "task_id": "T111",
+  "task_key": "meter/kostal-ksem-inverter",
+  "version": "1.0.0-offline",
+  "name": "KOSTAL KSEM via PIKO IQ/PLENTICORE",
+  "brand": "KOSTAL",
+  "model": "Kostal Smart Energy Meter (via inverter)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/kostal-ksem-inverter",
+      "model": "Kostal Smart Energy Meter (via inverter)",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/kostal-ksem-inverter.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.kostal-solar-electric.com/download/schnittstellenprotokolle/ba_kostal-interface-description-modbus-tcp_sunspec_hybrid.pdf?hash=6BEE952BED4A8A48ECE11BC37B369F06&rev=-1",
+    "https://documents.kostal.com/Interconnection-and-setup-of-several-KOSTAL-inverters/BA/en-GB/368191371.html",
+    "https://documents.kostal.com/PLENTICORE-G3/BA/en-GB/473015051.html"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Official interface description p19 rendered vendor source register 252 Float FC03 and official Modbus activation CDAB. No SunSpec substitute for this distinct measurement.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+    "Direct source PDF download failed but vendor indexed passage precise; confirm exact software version/physical sensor position/byte order before use. No unsupported sensor/other firmware defaults."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-position2-cdab-tcp",
+      "manufacturer_model": "KOSTAL PIKO IQ/PLENTICORE with KSEM",
+      "manufacturer_references": [
+        "https://www.kostal-solar-electric.com/download/schnittstellenprotokolle/ba_kostal-interface-description-modbus-tcp_sunspec_hybrid.pdf?hash=6BEE952BED4A8A48ECE11BC37B369F06&rev=-1",
+        "https://documents.kostal.com/Interconnection-and-setup-of-several-KOSTAL-inverters/BA/en-GB/368191371.html"
+      ],
+      "transport": "tcpip",
+      "default_slave": 71,
+      "notes": "Official port 1502, CDAB default. Confirm configured inverter byte order and actual sensor position 2; no scanning or automatic fallback. Only exact grid power.",
+      "fields": [
+        {
+          "key": "grid_active_power",
+          "register": 252,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "CDAB",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Official PIKO IQ/PLENTICORE total powermeter active power, sensor position 2 positive import; not home consumption position 1.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 252,
+            "Quantity": 2,
+            "Endianess": "CDAB",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "grid_active_power",
+            "EquationListStr": "(grid_active_power >= -340282346638528859811704183484516925440 && grid_active_power <= 340282346638528859811704183484516925440) ? grid_active_power : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "grid-position2-cdab-tcp",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 252,
+              "Quantity": 2,
+              "Endianess": "CDAB",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "grid_active_power",
+              "EquationListStr": "(grid_active_power >= -340282346638528859811704183484516925440 && grid_active_power <= 340282346638528859811704183484516925440) ? grid_active_power : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "KOSTAL PIKO IQ/PLENTICORE with KSEM (grid-position2-cdab-tcp)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_active_power",
+            "nameI18n": {
+              "default": "grid_active_power"
+            },
+            "descriptionI18n": {
+              "default": "Official PIKO IQ/PLENTICORE total powermeter active power, sensor position 2 positive import; not home consumption position 1."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_active_power",
+            "data_name": "grid_active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Official PIKO IQ/PLENTICORE total powermeter active power, sensor position 2 positive import; not home consumption position 1."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "tcp_port": 1502
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Actual stock config/PDU encoder/decoder scale, signed/zero, missing/sentinel/exception PASS; no network wire data. Stock safety limitations reproduced.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

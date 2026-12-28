@@ -1,0 +1,51 @@
+{
+  "repos.json": {
+    "count": 295,
+    "matching_names": [
+      {
+        "name": "thingspanel-plugin-sunspec",
+        "plugin_id": null,
+        "version": null,
+        "status": null
+      }
+    ]
+  },
+  "market-plugins.json": {
+    "count": 60,
+    "matching_names": []
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matching_names": []
+  },
+  "authenticated_PR_queries": {
+    "janitza": [],
+    "keba": [],
+    "sunspec": [
+      {
+        "title": "TP819-v2 T070 read-only SunSpec 701 candidate (not release)",
+        "url": "https://github.com/ThingsPanel/thingspanel-plugin-sunspec/pull/1"
+      },
+      {
+        "title": "TP819-v2 T070 Enphase model701 read-only candidate",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/23"
+      },
+      {
+        "title": "TP819-v2 T077\u2013T082 FoxESS/Fronius read-only meter drafts (offline)",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/28"
+      },
+      {
+        "title": "TP819-v2 T065\u2013T069 read-only meter drafts (offline; partial holds)",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/22"
+      },
+      {
+        "title": "TP-819-v2: batch 01 read-only device templates T001\u2013T010",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/2"
+      }
+    ],
+    "kaco": [],
+    "kostal": []
+  },
+  "local_named_project": "No exact model project; existing SunSpec isolated clones and stock Modbus; existing generic SunSpec repo 08d84a9 unmodified, other model-specific PRs not duplicates.",
+  "tenant": "public market only; private tenant templates not inspected"
+}

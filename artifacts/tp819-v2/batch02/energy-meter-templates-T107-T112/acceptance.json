@@ -1,0 +1,72 @@
+{
+  "test_sha256": "b34a1fa0243c4bf0f164dfa6bc6b01bf2431e02573b2417baab1a03eefe279f1",
+  "tasks": {
+    "T107": {
+      "profiles": 12,
+      "fields": 126,
+      "offline": "Actual stock config/PDU encoder/decoder scale, signed/zero, missing/sentinel/exception PASS; no network wire data. Stock safety limitations reproduced.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "B2x other output variants/no Modbus or absent quantities held; UMG other model families not established. RTU actual device/gateway need verified. B21 no unsupported L2/L3."
+      ]
+    },
+    "T111": {
+      "profiles": 1,
+      "fields": 1,
+      "offline": "Actual stock config/PDU encoder/decoder scale, signed/zero, missing/sentinel/exception PASS; no network wire data. Stock safety limitations reproduced.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+        "Stock Modbus read/write and malformed-response guard limitations: no deployment before read-only transport enforcement and validated response proxy; structured candidate only.",
+        "Direct source PDF download failed but vendor indexed passage precise; confirm exact software version/physical sensor position/byte order before use. No unsupported sensor/other firmware defaults."
+      ]
+    },
+    "T109": {
+      "profiles": 1,
+      "fields": 12,
+      "offline": "Actual existing SunSpec TCP Common+203, unit ID, dynamic scale, signed/zero/sentinel and zero accumulator omission, malformed/timeout/race PASS; no physical device.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+        "Actual meter firmware/serial and Modbus TCP unit configuration; existing reader ordinary TCP only (KSEM port802 TLS unsupported, no disabling security). Explicit authorized read-only endpoint, no network scanning. Reader output raw Wh; zero acc32 omitted per reader sentinel; converting to kWh or interpreting startup zero requires separately supported semantics. 213 not manufacturer verified; held. Real platform/hardware untested."
+      ]
+    },
+    "T110": {
+      "profiles": 1,
+      "fields": 12,
+      "offline": "Actual existing SunSpec TCP Common+203, unit ID, dynamic scale, signed/zero/sentinel and zero accumulator omission, malformed/timeout/race PASS; no physical device.",
+      "native": "PASS",
+      "platform": "NOT TESTED",
+      "physical": "NOT TESTED",
+      "market": "NOT SUBMITTED",
+      "held": [
+        "Physical hardware/firmware and formal publication not verified.",
+        "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+        "Actual meter firmware/serial and Modbus TCP unit configuration; existing reader ordinary TCP only (KSEM port802 TLS unsupported, no disabling security). Explicit authorized read-only endpoint, no network scanning. Reader output raw Wh; zero acc32 omitted per reader sentinel; converting to kWh or interpreting startup zero requires separately supported semantics. 213 not manufacturer verified; held. Real platform/hardware untested."
+      ]
+    },
+    "T108": {
+      "state": "BLOCKED",
+      "reason": "Official NH3 firmware2.0.0.009 manual p47 says encrypted Modbus TCP 502, p62 conventional SunSpec, but exact manufacturer information-model reference/register protocol unavailable. Existing SunSpec ordinary TCP cannot assume TLS or disable security; pinned model203 only evidence insufficient. No control, fdbg, query, battery/write mapping or vendor model inference. Need authorized model-specific point source and secure reader compatibility.",
+      "source": "https://kaco-newenergy.com/index.php?eID=dumpFile&f=19498&t=f&token=1609109d2f431234a23d31ae7011277d692f914e"
+    },
+    "T112": {
+      "state": "BLOCKED",
+      "reason": "No official PIKO Hybrid DXS point-ID table/API usage rights; exact evcc uses ID-conditional array selection and sum/subtraction/multiplication across fields, stock P001 JSON pointer cannot implement semantic selection/calculation safely. No PIKO IQ/PLENTICORE substitute or positional array assumption. Need manufacturer-authorized endpoint schema/units/firmware and supported normalized GET path. No config or device calls."
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "task_id": "T109",
+  "task_key": "meter/keba-kecontact",
+  "version": "1.0.0-offline",
+  "name": "KEBA KeContact E10",
+  "brand": "KEBA",
+  "model": "KEBA KeContact E10",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/keba-kecontact",
+      "model": "KEBA KeContact E10",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/keba-kecontact.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.keba.com/download/x/052f09a75c/e10_modbus_register_list_v100.xlsx"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Public manufacturer exact FC03 SunSpec Common + 203 meter ID and raw point units. Reader dynamically scans model headers and scales; no absolute field addresses copied into runtime. Only 203 vendor-confirmed; upstream 213 fallback omitted. No new connector or writes.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Actual meter firmware/serial and Modbus TCP unit configuration; existing reader ordinary TCP only (KSEM port802 TLS unsupported, no disabling security). Explicit authorized read-only endpoint, no network scanning. Reader output raw Wh; zero acc32 omitted per reader sentinel; converting to kWh or interpreting startup zero requires separately supported semantics. 213 not manufacturer verified; held. Real platform/hardware untested."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-model203-tcp",
+      "transport": "sunspec-modbus-tcp",
+      "manufacturer_model": "KEBA KeContact E10",
+      "default_slave": 1,
+      "access_point_example": {
+        "source_id": "operator-unique-site-meter",
+        "host": "meter.example.invalid",
+        "port": 502,
+        "unit_id": 1,
+        "base_address": 40000
+      },
+      "plugin_dependency": "thingspanel-plugin-sunspec",
+      "exact_reader_source": "08d84a9f4c3f82cf52ec57494909651aba4037f1",
+      "model_id": 203,
+      "fields": [
+        {
+          "key": "m203_1_W",
+          "source_model": 203,
+          "source_point": "W",
+          "unit": "W",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_TotWhImp",
+          "source_model": 203,
+          "source_point": "TotWhImp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_TotWhExp",
+          "source_model": 203,
+          "source_point": "TotWhExp",
+          "unit": "Wh",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_AphA",
+          "source_model": 203,
+          "source_point": "AphA",
+          "unit": "A",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_AphB",
+          "source_model": 203,
+          "source_point": "AphB",
+          "unit": "A",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_AphC",
+          "source_model": 203,
+          "source_point": "AphC",
+          "unit": "A",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_PhVphA",
+          "source_model": 203,
+          "source_point": "PhVphA",
+          "unit": "V",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_PhVphB",
+          "source_model": 203,
+          "source_point": "PhVphB",
+          "unit": "V",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_PhVphC",
+          "source_model": 203,
+          "source_point": "PhVphC",
+          "unit": "V",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_WphA",
+          "source_model": 203,
+          "source_point": "WphA",
+          "unit": "W",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_WphB",
+          "source_model": 203,
+          "source_point": "WphB",
+          "unit": "W",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        },
+        {
+          "key": "m203_1_WphC",
+          "source_model": 203,
+          "source_point": "WphC",
+          "unit": "W",
+          "direction": "read",
+          "note": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+        }
+      ],
+      "model_draft": {
+        "name": "KEBA KeContact E10 (grid-model203)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_W",
+            "nameI18n": {
+              "default": "m203_1_W"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_TotWhImp",
+            "nameI18n": {
+              "default": "m203_1_TotWhImp"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_TotWhExp",
+            "nameI18n": {
+              "default": "m203_1_TotWhExp"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "Wh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphA",
+            "nameI18n": {
+              "default": "m203_1_AphA"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphB",
+            "nameI18n": {
+              "default": "m203_1_AphB"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_AphC",
+            "nameI18n": {
+              "default": "m203_1_AphC"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphA",
+            "nameI18n": {
+              "default": "m203_1_PhVphA"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphB",
+            "nameI18n": {
+              "default": "m203_1_PhVphB"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_PhVphC",
+            "nameI18n": {
+              "default": "m203_1_PhVphC"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphA",
+            "nameI18n": {
+              "default": "m203_1_WphA"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphB",
+            "nameI18n": {
+              "default": "m203_1_WphB"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "m203_1_WphC",
+            "nameI18n": {
+              "default": "m203_1_WphC"
+            },
+            "descriptionI18n": {
+              "default": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "m203_1_W",
+            "data_name": "m203_1_W",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_TotWhImp",
+            "data_name": "m203_1_TotWhImp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_TotWhExp",
+            "data_name": "m203_1_TotWhExp",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_AphA",
+            "data_name": "m203_1_AphA",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_AphB",
+            "data_name": "m203_1_AphB",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_AphC",
+            "data_name": "m203_1_AphC",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_PhVphA",
+            "data_name": "m203_1_PhVphA",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_PhVphB",
+            "data_name": "m203_1_PhVphB",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_PhVphC",
+            "data_name": "m203_1_PhVphC",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_WphA",
+            "data_name": "m203_1_WphA",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_WphB",
+            "data_name": "m203_1_WphB",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          },
+          {
+            "data_identifier": "m203_1_WphC",
+            "data_name": "m203_1_WphC",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing SunSpec reader raw official units; energy Wh (not silently converted to kWh); missing/sentinel omit."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "Actual existing SunSpec TCP Common+203, unit ID, dynamic scale, signed/zero/sentinel and zero accumulator omission, malformed/timeout/race PASS; no physical device.",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled",
+    "native_model": "PASS"
+  }
+}

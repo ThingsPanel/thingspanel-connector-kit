@@ -1,0 +1,11 @@
+{
+  "T108": {
+    "state": "BLOCKED",
+    "reason": "Official NH3 firmware2.0.0.009 manual p47 says encrypted Modbus TCP 502, p62 conventional SunSpec, but exact manufacturer information-model reference/register protocol unavailable. Existing SunSpec ordinary TCP cannot assume TLS or disable security; pinned model203 only evidence insufficient. No control, fdbg, query, battery/write mapping or vendor model inference. Need authorized model-specific point source and secure reader compatibility.",
+    "source": "https://kaco-newenergy.com/index.php?eID=dumpFile&f=19498&t=f&token=1609109d2f431234a23d31ae7011277d692f914e"
+  },
+  "T112": {
+    "state": "BLOCKED",
+    "reason": "No official PIKO Hybrid DXS point-ID table/API usage rights; exact evcc uses ID-conditional array selection and sum/subtraction/multiplication across fields, stock P001 JSON pointer cannot implement semantic selection/calculation safely. No PIKO IQ/PLENTICORE substitute or positional array assumption. Need manufacturer-authorized endpoint schema/units/firmware and supported normalized GET path. No config or device calls."
+  }
+}

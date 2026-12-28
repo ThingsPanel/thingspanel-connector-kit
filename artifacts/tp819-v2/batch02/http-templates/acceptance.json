@@ -13,11 +13,11 @@
   {
     "task_id": "T022",
     "artifact": "T022-smartwb.json",
-    "sha256": "ae002dc4e2855b1ccc0083759dfaa3eff2057de2bf2a79c7b534aab15868f6a3",
+    "sha256": "c3fc4ead071161df23dd818413ba8b85e679d03d744e35d1a96304cd9a8f5567",
     "profiles": 1,
     "field_mappings": 12,
     "offline": "passed actual P001 driver and actual native schema overlay",
-    "platform": "not_performed",
+    "platform": "first attempt service-access gate failed; compact voucher retry pending",
     "hardware": "not_performed",
     "release": "not_performed"
   }

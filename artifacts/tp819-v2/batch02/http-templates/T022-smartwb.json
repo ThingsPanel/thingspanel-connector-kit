@@ -26,7 +26,8 @@
   "notes": "Select only smartWB with actual installed meter and firmware exposing all configured fields.",
   "blockers": [
     "Hardware/firmware and physical data unverified. Require explicit local network authorization; plain HTTP only trusted isolated LAN.",
-    "Use path/query allowlist proxy fixed GET /getParameters without query; reject all other methods/paths; generic P001 GET allowlist covers destination only. Never include mutating GET endpoints. No actual user credentials or RFID/user identifiers collected."
+    "Use path/query allowlist proxy fixed GET /getParameters without query; reject all other methods/paths; generic P001 GET allowlist covers destination only. Never include mutating GET endpoints. No actual user credentials or RFID/user identifiers collected.",
+    "Platform service_access.voucher is VARCHAR(999) in backend sql/2.sql. Compact JSON defaults omitted without semantic changes; after choosing real endpoint and static ID, validate serialized voucher length <=999 characters, never truncate. If too long use shorter approved gateway host/stable ID or separate reviewed profile."
   ],
   "profiles": [
     {
@@ -168,98 +169,64 @@
           {
             "key": "vehicle_state_raw",
             "path": "/vehicleState",
-            "unit": "",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "scale": 1
           },
           {
             "key": "current_limit_readback",
             "path": "/maxCurrent",
-            "unit": "A",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "A"
           },
           {
             "key": "session_duration",
             "path": "/duration",
             "unit": "s",
-            "scale": 0.001,
-            "offset": 0,
-            "required": true
+            "scale": 0.001
           },
           {
             "key": "active_power",
             "path": "/actualPower",
             "unit": "W",
-            "scale": 1000,
-            "offset": 0,
-            "required": true
+            "scale": 1000
           },
           {
             "key": "meter_energy",
             "path": "/meterReading",
-            "unit": "kWh",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "kWh"
           },
           {
             "key": "session_energy",
             "path": "/energy",
-            "unit": "kWh",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "kWh"
           },
           {
             "key": "current_l1",
             "path": "/currentP1",
-            "unit": "A",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "A"
           },
           {
             "key": "voltage_l1",
             "path": "/voltageP1",
-            "unit": "V",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "V"
           },
           {
             "key": "current_l2",
             "path": "/currentP2",
-            "unit": "A",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "A"
           },
           {
             "key": "voltage_l2",
             "path": "/voltageP2",
-            "unit": "V",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "V"
           },
           {
             "key": "current_l3",
             "path": "/currentP3",
-            "unit": "A",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "A"
           },
           {
             "key": "voltage_l3",
             "path": "/voltageP3",
-            "unit": "V",
-            "scale": 1,
-            "offset": 0,
-            "required": true
+            "unit": "V"
           }
         ],
         "success_path": "/type",
@@ -621,7 +588,7 @@
   "status": {
     "source_mapping": "verified factual read-only pinned source",
     "offline": "passed actual P001 driver and native schema overlays",
-    "platform": "not_performed",
+    "platform": "initial CI install/reachability and T012 binding passed; T022 service access failed; compact voucher retry pending",
     "hardware": "not_performed",
     "release": "not_performed",
     "control": "disabled",

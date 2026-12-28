@@ -1,0 +1,145 @@
+{
+  "T011": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/evse-din.yaml",
+        "sha256": "9db9c5ca128794cc3f963161941a82633486d1214ef5647c62b4f4febe1888fa"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/evsedin.go",
+        "sha256": "46d2225c81c439fc59a2c4702f4c44a40972f277c15c11764272a5306e7a2dae"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 1002,
+        "constant": "evseRegStatus",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          25,
+          114,
+          119,
+          139,
+          198
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "configured_current_raw",
+        "address": 1000,
+        "constant": "evseRegCurrent",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          24,
+          119,
+          134,
+          139,
+          149,
+          187,
+          193,
+          198
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "firmware_raw",
+        "address": 1005,
+        "constant": "evseRegFirmware",
+        "decoder_marker": "ReadHoldingRegisters",
+        "source_lines": [
+          26,
+          70,
+          77,
+          114,
+          134,
+          193
+        ]
+      }
+    ]
+  },
+  "T014": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/icharge-cion.yaml",
+        "sha256": "c19e2c0f9b15f67cd84fa971600becf61d6f008ffed37c82231347075d9506c6"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 139,
+        "source_line": [
+          21
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "operating_state_raw",
+        "address": 100,
+        "source_line": [
+          28
+        ]
+      }
+    ]
+  },
+  "T015": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/obo.yaml",
+        "sha256": "7017219c056344e1906765ca62b46a7252a674dee56ed438140800080f9320d9"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/obo.go",
+        "sha256": "4adca90246268922f95182d90a963b08847a9b0e083cd60cee50b4a732a9b0d2"
+      }
+    ],
+    "registers": [
+      {
+        "profile": "status-rs485",
+        "key": "cp_status_raw",
+        "address": 11,
+        "constant": "oboRegStatus",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          23,
+          66,
+          102,
+          107,
+          124
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "enable_state_raw",
+        "address": 5,
+        "constant": "oboRegEnable",
+        "decoder_marker": "binary.BigEndian.Uint16",
+        "source_lines": [
+          21,
+          66,
+          107,
+          119,
+          124,
+          134
+        ]
+      },
+      {
+        "profile": "status-rs485",
+        "key": "timeout_config_raw",
+        "address": 28,
+        "constant": "oboRegTimeout",
+        "decoder_marker": "ReadHoldingRegisters",
+        "source_lines": [
+          24,
+          62,
+          94,
+          102,
+          119
+        ]
+      }
+    ]
+  }
+}

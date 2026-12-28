@@ -1,0 +1,2458 @@
+{
+  "task_id": "T004",
+  "task_key": "meter/huawei-meter",
+  "version": "1.0.0-offline",
+  "name": "Huawei / CHINT DTSU666-H (Huawei firmware)",
+  "brand": "Huawei / CHINT",
+  "model": "DTSU666-H (Huawei firmware)",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/huawei-meter",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/huawei-meter.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Huawei firmware only; do not use Sungrow DTSU666 map.",
+  "blockers": [],
+  "profiles": [
+    {
+      "profile": "grid-rs485",
+      "source_usage": "grid-rs485",
+      "transport": "rs485",
+      "default_slave": 11,
+      "notes": "Standalone RS485 meter; not simultaneously at inverter meter port. Forward/reverse kept physical; PV uses reverse as generation.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 2126,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2126,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "forward_energy",
+          "register": 2166,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2166,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "forward_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "reverse_energy",
+          "register": 2174,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2174,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "reverse_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 2102,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2102,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 2104,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2104,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 2106,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2106,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_1",
+          "register": 2110,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2110,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_2",
+          "register": 2112,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2112,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_3",
+          "register": 2114,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2114,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_1",
+          "register": 2128,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2128,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_2",
+          "register": 2130,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2130,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_3",
+          "register": 2132,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2132,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2126,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2166,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "forward_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2174,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "reverse_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2102,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2104,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2106,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2110,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2112,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2114,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2128,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2130,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2132,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Huawei / CHINT DTSU666-H (Huawei firmware) (grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "forward_energy",
+            "nameI18n": {
+              "default": "forward_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "reverse_energy",
+            "nameI18n": {
+              "default": "reverse_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_1",
+            "nameI18n": {
+              "default": "phase_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_2",
+            "nameI18n": {
+              "default": "phase_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_3",
+            "nameI18n": {
+              "default": "phase_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "forward_energy",
+            "data_name": "forward_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "reverse_energy",
+            "data_name": "reverse_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_1",
+            "data_name": "phase_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_2",
+            "data_name": "phase_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_3",
+            "data_name": "phase_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-rs485",
+      "source_usage": "pv-rs485",
+      "transport": "rs485",
+      "default_slave": 11,
+      "notes": "Standalone RS485 meter; not simultaneously at inverter meter port. Forward/reverse kept physical; PV uses reverse as generation.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 2126,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2126,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "active_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "forward_energy",
+          "register": 2166,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2166,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "forward_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "reverse_energy",
+          "register": 2174,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2174,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "reverse_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 2102,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2102,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 2104,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2104,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 2106,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2106,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_1",
+          "register": 2110,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2110,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_2",
+          "register": 2112,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2112,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_3",
+          "register": 2114,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2114,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_1",
+          "register": 2128,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2128,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_1",
+            "EquationListStr": "phase_power_1 * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_2",
+          "register": 2130,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2130,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_2",
+            "EquationListStr": "phase_power_2 * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_3",
+          "register": 2132,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2132,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_3",
+            "EquationListStr": "phase_power_3 * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2126,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "active_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2166,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "forward_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2174,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "reverse_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2102,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2104,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2106,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2110,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2112,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2114,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2128,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_1",
+              "EquationListStr": "phase_power_1 * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2130,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_2",
+              "EquationListStr": "phase_power_2 * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2132,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_3",
+              "EquationListStr": "phase_power_3 * (-1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Huawei / CHINT DTSU666-H (Huawei firmware) (pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "forward_energy",
+            "nameI18n": {
+              "default": "forward_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "reverse_energy",
+            "nameI18n": {
+              "default": "reverse_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_1",
+            "nameI18n": {
+              "default": "phase_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_2",
+            "nameI18n": {
+              "default": "phase_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_3",
+            "nameI18n": {
+              "default": "phase_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "forward_energy",
+            "data_name": "forward_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "reverse_energy",
+            "data_name": "reverse_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_1",
+            "data_name": "phase_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_2",
+            "data_name": "phase_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_3",
+            "data_name": "phase_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-rs485",
+      "source_usage": "charge-rs485",
+      "transport": "rs485",
+      "default_slave": 11,
+      "notes": "Standalone RS485 meter; not simultaneously at inverter meter port. Forward/reverse kept physical; PV uses reverse as generation.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 2126,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2126,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "forward_energy",
+          "register": 2166,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2166,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "forward_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "reverse_energy",
+          "register": 2174,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2174,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "reverse_energy",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_1",
+          "register": 2102,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2102,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_2",
+          "register": 2104,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2104,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_current_3",
+          "register": 2106,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2106,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_current_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_1",
+          "register": 2110,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2110,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_2",
+          "register": 2112,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2112,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_voltage_3",
+          "register": 2114,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2114,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_voltage_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_1",
+          "register": 2128,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2128,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_1",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_2",
+          "register": 2130,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2130,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_2",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "phase_power_3",
+          "register": 2132,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 2132,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "phase_power_3",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2126,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2166,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "forward_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2174,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "reverse_energy",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2102,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2104,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2106,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_current_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2110,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2112,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2114,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_voltage_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2128,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_1",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2130,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_2",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 2132,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "phase_power_3",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Huawei / CHINT DTSU666-H (Huawei firmware) (charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "forward_energy",
+            "nameI18n": {
+              "default": "forward_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "reverse_energy",
+            "nameI18n": {
+              "default": "reverse_energy"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_1",
+            "nameI18n": {
+              "default": "phase_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_2",
+            "nameI18n": {
+              "default": "phase_current_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_current_3",
+            "nameI18n": {
+              "default": "phase_current_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_1",
+            "nameI18n": {
+              "default": "phase_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_2",
+            "nameI18n": {
+              "default": "phase_voltage_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_voltage_3",
+            "nameI18n": {
+              "default": "phase_voltage_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_1",
+            "nameI18n": {
+              "default": "phase_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_2",
+            "nameI18n": {
+              "default": "phase_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "phase_power_3",
+            "nameI18n": {
+              "default": "phase_power_3"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "forward_energy",
+            "data_name": "forward_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "reverse_energy",
+            "data_name": "reverse_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_1",
+            "data_name": "phase_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_2",
+            "data_name": "phase_current_2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_current_3",
+            "data_name": "phase_current_3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_1",
+            "data_name": "phase_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_2",
+            "data_name": "phase_voltage_2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_voltage_3",
+            "data_name": "phase_voltage_3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_1",
+            "data_name": "phase_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_2",
+            "data_name": "phase_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "phase_power_3",
+            "data_name": "phase_power_3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "operator configure 3 polling intervals or according to tenant; actual history and online state unverified",
+    "write_supported": false
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "records": [
+    {
+      "task": "T004",
+      "file": "T004-huawei-meter.json",
+      "source_commit": "7ae512dee0bbe3044890bf4f58e355d9f92a22ca",
+      "tested_source_commit": "3424cf340a6827ff146d6b4847a1b1aedc809459",
+      "sha256": "eec57943e9b8b72e206d7dacc66a9fb56dad5e0957d07f3012bb756cfcc71f3d",
+      "profiles": [
+        {
+          "profile": "grid-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 11
+        },
+        {
+          "profile": "pv-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 11
+        },
+        {
+          "profile": "charge-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 11
+        }
+      ],
+      "ci": 52203824048,
+      "acceptance_sha256": "c2366c342c49af64c920519bfc112c6625f96643634d31d914f9690772783c97"
+    },
+    {
+      "task": "T006",
+      "file": "T006-huawei-sun2000-inverter.json",
+      "source_commit": "7ae512dee0bbe3044890bf4f58e355d9f92a22ca",
+      "tested_source_commit": "3424cf340a6827ff146d6b4847a1b1aedc809459",
+      "sha256": "20ed2d0aa4537c037dcba673c4a4e7dac7eaa00d1217a53f02e5b02e48308abc",
+      "profiles": [
+        {
+          "profile": "pv-rs485",
+          "fields": 3,
+          "transport": "rs485",
+          "slave": 1
+        },
+        {
+          "profile": "pv-tcpip",
+          "fields": 3,
+          "transport": "tcpip",
+          "slave": 1
+        }
+      ],
+      "ci": 52203824048,
+      "acceptance_sha256": "c2366c342c49af64c920519bfc112c6625f96643634d31d914f9690772783c97"
+    },
+    {
+      "task": "T009",
+      "file": "T009-sungrow-inverter.json",
+      "source_commit": "7ae512dee0bbe3044890bf4f58e355d9f92a22ca",
+      "tested_source_commit": "e8daa21c685f89d64642932f97a6a435c9ceabf5",
+      "sha256": "879048c5776c73d1d3a82b89661b036c81d41c01f080e13723be60b7cc93ecc4",
+      "profiles": [
+        {
+          "profile": "grid-rs485",
+          "fields": 2,
+          "transport": "rs485",
+          "slave": 1
+        },
+        {
+          "profile": "grid-tcpip",
+          "fields": 2,
+          "transport": "tcpip",
+          "slave": 1
+        },
+        {
+          "profile": "pv-rs485",
+          "fields": 3,
+          "transport": "rs485",
+          "slave": 1
+        },
+        {
+          "profile": "pv-tcpip",
+          "fields": 3,
+          "transport": "tcpip",
+          "slave": 1
+        }
+      ],
+      "ci": 52204729410,
+      "acceptance_sha256": "626de63af81b9ce6a924e2d4880318edb94f95d3f0a28f5ebdcf1845ca5d1065"
+    },
+    {
+      "task": "T010",
+      "file": "T010-sungrow-meter.json",
+      "source_commit": "7ae512dee0bbe3044890bf4f58e355d9f92a22ca",
+      "tested_source_commit": "e8daa21c685f89d64642932f97a6a435c9ceabf5",
+      "sha256": "6d582cded0dfd09b5ccc0a75ca75dea017e3db058ab826ee91308c9079f0a3c0",
+      "profiles": [
+        {
+          "profile": "grid-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 254
+        },
+        {
+          "profile": "pv-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 254
+        },
+        {
+          "profile": "charge-rs485",
+          "fields": 12,
+          "transport": "rs485",
+          "slave": 254
+        }
+      ],
+      "ci": 52204729410,
+      "acceptance_sha256": "626de63af81b9ce6a924e2d4880318edb94f95d3f0a28f5ebdcf1845ca5d1065"
+    }
+  ],
+  "source_evidence": {
+    "T004": {
+      "sources": [
+        {
+          "file": "huawei-meter.yaml",
+          "sha256": "352fe118ef63d8c96792a40f86f95c424804fbc73222f00eee961f8be5a9fb70",
+          "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/huawei-meter.yaml"
+        }
+      ],
+      "registers": [
+        {
+          "address": 2102,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            58
+          ]
+        },
+        {
+          "address": 2104,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            64
+          ]
+        },
+        {
+          "address": 2106,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            70
+          ]
+        },
+        {
+          "address": 2110,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            77
+          ]
+        },
+        {
+          "address": 2112,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            83
+          ]
+        },
+        {
+          "address": 2114,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            89
+          ]
+        },
+        {
+          "address": 2126,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            26
+          ]
+        },
+        {
+          "address": 2128,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            96
+          ]
+        },
+        {
+          "address": 2130,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            105
+          ]
+        },
+        {
+          "address": 2132,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            114
+          ]
+        },
+        {
+          "address": 2166,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            39,
+            48
+          ]
+        },
+        {
+          "address": 2174,
+          "encoding": "float32",
+          "function_code": 3,
+          "line_numbers": [
+            37,
+            50
+          ]
+        }
+      ]
+    },
+    "T006": {
+      "sources": [
+        {
+          "file": "huawei-sun2000-inverter.yaml",
+          "sha256": "a8141b96b647bff1bdbd9f44ebc41380306330aee520963bf8ebbd65bf6f0065",
+          "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/huawei-sun2000-inverter.yaml"
+        }
+      ],
+      "registers": [
+        {
+          "address": 30075,
+          "encoding": "uint32",
+          "function_code": 3,
+          "line_numbers": [
+            58
+          ]
+        },
+        {
+          "address": 32080,
+          "encoding": "int32nan",
+          "function_code": 3,
+          "line_numbers": [
+            40
+          ]
+        },
+        {
+          "address": 32106,
+          "encoding": "uint32nan",
+          "function_code": 3,
+          "line_numbers": [
+            47
+          ]
+        }
+      ]
+    },
+    "T009": {
+      "sources": [
+        {
+          "file": "sungrow-inverter.yaml",
+          "sha256": "8125536ae9497a100723b2907348b42823975534502a83b18b17b5bef5a1a31b",
+          "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sungrow-inverter.yaml"
+        },
+        {
+          "file": "curtailer-sungrow-inverter.yaml",
+          "sha256": "b2bd016bf2241e3d1910452e23cf35013fc3e6ca3d3675241dd7c25b0bf23b77",
+          "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/sungrow-inverter.yaml",
+          "scope": "Review only; no control implementation."
+        }
+      ],
+      "registers": [
+        {
+          "address": 5000,
+          "encoding": "uint16",
+          "function_code": 4,
+          "line_numbers": [
+            63
+          ]
+        },
+        {
+          "address": 5030,
+          "encoding": "uint32s",
+          "function_code": 4,
+          "line_numbers": [
+            45
+          ]
+        },
+        {
+          "address": 5082,
+          "encoding": "int32s",
+          "function_code": 4,
+          "line_numbers": [
+            29
+          ]
+        },
+        {
+          "address": 5098,
+          "encoding": "uint32s",
+          "function_code": 4,
+          "line_numbers": [
+            35
+          ]
+        },
+        {
+          "address": 5143,
+          "encoding": "uint32s",
+          "function_code": 4,
+          "line_numbers": [
+            52
+          ]
+        }
+      ]
+    },
+    "T010": {
+      "sources": [
+        {
+          "file": "sungrow-meter.yaml",
+          "sha256": "848ac535e82632e5494e767c8fa9526db117410328243430699795b8e0f99ddc",
+          "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sungrow-meter.yaml"
+        }
+      ],
+      "registers": [
+        {
+          "address": 10,
+          "encoding": "uint32",
+          "function_code": 3,
+          "line_numbers": [
+            39,
+            49
+          ]
+        },
+        {
+          "address": 20,
+          "encoding": "uint32",
+          "function_code": 3,
+          "line_numbers": [
+            37,
+            51
+          ]
+        },
+        {
+          "address": 97,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            82
+          ]
+        },
+        {
+          "address": 98,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            89
+          ]
+        },
+        {
+          "address": 99,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            96
+          ]
+        },
+        {
+          "address": 100,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            60
+          ]
+        },
+        {
+          "address": 101,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            67
+          ]
+        },
+        {
+          "address": 102,
+          "encoding": "uint16",
+          "function_code": 3,
+          "line_numbers": [
+            74
+          ]
+        },
+        {
+          "address": 356,
+          "encoding": "int32",
+          "function_code": 3,
+          "line_numbers": [
+            104
+          ]
+        },
+        {
+          "address": 358,
+          "encoding": "int32",
+          "function_code": 3,
+          "line_numbers": [
+            113
+          ]
+        },
+        {
+          "address": 360,
+          "encoding": "int32",
+          "function_code": 3,
+          "line_numbers": [
+            122
+          ]
+        },
+        {
+          "address": 362,
+          "encoding": "int32",
+          "function_code": 3,
+          "line_numbers": [
+            26
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Existing 4 TP819 task artifacts, exact bytes reused. Models drafts only until native tenant API publication. No market or hardware acceptance. No original vendor endorsement; pinned MIT maps, variant firmware unresolved. No backend/installer changes."
+}

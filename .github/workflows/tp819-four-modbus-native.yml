@@ -1,0 +1,57 @@
+name: TP819 four stock Modbus native model pilot
+on:
+  push:
+    branches: [tp819-v2/four-stock-modbus-template-scope]
+permissions:
+  contents: read
+jobs:
+  native-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TP819_PROJECT: tp819-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact existing profile payloads and evidence
+        run: python3 artifacts/tp819-v2/batch01/four-stock-modbus-acceptance/verify.py
+      - name: Reuse original isolated stock lab harness
+        run: |
+          set -euo pipefail
+          expected=e8daa21c685f89d64642932f97a6a435c9ceabf5
+          git fetch --depth=1 origin "$expected"
+          test "$(git rev-parse FETCH_HEAD)" = "$expected"
+          mkdir "$RUNNER_TEMP/tp819-original-harness"
+          git archive "$expected" ci/tp819-templates | tar -xf - -C "$RUNNER_TEMP/tp819-original-harness"
+          export TP819_NATIVE_HARNESS="$RUNNER_TEMP/tp819-original-harness/ci/tp819-templates"
+          python3 - <<'PY'
+          import os,pathlib
+          f=pathlib.Path(os.environ['TP819_NATIVE_HARNESS'])/'run.sh'
+          s=f.read_text()
+          a='CI="$REPO/ci/tp819-templates"';assert s.count(a)==1;s=s.replace(a,'CI="$TP819_NATIVE_HARNESS"')
+          a='python3 "$CI/matrix.py" matrix "$REPO"';assert s.count(a)==1
+          s=s.replace(a,'PYTHONPATH="$CI" python3 "$REPO/artifacts/tp819-v2/batch01/four-stock-modbus-acceptance/native_pilot.py" "$REPO"')
+          tail=s.index("grep -E '^(PASS|FAIL_GATE) (T009-")
+          s=s[:tail]+"""grep -E '^NATIVE (START|PASS|FAIL) ((provider-catalog|T(004|006|009|010)-(grid|pv)-(rs485|tcpip)-(provider|model-create|model-publish|snapshot|template-create|template-readback|validation|native-export)|four-representative-native-export-no-market)( (HTTP [0-9]{3} code ([0-9]+|None)|[A-Za-z]+Error))?)$' "$BASE/private/matrix.log" >> "$E" || true
+          if ((matrix_rc)); then exit "$matrix_rc"; fi
+          note 'PASS NATIVE STOCK REPRESENTATIVE MODELS; package export only, no market or native runtime claim'
+          """
+          f.write_text(s)
+          PY
+          export TP819_LAB_DIR="$RUNNER_TEMP/$TP819_PROJECT/stack"
+          export TP819_EVIDENCE="$RUNNER_TEMP/$TP819_PROJECT/evidence"
+          rc=0
+          sudo env "PATH=$PATH" "GITHUB_ACTIONS=$GITHUB_ACTIONS" "RUNNER_OS=$RUNNER_OS" "RUNNER_ARCH=$RUNNER_ARCH" "RUNNER_TEMP=$RUNNER_TEMP" "TP819_PROJECT=$TP819_PROJECT" "TP819_LAB_DIR=$TP819_LAB_DIR" "TP819_EVIDENCE=$TP819_EVIDENCE" "TP819_NATIVE_HARNESS=$TP819_NATIVE_HARNESS" GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory "GIT_CONFIG_VALUE_0=$PWD" bash "$TP819_NATIVE_HARNESS/run.sh" || rc=$?
+          if sudo test -f "$TP819_EVIDENCE/acceptance.txt"; then
+            sudo chown "$(id -u):$(id -g)" "$(dirname "$TP819_LAB_DIR")" "$TP819_EVIDENCE" "$TP819_EVIDENCE/acceptance.txt"
+          fi
+          exit "$rc"
+      - name: Sanitized native acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540349e92b4886f43607fa02
+        with:
+          name: TP819-four-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/${{ env.TP819_PROJECT }}/evidence/acceptance.txt
+          if-no-files-found: warn
+          retention-days: 30

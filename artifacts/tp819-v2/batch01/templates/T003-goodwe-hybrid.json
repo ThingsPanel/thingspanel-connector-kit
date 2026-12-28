@@ -1,0 +1,490 @@
+{
+  "task_id": "T003",
+  "task_key": "meter/goodwe-hybrid",
+  "version": "1.0.0-offline",
+  "name": "GoodWe ET/EH/BH/BT/ESA Hybrid Inverter",
+  "brand": "GoodWe",
+  "model": "ET/EH/BH/BT/ESA Hybrid Inverter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/goodwe-hybrid",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/goodwe-hybrid.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    },
+    {
+      "source": "curtailer/goodwe-hybrid",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/goodwe-hybrid.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT project; no sponsor requirement in reviewed template. Upstream write paths not used."
+    }
+  ],
+  "manufacturer_references": [
+    "https://br.goodwe.com/Ftp/EN/Downloads/GW_Third-Party-EMS-Protocol_MODBUS-EN.pdf",
+    "https://community.goodwe.com/static/images/2023-05-06322243.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Prefer existing SunSpec driver for compatible standard inverter/meter models 101–103,111–113,201–203,211–213. Its battery mapping not implemented; these are vendor-specific non-SunSpec registers. LIMITED SCOPE: only retained profile/fields were selected in CI52206039859; see scoped README before use. Original OEM aliases are unverified.",
+  "blockers": [
+    "No UDP; extended uint64 meter energy mapping omitted; battery and curtailment writes disabled."
+  ],
+  "profiles": [
+    {
+      "profile": "standard-grid-bank1-tcpip",
+      "source_usage": "standard-grid-bank1-tcpip",
+      "transport": "tcpip",
+      "default_slave": 247,
+      "notes": "Upstream manual non-SunSpec registers. Verify model, bank and firmware; not UDP. Newer meter energy profile not supported by current decoder.",
+      "fields": [
+        {
+          "key": "grid_power",
+          "register": 36025,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Import-positive normalized; upstream negates Pmeter.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 36025,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power",
+            "EquationListStr": "grid_power * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_phase_power_1",
+          "register": 36019,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 36019,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_phase_power_1",
+            "EquationListStr": "grid_phase_power_1 * (-1)",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_voltage_1",
+          "register": 36052,
+          "source_encoding": "uint16nan",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "V",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            65535
+          ],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 36052,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_voltage_1",
+            "EquationListStr": "(grid_voltage_1 == 65535) ? 'invalid' : (grid_voltage_1 * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "grid_current_1",
+          "register": 36055,
+          "source_encoding": "uint16nan",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "A",
+          "scale": 0.1,
+          "invalid_raw_values": [
+            65535
+          ],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 36055,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "grid_current_1",
+            "EquationListStr": "(grid_current_1 == 65535) ? 'invalid' : (grid_current_1 * (0.1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_input_power_1",
+          "register": 35105,
+          "source_encoding": "uint32nan",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [
+            4294967295
+          ],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 35105,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_input_power_1",
+            "EquationListStr": "(pv_input_power_1 == 4294967295) ? 'invalid' : (pv_input_power_1 * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_input_power_2",
+          "register": 35109,
+          "source_encoding": "uint32nan",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [
+            4294967295
+          ],
+          "direction": "read",
+          "note": "Source register; verify exact model/firmware.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 35109,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_input_power_2",
+            "EquationListStr": "(pv_input_power_2 == 4294967295) ? 'invalid' : (pv_input_power_2 * (1))",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [
+        {
+          "key": "pv_power",
+          "formula": "sum(pv_input_power_1..4)",
+          "unit": "W",
+          "reason": "Raw component channels only."
+        }
+      ],
+      "blocked_fields": [
+        "36120/36104 uint64nan extended energy (ETA-G20) not supported by installed gateway decoder; don't use standard counter if firmware reports fixed zero."
+      ],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "standard-grid-bank1-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 36025,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power",
+              "EquationListStr": "grid_power * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 36019,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_phase_power_1",
+              "EquationListStr": "grid_phase_power_1 * (-1)",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 36052,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_voltage_1",
+              "EquationListStr": "(grid_voltage_1 == 65535) ? 'invalid' : (grid_voltage_1 * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 36055,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "grid_current_1",
+              "EquationListStr": "(grid_current_1 == 65535) ? 'invalid' : (grid_current_1 * (0.1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 35105,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_input_power_1",
+              "EquationListStr": "(pv_input_power_1 == 4294967295) ? 'invalid' : (pv_input_power_1 * (1))",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 35109,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_input_power_2",
+              "EquationListStr": "(pv_input_power_2 == 4294967295) ? 'invalid' : (pv_input_power_2 * (1))",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "GoodWe ET/EH/BH/BT/ESA Hybrid Inverter (standard-grid-bank1-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; no live verification."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power",
+            "nameI18n": {
+              "default": "grid_power"
+            },
+            "descriptionI18n": {
+              "default": "Import-positive normalized; upstream negates Pmeter."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_phase_power_1",
+            "nameI18n": {
+              "default": "grid_phase_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_voltage_1",
+            "nameI18n": {
+              "default": "grid_voltage_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_current_1",
+            "nameI18n": {
+              "default": "grid_current_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power_1",
+            "nameI18n": {
+              "default": "pv_input_power_1"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power_2",
+            "nameI18n": {
+              "default": "pv_input_power_2"
+            },
+            "descriptionI18n": {
+              "default": "Source register; verify exact model/firmware."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 12
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power",
+            "data_name": "grid_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Import-positive normalized; upstream negates Pmeter."
+          },
+          {
+            "data_identifier": "grid_phase_power_1",
+            "data_name": "grid_phase_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "grid_voltage_1",
+            "data_name": "grid_voltage_1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "grid_current_1",
+            "data_name": "grid_current_1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "pv_input_power_1",
+            "data_name": "pv_input_power_1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          },
+          {
+            "data_identifier": "pv_input_power_2",
+            "data_name": "pv_input_power_2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source register; verify exact model/firmware."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "verified_against_versioned_upstream_markers",
+    "offline": "pass_existing_modbus_parser_and_native_draft",
+    "platform": "passed_official_stock_v1410_synthetic_selected_profile_only_CI52206039859",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC (no device timestamp claimed)",
+    "good_zero": "retain",
+    "failure": "no measurement / stale; never convert missing to zero",
+    "offline_timeout": "Actual fixture child heartbeat 120s, poll 15s; choose authorized tenant/device-specific profile separately; synthetic last-value and gateway lifecycle tested only.",
+    "write_supported": false
+  }
+}

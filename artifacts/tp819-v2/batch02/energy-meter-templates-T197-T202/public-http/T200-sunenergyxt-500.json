@@ -1,0 +1,315 @@
+{
+  "task_id": "T200",
+  "task_key": "meter/sunenergyxt-500",
+  "version": "1.0.0-offline",
+  "name": "SunEnergyXT 500 / 500 PRO",
+  "brand": "SunEnergyXT",
+  "model": "SunEnergyXT SunEnergyXT 500 / 500 PRO",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/sunenergyxt-500",
+      "model": "SunEnergyXT SunEnergyXT 500 / 500 PRO",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sunenergyxt-500.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://github.com/SunEnergyXT/SunEnergyXT-500-Series/blob/950d9d6981c3493bc652ee056eccb54c84924ffc/API.en.md"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Public manufacturer MIT repository documented local GET /read, stable business fields under state.reported. No write/control/capacity/setpoint; one actual head unit only. Source auth not specified in stable docs, no credentials guessed.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Never turn on local mode merely for monitoring because this changes cloud control availability. Only authorized existing endpoint. GP is raw grid-port power, site grid meter/external topology not inferred. SOC range guard/physical freshness and actual auth/model/firmware remain deployment blockers."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-port",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "grid_port_power_import_positive",
+          "path": "/state/reported/GP",
+          "unit": "W",
+          "scale": -1,
+          "required": true,
+          "direction": "read",
+          "note": "Document GP export-positive; only site-grid if actual external meter topology verified."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://sunenergyxt.example.invalid/read",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-assigned-device",
+        "fields": [
+          {
+            "key": "grid_port_power_import_positive",
+            "path": "/state/reported/GP",
+            "unit": "W",
+            "scale": -1
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Existing configured local read service only; never enable local mode or change zero feed-in. Operator confirms exact model, port, authorized endpoint CIDR and current firmware.",
+      "model_draft": {
+        "name": "SunEnergyXT 500 / 500 PRO (grid-port)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_port_power_import_positive",
+            "nameI18n": {
+              "default": "grid_port_power_import_positive"
+            },
+            "descriptionI18n": {
+              "default": "Document GP export-positive; only site-grid if actual external meter topology verified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_port_power_import_positive",
+            "data_name": "grid_port_power_import_positive",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Document GP export-positive; only site-grid if actual external meter topology verified."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "pv_input_power",
+          "path": "/state/reported/PV",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "DC PV input power, not AC generation."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://sunenergyxt.example.invalid/read",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-assigned-device",
+        "fields": [
+          {
+            "key": "pv_input_power",
+            "path": "/state/reported/PV",
+            "unit": "W"
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Existing configured local read service only; never enable local mode or change zero feed-in. Operator confirms exact model, port, authorized endpoint CIDR and current firmware.",
+      "model_draft": {
+        "name": "SunEnergyXT 500 / 500 PRO (pv)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_input_power",
+            "nameI18n": {
+              "default": "pv_input_power"
+            },
+            "descriptionI18n": {
+              "default": "DC PV input power, not AC generation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_input_power",
+            "data_name": "pv_input_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "DC PV input power, not AC generation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "battery_power_discharge_positive",
+          "path": "/state/reported/BP",
+          "unit": "W",
+          "scale": -1,
+          "required": true,
+          "direction": "read",
+          "note": "Vendor charge-positive raw reversed to discharge-positive."
+        },
+        {
+          "key": "system_soc",
+          "path": "/state/reported/SC",
+          "unit": "%",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "Vendor total SOC; runtime does not enforce valid 0..100; deploy gate held."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://sunenergyxt.example.invalid/read",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "operator-assigned-device",
+        "fields": [
+          {
+            "key": "battery_power_discharge_positive",
+            "path": "/state/reported/BP",
+            "unit": "W",
+            "scale": -1
+          },
+          {
+            "key": "system_soc",
+            "path": "/state/reported/SC",
+            "unit": "%"
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "notes": "Existing configured local read service only; never enable local mode or change zero feed-in. Operator confirms exact model, port, authorized endpoint CIDR and current firmware.",
+      "model_draft": {
+        "name": "SunEnergyXT 500 / 500 PRO (battery)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_discharge_positive",
+            "nameI18n": {
+              "default": "battery_power_discharge_positive"
+            },
+            "descriptionI18n": {
+              "default": "Vendor charge-positive raw reversed to discharge-positive."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "system_soc",
+            "nameI18n": {
+              "default": "system_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor total SOC; runtime does not enforce valid 0..100; deploy gate held."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_discharge_positive",
+            "data_name": "battery_power_discharge_positive",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor charge-positive raw reversed to discharge-positive."
+          },
+          {
+            "data_identifier": "system_soc",
+            "data_name": "system_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor total SOC; runtime does not enforce valid 0..100; deploy gate held."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "partial P001 source-shape loopback/native PASS",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

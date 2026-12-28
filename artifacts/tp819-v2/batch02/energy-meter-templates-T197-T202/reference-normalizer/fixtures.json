@@ -1,0 +1,1 @@
+{"raw":{"device_id":"fixture-only","timestamp":"1798416000","16.7.0":"-0.125 kW","1.8.0":"125000 Wh","2.8.0":"0 kWh"},"normalized":{"grid_net_power":-125,"total_import_energy":125,"total_export_energy":0}}

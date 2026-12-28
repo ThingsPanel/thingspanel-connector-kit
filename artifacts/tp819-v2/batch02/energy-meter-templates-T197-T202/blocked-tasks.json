@@ -1,0 +1,27 @@
+[
+  {
+    "id": "T197",
+    "reason": "Official protocol differs from existing model/method allowlisting; actual negative test confirms support absent; no alias/fallback/new repo. Separate additive existing runtime support required.",
+    "references": [
+      "https://help.sonoff.tech/docs/PRO-3PCT120_EnergyMeter",
+      "https://help.sonoff.tech/docs/PRO-3PCT120_Authentication",
+      "https://help.sonoff.tech/docs/PRO-3PCT120_RPCChannels"
+    ]
+  },
+  {
+    "id": "T198",
+    "reason": "Exact vendor register protocol public authorized copy absent; search result marked confidential not fetched. No config.",
+    "references": [
+      "https://components.solar-log.com/api/documents/EN/SolarLog_Components_connection_manual.pdf",
+      "https://www.memodo.cz/media/pdf/de/07/d6/memodo-ads-tec-power-booster-gss0608-online_handbuch_gss0608_b02c5468dcc676eada84592145de88c9.pdf"
+    ]
+  },
+  {
+    "id": "T201",
+    "reason": "Official datasheet/manual confirms transports only, exact iHM points unavailable; no curtailment or inferred model register map.",
+    "references": [
+      "https://uk.sungrowpower.com/upload/file/20250723/EN_DS_iHomeManager_Datasheet.pdf",
+      "https://info-support.sungrowpower.com/application/pdf/2025/07/05/iHomeManager-UEN-202504.pdf"
+    ]
+  }
+]

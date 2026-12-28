@@ -1,0 +1,174 @@
+{
+  "tasks": [
+    {
+      "kind": "设备模板",
+      "key": "meter/sonoff-pro-3pct120",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "复用 sonoff-local · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "meter/sonoff-pro-3pct120",
+          "model": "SONOFF Pro-3PCT120",
+          "policy": "免费",
+          "method": "复用 sonoff-local · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sonoff-pro-3pct120.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T197",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "复用 sonoff-local"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/storaxe",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表",
+      "items": [
+        {
+          "source": "meter/storaxe",
+          "model": "Ads-tec StoraXe",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/storaxe.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T198",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/stromleser",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "meter/stromleser",
+          "model": "stromleser.one IR Reader",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/stromleser.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T199",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/sunenergyxt-500",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "meter/sunenergyxt-500",
+          "model": "SunEnergyXT SunEnergyXT 500 / 500 PRO",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sunenergyxt-500.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T200",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/sungrow-ihm",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "Modbus 点表 · 限功率按型号单验，勿将写入扩至全系列 / Modbus 点表",
+      "items": [
+        {
+          "source": "curtailer/sungrow-ihm",
+          "model": "Sungrow iHomeManager (iHM)",
+          "policy": "免费",
+          "method": "Modbus 点表 · 限功率按型号单验，勿将写入扩至全系列",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/sungrow-ihm.yaml",
+          "license": "",
+          "category": "限功率",
+          "cloud": false
+        },
+        {
+          "source": "meter/sungrow-ihm",
+          "model": "Sungrow iHomeManager (iHM)",
+          "policy": "免费",
+          "method": "Modbus 点表",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sungrow-ihm.yaml",
+          "license": "",
+          "category": "计量与光储",
+          "cloud": false
+        }
+      ],
+      "id": "T201",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "Modbus 点表"
+    },
+    {
+      "kind": "设备模板",
+      "key": "meter/tasmota",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "charger/tasmota",
+          "model": "Tasmota single phase",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/tasmota.yaml",
+          "license": "",
+          "category": "开关插座",
+          "cloud": false
+        },
+        {
+          "source": "meter/tasmota",
+          "model": "Tasmota Tasmota (1 Phase + SML Meter)",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/tasmota.yaml",
+          "license": "",
+          "category": "开关插座",
+          "cloud": false
+        }
+      ],
+      "id": "T202",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    }
+  ]
+}

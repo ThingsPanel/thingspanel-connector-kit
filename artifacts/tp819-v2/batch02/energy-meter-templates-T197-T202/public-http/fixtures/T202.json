@@ -1,0 +1,74 @@
+{
+  "status8-read-only": {
+    "normal": {
+      "payload": {
+        "StatusSNS": {
+          "ENERGY": {
+            "Power": -8,
+            "Total": 24.75,
+            "Voltage": 230.2,
+            "Current": 0.12
+          }
+        }
+      },
+      "expected": {
+        "power_raw": -8,
+        "energy_total": 24.75,
+        "voltage": 230.2,
+        "current": 0.12
+      }
+    },
+    "zero": {
+      "payload": {
+        "StatusSNS": {
+          "ENERGY": {
+            "Power": 0,
+            "Total": 0,
+            "Voltage": 0,
+            "Current": 0
+          }
+        }
+      },
+      "expected": {
+        "power_raw": 0,
+        "energy_total": 0,
+        "voltage": 0,
+        "current": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "StatusSNS": {
+          "ENERGY": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "StatusSNS": {
+          "ENERGY": {
+            "Power": null,
+            "Total": null,
+            "Voltage": null,
+            "Current": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "other_schema": {
+      "payload": {
+        "StatusSNS": {
+          "SML": {
+            "Power": -8,
+            "Total": 24.75,
+            "Voltage": 230.2,
+            "Current": 0.12
+          }
+        }
+      },
+      "reject": true
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "task_id": "T202",
+  "task_key": "meter/tasmota",
+  "version": "1.0.0-offline",
+  "name": "Tasmota existing MQTT alternative",
+  "brand": "Tasmota",
+  "model": "Tasmota single phase",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "charger/tasmota",
+      "model": "Tasmota single phase",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/tasmota.yaml",
+      "license": "",
+      "category": "开关插座",
+      "cloud": false
+    },
+    {
+      "source": "meter/tasmota",
+      "model": "Tasmota Tasmota (1 Phase + SML Meter)",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/tasmota.yaml",
+      "license": "",
+      "category": "开关插座",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://tasmota.github.io/docs/devices/Sonoff-Pow-R2/",
+    "https://tasmota.github.io/docs/Commands/",
+    "https://tasmota.github.io/docs/MQTT/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Existing Tasmota MQTT reader supports authorized discovery + live SENSOR frame, not original HTTP interface, partial reuse option only.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Source must publish live SENSOR in bounded sample window with authorized discovery/ACL/prefix. Not an HTTP substitution, no SML fields or switch command."
+  ],
+  "profiles": [
+    {
+      "profile": "mqtt-native-energy-read-only",
+      "transport": "mqtt-existing",
+      "fields": [
+        {
+          "key": "p_454e455247592f506f776572",
+          "unit": "W",
+          "source_path": "ENERGY/Power",
+          "direction": "read",
+          "note": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+        },
+        {
+          "key": "p_454e455247592f546f74616c",
+          "unit": "kWh",
+          "source_path": "ENERGY/Total",
+          "direction": "read",
+          "note": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+        },
+        {
+          "key": "p_454e455247592f566f6c74616765",
+          "unit": "V",
+          "source_path": "ENERGY/Voltage",
+          "direction": "read",
+          "note": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+        },
+        {
+          "key": "p_454e455247592f43757272656e74",
+          "unit": "A",
+          "source_path": "ENERGY/Current",
+          "direction": "read",
+          "note": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-tasmota",
+      "exact_source": "9b44f1cca42547a15423f720eef3774561514fa5",
+      "model_draft": {
+        "name": "Tasmota single-phase ENERGY (mqtt-native-energy)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "p_454e455247592f506f776572",
+            "nameI18n": {
+              "default": "p_454e455247592f506f776572"
+            },
+            "descriptionI18n": {
+              "default": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "p_454e455247592f546f74616c",
+            "nameI18n": {
+              "default": "p_454e455247592f546f74616c"
+            },
+            "descriptionI18n": {
+              "default": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "p_454e455247592f566f6c74616765",
+            "nameI18n": {
+              "default": "p_454e455247592f566f6c74616765"
+            },
+            "descriptionI18n": {
+              "default": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "p_454e455247592f43757272656e74",
+            "nameI18n": {
+              "default": "p_454e455247592f43757272656e74"
+            },
+            "descriptionI18n": {
+              "default": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "p_454e455247592f506f776572",
+            "data_name": "p_454e455247592f506f776572",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+          },
+          {
+            "data_identifier": "p_454e455247592f546f74616c",
+            "data_name": "p_454e455247592f546f74616c",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+          },
+          {
+            "data_identifier": "p_454e455247592f566f6c74616765",
+            "data_name": "p_454e455247592f566f6c74616765",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+          },
+          {
+            "data_identifier": "p_454e455247592f43757272656e74",
+            "data_name": "p_454e455247592f43757272656e74",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual MQTT flattened raw numeric ENERGY shape; no signed grid/PV or charger role inference."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "partial HTTP synthetic/read-only existing MQTT parse/native PASS; no protected source",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "authenticated_org_repos": 295,
+  "matching_repos": [
+    "thingspanel-connector-http-poll",
+    "thingspanel-connector-sonoff-local",
+    "thingspanel-connector-tasmota"
+  ],
+  "market_counts": {
+    "plugins": 63,
+    "templates": 16
+  },
+  "market_reuse": [
+    {
+      "plugin_id": "http-poll",
+      "name": "HTTP 主动采集（只读）",
+      "version": "1.0.1",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-http-poll",
+      "image": "ghcr.io/thingspanel/thingspanel-connector-http-poll@sha256:19a12d71a2304f053565dca6bb71601098677d6561a16878e0b1705693279c7b"
+    },
+    {
+      "plugin_id": "sonoff-local",
+      "name": "SONOFF OpenEdge 本地采集（只读）",
+      "version": "1.0.1",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-sonoff-local",
+      "image": "ghcr.io/thingspanel/thingspanel-connector-sonoff-local@sha256:18d1b4610860962e6f3f1167ce79ccdff995d6595b4c8d5bcba7e7c5239d6a5a"
+    },
+    {
+      "plugin_id": "tasmota",
+      "name": "Tasmota MQTT",
+      "version": "1.0.0",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-tasmota",
+      "image": "ghcr.io/thingspanel/thingspanel-connector-tasmota@sha256:81d56801f2eeac66568089503b5d0312edffb93e0b34476187a4a121bcefe11c"
+    }
+  ],
+  "exact_pr_queries": {
+    "sonoff": [],
+    "storaxe": [],
+    "stromleser": [],
+    "sunenergyxt": [],
+    "sungrow": [],
+    "tasmota": []
+  },
+  "note": "No private tenant data queried."
+}

@@ -1,0 +1,47 @@
+{
+  "evcc_commit": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "sunenergy_vendor_commit": "950d9d6981c3493bc652ee056eccb54c84924ffc",
+  "files": {
+    "sunenergyxt-500.yaml": {
+      "sha256": "c4a83de0cba27d92ea90421bd21ce89be3b56e7ece10c6d34ae180d883b820e3",
+      "bytes": 6124
+    },
+    "tasmota.yaml": {
+      "sha256": "941c3796a4cb6a853f0501b467c5f21a4b771ce2dd660dab77dae8e7d50b690b",
+      "bytes": 774
+    },
+    "stromleser.yaml": {
+      "sha256": "3da857978d32b0b8f792674a206ca065e2d6f63e250831d1f6f5fd20ffe5e8c2",
+      "bytes": 1379
+    },
+    "sungrow-ihm.yaml": {
+      "sha256": "44dd175368a18477241c0db868614a4ce93ab0cd04c6c3bf7ecfc264686d8e5e",
+      "bytes": 3007
+    },
+    "sonoff-pro-3pct120.yaml": {
+      "sha256": "3b51e46e8bf858dcec4c4961cc2f4355322a28e9f32f13c44a1bef48a9ced7d8",
+      "bytes": 1812
+    },
+    "storaxe.yaml": {
+      "sha256": "919b7e1fee362569ca47c3ca5beb7a7950cccf614d93e25e7bac0f330f2bd7eb",
+      "bytes": 2167
+    },
+    "sunenergy-api.md": {
+      "sha256": "374dfcc26a1090d30638005cebb54b5e0bd80ec55291c049c3cda700688e6712",
+      "bytes": 20043
+    },
+    "sonoff-EnergyMeter.html": {
+      "sha256": "294dfcb7c90232fa361aecde5bbd236e525a4995612f2f0bc96972613198fd42",
+      "bytes": 608971
+    },
+    "sonoff-Authentication.html": {
+      "sha256": "448c3a9cf4d6e421ec602585c371360e01408e5765ac2d26e66ad51a6fb5c55b",
+      "bytes": 596958
+    },
+    "sonoff-RPCChannels.html": {
+      "sha256": "b9717896bb9569ded3deeb9de15df26497fb2a6a050a8afc050c3178e3aba21f",
+      "bytes": 595948
+    }
+  },
+  "note": "Public manufacturer docs hash only; confidential StoraXe search result not fetched. No upstream payloads copied."
+}

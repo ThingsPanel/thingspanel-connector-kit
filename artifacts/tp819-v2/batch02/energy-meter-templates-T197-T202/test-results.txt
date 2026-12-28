@@ -1,0 +1,70 @@
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T200/grid-port
+=== RUN   TestTP819HTTPTemplateCases/T200/pv
+=== RUN   TestTP819HTTPTemplateCases/T200/battery
+=== RUN   TestTP819HTTPTemplateCases/T202/status8-read-only
+--- PASS: TestTP819HTTPTemplateCases (0.03s)
+    --- PASS: TestTP819HTTPTemplateCases/T200/grid-port (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T200/pv (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T200/battery (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T202/status8-read-only (0.01s)
+=== RUN   TestTP819T199SourceStringGapAndNormalizedFixture
+--- PASS: TestTP819T199SourceStringGapAndNormalizedFixture (0.00s)
+=== RUN   TestTP819T202CredentialQueryBlocked
+--- PASS: TestTP819T202CredentialQueryBlocked (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	1.477s
+=== RUN   TestTP819T197ExactExistingReaderRejectsDifferentModel
+    tp819_temp_test.go:29: existing 1.0.1 model and method guards reject T197; no auth changes or fallback
+--- PASS: TestTP819T197ExactExistingReaderRejectsDifferentModel (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-sonoff-local	1.409s
+go: downloading github.com/mochi-mqtt/server/v2 v2.7.9
+go: downloading golang.org/x/net v0.33.0
+go: downloading github.com/rs/xid v1.4.0
+=== RUN   TestLiveMQTT
+time=2026-12-28T09:35:33.955+08:00 level=INFO msg="added hook" hook=allow-all-auth
+time=2026-12-28T09:35:33.955+08:00 level=INFO msg="attached listener" id=fixture protocol=tcp address=127.0.0.1:62835
+time=2026-12-28T09:35:33.955+08:00 level=INFO msg="mochi mqtt starting" version=2.7.9
+time=2026-12-28T09:35:33.956+08:00 level=INFO msg="mochi mqtt server started"
+time=2026-12-28T09:35:41.972+08:00 level=WARN msg="" listener=fixture error=EOF
+time=2026-12-28T09:35:41.973+08:00 level=WARN msg="" listener=fixture error=EOF
+time=2026-12-28T09:35:42.124+08:00 level=INFO msg="gracefully stopping server"
+time=2026-12-28T09:35:42.124+08:00 level=WARN msg="" listener=fixture error="read tcp 127.0.0.1:62835->127.0.0.1:62836: use of closed network connection"
+time=2026-12-28T09:35:42.125+08:00 level=INFO msg="stopping hook" hook=allow-all-auth
+time=2026-12-28T09:35:42.125+08:00 level=INFO msg="mochi mqtt server stopped"
+--- PASS: TestLiveMQTT (8.17s)
+=== RUN   TestTP819T202ExistingMQTTEnergyShape
+--- PASS: TestTP819T202ExistingMQTTEnergyShape (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-tasmota	9.576s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T200
+    tp819_temp_test.go:59: 3 profiles, 4 native fields validated
+=== RUN   TestTP819NativeDrafts/T202
+    tp819_temp_test.go:59: 1 profiles, 4 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T200 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T202 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.330s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T199
+    tp819_temp_test.go:59: 1 profiles, 3 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T199 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.199s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T202
+    tp819_temp_test.go:59: 1 profiles, 4 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T202 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.101s
+test_conversion (test_stromleser.Tests.test_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

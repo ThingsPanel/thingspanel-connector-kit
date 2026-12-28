@@ -1,0 +1,77 @@
+{
+  "source_commits": {
+    "p001": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+    "sonoff": "4b881515c2c779060d3d788ef17e9f68e2c3ce3d",
+    "tasmota": "9b44f1cca42547a15423f720eef3774561514fa5",
+    "native": "7014310ce5296b269c0bcd086713aaa72f7fe9c2"
+  },
+  "test_sha256": "6c380f9af7018f222186470e60336ead356218bb46a18a3f664cbf265ef1799d",
+  "tasks": [
+    {
+      "id": "T197",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "negative existing model/method rejection only",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T198",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "not_run",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T199",
+      "profile_count": 1,
+      "field_count": 3,
+      "offline": "reference-only normalized loopback/native/pass; actual source rejected, no adapter",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T200",
+      "profile_count": 3,
+      "field_count": 4,
+      "offline": "partial P001 source-shape loopback/native PASS",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T201",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "not_run",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T202",
+      "profile_count": 2,
+      "field_count": 8,
+      "offline": "partial HTTP synthetic/read-only existing MQTT parse/native PASS; no protected source",
+      "provider_config_complete": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    }
+  ]
+}

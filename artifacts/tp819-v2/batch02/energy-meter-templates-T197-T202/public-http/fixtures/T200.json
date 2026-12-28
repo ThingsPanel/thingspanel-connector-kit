@@ -1,0 +1,170 @@
+{
+  "grid-port": {
+    "normal": {
+      "payload": {
+        "state": {
+          "reported": {
+            "GP": -345
+          }
+        }
+      },
+      "expected": {
+        "grid_port_power_import_positive": 345
+      }
+    },
+    "zero": {
+      "payload": {
+        "state": {
+          "reported": {
+            "GP": 0
+          }
+        }
+      },
+      "expected": {
+        "grid_port_power_import_positive": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "state": {
+          "reported": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "state": {
+          "reported": {
+            "GP": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "desired_only": {
+      "payload": {
+        "state": {
+          "desired": {
+            "GP": -345
+          }
+        }
+      },
+      "reject": true
+    }
+  },
+  "pv": {
+    "normal": {
+      "payload": {
+        "state": {
+          "reported": {
+            "PV": 735
+          }
+        }
+      },
+      "expected": {
+        "pv_input_power": 735
+      }
+    },
+    "zero": {
+      "payload": {
+        "state": {
+          "reported": {
+            "PV": 0
+          }
+        }
+      },
+      "expected": {
+        "pv_input_power": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "state": {
+          "reported": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "state": {
+          "reported": {
+            "PV": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "desired_only": {
+      "payload": {
+        "state": {
+          "desired": {
+            "PV": 735
+          }
+        }
+      },
+      "reject": true
+    }
+  },
+  "battery": {
+    "normal": {
+      "payload": {
+        "state": {
+          "reported": {
+            "BP": -123,
+            "SC": 54
+          }
+        }
+      },
+      "expected": {
+        "battery_power_discharge_positive": 123,
+        "system_soc": 54
+      }
+    },
+    "zero": {
+      "payload": {
+        "state": {
+          "reported": {
+            "BP": 0,
+            "SC": 0
+          }
+        }
+      },
+      "expected": {
+        "battery_power_discharge_positive": 0,
+        "system_soc": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "state": {
+          "reported": {}
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "state": {
+          "reported": {
+            "BP": null,
+            "SC": null
+          }
+        }
+      },
+      "reject": true
+    },
+    "desired_only": {
+      "payload": {
+        "state": {
+          "desired": {
+            "BP": -123,
+            "SC": 54
+          }
+        }
+      },
+      "reject": true
+    }
+  }
+}

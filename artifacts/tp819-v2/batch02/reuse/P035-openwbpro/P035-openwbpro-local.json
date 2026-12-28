@@ -1,0 +1,342 @@
+{
+  "task_id": "P035",
+  "name": "openWB Pro 本地只读",
+  "fee": "免费",
+  "reuse_connector": "http-poll",
+  "tested_connector_commit": "cb80cab0f874824e4af2f2d309614c023914072f",
+  "source_refs": [
+    "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/openwb-pro.yaml",
+    "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/openwb-pro.go",
+    "https://openwb.de/main/inbetriebnahme-openwb-series2/"
+  ],
+  "profiles": [
+    {
+      "profile": "openwb-pro",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/connect.php",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "device_id_path": "/serial",
+        "timestamp_path": "/timestamp",
+        "timestamp_mode": "unix",
+        "fields": [
+          {
+            "key": "power",
+            "path": "/power_all",
+            "required": true,
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "import_energy",
+            "path": "/imported",
+            "required": true,
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "export_energy",
+            "path": "/exported",
+            "required": true,
+            "unit": "kWh",
+            "scale": 0.001
+          },
+          {
+            "key": "plug_state",
+            "path": "/plug_state",
+            "required": true
+          },
+          {
+            "key": "charge_state",
+            "path": "/charge_state",
+            "required": true
+          },
+          {
+            "key": "power_l1",
+            "path": "/powers/0",
+            "required": false,
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "current_l1",
+            "path": "/currents/0",
+            "required": false,
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "voltage_l1",
+            "path": "/voltages/0",
+            "required": false,
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "power_l2",
+            "path": "/powers/1",
+            "required": false,
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "current_l2",
+            "path": "/currents/1",
+            "required": false,
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "voltage_l2",
+            "path": "/voltages/1",
+            "required": false,
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "power_l3",
+            "path": "/powers/2",
+            "required": false,
+            "unit": "W",
+            "scale": 1
+          },
+          {
+            "key": "current_l3",
+            "path": "/currents/2",
+            "required": false,
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "voltage_l3",
+            "path": "/voltages/2",
+            "required": false,
+            "unit": "V",
+            "scale": 1
+          },
+          {
+            "key": "phases_actual",
+            "path": "/phases_actual",
+            "required": false,
+            "scale": 1
+          },
+          {
+            "key": "phases_target",
+            "path": "/phases_target",
+            "required": false,
+            "scale": 1
+          },
+          {
+            "key": "phases_in_use",
+            "path": "/phases_in_use",
+            "required": false,
+            "scale": 1
+          },
+          {
+            "key": "offered_current",
+            "path": "/offered_current",
+            "required": false,
+            "unit": "A",
+            "scale": 1
+          },
+          {
+            "key": "soc_value",
+            "path": "/soc_value",
+            "required": false,
+            "unit": "%",
+            "scale": 1
+          },
+          {
+            "key": "version",
+            "path": "/version",
+            "required": false,
+            "scale": 1
+          },
+          {
+            "key": "evse_signaling",
+            "path": "/evse_signaling",
+            "required": false
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power",
+            "data_name": "power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "import_energy",
+            "data_name": "import_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "export_energy",
+            "data_name": "export_energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "plug_state",
+            "data_name": "plug_state",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "charge_state",
+            "data_name": "charge_state",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "power_l1",
+            "data_name": "power_l1",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "current_l1",
+            "data_name": "current_l1",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "voltage_l1",
+            "data_name": "voltage_l1",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "power_l2",
+            "data_name": "power_l2",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "current_l2",
+            "data_name": "current_l2",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "voltage_l2",
+            "data_name": "voltage_l2",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "power_l3",
+            "data_name": "power_l3",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "current_l3",
+            "data_name": "current_l3",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "voltage_l3",
+            "data_name": "voltage_l3",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "phases_actual",
+            "data_name": "phases_actual",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "phases_target",
+            "data_name": "phases_target",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "phases_in_use",
+            "data_name": "phases_in_use",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "offered_current",
+            "data_name": "offered_current",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "soc_value",
+            "data_name": "soc_value",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "version",
+            "data_name": "version",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          },
+          {
+            "data_identifier": "evse_signaling",
+            "data_name": "evse_signaling",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "openWB Pro read-only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ]
+}

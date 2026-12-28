@@ -1,0 +1,391 @@
+{
+  "task_id": "P003",
+  "task_key": "batterx-local",
+  "name": "batterX Home",
+  "brand": "batterX",
+  "model": "Home",
+  "version": "1.0.0-offline",
+  "policy": "免费",
+  "delivery_type": "P001 reusable read-only model profiles; cancels duplicate independent plugin repository proposal",
+  "plugin_dependency": "thingspanel-connector-http-poll",
+  "source_items": [
+    {
+      "source": "meter/batterx",
+      "policy": "免费",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/batterx.yaml",
+      "license_review": "MIT pinned project; no sponsor marker in this template. Source facts from manufacturer; no write-control path implemented."
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "Get CurrentState",
+      "url": "https://github.com/batterX/LiveSmart-Home/wiki/Get-CurrentState"
+    },
+    {
+      "name": "CurrentState ID table",
+      "url": "https://github.com/batterX/LiveSmart-Home/wiki/CurrentState-IDs"
+    },
+    {
+      "name": "Local API usage limits",
+      "url": "https://batterx.gitbook.io/batterx-livex-api"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "notes": "Select ONE profile per physical unit; the same asset identity should be unique. Both use one fixed GET JSON call. Device source logtime is a timezone-less string; do not substitute it for capture time. Grid raw sign per firmware; battery follows pinned evcc positive charge/negative discharge. Pv external variant requires valid external meter field, never fills missing as zero.",
+  "blockers": [
+    "No real firmware/physical device verified; source logtime freshness/timezone and grid direction require on-site verification.",
+    "GET API can also mutate with different query; require egress gateway exact method/path/query and static upstream target, not just a CIDR or GET-only label. No such production gateway deployed.",
+    "No platform synthetic test until dedicated P003 branch acceptance succeeds."
+  ],
+  "profiles": [
+    {
+      "profile": "local-pv",
+      "transport": "http",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "fields": [
+        {
+          "key": "grid_power_w",
+          "path": "/2913/0",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "pv_local_power_w",
+          "path": "/1634/0",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "battery_power_w",
+          "path": "/1121/1",
+          "scale": -1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "soc_pct",
+          "path": "/1074/1",
+          "scale": 1,
+          "unit": "%",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "source_logtime",
+          "path": "/logtime",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "pv_total_power_w",
+          "path": "/1634/0",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://192.0.2.31/api.php?get=currentstate",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 5,
+        "records_path": "",
+        "static_device_id": "batterx-home-asset",
+        "fields": [
+          {
+            "key": "grid_power_w",
+            "path": "/2913/0",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "pv_local_power_w",
+            "path": "/1634/0",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_power_w",
+            "path": "/1121/1",
+            "scale": -1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "soc_pct",
+            "path": "/1074/1",
+            "scale": 1,
+            "unit": "%",
+            "required": true
+          },
+          {
+            "key": "source_logtime",
+            "path": "/logtime",
+            "required": true
+          },
+          {
+            "key": "pv_total_power_w",
+            "path": "/1634/0",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "pv_local_power_w",
+            "data_name": "pv_local_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "battery_power_w",
+            "data_name": "battery_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "soc_pct",
+            "data_name": "soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "source_logtime",
+            "data_name": "source_logtime",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "pv_total_power_w",
+            "data_name": "pv_total_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "external-pv",
+      "transport": "http",
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "fields": [
+        {
+          "key": "grid_power_w",
+          "path": "/2913/0",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "pv_local_power_w",
+          "path": "/1634/0",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "battery_power_w",
+          "path": "/1121/1",
+          "scale": -1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "soc_pct",
+          "path": "/1074/1",
+          "scale": 1,
+          "unit": "%",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "source_logtime",
+          "path": "/logtime",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "pv_external_power_w",
+          "path": "/2913/3",
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        },
+        {
+          "key": "pv_total_power_w",
+          "sum_paths": [
+            "/1634/0",
+            "/2913/3"
+          ],
+          "scale": 1,
+          "unit": "W",
+          "required": true,
+          "direction": "read"
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://192.0.2.31/api.php?get=currentstate",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "timeout_seconds": 5,
+        "records_path": "",
+        "static_device_id": "batterx-home-asset",
+        "fields": [
+          {
+            "key": "grid_power_w",
+            "path": "/2913/0",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "pv_local_power_w",
+            "path": "/1634/0",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "battery_power_w",
+            "path": "/1121/1",
+            "scale": -1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "soc_pct",
+            "path": "/1074/1",
+            "scale": 1,
+            "unit": "%",
+            "required": true
+          },
+          {
+            "key": "source_logtime",
+            "path": "/logtime",
+            "required": true
+          },
+          {
+            "key": "pv_external_power_w",
+            "path": "/2913/3",
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          },
+          {
+            "key": "pv_total_power_w",
+            "sum_paths": [
+              "/1634/0",
+              "/2913/3"
+            ],
+            "scale": 1,
+            "unit": "W",
+            "required": true
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "pv_local_power_w",
+            "data_name": "pv_local_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "battery_power_w",
+            "data_name": "battery_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "soc_pct",
+            "data_name": "soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "source_logtime",
+            "data_name": "source_logtime",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "pv_external_power_w",
+            "data_name": "pv_external_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          },
+          {
+            "data_identifier": "pv_total_power_w",
+            "data_name": "pv_total_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Source-backed read-only batterX"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ]
+}

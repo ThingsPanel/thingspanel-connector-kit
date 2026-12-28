@@ -1,0 +1,19 @@
+{
+  "poll_config": {
+    "endpoint": "http://192.0.2.10:7979/rest/devices/battery",
+    "auth": {"type":"none"},
+    "interval_seconds": 15,
+    "timeout_seconds": 5,
+    "records_path": "",
+    "static_device_id": "replace-with-stable-sonnen-legacy-system-id",
+    "fields": [
+      {"key":"grid_power_w","weighted_terms":[{"path":"/M39","weight":1},{"path":"/M38","weight":-1}],"unit":"W"},
+      {"key":"grid_import_energy_kwh","path":"/M41","unit":"kWh"},
+      {"key":"pv_power_w","path":"/M03","unit":"W"},
+      {"key":"pv_energy_kwh","path":"/M37","unit":"kWh"},
+      {"key":"battery_power_w","weighted_terms":[{"path":"/M34","weight":1,"upper_bound_path":"/S65","above_upper_bound":"zero"},{"path":"/M35","weight":-1,"upper_bound_path":"/S65","above_upper_bound":"zero"}],"unit":"W"},
+      {"key":"battery_stored_energy_kwh","path":"/M31","unit":"kWh"},
+      {"key":"soc_percent","path":"/M30","unit":"%"}
+    ]
+  }
+}

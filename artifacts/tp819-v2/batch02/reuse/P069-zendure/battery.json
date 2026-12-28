@@ -1,0 +1,32 @@
+{
+  "poll_config": {
+    "endpoint": "http://192.0.2.69/properties/report",
+    "auth": {
+      "type": "none"
+    },
+    "interval_seconds": 15,
+    "timeout_seconds": 10,
+    "records_path": "",
+    "static_device_id": "replace-p069-battery",
+    "fields": [
+      {
+        "key": "pack_input_power_w",
+        "path": "/properties/packInputPower",
+        "unit": "W",
+        "required": true
+      },
+      {
+        "key": "output_pack_power_w",
+        "path": "/properties/outputPackPower",
+        "unit": "W",
+        "required": true
+      },
+      {
+        "key": "battery_soc_pct",
+        "path": "/properties/electricLevel",
+        "unit": "%",
+        "required": true
+      }
+    ]
+  }
+}

@@ -429,5 +429,26 @@
       ]
     }
   },
-  "scope": "Existing 4 TP819 task artifacts, exact bytes reused. Models drafts only until native tenant API publication. No market or hardware acceptance. No original vendor endorsement; pinned MIT maps, variant firmware unresolved. No backend/installer changes."
+  "scope": "Existing 4 TP819 task artifacts, exact bytes reused. Models drafts only until native tenant API publication. No market or hardware acceptance. No original vendor endorsement; pinned MIT maps, variant firmware unresolved. No backend/installer changes.",
+  "native_pilot": {
+    "first_attempt": {
+      "run": 52218560049,
+      "artifact": 18019352695,
+      "sha256": "80a1201fc15ab90d342ba4b43cc3fd1ef249640bfa1c9bd9a6f991fb1cd2369c",
+      "scope": "stock Modbus installed; provider selection assertion before model"
+    },
+    "final_attempt": {
+      "run": 52219262654,
+      "job": 161481059486,
+      "artifact": 18018759756,
+      "sha256": "09299c7bdd4abe4b381dab61f96ef9f820f0a0ac8c99f3eaf849b69d08448551",
+      "native_model_snapshots_pass": [
+        "T004-grid-rs485",
+        "T006-pv-rs485",
+        "T009-pv-tcpip",
+        "T010-grid-rs485"
+      ],
+      "blocked": "Exact documented RTU/TCP child provider IDs absent in stock catalog; no template creation/binding, native export, market publication or backend change attempted."
+    }
+  }
 }

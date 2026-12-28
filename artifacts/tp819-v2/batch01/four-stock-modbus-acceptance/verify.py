@@ -25,3 +25,14 @@ for row in scope['records']:
   count+=1;fields+=len(mapping)
 assert (count,fields)==(12,88)
 print('PASS 4 exact original task files, 12 profiles/88 read-only model+command fields, historical actual acceptance evidence byte matching')
+
+# Separate positive native snapshot evidence from exact provider absence.
+p=root/'native-pilot-52219262654-snapshots-provider-held.txt.gz'
+native=gzip.decompress(p.read_bytes())
+assert hashlib.sha256(native).hexdigest()==scope['native_pilot']['final_attempt']['sha256']
+log=native.decode()
+for label in scope['native_pilot']['final_attempt']['native_model_snapshots_pass']:
+ for gate in ['model-create','model-publish','snapshot']:assert 'NATIVE PASS '+label+'-'+gate in log
+ assert 'NATIVE FAIL '+label+'-provider LookupError' in log
+ assert 'NATIVE PASS '+label+'-template-create' not in log and 'NATIVE PASS '+label+'-native-export' not in log
+print('PASS actual four representative published native model snapshots; provider/template/package gates HELD (not a native acceptance pass)')

@@ -3,7 +3,7 @@ from lab_api import *
 import socket, struct, threading, subprocess, ipaddress, math, sys, re
 
 IMAGE='sha256:ed1c187c532c038d4e21dba6d388f7628fca1bc2c0346cbb6e9d03c7f4e4fb52'
-MATRIX=[('T006','pv-rs485'),('T006','pv-tcpip'),('T004','grid-rs485'),('T004','pv-rs485'),('T004','charge-rs485')]
+MATRIX=[('T009','grid-rs485'),('T009','grid-tcpip'),('T009','pv-rs485'),('T009','pv-tcpip'),('T010','grid-rs485'),('T010','pv-rs485'),('T010','charge-rs485')]
 def wait(label, fn, timeout=180):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
@@ -65,8 +65,11 @@ def fixture(profile,recovery=False):
             if recovery and raw!=0:raw=raw+1.0
             data=struct.pack('>f',raw)
         else:
-            raw=(65536+10+i if n==2 else 10+i)+(1 if recovery else 0)
-            data=raw.to_bytes(2*n,'big')
+            raw=(65536+10+i if n==2 else 10+i)
+            if f['key']=='phase_current_1':raw=0
+            elif kind.startswith('int') and 'power' in f['key']:raw=-raw
+            if recovery and raw!=0:raw+=1
+            data=raw.to_bytes(2*n,'big',signed=kind.startswith('int'))
         if f['word_order']=='CDAB':
             assert n==2;data=data[2:]+data[:2]
         else:assert f['word_order']=='BIG'

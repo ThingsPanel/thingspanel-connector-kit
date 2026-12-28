@@ -1,7 +1,7 @@
 name: TP819 template gateway v1.4.10 acceptance
 on:
   push:
-    branches: [tp819-v2/modbus-first-batch-lifecycle]
+    branches: [tp819-v2/modbus-t009-t010-platform]
 permissions:
   contents: read
 jobs:

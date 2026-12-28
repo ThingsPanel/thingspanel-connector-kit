@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "source": {
+    "status": "ok",
+    "history": [
+      {
+        "date": "2026-10-24",
+        "couleur_reelle": "BLEU"
+      },
+      {
+        "date": "2026-10-25",
+        "couleur_reelle": "ROUGE"
+      },
+      {
+        "date": "2026-10-26",
+        "couleur_reelle": null
+      }
+    ]
+  }
+}

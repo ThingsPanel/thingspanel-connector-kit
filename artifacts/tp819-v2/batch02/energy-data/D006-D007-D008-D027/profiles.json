@@ -1,0 +1,986 @@
+{
+  "profiles": [
+    {
+      "profile": "D006",
+      "model_draft": {
+        "name": "D006 normalized energy series",
+        "descriptionI18n": {
+          "default": "Read-only fixture-only output; do not assume historical/forecast data valid without period and flags."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_value",
+            "nameI18n": {
+              "default": "current_value"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "C",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_value",
+            "nameI18n": {
+              "default": "next_value"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "C",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "has_current",
+            "nameI18n": {
+              "default": "has_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "has_next",
+            "nameI18n": {
+              "default": "has_next"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_valid_from",
+            "nameI18n": {
+              "default": "current_valid_from"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_valid_to",
+            "nameI18n": {
+              "default": "current_valid_to"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "series_json",
+            "nameI18n": {
+              "default": "series_json"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "interval_count",
+            "nameI18n": {
+              "default": "interval_count"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "gap_count",
+            "nameI18n": {
+              "default": "gap_count"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "provider_id",
+            "nameI18n": {
+              "default": "provider_id"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_id",
+            "nameI18n": {
+              "default": "source_id"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "metric",
+            "nameI18n": {
+              "default": "metric"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "series_type",
+            "nameI18n": {
+              "default": "series_type"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 12
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "unit",
+            "nameI18n": {
+              "default": "unit"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 13
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timezone",
+            "nameI18n": {
+              "default": "source_timezone"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 14
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "fetched_at",
+            "nameI18n": {
+              "default": "fetched_at"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 15
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "region",
+            "nameI18n": {
+              "default": "region"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 16
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "market_timezone",
+            "nameI18n": {
+              "default": "market_timezone"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 17
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "attribution",
+            "nameI18n": {
+              "default": "attribution"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 18
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_changes",
+            "nameI18n": {
+              "default": "data_changes"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 19
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_license",
+            "nameI18n": {
+              "default": "data_license"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 20
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_source_url",
+            "nameI18n": {
+              "default": "data_source_url"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 21
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_valid_from",
+            "nameI18n": {
+              "default": "next_valid_from"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 22
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_valid_to",
+            "nameI18n": {
+              "default": "next_valid_to"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 23
+          }
+        ]
+      }
+    },
+    {
+      "profile": "D008",
+      "model_draft": {
+        "name": "D008 normalized energy series",
+        "descriptionI18n": {
+          "default": "Read-only fixture-only output; do not assume historical/forecast data valid without period and flags."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_value",
+            "nameI18n": {
+              "default": "current_value"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "EUR/kWh",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_value",
+            "nameI18n": {
+              "default": "next_value"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "EUR/kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "has_current",
+            "nameI18n": {
+              "default": "has_current"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "has_next",
+            "nameI18n": {
+              "default": "has_next"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_valid_from",
+            "nameI18n": {
+              "default": "current_valid_from"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_valid_to",
+            "nameI18n": {
+              "default": "current_valid_to"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "series_json",
+            "nameI18n": {
+              "default": "series_json"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "interval_count",
+            "nameI18n": {
+              "default": "interval_count"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "gap_count",
+            "nameI18n": {
+              "default": "gap_count"
+            },
+            "descriptionI18n": {
+              "default": "Read-only measured/forecast source metadata"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "provider_id",
+            "nameI18n": {
+              "default": "provider_id"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_id",
+            "nameI18n": {
+              "default": "source_id"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "metric",
+            "nameI18n": {
+              "default": "metric"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "series_type",
+            "nameI18n": {
+              "default": "series_type"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 12
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "unit",
+            "nameI18n": {
+              "default": "unit"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 13
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timezone",
+            "nameI18n": {
+              "default": "source_timezone"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 14
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "fetched_at",
+            "nameI18n": {
+              "default": "fetched_at"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 15
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "region",
+            "nameI18n": {
+              "default": "region"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 16
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "market_timezone",
+            "nameI18n": {
+              "default": "market_timezone"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 17
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "attribution",
+            "nameI18n": {
+              "default": "attribution"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 18
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_changes",
+            "nameI18n": {
+              "default": "data_changes"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 19
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_license",
+            "nameI18n": {
+              "default": "data_license"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 20
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "data_source_url",
+            "nameI18n": {
+              "default": "data_source_url"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 21
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_valid_from",
+            "nameI18n": {
+              "default": "next_valid_from"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 22
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "next_valid_to",
+            "nameI18n": {
+              "default": "next_valid_to"
+            },
+            "descriptionI18n": {
+              "default": "Source provenance/interval metadata"
+            },
+            "valueType": {
+              "kind": "STRING"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 23
+          }
+        ]
+      }
+    }
+  ]
+}

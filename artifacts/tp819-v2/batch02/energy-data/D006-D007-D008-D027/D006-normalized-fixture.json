@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "now": "2026-10-25T00:30:00Z",
+  "response": {
+    "provider": "dwd-brightsky",
+    "unit": "C",
+    "semantics": "forecast-hourly-no-interpolation",
+    "records": [
+      {
+        "start": "2026-10-25T00:00:00Z",
+        "end": "2026-10-25T01:00:00Z",
+        "value": 0.0
+      },
+      {
+        "start": "2026-10-25T02:00:00Z",
+        "end": "2026-10-25T03:00:00Z",
+        "value": -3.2
+      }
+    ]
+  }
+}

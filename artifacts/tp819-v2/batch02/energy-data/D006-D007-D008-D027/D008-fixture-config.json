@@ -1,0 +1,45 @@
+{
+  "task_id": "D008",
+  "status": "fixture-only normalizer output; no deployed provider adapter",
+  "energy_config": {
+    "source_id": "d008-fixture",
+    "provider_id": "calendrier-tempo",
+    "endpoint": "http://127.0.0.1:18081/D008",
+    "auth": {
+      "type": "none"
+    },
+    "lock_auth": true,
+    "interval_seconds": 3600,
+    "timeout_seconds": 10,
+    "timezone": "UTC",
+    "market_timezone": "Europe/Paris",
+    "timestamp_mode": "rfc3339",
+    "metric": "price",
+    "series_type": "scheduled",
+    "input_unit": "EUR/kWh",
+    "records_path": "/records",
+    "start_path": "/start",
+    "end_path": "/end",
+    "value_path": "/value",
+    "root_guards": [
+      {
+        "path": "/unit",
+        "equals": "EUR/kWh"
+      },
+      {
+        "path": "/provider",
+        "equals": "calendrier-tempo"
+      },
+      {
+        "path": "/semantics",
+        "equals": "official-colors-user-rates-scheduled"
+      }
+    ],
+    "region": "FR",
+    "rate_group": "calendrier-tempo",
+    "min_request_gap_seconds": 60,
+    "attribution": "calendrier-tempo.fr official color calendar; user-supplied rates; normalized UTC intervals",
+    "data_license": "CC BY 4.0 calendar; source link and changes retained",
+    "data_source_url": "https://www.calendrier-tempo.fr/api-tempo"
+  }
+}

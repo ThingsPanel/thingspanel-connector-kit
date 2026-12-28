@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "source": {
+    "sources": [
+      {
+        "id": 10,
+        "observation_type": "forecast"
+      },
+      {
+        "id": 20,
+        "observation_type": "historical"
+      }
+    ],
+    "weather": [
+      {
+        "timestamp": "2026-10-25T00:00:00+00:00",
+        "source_id": 10,
+        "temperature": 0
+      },
+      {
+        "timestamp": "2026-10-25T01:00:00+00:00",
+        "source_id": 10,
+        "temperature": null
+      },
+      {
+        "timestamp": "2026-10-25T02:00:00+00:00",
+        "source_id": 10,
+        "temperature": -3.2
+      },
+      {
+        "timestamp": "2026-10-25T03:00:00+00:00",
+        "source_id": 20,
+        "temperature": 77
+      }
+    ]
+  }
+}

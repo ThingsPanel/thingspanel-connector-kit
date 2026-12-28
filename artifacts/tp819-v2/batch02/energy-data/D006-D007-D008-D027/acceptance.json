@@ -1,0 +1,33 @@
+{
+  "D006": {
+    "source_schema": "public schema only pass",
+    "data_rights": "GeoNutzV with attribution; Bright Sky free API",
+    "offline_normalizer": "PASS",
+    "exact_P014_fixture": "PASS",
+    "native_model": "PASS",
+    "deployable": "NO dynamic query keys and source normalization integration pending",
+    "platform": "NOT TESTED",
+    "market": "NOT SUBMITTED"
+  },
+  "D007": {
+    "source_rights": "BLOCKED explicit no EJP reuse grant",
+    "provider_live_read": "NOT PERFORMED",
+    "config": "NOT GENERATED"
+  },
+  "D008": {
+    "source_schema": "public schema only pass",
+    "data_rights": "CC BY 4.0 official color calendar attribution",
+    "offline_normalizer": "PASS",
+    "exact_P014_fixture": "PASS",
+    "native_model": "PASS",
+    "deployable": "NO external normalization service/user-rate effective interval needed",
+    "platform": "NOT TESTED",
+    "market": "NOT SUBMITTED"
+  },
+  "D027": {
+    "source_rights": "BLOCKED provider terms/doc/credentials unverified",
+    "auth": "OAuth client credentials unsupported P014",
+    "live_read": "NOT PERFORMED",
+    "config": "NOT GENERATED"
+  }
+}

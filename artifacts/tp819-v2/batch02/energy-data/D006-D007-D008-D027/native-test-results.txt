@@ -1,0 +1,8 @@
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/D006
+=== RUN   TestTP819NativeDrafts/D008
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/D006 (0.00s)
+    --- PASS: TestTP819NativeDrafts/D008 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.382s

@@ -1,0 +1,45 @@
+{
+  "task_id": "D006",
+  "status": "fixture-only normalizer output; no deployed provider adapter",
+  "energy_config": {
+    "source_id": "d006-fixture",
+    "provider_id": "dwd-brightsky",
+    "endpoint": "http://127.0.0.1:18081/D006",
+    "auth": {
+      "type": "none"
+    },
+    "lock_auth": true,
+    "interval_seconds": 3600,
+    "timeout_seconds": 10,
+    "timezone": "UTC",
+    "market_timezone": "UTC",
+    "timestamp_mode": "rfc3339",
+    "metric": "temperature",
+    "series_type": "forecast",
+    "input_unit": "C",
+    "records_path": "/records",
+    "start_path": "/start",
+    "end_path": "/end",
+    "value_path": "/value",
+    "root_guards": [
+      {
+        "path": "/unit",
+        "equals": "C"
+      },
+      {
+        "path": "/provider",
+        "equals": "dwd-brightsky"
+      },
+      {
+        "path": "/semantics",
+        "equals": "forecast-hourly-no-interpolation"
+      }
+    ],
+    "region": "DE",
+    "rate_group": "dwd-brightsky",
+    "min_request_gap_seconds": 60,
+    "attribution": "DWD MOSMIX via Bright Sky; normalized hourly forecast / no interpolation",
+    "data_license": "GeoNutzV public geodata with attribution",
+    "data_source_url": "https://brightsky.dev/docs/"
+  }
+}

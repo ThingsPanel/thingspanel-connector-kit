@@ -1,0 +1,7 @@
+test_d006 (test_normalize.Tests.test_d006) ... ok
+test_d008 (test_normalize.Tests.test_d008) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

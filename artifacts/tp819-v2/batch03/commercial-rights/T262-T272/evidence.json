@@ -1,0 +1,188 @@
+{
+  "items": [
+    {
+      "id": "T262",
+      "key": "charger/mennekes-compact",
+      "models": "Mennekes AMTRON Compact 2.0s、Mennekes AMTRON 4You 300、Kostal Enector",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.mennekes.de/emobility/services/dokumente-installateur/",
+        "https://www.mennekes.de/emobility/wissen/kompatible-systeme/modbus-rtu/",
+        "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA/KSEM/G2/KSEM-G2_BA_en.pdf#page=56"
+      ],
+      "facts": "Compact2.0s/4You300 official RTU; ECU TCP distinct. KOSTAL G1 meter client/activation does not prove same direct map.",
+      "free_basis_and_hold": "Modbus read-only state/meter; exact firmware/interface and commercial permission, G1 direct contract not proven.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T263",
+      "key": "charger/mennekes-hcc3",
+      "models": "Mennekes AMTRON Xtra、Mennekes AMTRON Premium",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.mennekes.de/fileadmin/MEN-Deutschland/emobility/04_software/05_amtron_xtra/Description_Modbus_AMTRON_HCC3_v01_2021-06-25_en.pdf",
+        "https://www.mennekes.de/emobility/services/dokumente-installateur/"
+      ],
+      "facts": "Xtra/Premium HCC3 TCP server mode-dependent, single connection; not Compact map.",
+      "free_basis_and_hold": "Modbus read-only meter candidate; firmware, mode and commercial permission unresolved.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T264",
+      "key": "charger/mypv-ac-elwa-2",
+      "models": "my-PV AC ELWA 2",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.my-pv.com/en/impressum/",
+        "https://download.my-pv.com/acelwa2/AC_ELWA_2_Documentation-Controls_EN241205.pdf",
+        "https://www.my-pv.com/en/manuals/ac-elwa-2/"
+      ],
+      "facts": "ELWA2 TCP server distinct from RTU master. OEM website limits public/commercial use, control docs redistribution limited.",
+      "free_basis_and_hold": "Only Modbus basic status/power/temp after written commercial permission; no copying tables.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T265",
+      "key": "charger/mypv-ac-elwa-e",
+      "models": "my-PV AC ELWA-E",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.my-pv.com/en/impressum/",
+        "https://download.my-pv.com/acelwa_e/ac_elwa_e_doc_en_00101.01.pdf#page=14"
+      ],
+      "facts": "Older ELWA-E separate API/Modbus contract supplied upon request; not ELWA2.",
+      "free_basis_and_hold": "Modbus/P001 only after exact vendor contract and written commercial permission; no outreach.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T266",
+      "key": "charger/mypv-ac-thor",
+      "models": "my-PV AC•THOR、my-PV AC•THOR 9s",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.my-pv.com/en/impressum/",
+        "https://download.my-pv.com/acthor/Documentation-Controls_AC-THOR_AC-THOR%209s_EN241205.pdf",
+        "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/56"
+      ],
+      "facts": "AC THOR/9s differ by modes/measurements; T206 partial HTTP draft has stale-data gate unresolved.",
+      "free_basis_and_hold": "Reuse T206/P001 legal basic scope first. Written commercial permission and independent facts required, also review T206 before publication.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T267",
+      "key": "charger/mypv-hea-35",
+      "models": "my-PV HEA•THOR IoT 3.5 kW",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.my-pv.com/en/impressum/",
+        "https://www.my-pv.com/en/products/hea-thor-iot/",
+        "https://www.my-pv.com/en/manuals/heathor-iot-manual/"
+      ],
+      "facts": "HEA THOR IoT 3.5kW one phase; documented local interface distinct from cloud token.",
+      "free_basis_and_hold": "Modbus/P001 only status and measured power after written permission; no 9kW extrapolation.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T268",
+      "key": "charger/mypv-hea-90",
+      "models": "my-PV HEA•THOR IoT 9.0 kW",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.my-pv.com/en/impressum/",
+        "https://www.my-pv.com/en/products/hea-thor-iot/",
+        "https://www.my-pv.com/en/manuals/heathor-iot-manual/"
+      ],
+      "facts": "HEA THOR IoT 9kW three phase; separate phase semantics.",
+      "free_basis_and_hold": "Modbus/P001 basic status/meter after written permission; exact firmware contract pending.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T269",
+      "key": "charger/neoom-n",
+      "models": "Neoom N",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://neoom.com/hubfs/Produkt_Downloads/SOLO%20N%2B/neoom_SOLO_Konfiguration_DE.pdf",
+        "https://docs.neoom.com/ladestationen/einbindung-einer-ladestation-in-neoom-plattform"
+      ],
+      "facts": "SOLO N configuration identifies Modbus TCP and OCPP1.6; N/N+ behavior distinct.",
+      "free_basis_and_hold": "Existing authorized OCPP passive telemetry first. COMPLEO N direct contract and commercial rights unresolved; CONNECT service entitlements separate.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T270",
+      "key": "charger/neoom-n-plus",
+      "models": "Neoom N+",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://neoom.com/hubfs/Produkt_Downloads/SOLO%20N%2B/neoom_SOLO_Konfiguration_DE.pdf",
+        "https://docs.neoom.com/ladestationen/einbindung-einer-ladestation-in-neoom-plattform",
+        "https://neoom.com/en/products/solo-n-plus"
+      ],
+      "facts": "N+ third-party Modbus TCP/IP; features specific to CONNECT distinct.",
+      "free_basis_and_hold": "Existing authorized OCPP passive telemetry or Modbus only after exact N+ contract and rights; no CONNECT reuse by inference.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T271",
+      "key": "charger/nrggen2",
+      "models": "NRGkick Gen2",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://nrgkick.com/en/products/nrgkick/api/",
+        "https://nrgkick.com/wp-content/uploads/local_api_docu_simulate-1.html",
+        "https://nrgkick.com/wp-content/uploads/Bedienungsanleitung-DE-EN-FR-NL-TR.pdf#page=18",
+        "https://nrgkick.com/en/support/faq/",
+        "https://nrgkick.com/en/shop/smart-service/app-upgrade/"
+      ],
+      "facts": "Gen2 local free Modbus TCP/JSON with SmartModule FW gate >=4.0; light version requires paid upgrade. P031 is distinct 2019 Connect.",
+      "free_basis_and_hold": "Modbus/P001 basic read-only candidate, owner already entitled only; no purchase/activation. Commercial redistribution permission and exact firmware pending.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    },
+    {
+      "id": "T272",
+      "key": "charger/omcci-mennekes",
+      "models": "Mennekes AMTRON 4You 400、Mennekes AMTRON 4You 500 11 kW、Mennekes AMTRON 4You 500 22 kW、Mennekes AMTRON 4Business 600、Mennekes AMTRON 4Business 700 11 kW、Mennekes AMTRON 4Business 700 22 kW、Viessmann Charging Station 11 kW、Viessmann Charging Station 22 kW、Kostal ENECTOR G2",
+      "original_fee": "收费候选",
+      "official_sources": [
+        "https://www.mennekes.de/emobility/services/dokumente-installateur/",
+        "https://www.mennekes.org/emobility/knowledge/compatible-systems-and-interfaces/",
+        "https://www.mennekes.org/emobility/products/amtron4you-400/",
+        "https://www.mennekes.org/fileadmin/products_media/medien_sge2/betriebsanleitungen/20250728/3331767_BA-IA_AMTRON-4You-500-11-22_FW1.3_v04_2025-05-12.pdf",
+        "https://www.mennekes.org/emobility/product-details/1346112405BK/",
+        "https://www.mennekes.org/fileadmin/products_media/medien_sge2/betriebsanleitungen/20250602/3331769_BA-IA_AMTRON-4Business-700-11-22_FW1.3_v03_2025-05-12.pdf",
+        "https://www.viessmann.de/content/dam/public-brands/master/products/energy-management/charging-station/kpr-charging-station-2025.pdf#page=4",
+        "https://www.kostal-solar-electric.com/en/products/wallbox/enector-g2/"
+      ],
+      "facts": "4You 400/500 and 4Business family EMS; 4Business630 and 700 OCPP. Viessmann 11/22 and KOSTAL G2 interfaces not proof of shared direct OMCCI mapping.",
+      "free_basis_and_hold": "Existing authorized OCPP passive telemetry first; direct Modbus exact model firmware/contract, six product families and permissions must be independently verified.",
+      "paid_increment": "No documented authorized qualifying increment; no paid development or release.",
+      "state": "rights-only held; no code, tests, platform or device acceptance"
+    }
+  ],
+  "dedup": "mennekes\n[0,[]]\n[0,[]]\nmypv\n[0,[]]\n[0,[]]\nmy-pv\n[0,[]]\n[1,[\"https://github.com/ThingsPanel/thingspanel-connector-kit/pull/41\"]]\nneoom\n[0,[]]\n[0,[]]\ncompleo\n[0,[]]\n[0,[]]\nnrgkick\n[1,[\"ThingsPanel/thingspanel-connector-nrgkick-connect-local\"]]\n[0,[]]\nomcci\n[0,[]]\n[0,[]]\nbender\n[0,[]]\n[0,[]]\nkostal\n[0,[]]\n[0,[]]\nviessmann\n[0,[]]\n[0,[]]\nocpp\n[1,[\"ThingsPanel/thingspanel-plugin-ocpp\"]]\n[1,[\"https://github.com/ThingsPanel/thingspanel-connector-kit/pull/63\"]]\n",
+  "market": {
+    "plugins": 63,
+    "templates": 16
+  },
+  "reuse": [
+    "ThingsPanel/thingspanel-plugin-ocpp",
+    "thingspanel-modbus-protocol-plugin",
+    "P001 HTTP readonly",
+    "P031 old Connect 2019 (not Gen2)",
+    "Kit PR41 T123 WiFi Meter",
+    "Kit PR56 T206 THOR read-only HTTP draft",
+    "Kit PR63 separate T251–T261"
+  ],
+  "risks": "my-PV website public/commercial reuse and document redistribution restrictions; T123 and T206 publication require independent protocol facts and permission review; existing synthetic results are not commercial permission."
+}

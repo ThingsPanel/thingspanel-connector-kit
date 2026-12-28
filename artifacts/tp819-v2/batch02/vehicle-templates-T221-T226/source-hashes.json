@@ -1,0 +1,124 @@
+{
+  "evcc_commit": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "pinned_projects": {
+    "psa": {
+      "default_branch": "master",
+      "html_url": "https://github.com/flobz/psa_car_controller",
+      "license": "GPL-3.0",
+      "commit": "2a640cc85733d0e83dda8658eb08c2607414d307"
+    },
+    "bmw": {
+      "default_branch": "master",
+      "html_url": "https://github.com/TA2k/ioBroker.bmw",
+      "license": "MIT",
+      "commit": "ba4cb188f845ba7b511bb608bdaba110094d1026"
+    },
+    "rest": {
+      "default_branch": "master",
+      "html_url": "https://github.com/ioBroker/ioBroker.rest-api",
+      "license": "Apache-2.0",
+      "commit": "c7c28577330eec0d1a62ddf9232a1df82fa77241"
+    },
+    "saic": {
+      "default_branch": "main",
+      "html_url": "https://github.com/SAIC-iSmart-API/saic-python-mqtt-gateway",
+      "license": "MIT",
+      "commit": "444b370a6b0eba4ed578535ac789d1d06a6b0c88"
+    },
+    "phev": {
+      "default_branch": "master",
+      "html_url": "https://github.com/buxtronix/phev2mqtt",
+      "license": "GPL-3.0",
+      "commit": "51fa2295a560916e1110322b6318a16da2000c78"
+    },
+    "tesla": {
+      "default_branch": "main",
+      "html_url": "https://github.com/wimaha/TeslaBleHttpProxy",
+      "license": "Apache-2.0",
+      "commit": "edb47a0e09a02e1c1d371a6ef38e4c9858857fc1"
+    }
+  },
+  "files": {
+    "flobz.yaml": {
+      "sha256": "593fa28ca20cc481de67467042d4f5b3dac97b28061db93d999241a17e1d589a",
+      "bytes": 2218
+    },
+    "mg2mqtt.yaml": {
+      "sha256": "5f216c5fba24cb8069825704345dea489243d4807f181a1eee06985665808192",
+      "bytes": 2075
+    },
+    "outlanderphev.yaml": {
+      "sha256": "7fd4f243083fe9495d21fa1eef1eb33eae4636aad91769415d2729719fe74ad5",
+      "bytes": 1185
+    },
+    "evnotify.yaml": {
+      "sha256": "f934109d0cbaed7b0acb979a6233ee478fde6b8f7e51c1f7163c27c3aeb5696a",
+      "bytes": 1236
+    },
+    "tesla-ble.yaml": {
+      "sha256": "99b9af9192c6640192bf02f3f738b0893de2ddb6ce2709e676e04020a7948a19",
+      "bytes": 4347
+    },
+    "ioBroker.bmw.yaml": {
+      "sha256": "65402bddc04ac72dc2e627a87490837149cd09de003846972c4708bf751fe143",
+      "bytes": 5603
+    },
+    "rest-readme.md": {
+      "sha256": "3677fa120ad65010fb852b38aff13abaa6f715981618d4a096033068b4b40ebe",
+      "bytes": 13873
+    },
+    "tesla-readme.md": {
+      "sha256": "e0974c3b8aa631d8922ab17059ae6b13e08d18050f0c9a536d4a153e6c8494a2",
+      "bytes": 18829
+    },
+    "bmw-readme.md": {
+      "sha256": "16ae9afa9d37dbdb8a603bbc68bd98956ad8b21ac79eb68363110c1d4d251220",
+      "bytes": 27971
+    },
+    "saic-readme.md": {
+      "sha256": "45b51829f56e1ba3173e816293eccc885727b852dcc46f400b767cd121784439",
+      "bytes": 31540
+    },
+    "phev-readme.md": {
+      "sha256": "84efab6ce734eae361b58ecb16bc38ca0ed715f3eed2b0eb985af9d0fdddbf3b",
+      "bytes": 12364
+    },
+    "psa-readme.md": {
+      "sha256": "f6867cac74e950e4a2a12475e79ef3c6f4579274a2020b31f1ae716045d00bca",
+      "bytes": 4512
+    },
+    "psa-psacc_api.md": {
+      "sha256": "64ac1990eca24919ded8e43bf61c011a7b4feb018814a1b3cb9bf1ddcdf54625",
+      "bytes": 1789
+    },
+    "psa-psa_client.py": {
+      "sha256": "bbdad1c12dfaf828f06520da3050c1e79c0404cfdf43179dddfb1f3eabae60f0",
+      "bytes": 11769
+    },
+    "psa-api.py": {
+      "sha256": "1ec3e969d4712a5ef074851ce6a792188d1e39fb2f45443da8936e9798b8280c",
+      "bytes": 7099
+    },
+    "tesla-response.go": {
+      "sha256": "48100f4348597c6187caea3706915d5d08943ff11beec5e3ba0e9f0494424e88",
+      "bytes": 343
+    },
+    "tesla-tesla.go": {
+      "sha256": "96793b803065aae7aadb39afa55816d31b00667be8ebe24932d720fb8db5e08f",
+      "bytes": 14169
+    },
+    "tesla-tesla_test.go": {
+      "sha256": "505d38ac53582eedf08c9a065c2491445e39b2f72654e4e5932cc85fc75c9be7",
+      "bytes": 8975
+    },
+    "tesla-states.go": {
+      "sha256": "ae157ae1013c886ab23b95a5fc509ad3614315e3b51bf4a34ae7602777fee522",
+      "bytes": 10980
+    },
+    "tesla-statesConverter.go": {
+      "sha256": "b0d13881b26b98a07533d093b436b53f62986a51de12b4e11468498ce186ae9d",
+      "bytes": 12138
+    }
+  },
+  "note": "Source hashes only, no upstream docs/software/private data distributed"
+}

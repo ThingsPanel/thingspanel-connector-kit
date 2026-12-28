@@ -1,0 +1,154 @@
+{
+  "tasks": [
+    {
+      "kind": "设备模板",
+      "key": "vehicle/evnotify",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "vehicle/evnotify",
+          "model": "evNotify",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/evnotify.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": true
+        }
+      ],
+      "id": "T221",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "vehicle/flobz",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "vehicle/flobz",
+          "model": "PSA Car Controller",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/flobz.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": false
+        }
+      ],
+      "id": "T222",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "vehicle/ioBroker.bmw",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "vehicle/ioBroker.bmw",
+          "model": "ioBroker.bmw",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/ioBroker.bmw.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": false
+        }
+      ],
+      "id": "T223",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    },
+    {
+      "kind": "设备模板",
+      "key": "vehicle/mg2mqtt",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "MQTT 主题映射",
+      "items": [
+        {
+          "source": "vehicle/mg2mqtt",
+          "model": "mg2mqtt",
+          "policy": "免费",
+          "method": "MQTT 主题映射",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/mg2mqtt.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": false
+        }
+      ],
+      "id": "T224",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "MQTT 主题映射"
+    },
+    {
+      "kind": "设备模板",
+      "key": "vehicle/outlanderphev",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "MQTT 主题映射",
+      "items": [
+        {
+          "source": "vehicle/outlanderphev",
+          "model": "phev2mqtt",
+          "policy": "免费",
+          "method": "MQTT 主题映射",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/outlanderphev.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": false
+        }
+      ],
+      "id": "T225",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "MQTT 主题映射"
+    },
+    {
+      "kind": "设备模板",
+      "key": "vehicle/tesla-ble",
+      "fee": "免费",
+      "extra": "",
+      "repo": "",
+      "stage": "02",
+      "how": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "items": [
+        {
+          "source": "vehicle/tesla-ble",
+          "model": "Tesla BLE",
+          "policy": "免费",
+          "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+          "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/tesla-ble.yaml",
+          "license": "",
+          "category": "车辆",
+          "cloud": false
+        }
+      ],
+      "id": "T226",
+      "accept": "导入、字段与单位、比例、正负值、零值、缺测、历史和重连。写入仅在授权测试环境单验。",
+      "state": "未派发",
+      "dependency": "thingspanel-connector-http-poll"
+    }
+  ]
+}

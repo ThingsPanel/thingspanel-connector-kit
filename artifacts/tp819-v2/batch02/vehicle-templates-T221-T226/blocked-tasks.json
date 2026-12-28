@@ -1,0 +1,18 @@
+[
+  {
+    "id": "T221",
+    "reason": "Cloud rights and V3 live auth/schema/rate limits not verified, V2 query credentials blocked. No config."
+  },
+  {
+    "id": "T222",
+    "reason": "PSA official third-party consent/registration needed; pinned from_cache=1 actually calls live API if cache missing. No cache-only source guarantee."
+  },
+  {
+    "id": "T223",
+    "reason": "BMW personal-only free access separate from commercial provider authorization; local JSON alternative generic synthetic only; source plain root unsupported."
+  },
+  {
+    "id": "T224",
+    "reason": "Official SAIC EULA region/personal/redistribution restrictions; external MQTT source upstream private cloud rights not verified."
+  }
+]

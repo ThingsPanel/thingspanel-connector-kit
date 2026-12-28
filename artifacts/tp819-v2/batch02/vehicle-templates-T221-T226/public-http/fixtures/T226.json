@@ -1,0 +1,94 @@
+{
+  "charge-state-conditional-fixture-only": {
+    "normal": {
+      "payload": {
+        "response": {
+          "result": true,
+          "reason": "The request was successfully processed.",
+          "response": {
+            "charge_state": {
+              "usable_battery_level": 55,
+              "battery_range": 120,
+              "timestamp": 1798416000
+            }
+          }
+        }
+      },
+      "expected": {
+        "usable_battery_level": 55,
+        "battery_range_km": 193.1208
+      }
+    },
+    "zero": {
+      "payload": {
+        "response": {
+          "result": true,
+          "reason": "The request was successfully processed.",
+          "response": {
+            "charge_state": {
+              "usable_battery_level": 0,
+              "battery_range": 0,
+              "timestamp": 1798416000
+            }
+          }
+        }
+      },
+      "expected": {
+        "usable_battery_level": 0,
+        "battery_range_km": 0
+      }
+    },
+    "missing": {
+      "payload": {
+        "response": {
+          "reason": "The request was successfully processed.",
+          "response": {
+            "charge_state": {}
+          }
+        }
+      },
+      "reject": true
+    },
+    "null": {
+      "payload": {
+        "response": {
+          "result": true,
+          "reason": "The request was successfully processed.",
+          "response": {
+            "charge_state": {
+              "usable_battery_level": null,
+              "battery_range": 120,
+              "timestamp": 1798416000
+            }
+          }
+        }
+      },
+      "reject": true
+    },
+    "sleep": {
+      "payload": {
+        "response": {
+          "result": false,
+          "reason": "vehicle is sleeping"
+        }
+      },
+      "reject": true
+    },
+    "partial": {
+      "payload": {
+        "response": {
+          "result": true,
+          "reason": "The request was partially processed from cache. Some data may be stale.",
+          "response": {
+            "charge_state": {
+              "usable_battery_level": 55,
+              "battery_range": 120,
+              "timestamp": 1798416000
+            }
+          }
+        }
+      },
+      "reject": true
+    }
+  }
+}

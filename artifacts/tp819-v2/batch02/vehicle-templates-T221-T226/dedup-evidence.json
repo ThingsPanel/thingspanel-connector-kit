@@ -1,0 +1,33 @@
+{
+  "authenticated_org_repos": 295,
+  "matching_repos": [
+    "thingspanel-connector-http-poll",
+    "mqtt-converter"
+  ],
+  "market_counts": {
+    "plugins": 63,
+    "templates": 16
+  },
+  "market_reuse": [
+    {
+      "plugin_id": "http-poll",
+      "name": "HTTP 主动采集（只读）",
+      "version": "1.0.1",
+      "repository_url": "https://github.com/ThingsPanel/thingspanel-connector-http-poll"
+    }
+  ],
+  "exact_pr_queries": {
+    "evnotify": [],
+    "flobz": [],
+    "iobroker": [
+      {
+        "title": "TP-819-v2 T101–T106: read-only meter templates (offline)",
+        "url": "https://github.com/ThingsPanel/thingspanel-connector-kit/pull/35"
+      }
+    ],
+    "mg2mqtt": [],
+    "outlanderphev": [],
+    "tesla-ble": []
+  },
+  "note": "ioBroker result T101–106 unrelated meter tasks; no duplicate vehicle task. No private tenant queried."
+}

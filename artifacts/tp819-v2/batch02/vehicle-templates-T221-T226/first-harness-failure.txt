@@ -1,0 +1,11 @@
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T226/charge-state-conditional-fixture-only
+    tp819_temp_test.go:120: source timestamp not preserved
+--- FAIL: TestTP819HTTPTemplateCases (0.01s)
+    --- FAIL: TestTP819HTTPTemplateCases/T226/charge-state-conditional-fixture-only (0.00s)
+=== RUN   TestTP819T221QueryCredentialAndT223ScalarGap
+    tp819_temp_test.go:173: generic local JSON state can map; plain scalar and query credentials blocked, no provider acceptance
+--- PASS: TestTP819T221QueryCredentialAndT223ScalarGap (0.00s)
+FAIL
+FAIL	github.com/ThingsPanel/thingspanel-connector-http-poll	0.433s
+FAIL

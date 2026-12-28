@@ -1,0 +1,30 @@
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T226/charge-state-conditional-fixture-only
+--- PASS: TestTP819HTTPTemplateCases (0.04s)
+    --- PASS: TestTP819HTTPTemplateCases/T226/charge-state-conditional-fixture-only (0.03s)
+=== RUN   TestTP819T221QueryCredentialAndT223ScalarGap
+    tp819_temp_test.go:173: generic local JSON state can map; plain scalar and query credentials blocked, no provider acceptance
+--- PASS: TestTP819T221QueryCredentialAndT223ScalarGap (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	1.639s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T226
+    tp819_temp_test.go:21: 1 profiles, 2 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T226 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.419s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T225
+    tp819_temp_test.go:21: 1 profiles, 3 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T225 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.169s
+test_logic (test_phev.Tests.test_logic) ... ok
+test_wire (test_phev.Tests.test_wire) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.020s
+
+OK

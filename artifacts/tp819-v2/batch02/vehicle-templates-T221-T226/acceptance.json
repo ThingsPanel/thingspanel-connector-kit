@@ -1,0 +1,82 @@
+{
+  "source_commits": {
+    "p001": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+    "native": "7014310ce5296b269c0bcd086713aaa72f7fe9c2"
+  },
+  "test_sha256": "eec98b21a8049b4dd77c3bd49a33bbf726dbcba6e9c4338c1d4f6ce491cb2743",
+  "initial_harness_failure_sha256": "0248e0d56717456b6dda29f7f6798223f4d809ad09c5302431bd652094f6fb27",
+  "tasks": [
+    {
+      "id": "T221",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "negative query credentials only",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T222",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "not_run",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T223",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "generic plain scalar rejection and generic JSON parse only",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T224",
+      "profile_count": 0,
+      "field_count": 0,
+      "offline": "not_run",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T225",
+      "profile_count": 1,
+      "field_count": 3,
+      "offline": "reference-only MQTT synthetic wire/native PASS",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    },
+    {
+      "id": "T226",
+      "profile_count": 1,
+      "field_count": 2,
+      "offline": "reference-only P001 fake HTTP/native PASS",
+      "complete": false,
+      "rights_verified_for_production": false,
+      "platform": false,
+      "hardware": false,
+      "published": false,
+      "control": false
+    }
+  ]
+}

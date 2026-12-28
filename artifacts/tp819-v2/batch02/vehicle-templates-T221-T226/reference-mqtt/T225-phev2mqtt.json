@@ -1,0 +1,170 @@
+{
+  "task_id": "T225",
+  "task_key": "vehicle/outlanderphev",
+  "version": "1.0.0-offline",
+  "name": "phev2mqtt local MQTT reference only",
+  "brand": "Mitsubishi",
+  "model": "phev2mqtt",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "vehicle/outlanderphev",
+      "model": "phev2mqtt",
+      "policy": "免费",
+      "method": "MQTT 主题映射",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/vehicle/outlanderphev.yaml",
+      "license": "",
+      "category": "车辆",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://github.com/buxtronix/phev2mqtt/blob/51fa2295a560916e1110322b6318a16da2000c78/README.md",
+    "https://www.mitsubishi-motors.com/en/products/outlander_phev/app/remote/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Open GPL-3.0 gateway project has documented public MQTT output facts. Clean-room generic parser for synthetic data only; proprietary vehicle protocol and third-party rights not established. No use/distribution of gateway source.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Explicit operator-approved endpoint and read-only source only; no live device or control requests.",
+    "Actual vehicle protocol reverse-engineered, no manufacturer authorization verified. No attach/pair/sniff, no credential, no commands, no wake. Existing external MQTT subscriber→TP scalar normalization unverified. User-provided isolated per-vehicle authorized source and documented actual firmware/units required."
+  ],
+  "profiles": [
+    {
+      "profile": "reference-mqtt-scalar-only",
+      "transport": "mqtt-reference-only",
+      "fields": [
+        {
+          "key": "drive_battery_level_raw",
+          "unit": "%",
+          "source_topic": "phev/battery/level",
+          "direction": "read",
+          "note": "Raw drive battery percentage; no 6..94 rescale to usable SOC; actual generation/firmware semantics unverified."
+        },
+        {
+          "key": "plugged_raw",
+          "unit": "",
+          "source_topic": "phev/charge/plug",
+          "direction": "read",
+          "note": "Exact connected=1/unplugged=0, only explicit documented status."
+        },
+        {
+          "key": "charging_raw",
+          "unit": "",
+          "source_topic": "phev/charge/charging",
+          "direction": "read",
+          "note": "Exact on=1/off=0, no combined state inference."
+        }
+      ],
+      "model_draft": {
+        "name": "Outlander PHEV local MQTT (reference-mqtt-scalar-only)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "drive_battery_level_raw",
+            "nameI18n": {
+              "default": "drive_battery_level_raw"
+            },
+            "descriptionI18n": {
+              "default": "Raw drive battery percentage; no 6..94 rescale to usable SOC; actual generation/firmware semantics unverified."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "plugged_raw",
+            "nameI18n": {
+              "default": "plugged_raw"
+            },
+            "descriptionI18n": {
+              "default": "Exact connected=1/unplugged=0, only explicit documented status."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "charging_raw",
+            "nameI18n": {
+              "default": "charging_raw"
+            },
+            "descriptionI18n": {
+              "default": "Exact on=1/off=0, no combined state inference."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "drive_battery_level_raw",
+            "data_name": "drive_battery_level_raw",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw drive battery percentage; no 6..94 rescale to usable SOC; actual generation/firmware semantics unverified."
+          },
+          {
+            "data_identifier": "plugged_raw",
+            "data_name": "plugged_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact connected=1/unplugged=0, only explicit documented status."
+          },
+          {
+            "data_identifier": "charging_raw",
+            "data_name": "charging_raw",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Exact on=1/off=0, no combined state inference."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "reference-only MQTT synthetic wire/native PASS",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

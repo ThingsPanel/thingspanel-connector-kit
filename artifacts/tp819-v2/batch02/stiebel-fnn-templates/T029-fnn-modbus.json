@@ -4,7 +4,7 @@
   "version": "1.0.0-offline",
   "name": "FNN Modbus discrete input monitoring",
   "brand": "generic multi-vendor",
-  "model": "Modbus digital input (Discrete Input)、Ebyte ME31-AXXX8000、Ebyte ME31-AXXX4040、Waveshare Modbus POE ETH IO 8CH、Moxa ioLogik E1210、Moxa ioLogik E1212、Moxa ioLogik E1213、Moxa ioLogik E1214、Moxa ioLogik E1242、Advantech ADAM-6050、Advantech ADAM-6051、Advantech ADAM-6052、WAGO 750-352",
+  "model": "Waveshare Modbus POE ETH IO 8CH; generic FC02 only with operator-confirmed address map",
   "policy": "免费",
   "source_items": [
     {
@@ -20,11 +20,11 @@
   ],
   "manufacturer_references": [
     "https://docs.waveshare.com/Modbus_POE_ETH_IO_8CH",
-    "https://docs.evcc.io/en/external-limit/waveshare-modbus-poe-eth-io-8ch/"
+    "https://docs.waveshare.com/RS232-RS485-CAN-DALI2/Modbus_POE_ETH_IO_8CH/Development-Protocol"
   ],
   "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
   "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
-  "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+  "notes": "Manufacturer documents channel inputs 1–8 at FC02 zero-based 0–7. This narrow offline scope contains first two/four channels only. Other source-item vendors remain unverified and are not compatibility claims. No output, curtailment, or control.",
   "blockers": [
     "Actual platform Modbus gateway, physical firmware/wire address, vendor-specific compatibility not verified.",
     "Direct TCP projection of stock plugin only permits FC03; these FC04/02 profiles require compatible existing gateway (not direct mode), operator read-only ACL and downstream read-only proxy.",
@@ -35,7 +35,7 @@
       "profile": "two-input",
       "transport": "tcpip",
       "default_slave": 1,
-      "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+      "notes": "Manufacturer documents channel inputs 1–8 at FC02 zero-based 0–7. This narrow offline scope contains first two/four channels only. Other source-item vendors remain unverified and are not compatibility claims. No output, curtailment, or control.",
       "fields": [
         {
           "key": "di1_raw",
@@ -197,7 +197,7 @@
       "profile": "four-input",
       "transport": "tcpip",
       "default_slave": 1,
-      "notes": "Generic Modbus TCP gateway FC02 only; default zero-based wire addresses 0–3. Verify actual vendor model, unit ID, address/register mapping and input count. Advantech labels DI0, unverified address mapping; WAGO counts connected terminals in slot order. Do not map to control/curtail/dim rules or configure relays.",
+      "notes": "Manufacturer documents channel inputs 1–8 at FC02 zero-based 0–7. This narrow offline scope contains first two/four channels only. Other source-item vendors remain unverified and are not compatibility claims. No output, curtailment, or control.",
       "fields": [
         {
           "key": "di1_raw",
@@ -497,5 +497,6 @@
     "good_zero": "retain",
     "failure": "no measurement rather than fabricated zero; guard known sentinel and verify actual decoder malformed-response behavior",
     "write_supported": false
-  }
+  },
+  "deployment_status": "offline-only; HOLD actual deployment until independent read-only gateway/proxy and malformed-response validation verified, and platform/hardware acceptance completed."
 }

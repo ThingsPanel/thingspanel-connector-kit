@@ -312,5 +312,6 @@
     "good_zero": "retain",
     "failure": "no measurement rather than fabricated zero; guard known sentinel and verify actual decoder malformed-response behavior",
     "write_supported": false
-  }
+  },
+  "deployment_status": "offline-only; HOLD actual deployment until independent read-only gateway/proxy and malformed-response validation verified, and platform/hardware acceptance completed."
 }

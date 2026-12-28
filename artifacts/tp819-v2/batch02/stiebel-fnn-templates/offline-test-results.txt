@@ -1,0 +1,25 @@
+Offline synthetic fixtures only. No device/platform/market acceptance.
+Stock Modbus source bc604b09f31aaeb49a4fe587094c11886f64614b
+Authorized native schema checkout 3b1377269b15d02d6ca272e60b5503ca4fc32b8e
+    tp819_temp_test.go:186: 2 profiles, 3 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+    tp819_temp_test.go:186: 3 profiles, 7 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+    tp819_temp_test.go:186: 3 profiles, 7 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+    tp819_temp_test.go:186: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T023 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T024 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T025 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T029 (0.00s)
+--- PASS: TestTP819StockDecoderLimit (0.00s)
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.598s
+    tp819_temp_test.go:21: 2 profiles, 3 native fields validated
+    tp819_temp_test.go:21: 3 profiles, 7 native fields validated
+    tp819_temp_test.go:21: 3 profiles, 7 native fields validated
+    tp819_temp_test.go:21: 2 profiles, 6 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T023 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T024 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T025 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T029 (0.00s)
+ok  	encore.app/thingmodel	0.315s
+StockDecoderLimit PASS = known limitation reproduced, NOT malformed-response safety.

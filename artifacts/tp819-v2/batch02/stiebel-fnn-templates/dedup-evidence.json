@@ -13,5 +13,12 @@
       "matches": []
     }
   },
-  "local_matches": []
+  "local_matches": [],
+  "recheck_20261228": {
+    "main_matching_paths": [],
+    "all_pr_matching": [
+      7
+    ],
+    "disposition": "reuse existing PR7 and existing official Modbus connector, no duplicate repo or PR"
+  }
 }

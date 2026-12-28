@@ -297,120 +297,6 @@
       "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
     },
     {
-      "task": "T025",
-      "profile": "warmwater-inverter-power-verified",
-      "key": "sg_ready_state_raw",
-      "wire_address": 5000,
-      "function_code": 4,
-      "source_encoding": "uint16",
-      "scale": 1,
-      "sentinel_reject": [
-        32768
-      ],
-      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "warmwater-inverter-power-verified",
-      "key": "dhw_temperature",
-      "wire_address": 521,
-      "function_code": 4,
-      "source_encoding": "int16",
-      "scale": 0.1,
-      "sentinel_reject": [
-        -32768
-      ],
-      "note": "Printed 522 domestic hot water measured temperature.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "warmwater-inverter-power-verified",
-      "key": "dhw_temperature_setpoint_readback",
-      "wire_address": 522,
-      "function_code": 4,
-      "source_encoding": "int16",
-      "scale": 0.1,
-      "sentinel_reject": [
-        -32768
-      ],
-      "note": "Printed 523, input register readback only, cannot set target.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "warmwater-inverter-power-verified",
-      "key": "inverter_power_hp1",
-      "wire_address": 3679,
-      "function_code": 4,
-      "source_encoding": "int16nan",
-      "scale": 100,
-      "sentinel_reject": [
-        -32768,
-        32767
-      ],
-      "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "buffer-inverter-power-verified",
-      "key": "sg_ready_state_raw",
-      "wire_address": 5000,
-      "function_code": 4,
-      "source_encoding": "uint16",
-      "scale": 1,
-      "sentinel_reject": [
-        32768
-      ],
-      "note": "Printed register 5001, raw status 1–4 documented; unknown codes retained raw, no derived control state.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "buffer-inverter-power-verified",
-      "key": "buffer_temperature",
-      "wire_address": 517,
-      "function_code": 4,
-      "source_encoding": "int16",
-      "scale": 0.1,
-      "sentinel_reject": [
-        -32768
-      ],
-      "note": "Printed 518 buffer temperature.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "buffer-inverter-power-verified",
-      "key": "buffer_setpoint_readback",
-      "wire_address": 518,
-      "function_code": 4,
-      "source_encoding": "int16",
-      "scale": 0.1,
-      "sentinel_reject": [
-        -32768
-      ],
-      "note": "Printed 519 read-only setpoint readback.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
-      "task": "T025",
-      "profile": "buffer-inverter-power-verified",
-      "key": "inverter_power_hp1",
-      "wire_address": 3679,
-      "function_code": 4,
-      "source_encoding": "int16nan",
-      "scale": 100,
-      "sentinel_reject": [
-        -32768,
-        32767
-      ],
-      "note": "Pinned upstream 0.1 kW input power of inverter HP1, not whole heat pump or household. Candidate only after manufacturer register/firmware/scale confirmed; never unlock extended registers.",
-      "evidence": "stiebel.tpl read getmode/temp/limittemp/power"
-    },
-    {
       "task": "T029",
       "profile": "two-input",
       "key": "di1_raw",
@@ -483,5 +369,9 @@
       "evidence": "fnn-modbus.yaml dynamic input-1"
     }
   ],
-  "vendor_reference": "Official Stiebel DM0000040850-hhc: scope/0x8000, WPM read registers 518,519,522,523, LWZ/LWA register 16 and sensor errors, SG state 5001. 3680 not confirmed in fetched official document; conditional pinned upstream candidate only."
+  "vendor_reference": "Official Stiebel DM0000040850-hhc: 0x8000 sentinel, WPM read registers 518,519,522,523, LWZ/LWA register 16 and sensor errors, SG state 5001. 3680 not confirmed, excluded completely from template profiles. Waveshare official Development Protocol: FC02 inputs channel 1–8 at zero-based 0–7; only first two/four read profiles, no other model compatibility claims.",
+  "vendor_documents": [
+    "https://www.stiebel-eltron.de/static/ste/docportal/commissioning/DM0000040850-hhc.pdf",
+    "https://docs.waveshare.com/RS232-RS485-CAN-DALI2/Modbus_POE_ETH_IO_8CH/Development-Protocol"
+  ]
 }

@@ -130,6 +130,13 @@ class Gateway:
         except Exception as e:
             if not self.stop.is_set():self.errors.append(type(e).__name__)
 
+def lab_name(label):
+    # Stock backend devices table device_number varchar(36), despite API validation
+    # allowing a longer name. One matrix profile per task gives unique short IDs.
+    name='TP819-LAB-'+label.split('-',1)[0]
+    assert len(name+'-gateway')<=36 and len(name+'-child')<=36
+    return name
+
 def create(kind, token, name, payload, querypath):
     obj=api('POST',kind,token,payload)
     if isinstance(obj,dict) and obj.get('id'):return obj['id']
@@ -145,7 +152,7 @@ def main():
     for task,pname in MATRIX:
         f=next(root.glob('batch*/templates/'+task+'-*.json'))
         p=subset(next(p for p in json.loads(f.read_text())['profiles'] if p['profile']==pname),task)
-        label=task+'-'+pname;name='TP819-LAB-'+label
+        label=task+'-'+pname;name=lab_name(label)
         tid=create('/api/v1/device/template',tenant,name,{'name':name,'description':'Synthetic read-only fixture; not hardware'},'/api/v1/device/template')
         for field in p['legacy_thing_model']['telemetry']:api('POST','/api/v1/device/model/telemetry',tenant,{**field,'device_template_id':tid})
         typ=p['device_config']['protocol_type']
@@ -163,6 +170,7 @@ def main():
         print('PASS '+label+' heartbeat-config',flush=True)
         voucher='TP819-LAB-'+secrets.token_hex(12)
         gn=name+'-gateway';gid=create('/api/v1/device',tenant,gn,{'name':gn,'device_number':gn,'device_config_id':gc,'voucher':json.dumps({'reg_pkg':voucher},separators=(',',':'))},'/api/v1/device')
+        print('PASS '+label+' gateway-device-created',flush=True)
         dn=name+'-child';did=create('/api/v1/device',tenant,dn,{'name':dn,'device_number':dn,'parent_id':gid,'device_config_id':cc,'sub_device_addr':str(p['default_slave'])},'/api/v1/device')
         print('PASS '+label+' template-and-binding',flush=True)
         g=Gateway(ip,voucher,p);rows.append((label,g,gid,did,cc,gc,tid,dn,gn))
@@ -301,7 +309,7 @@ def main():
             raise
         print('CLEANUP_GATE PASS '+label+' '+phase,flush=True)
     for label,g,gid,did,cc,gc,tid,dn,gn in rows:
-        name='TP819-LAB-'+label
+        name=lab_name(label)
         for phase,endpoint,oid,list_endpoint,nm in [('child-device','/api/v1/device/',did,'/api/v1/device',dn),('gateway-device','/api/v1/device/',gid,'/api/v1/device',gn),('child-config','/api/v1/device_config/',cc,'/api/v1/device_config',name+'-child-cfg'),('gateway-config','/api/v1/device_config/',gc,'/api/v1/device_config',name+'-gateway-cfg'),('template','/api/v1/device/template/',tid,'/api/v1/device/template',name)]:
             clean(label,phase,endpoint,oid,list_endpoint,nm)
         print('PASS '+label+' cleanup',flush=True)

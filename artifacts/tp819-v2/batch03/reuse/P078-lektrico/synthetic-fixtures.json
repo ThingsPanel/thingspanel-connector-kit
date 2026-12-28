@@ -1,0 +1,34 @@
+{
+  "P078_1P7K": {
+    "body": {
+      "instant_power": 2300,
+      "session_energy": 1234,
+      "charging_time": 600,
+      "charger_state": "C",
+      "temperature": 38.5
+    },
+    "expected": {
+      "power": 2300,
+      "session_energy": 1234,
+      "charge_time": 600,
+      "state": "C",
+      "temperature": 38.5
+    }
+  },
+  "P078_3P22K": {
+    "body": {
+      "instant_power": 6900,
+      "session_energy": 1234,
+      "charging_time": 600,
+      "charger_state": "C",
+      "temperature": 38.5
+    },
+    "expected": {
+      "power": 6900,
+      "session_energy": 1234,
+      "charge_time": 600,
+      "state": "C",
+      "temperature": 38.5
+    }
+  }
+}

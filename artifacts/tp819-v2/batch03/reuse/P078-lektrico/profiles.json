@@ -1,0 +1,177 @@
+{
+  "task_id": "P078",
+  "fee": "免费（原收费候选基础只读范围）",
+  "reuse_connector": "http-poll",
+  "functional_connector_commit": "cb80cab0f874824e4af2f2d309614c023914072f",
+  "test_branch_commit": "bf0dc57c5b24edfcc7dff725b9cddc737da11cc6",
+  "platform_run": "https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52194181394",
+  "source_refs": [
+    "https://cloud.lektri.co/docs/firmware/1p7k/",
+    "https://cloud.lektri.co/docs/firmware/3p22k/",
+    "https://github.com/Lektrico/lektricowifi/tree/a687d9472a5a35a8da55a14161c513ccc33008f2",
+    "https://lektri.co/wp-content/uploads/2024/11/EN_LEK_TRI_Datasheet_AUG24.pdf"
+  ],
+  "profiles": [
+    {
+      "profile": "P078_1P7K",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/rpc/charger_info.get",
+        "static_device_id": "OWNER-REPLACE-P078-1P7K",
+        "interval_seconds": 15,
+        "fields": [
+          {
+            "key": "power",
+            "path": "/instant_power",
+            "unit": "W"
+          },
+          {
+            "key": "session_energy",
+            "path": "/session_energy",
+            "unit": "Wh"
+          },
+          {
+            "key": "charge_time",
+            "path": "/charging_time",
+            "unit": "s"
+          },
+          {
+            "key": "state",
+            "path": "/charger_state"
+          },
+          {
+            "key": "temperature",
+            "path": "/temperature"
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power",
+            "data_name": "power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "session_energy",
+            "data_name": "session_energy",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "charge_time",
+            "data_name": "charge_time",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "state",
+            "data_name": "state",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "temperature",
+            "data_name": "temperature",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "P078_3P22K",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/rpc/charger_info.get",
+        "static_device_id": "OWNER-REPLACE-P078-3P22K",
+        "interval_seconds": 15,
+        "fields": [
+          {
+            "key": "power",
+            "path": "/instant_power",
+            "unit": "W"
+          },
+          {
+            "key": "session_energy",
+            "path": "/session_energy",
+            "unit": "Wh"
+          },
+          {
+            "key": "charge_time",
+            "path": "/charging_time",
+            "unit": "s"
+          },
+          {
+            "key": "state",
+            "path": "/charger_state"
+          },
+          {
+            "key": "temperature",
+            "path": "/temperature"
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power",
+            "data_name": "power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "session_energy",
+            "data_name": "session_energy",
+            "unit": "Wh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "charge_time",
+            "data_name": "charge_time",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "state",
+            "data_name": "state",
+            "unit": "",
+            "data_type": "String",
+            "read_write_flag": "R",
+            "description": "Read only"
+          },
+          {
+            "data_identifier": "temperature",
+            "data_name": "temperature",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read only"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": "本地模拟测试通过；官方隔离平台验收已启动待结果；真机及发布未执行"
+}

@@ -1,0 +1,584 @@
+[
+  {
+    "task_id": "T251",
+    "original_fee": "收费候选",
+    "original_key": "charger/foxess-evc",
+    "models": "FoxESS AC EV Charger (Modbus)",
+    "original_sources": [
+      {
+        "source": "charger/foxess-evc",
+        "model": "FoxESS AC EV Charger (Modbus)",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/foxess-evc.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/foxess-evc.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方接口存在但型号与固件冲突；精确协议/权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/foxess-evc.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Fox ESS EV charger product",
+        "url": "https://www.fox-ess.com/products/ev-charger",
+        "finding": "新产品A/C系列有开放 Modbus/OCPP 接口。"
+      },
+      {
+        "name": "Fox ESS C series user manual",
+        "url": "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260409/ENEVChargerCUserManual20251212.pdf",
+        "finding": "厂家明确 C 系列 Modbus TCP 为系统集成服务。"
+      },
+      {
+        "name": "Fox ESS gen2 FAQ",
+        "url": "https://de.fox-ess.com/Public/Uploads/uploadfile/files/20260228/FAQEVchargerFOXDE.pdf",
+        "finding": "该文档称 Gen2 TCP 尚不支持，且 RTU 外控不支持，与新系列产品文档不可混用。"
+      },
+      {
+        "name": "Fox ESS cloud app public feature specification",
+        "url": "https://troubleshooting-eu.foxesscloud.com/openapi/en/fox_cloud2_0_app/feature_spec_library/39-device-ev-charger.html",
+        "finding": "平台模式和特性依型号/固件/区域；不可任意改变现有运行平台。"
+      }
+    ],
+    "reuse": "现有 stock Modbus 或站点已授权 OCPP；T077–079 FoxESS 光储模板免费且协议独立，不能把逆变器点表用到充电机。",
+    "free_base_future": "合法接口明确后的状态/充电功率/能耗/故障及历史免费，证实计量范围，不等于结算。",
+    "paid_increment_future": "厂家已有动态负荷/PV策略不转售；仅独立站点优化候选，权利及合成安全门槛前不做。",
+    "remaining_gates": "精确 A/C/旧代际和 firmware 适用表未取得官方验证；公开第三方镜像点表不当成授权；勿切换 FoxCloud/OCPP/Modbus 模式，区域、接口与认证核清。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T252",
+    "original_fee": "收费候选",
+    "original_key": "charger/go-e",
+    "models": "go-e Charger HOMEfix、go-e Charger PRO",
+    "original_sources": [
+      {
+        "source": "charger/go-e",
+        "model": "go-e Charger HOMEfix、go-e Charger PRO",
+        "policy": "收费候选",
+        "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/go-e.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/go-e.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "部分官方独立只读接口依据，HOMEfix 与 PRO 版本分界待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/go-e.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "go-e official API v1",
+        "url": "https://github.com/goecharger/go-eCharger-API-v1",
+        "finding": "厂家说明 V2 API，有限向下/向上兼容，不证明所有 PRO 具 v1 接口；局域网需要预先启用 HTTP API。"
+      },
+      {
+        "name": "go-e official instructions",
+        "url": "https://go-e.com/en/support/instructions",
+        "finding": "HOME V1/V2/V3 不同；官方为 PRO/CORE/Gemini/HOME V3 指向 v2 API。"
+      },
+      {
+        "name": "go-e PRO official product",
+        "url": "https://go-e.com/en/products/go-e-charger-pro",
+        "finding": "PRO 支持开放 API、Modbus TCP 与 OCPP，且本身有商业负荷管理及计量。"
+      },
+      {
+        "name": "go-e data protection statement",
+        "url": "https://go-e.com/en/eu-data-act-transparency-statement",
+        "finding": "WiFi、RFID、账户及配置可含个人信息；这是隐私声明，不是再分发产品的商业许可。"
+      }
+    ],
+    "reuse": "按任务书已有 P001 HTTP-poll 1.0.1，已批准 site 可使用 OCPP，T253 共同 API family；T083 go-e Controller 免费表读不重建、不混用。",
+    "free_base_future": "仅实际设备已启用合法本地只读 JSON 能耗/状态；HOMEfix 老 V1/V2与PRO v2明确分开，排除配置、RFID、个人信息、云 token。",
+    "paid_increment_future": "独立额外分析/站点优化候选；不再收厂商已有开通、数据可读或 native load management。",
+    "remaining_gates": "PRO 版本实际 v1 支持未经确认，若只有 v2 归到共享 T253 策略；P001 需验具体路径、安全认证、权限，不以 GET 方法即判只读。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T253",
+    "original_fee": "收费候选",
+    "original_key": "charger/go-e-v3",
+    "models": "go-e Charger Gemini flex 2.0、go-e Charger Gemini 2.0、go-e Charger Gemini flex、go-e Charger Gemini、go-e Charger CORE、go-e Charger HOME+、go-e Charger V3",
+    "original_sources": [
+      {
+        "source": "charger/go-e-v3",
+        "model": "go-e Charger Gemini flex 2.0、go-e Charger Gemini 2.0、go-e Charger Gemini flex、go-e Charger Gemini、go-e Charger CORE、go-e Charger HOME+、go-e Charger V3",
+        "policy": "收费候选",
+        "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/go-e-v3.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/go-e.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 v2 只读接口依据明确；待权利/实施批准",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/go-e.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "go-e API v2 official introduction",
+        "url": "https://github.com/goecharger/go-eCharger-API-v2/blob/main/introduction-en.md",
+        "finding": "厂家发布 v2 接口及型号。"
+      },
+      {
+        "name": "go-e official instructions",
+        "url": "https://go-e.com/en/support/instructions",
+        "finding": "官方明确 HOME V3、Gemini/PRO/CORE 的 HTTP API v2，本地/云分别，不能当成同一访问授权。"
+      },
+      {
+        "name": "go-e official smart home integration",
+        "url": "https://go-e.com/en/magazine/integrating-go-e-charger-into-smart-home",
+        "finding": "本地 API、MQTT、Modbus 及支持 OCPP型号，厂家实际内置优化功能。"
+      }
+    ],
+    "reuse": "P001 HTTP-poll 1.0.1，T252 共用 API family，T083 Controller 免费数据独立。若已合法 OCPP/Modbus 等复用原能力，不新增驱动。",
+    "free_base_future": "仅实际型号开放的本地 status/计量只读和历史；认证、请求白名单与采样时效需匹配，排除任何写入性质 GET、个人信息与云。",
+    "paid_increment_future": "额外站点分析优化服务仅候选；原充电模式/调度、PV surplus 和厂商已有负荷管理非增量。",
+    "remaining_gates": "Gemini flex/2.0/CORE/HOME+ V3 精确版本和字段、auth方案核实，不用旧 v1 猜测，不能将设备端设置变更当接入。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T254",
+    "original_fee": "收费候选",
+    "original_key": "charger/goodwe-wallbox",
+    "models": "GoodWe HCA Wallbox (Gen2)",
+    "original_sources": [
+      {
+        "source": "charger/goodwe-wallbox",
+        "model": "GoodWe HCA Wallbox (Gen2)",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/goodwe-wallbox.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/goodwe.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方协议存在但精确第三方寄存器表/权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/goodwe.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "GoodWe HCA G2 datasheet EMEA",
+        "url": "https://gr.goodwe.com/Ftp/Downloads/Datasheet/EMEA/GW_HCA-G2_Datasheet_EMEA-EN.pdf",
+        "finding": "厂家 HCA G2 技术资料列 Modbus TCP。"
+      },
+      {
+        "name": "GoodWe HCA G2 manufacturer manual",
+        "url": "https://gr.goodwe.com/Ftp/EN/Downloads/User%20Manual/GW_HCA-G2_User%20Manual-EN.pdf",
+        "finding": "RS485 可能用于逆变器或 MID 表，不能当成第三方可读充电机服务器。"
+      },
+      {
+        "name": "GoodWe HCA G2 product",
+        "url": "https://en.goodwe.com/hca-g2",
+        "finding": "厂商已有 SEMS+ 监控、调度和相切换。"
+      }
+    ],
+    "reuse": "复用 Modbus；P018 AA55 local 免费逆变器已批准、T003/T084 既有免费模板并非 HCA 壁箱协议，不重复也不混用。",
+    "free_base_future": "待厂商精确 HCA G2 外部 read API 与版本，合法设备状态及充电计量/历史免费。",
+    "paid_increment_future": "独立站点增量优化服务可能收费；现有 GoodWe SEMS+ 或内置相切换/动态负荷不重复收费。",
+    "remaining_gates": "官方目标 V1.0.15 等点表未获得原厂可核授权（只找到社区转录，不能作为授权）；硬件端口、站点拓扑、区域版、同时连接限制待确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T255",
+    "original_fee": "收费候选",
+    "original_key": "charger/heidelberg",
+    "models": "Heidelberg Energy Control、SENEC Wallbox pro s、Walther Werke Basic Evo Pro、Amperfied Wallbox Energy Control",
+    "original_sources": [
+      {
+        "source": "charger/heidelberg",
+        "model": "Heidelberg Energy Control、SENEC Wallbox pro s、Walther Werke Basic Evo Pro、Amperfied Wallbox Energy Control",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/heidelberg.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/heidelberg-ec.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方独立只读寄存器依据明确限原厂 Energy Control；rebrand 待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/heidelberg-ec.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Amperfied Energy Control [Plus] official support",
+        "url": "https://www.amperfied.de/en/support/wissensdatenbank/energy-control-plus/",
+        "finding": "厂家 Energy Control 单独 RTU 文档，与 connect.series TCP 不同。"
+      },
+      {
+        "name": "Heidelberg Energy Control official extended Modbus register description",
+        "url": "https://www.amperfied.de/wp-content/uploads/2023/03/20220809_AMP-Erweiterte-ModBus-Registerbeschreibung.pdf",
+        "finding": "明确原厂 Energy Control 寄存器文档。"
+      },
+      {
+        "name": "Amperfied official FAQ",
+        "url": "https://www.amperfied.de/support/faqs/",
+        "finding": "Energy Control Plus 提供 RS485 Modbus RTU 外部控制/诊断，但型号不同。"
+      }
+    ],
+    "reuse": "现有 stock Modbus；T237/T238 已评审 Amperfied connect 系列 TCP，不把该表移植到 Heidelberg RTU，SENEC pro s 与 T231 SENEC pro 不自动等同。",
+    "free_base_future": "原厂准确 fw 的状态与测量、历史免费；OEM SENEC/Walther Werke 未证实不得提供。",
+    "paid_increment_future": "独立新增负荷分析与优化候选；厂家自带总线负荷管理不转售。",
+    "remaining_gates": "SENEC Wallbox pro s、Walther Werke Basic Evo Pro exact firmware与 OEM 权限待核；Energy Control Plus/非Plus分清，单主站/串行安全、接口使用许可。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T256",
+    "original_fee": "收费候选",
+    "original_key": "charger/hesotec",
+    "models": "Hesotec eSat、Hesotec eBox",
+    "original_sources": [
+      {
+        "source": "charger/hesotec",
+        "model": "Hesotec eSat、Hesotec eBox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/hesotec.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/hesotec.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "厂商接口存在，精确只读点表与适用范围待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/hesotec.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Hesotec eSat r10 official user manual",
+        "url": "https://electrify.hesotec.de/download-files/manuals/esat-r10-operating-instruction-en.pdf",
+        "finding": "eSat r10 特定版本列 Modbus TCP。"
+      },
+      {
+        "name": "Hesotec eSat r20 official product",
+        "url": "https://electrify.hesotec.de/produkt.html?p=esat-r20-smart",
+        "finding": "厂家已有 eLMS/OCPP 第三方后台路径。"
+      },
+      {
+        "name": "Hesotec official eBox wr30 bundle",
+        "url": "https://shop.hesotec.de/products/ebox-wr30-r-starter-bundle",
+        "finding": "eBox wr30 产品列 Modbus TCP、Mesh；非所有 eBox 相同。"
+      },
+      {
+        "name": "Hesotec manufacturer downloads",
+        "url": "https://electrify.hesotec.de/en/downloads.html",
+        "finding": "公共产品/操作资料可检索，但未验证精确第三方寄存器说明。"
+      }
+    ],
+    "reuse": "复用 stock Modbus或已授权 OCPP；不复制 sponsor、非公开 eCCP，不重建 eLMS。",
+    "free_base_future": "已启用合规接口的状态及能源计量/历史免费；精确 Modbus 授权表到位后才有独立基础。",
+    "paid_increment_future": "额外跨站分析服务才可能收费；已有厂家 eLMS 能力不重复收费。",
+    "remaining_gates": "需厂家第三方精确寄存器版、eSat/eBox Basic/Smart/Premium、控制器与 mesh 拓扑，商用及固件确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T257",
+    "original_fee": "收费候选",
+    "original_key": "charger/innogy-ebox",
+    "models": "Innogy eBox、E.ON Drive eBox、Compleo eBox",
+    "original_sources": [
+      {
+        "source": "charger/innogy-ebox",
+        "model": "Innogy eBox、E.ON Drive eBox、Compleo eBox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/innogy-ebox.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/innogy.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 eBOX 外部 EMS 与寄存器依据明确；旧代际/OEM待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/innogy.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Compleo official eBOX Modbus energy management Quickguide",
+        "url": "https://www.compleo-charging.com/fileadmin/Documentcenter/Modbus_eBOX/EN_Quickguide_eBOX_-_Modbus_energy_management_20230814.pdf",
+        "finding": "厂家公开外部 EMS 与寄存器规范，未实现/不可用有明确 NaN；连接丢失回退，须区分 Node/Controller。"
+      },
+      {
+        "name": "Compleo eBOX official FAQ",
+        "url": "https://www.compleo-charging.com/en/ebox-faq",
+        "finding": "厂商承认客户自有EMS Modbus 接入，并区分后台与EMS配置。"
+      },
+      {
+        "name": "E.ON official eBOX professional datasheet",
+        "url": "https://www.eon-drive.de/content/dam/eon-drive-de/documents/produkte/datenblaetter/Datenblatt%20-%20Compleo%20eBox%20Professional.pdf",
+        "finding": "第三方 Modbus TCP/IP 产品信息，但旧 Innogy各版本需验证。"
+      }
+    ],
+    "reuse": "现有 Modbus 和已授权 OCPP；T242/T243 Compleo DUO/SOLO 另评审，同品牌不自动共享 eBOX 点表，整合共同授权证据。",
+    "free_base_future": "已明确 eBOX 型号+版本状态/充电计量/历史免费，NaN不可伪作0，保留现有控制器。",
+    "paid_increment_future": "独立站点增量优化候选；已购 onboard load management 与合法 OCPP桥接不重复计费。",
+    "remaining_gates": "Innogy、E.ON Drive、Compleo eBOX 确切 variant/固件、现有 backend 和 EMS 是否互斥，通信回退与权利审核；不能迁移后台或修改设置。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T258",
+    "original_fee": "收费候选",
+    "original_key": "charger/kathrein",
+    "models": "Kathrein KWB-AC20、Kathrein KWB-AC35、Kathrein KWB-AC40、Kathrein KWB-AC60、Kathrein KWB-AC40 E、Kathrein KWB-AC60 E",
+    "original_sources": [
+      {
+        "source": "charger/kathrein",
+        "model": "Kathrein KWB-AC20、Kathrein KWB-AC35、Kathrein KWB-AC40、Kathrein KWB-AC60、Kathrein KWB-AC40 E、Kathrein KWB-AC60 E",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/kathrein.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/kathrein.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 Modbus 接口证据明确，但版本化认证及点表未核；暂缓",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/kathrein.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Kathrein KWB-AC40 official product/changelog",
+        "url": "https://www.kathrein-ds.com/en/produkt/kwb-ac40/",
+        "finding": "明确外部负荷管理 Modbus TCP/OCPP，2.8.0 引入 Modbus Server V1.5 Authentication；2.7.3 修正文档。"
+      },
+      {
+        "name": "Kathrein KWB AC40 E official product",
+        "url": "https://www.kathrein-ds.com/en/produkt/kwb-ac40-e/",
+        "finding": "具体 E 变体需核对；多设备 mesh 已有本地优化。"
+      }
+    ],
+    "reuse": "复用 stock Modbus 或已合法 OCPP；不新增通用 charger driver独立仓，不绕过新增认证。",
+    "free_base_future": "仅经合法认证现有 API 的只读状态/测量与历史；确切版本、RO表与认证适配待核。",
+    "paid_increment_future": "额外站点分析服务才可能收费；厂家集群/PV/负荷管理为已有功能不转售。",
+    "remaining_gates": "AC20/35/40/60/E 版本化 Modbus 数据表、Server V1.5 认证公开规范和现有插件支持未核；不能退回旧协议或忽略认证。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T259",
+    "original_fee": "收费候选",
+    "original_key": "charger/keba-modbus",
+    "models": "KEBA KeContact P20、KEBA KeContact P30 C-Series、KEBA KeContact P30 X-Series、BMW i Wallbox、SolarEdge Home EV Charger",
+    "original_sources": [
+      {
+        "source": "charger/keba-modbus",
+        "model": "KEBA KeContact P20、KEBA KeContact P30 C-Series、KEBA KeContact P30 X-Series、BMW i Wallbox、SolarEdge Home EV Charger",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/keba-modbus.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/keba-modbus.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 P30 c/x 独立只读依据明确；P20及 rebrands 待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/keba-modbus.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "KEBA official P30 product",
+        "url": "https://www.keba.com/en/emobility/products/ac-charging-stations/p30/kecontact-p30-overview?changelanguage=en",
+        "finding": "P30 系列 Modbus TCP 主动/被动能力不同。"
+      },
+      {
+        "name": "KEBA official download center",
+        "url": "https://www.keba.com/en/emobility/service-support/downloads/downloads",
+        "finding": "P30 Modbus TCP programmers guide 独立下载。"
+      },
+      {
+        "name": "KEBA P30 guide V1.07 vendor-authored public reseller mirror",
+        "url": "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=kecontactp30modbustcp_pgen-1.pdf&id_pk=730",
+        "finding": "适用 c-series FW>=3.10.16、x-series SW>=1.11，Modbus与UDP互斥；仅使用独立厂家事实，不复制文档。"
+      },
+      {
+        "name": "KEBA official connectivity compatibility",
+        "url": "https://www.keba.com/en/emobility/service-support/connectivity",
+        "finding": "厂家明确 KEBA master-client 同外部负荷控制器可能冲突，不保证支持。"
+      }
+    ],
+    "reuse": "保留 T109 KEBA meter free draft（Kit PR #39，203外部 meter 输入范围），本组充电设备状态非同一外部计量表；已有 Modbus/OCPP复用，P40 T260共享评审。",
+    "free_base_future": "P30 c/x 已开通授权只读状态、计量、历史；同站已有免费T109电表不重复收费。",
+    "paid_increment_future": "额外独立分析优化候选；禁止已有 KEBA Master/控制器功能转售、多控制器并存。",
+    "remaining_gates": "P20仅已知UDP方案证据，P30 Modbus guide 不证明其兼容；BMW i Wallbox、SolarEdge Home EV charger 原厂对应固件和授权需逐项核实；保持真实站点模式不修改。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T260",
+    "original_fee": "收费候选",
+    "original_key": "charger/keba-modbus-p40",
+    "models": "KEBA KeContact P40、KEBA KeContact P40 Pro",
+    "original_sources": [
+      {
+        "source": "charger/keba-modbus-p40",
+        "model": "KEBA KeContact P40、KEBA KeContact P40 Pro",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/keba-modbus-p40.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/keba-modbus.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 P40 独立接口依据明确；固件/版本及现有控制器待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/keba-modbus.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "KEBA official P40 download center",
+        "url": "https://www.keba.com/en/emobility/service-support/downloads/downloads",
+        "finding": "列 P40 专用 Modbus TCP programmers guide V1.04，P30不同版本；需要准确设备固件。"
+      },
+      {
+        "name": "KEBA official FAQ",
+        "url": "https://www.keba.com/en/emobility/service-support/faqs/faqs",
+        "finding": "P40 外接 Modbus TCP meter 自1.1.0，EMS via Modbus 自1.2.0目标，两者角色不同。"
+      },
+      {
+        "name": "KEBA official connectivity",
+        "url": "https://www.keba.com/en/emobility/service-support/connectivity",
+        "finding": "KEBA master-client/M20 与更高层负荷管理互相干扰可能不获厂商支持。"
+      }
+    ],
+    "reuse": "共享 T259 许可和通用 Modbus/OCPP，不把 P30 映射当 P40；T109免费外部表保持。",
+    "free_base_future": "P40/P40 Pro 明确支持的 owner-approved 外部只读接口状态、计量及历史免费。",
+    "paid_increment_future": "仅独立新增站点分析优化服务候选，厂商内置 M20/Portal/策略非增量；不操作或模拟控制。",
+    "remaining_gates": "核实正式发布的 EMS firmware, P40/P40 Pro 与公司车版本、实际 Modbus guide V1.04、已有 master-client/OCPP 拓扑与商业权限；不能以硬件预告推导实际。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T261",
+    "original_fee": "收费候选",
+    "original_key": "charger/kse",
+    "models": "KSE wBX16",
+    "original_sources": [
+      {
+        "source": "charger/kse",
+        "model": "KSE wBX16",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/kse.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/kse.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 wBX16 独立只读协议依据明确；待权利/实施批准",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/kse.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "KSE official installation load management v1.2",
+        "url": "https://www.kse-wallbox.com/files/images/Inhaltsbilder/Service/Alle%20Downloads/KSE%20Anleitung%20Lademanagement.pdf",
+        "finding": "厂家提供 wBX16 Basic/RFID smart/ChargeConnect Pro 的 Modbus 安装/寄存器说明，版本与数据类型差异需确认。"
+      },
+      {
+        "name": "KSE official wBX16 datasheet",
+        "url": "https://www.kse-wallbox.com/files/images/Inhaltsbilder/Service/Alle%20Downloads/KSE%20Wallbox%20Datenblatt.pdf",
+        "finding": "RS485 Modbus RTU，区分 Base/RFID/ChargeConnect variants。"
+      }
+    ],
+    "reuse": "共享 stock Modbus；无需另建品牌插件，合法已有 EnergyHub 接入不重复收费。",
+    "free_base_future": "授权 RTU 只读电气计量/状态/历史免费；区分型号下测量可用性，确定真实数据范围。",
+    "paid_increment_future": "独立站点新增分析优化候选；KSE已有 EnergyHub/内置应用的动态负荷/光伏优化不重复收费。",
+    "remaining_gates": "现场 serial RTU 主站/地址、各型号/firmware文档、RO范围、stock FC04 防护需核；不改地址/继电器/计量配置或控制。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  }
+]

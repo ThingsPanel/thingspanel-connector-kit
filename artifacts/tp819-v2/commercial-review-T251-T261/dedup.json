@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-28T09:45+08:00",
+  "org_repo_count": 295,
+  "kit_pr_count": 62,
+  "autoconfig_path_count": 46,
+  "public_market_plugins": 63,
+  "public_market_templates": 16,
+  "public_market_plugin_endpoint": "https://r.thingspanel.cn/api/market/plugins",
+  "public_market_template_endpoint": "https://r.thingspanel.cn/api/market/templates?page=1&page_size=100",
+  "existing_repo_links": [
+    "https://github.com/ThingsPanel/modbus-protocol-plugin",
+    "https://github.com/ThingsPanel/thingspanel-plugin-ocpp",
+    "https://github.com/ThingsPanel/thingspanel-connector-http-poll",
+    "https://github.com/ThingsPanel/thingspanel-connector-goodwe-aa55-local"
+  ],
+  "previous_templates": [
+    "T077-T079 Kit PR #28 FoxESS inverter, not EV charger",
+    "T083/T084 Kit PR #34 go-e Controller/GoodWe DT meters",
+    "T109 Kit PR #39 Keba external meter",
+    "T003 GoodWe Hybrid free",
+    "T237/T238 Kit PR #62 Amperfied connect family",
+    "T242/T243 Compleo DUO/SOLO separate scope"
+  ],
+  "exact_brand_template_not_found": "No exact paid candidate model template located in visible org repos/PRs/public catalog; not evidence of absence in private installations. No new repo or duplicate free base."
+}

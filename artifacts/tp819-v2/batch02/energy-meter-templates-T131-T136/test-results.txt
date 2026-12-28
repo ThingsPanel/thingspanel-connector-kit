@@ -1,0 +1,93 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T132
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：4"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:192: 3 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T133
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T09:17:09+08:00" level=info msg="功能码：3"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="length mismatch"
+time="2026-12-28T09:17:09+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_temp_test.go:192: 2 profiles, 3 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T132 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T133 (0.00s)
+=== RUN   TestTP819StockDecoderLimit
+    tp819_temp_test.go:221: KNOWN LIMITATION: self-consistent short PDU passes stock MBAP parser and decoder panics; require gateway validation before deployment
+    tp819_temp_test.go:231: KNOWN LIMITATION: FC03 and FC02 read commands can derive FC06/FC05 writes via stock command API; prohibit at transport and tenant policy
+--- PASS: TestTP819StockDecoderLimit (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.109s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T132
+    tp819_temp_test.go:21: 3 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T133
+    tp819_temp_test.go:21: 2 profiles, 3 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T132 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T133 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.098s
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T131/grid-import-energy-raw
+--- PASS: TestTP819HTTPTemplateCases (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T131/grid-import-energy-raw (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.396s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T131
+    tp819_temp_test.go:21: 1 profiles, 4 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T131 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.099s

@@ -1,0 +1,553 @@
+{
+  "task_id": "T132",
+  "task_key": "meter/plexlog",
+  "version": "1.0.0-offline",
+  "name": "Plexlog Open Gateway",
+  "brand": "Plexlog",
+  "model": "Plexlog",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/plexlog",
+      "model": "Plexlog",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/plexlog.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.plexlog.de/web/en/service/faq",
+    "https://doc.plexlog.de/de/dokumentation/plexlog-hardware/konfiguration/direktvermarktung/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Vendor publicly confirms Open Gateway by request (contact vendor for exact authorized table), port502 direct marketer is distinct from pinned MIT port503 FC04 source. Source-only conditional lab mapping, no claims of exact vendor firmware/permission. Poll interval 30 s (pinned source values update about 15s); no net calculation across different samples. Battery-equipped model only, SOC range checked.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-raw-tcp-source503",
+      "manufacturer_model": "Plexlog",
+      "manufacturer_references": [
+        "https://www.plexlog.de/web/en/service/faq",
+        "https://doc.plexlog.de/de/dokumentation/plexlog-hardware/konfiguration/direktvermarktung/"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor publicly confirms Open Gateway by request (contact vendor for exact authorized table), port502 direct marketer is distinct from pinned MIT port503 FC04 source. Source-only conditional lab mapping, no claims of exact vendor firmware/permission. Poll interval 30 s (pinned source values update about 15s); no net calculation across different samples. Battery-equipped model only, SOC range checked.",
+      "fields": [
+        {
+          "key": "generation_power",
+          "register": 0,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 0,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "int32",
+            "DataIdentifierListStr": "generation_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "consumption_power",
+          "register": 2,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 2,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "int32",
+            "DataIdentifierListStr": "consumption_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_power_raw",
+          "register": 37,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 37,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "grid-raw-tcp-source503",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 0,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "int32",
+              "DataIdentifierListStr": "generation_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 2,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "int32",
+              "DataIdentifierListStr": "consumption_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 37,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Plexlog (grid-raw-tcp-source503)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "generation_power",
+            "nameI18n": {
+              "default": "generation_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "consumption_power",
+            "nameI18n": {
+              "default": "consumption_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_raw",
+            "nameI18n": {
+              "default": "battery_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 2
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "generation_power",
+            "data_name": "generation_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "consumption_power",
+            "data_name": "consumption_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_power_raw",
+            "data_name": "battery_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "port_example": 503
+    },
+    {
+      "profile": "pv-tcp-source503",
+      "manufacturer_model": "Plexlog",
+      "manufacturer_references": [
+        "https://www.plexlog.de/web/en/service/faq",
+        "https://doc.plexlog.de/de/dokumentation/plexlog-hardware/konfiguration/direktvermarktung/"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor publicly confirms Open Gateway by request (contact vendor for exact authorized table), port502 direct marketer is distinct from pinned MIT port503 FC04 source. Source-only conditional lab mapping, no claims of exact vendor firmware/permission. Poll interval 30 s (pinned source values update about 15s); no net calculation across different samples. Battery-equipped model only, SOC range checked.",
+      "fields": [
+        {
+          "key": "generation_power",
+          "register": 0,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 0,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "int32",
+            "DataIdentifierListStr": "generation_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-tcp-source503",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 0,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "int32",
+              "DataIdentifierListStr": "generation_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Plexlog (pv-tcp-source503)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "generation_power",
+            "nameI18n": {
+              "default": "generation_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "generation_power",
+            "data_name": "generation_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "port_example": 503
+    },
+    {
+      "profile": "battery-tcp-source503",
+      "manufacturer_model": "Plexlog",
+      "manufacturer_references": [
+        "https://www.plexlog.de/web/en/service/faq",
+        "https://doc.plexlog.de/de/dokumentation/plexlog-hardware/konfiguration/direktvermarktung/"
+      ],
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "Vendor publicly confirms Open Gateway by request (contact vendor for exact authorized table), port502 direct marketer is distinct from pinned MIT port503 FC04 source. Source-only conditional lab mapping, no claims of exact vendor firmware/permission. Poll interval 30 s (pinned source values update about 15s); no net calculation across different samples. Battery-equipped model only, SOC range checked.",
+      "fields": [
+        {
+          "key": "battery_power_raw",
+          "register": 37,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 37,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power_raw",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc",
+          "register": 36,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [
+            101,
+            65535
+          ],
+          "direction": "read",
+          "note": "Vendor unsigned percent, range 0–100.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 36,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 30,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc",
+            "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "battery-tcp-source503",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 37,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power_raw",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 36,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 30,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc",
+              "EquationListStr": "(battery_soc >= 0 && battery_soc <= 100) ? battery_soc : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Plexlog (battery-tcp-source503)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_raw",
+            "nameI18n": {
+              "default": "battery_power_raw"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc",
+            "nameI18n": {
+              "default": "battery_soc"
+            },
+            "descriptionI18n": {
+              "default": "Vendor unsigned percent, range 0–100."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_raw",
+            "data_name": "battery_power_raw",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "battery_soc",
+            "data_name": "battery_soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor unsigned percent, range 0–100."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      },
+      "port_example": 503
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual exact stock driver/request synthetic and native ModelDraft",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Exact vendor register table/firmware/authorized access not acquired; deployment held. No port502 equivalence, no vendor contact initiated. No battery control or aggregation."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "T134",
+  "task_key": "meter/powerfox-poweropti",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/powerfox-poweropti",
+      "model": "Powerfox Poweropti",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/powerfox-poweropti.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": true
+    }
+  ],
+  "manufacturer_references": [
+    "https://powerfox.energy/wp-content/uploads/2025/05/powerfox-Kunden-API.pdf",
+    "https://support.powerfox.energy/hc/de/articles/32081483796625-Was-kostet-die-Nutzung-des-powerfox-Services-und-wof%C3%BCr-ist-die-Nutzungsgeb%C3%BChren",
+    "https://shop.powerfox.energy/products/poweropti-strom"
+  ],
+  "blocked_reason": "Vendor official cloud API documents TLS Basic, Wh/W and freshness boolean Outdated. Stock P001 string success gate cannot reject Boolean false/true; T039 integer candidate not equivalent. Current vendor PRO service fee and account/partner API entitlement must be verified; free template policy is not service subscription authorization. No real API/account credentials and no ungated stale template.",
+  "status": "HELD; no executable template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

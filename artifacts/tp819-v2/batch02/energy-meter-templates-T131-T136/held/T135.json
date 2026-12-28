@@ -1,0 +1,25 @@
+{
+  "task_id": "T135",
+  "task_key": "meter/powerfox-poweropti-local",
+  "policy": "免费",
+  "pinned_source": [
+    {
+      "source": "meter/powerfox-poweropti-local",
+      "model": "Powerfox Poweropti (local)",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/powerfox-poweropti-local.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://support.powerfox.energy/hc/de/articles/32081483796625-Was-kostet-die-Nutzung-des-powerfox-Services-und-wof%C3%BCr-ist-die-Nutzungsgeb%C3%BChren",
+    "https://support.powerfox.energy/hc/de/articles/6717152710161-In-welche-Smart-Home-Systeme-ist-powerfox-integriert",
+    "https://shop.powerfox.energy/products/poweropti-strom"
+  ],
+  "blocked_reason": "Local firmware>=2.0.2 source requires RPC POST getConfig and Base64/token decoding, date/clock validation; P001 read-only GET JSON pointer cannot implement, exact vendor RPC schema not published in obtained references. Vendor PRO local interface entitlement now listed; no access without owner entitlement and verified rights, no firmware/security modification.",
+  "status": "HELD; no executable template, no code/platform/hardware or market acceptance",
+  "no_new_plugin_repo": true
+}

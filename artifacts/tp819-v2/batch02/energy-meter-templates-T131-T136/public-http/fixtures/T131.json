@@ -1,0 +1,126 @@
+{
+  "grid-import-energy-raw": {
+    "normal": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          12.5,
+          35.25,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "import_tariff_a": 12.5,
+        "import_tariff_b": 35.25,
+        "import_energy_total": 47.75,
+        "source_timestamp": 1760000123
+      }
+    },
+    "zero": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "import_tariff_a": 0,
+        "import_tariff_b": 0,
+        "import_energy_total": 0,
+        "source_timestamp": 1760000123
+      }
+    },
+    "missing_tariff": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          12.5
+        ]
+      ],
+      "reject": true
+    },
+    "null_tariff": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          null,
+          35.25,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ]
+      ],
+      "reject": true
+    },
+    "invalid_timestamp": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          null,
+          0,
+          12.5,
+          35.25,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ]
+      ],
+      "reject": true
+    },
+    "multiple_records": {
+      "payload": [
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          12.5,
+          35.25,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ],
+        [
+          "synthetic-local-time",
+          1760000123,
+          0,
+          12.5,
+          35.25,
+          0,
+          0,
+          "D",
+          0,
+          0
+        ]
+      ],
+      "reject": true
+    },
+    "empty": {
+      "payload": [],
+      "reject": true
+    }
+  }
+}

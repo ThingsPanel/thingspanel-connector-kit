@@ -1,0 +1,254 @@
+{
+  "task_id": "T131",
+  "task_key": "meter/p1monitor",
+  "version": "1.0.0-offline",
+  "name": "P1Monitor",
+  "brand": "P1Monitor",
+  "model": "P1Monitor P1 Monitor",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/p1monitor",
+      "model": "P1Monitor P1 Monitor",
+      "policy": "免费",
+      "method": "HTTP 主动采集 · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/p1monitor.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.p1-monitor.nl/blog/2019/04/18/p1-monitor-download-201902/",
+    "https://www.p1-monitor.nl/blog/2019/06/15/p1-monitor-download-201904/"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Pinned MIT source smartmeter?limit=1 exact two import tariff fields, sum only within a single record. Official vendor site confirms smartmeter response and read-only APIs; exact installed response schema/time age must be verified against local self-describing API. P001 timestamp retains source time but no freshness cutoff; deployment held until timestamp/firmware and freshness proxy verified. No LAN credentials or internet exposure, no phase/net calculation.",
+  "blockers": [
+    "Physical hardware and platform not verified.",
+    "Only allowlisted GET /api/v1/smartmeter?limit=1, exact local scope.",
+    "Actual source age gate and firmware record layout required."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-import-energy-raw",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "import_tariff_a",
+          "path": "/3",
+          "unit": "kWh",
+          "scale": 1,
+          "direction": "read",
+          "note": "Pinned source tariff counter at index 3; no assumed tariff name."
+        },
+        {
+          "key": "import_tariff_b",
+          "path": "/4",
+          "unit": "kWh",
+          "scale": 1,
+          "direction": "read",
+          "note": "Pinned source tariff counter index 4; no assumed tariff name."
+        },
+        {
+          "key": "import_energy_total",
+          "sum_paths": [
+            "/3",
+            "/4"
+          ],
+          "unit": "kWh",
+          "scale": 1,
+          "direction": "read",
+          "note": "Actual stock sum_paths from same record, both required."
+        },
+        {
+          "key": "source_timestamp",
+          "path": "/1",
+          "unit": "s",
+          "scale": 1,
+          "direction": "read",
+          "note": "Raw source Unix timestamp per documented record convention; verify exact firmware, not poll time."
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://p1monitor.example.invalid/api/v1/smartmeter?limit=1",
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "p1monitor-replace-id",
+        "timestamp_path": "/1",
+        "timestamp_mode": "unix",
+        "fields": [
+          {
+            "key": "import_tariff_a",
+            "path": "/3",
+            "unit": "kWh",
+            "scale": 1
+          },
+          {
+            "key": "import_tariff_b",
+            "path": "/4",
+            "unit": "kWh",
+            "scale": 1
+          },
+          {
+            "key": "import_energy_total",
+            "sum_paths": [
+              "/3",
+              "/4"
+            ],
+            "unit": "kWh",
+            "scale": 1
+          },
+          {
+            "key": "source_timestamp",
+            "path": "/1",
+            "unit": "s",
+            "scale": 1
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll cb80cab0f874824e4af2f2d309614c023914072f",
+      "notes": "Pinned MIT source smartmeter?limit=1 exact two import tariff fields, sum only within a single record. Official vendor site confirms smartmeter response and read-only APIs; exact installed response schema/time age must be verified against local self-describing API. P001 timestamp retains source time but no freshness cutoff; deployment held until timestamp/firmware and freshness proxy verified. No LAN credentials or internet exposure, no phase/net calculation.",
+      "model_draft": {
+        "name": "P1Monitor (grid-import-energy-raw)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_tariff_a",
+            "nameI18n": {
+              "default": "import_tariff_a"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source tariff counter at index 3; no assumed tariff name."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_tariff_b",
+            "nameI18n": {
+              "default": "import_tariff_b"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source tariff counter index 4; no assumed tariff name."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy_total",
+            "nameI18n": {
+              "default": "import_energy_total"
+            },
+            "descriptionI18n": {
+              "default": "Actual stock sum_paths from same record, both required."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "source_timestamp",
+            "nameI18n": {
+              "default": "source_timestamp"
+            },
+            "descriptionI18n": {
+              "default": "Raw source Unix timestamp per documented record convention; verify exact firmware, not poll time."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "s",
+            "sortOrder": 3
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "import_tariff_a",
+            "data_name": "import_tariff_a",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source tariff counter at index 3; no assumed tariff name."
+          },
+          {
+            "data_identifier": "import_tariff_b",
+            "data_name": "import_tariff_b",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source tariff counter index 4; no assumed tariff name."
+          },
+          {
+            "data_identifier": "import_energy_total",
+            "data_name": "import_energy_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Actual stock sum_paths from same record, both required."
+          },
+          {
+            "data_identifier": "source_timestamp",
+            "data_name": "source_timestamp",
+            "unit": "s",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw source Unix timestamp per documented record convention; verify exact firmware, not poll time."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual exact stock driver/request synthetic and native ModelDraft",
+    "publication_scope": "conditional read-only offline draft",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "Source net power and phase currents require multiple endpoints, held. Current data age and exact firmware/API account security required. No reconstructed phase or stale substitution."
+  ]
+}

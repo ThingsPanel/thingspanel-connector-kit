@@ -1,0 +1,13 @@
+{
+  "authenticated_org_repos": 295,
+  "kit_prs_checked": 39,
+  "market_plugins_checked": true,
+  "market_templates_checked": true,
+  "local_kit_artifacts_checked": true,
+  "exact_vendor_task_duplicates_found": [],
+  "reused": [
+    "modbus-protocol-plugin",
+    "thingspanel-connector-http-poll"
+  ],
+  "no_new_plugin_repository": true
+}

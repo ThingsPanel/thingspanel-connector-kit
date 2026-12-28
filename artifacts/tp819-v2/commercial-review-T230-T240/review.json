@@ -1,0 +1,544 @@
+[
+  {
+    "task_id": "T230",
+    "original_fee": "收费候选",
+    "original_key": "charger/abb",
+    "models": "ABB Terra AC",
+    "original_sources": [
+      {
+        "source": "charger/abb",
+        "model": "ABB Terra AC",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/abb.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abb.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方独立只读协议依据明确；待权利/实施审批",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abb.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "ABB Terra AC TAC Modbus Communication v1.9",
+        "url": "https://library.e.abb.com/public/c84965df6c8c4991904d9083d5b4eabf/ABB_Terra_AC_Charger_ModbusCommunication_v1.9.pdf",
+        "finding": "明确外部系统可在充电机作为次级设备时用 Modbus RTU/TCP 访问；读取周期建议 30–90s，部分硬件不支持 TCP。"
+      },
+      {
+        "name": "ABB Terra AC official product",
+        "url": "https://new.abb.com/ev-charging/terra-ac-wallbox",
+        "finding": "有第三方系统/智能建筑接口，产品与具体版本需对应。"
+      }
+    ],
+    "reuse": "现有 Modbus 读配置；若已接 OCPP 的合法站点沿用 OCPP 采集，不另收费。ABB COMLI 是不同 PLC 串行协议，不能当 Terra AC 实现。",
+    "free_base_future": "按独立厂家事实、明确认证/固件后，仅状态、计量、故障及历史免费。",
+    "paid_increment_future": "跨站负荷预测/独立优化服务只是候选，不复制厂商现成负荷管理或赞助代码；接口使用权与安全验证待批准。",
+    "remaining_gates": "必须核对实际 Terra AC 型号（非 Terra DC/2.0 自动兼容）、次级模式、通信超时、已有控制器共享与接口条款；不可改动现有管理模式。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T231",
+    "original_fee": "收费候选",
+    "original_key": "charger/abl",
+    "models": "ABL eMH1、ABL eMH2、SENEC Wallbox pro",
+    "original_sources": [
+      {
+        "source": "charger/abl",
+        "model": "ABL eMH1、ABL eMH2、SENEC Wallbox pro",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/abl.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abl.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "部分官方接口证据；精确协议和兼容权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abl.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "ABL eMS home manual",
+        "url": "https://www.ablmobility.de/global/downloads/anleitungen/zubehoer/0301675_EN_b.pdf?m=1715754860",
+        "finding": "eMH1 存在厂家 eMS/配置使用的 Modbus 接口；接口版本/配件差异，不是公开第三方寄存器表。"
+      }
+    ],
+    "reuse": "复用 Modbus，仅待独立协议表；已有合法 OCPP backend 时优先现有 OCPP。",
+    "free_base_future": "限已证实设备状态/电表，无独立 eMH1 公共外读映射证据；暂无模板。",
+    "paid_increment_future": "无明确独立新增服务价值；不要将已购 eMS/站点的能力重新收费。",
+    "remaining_gates": "eMH2/SENEC Wallbox pro 精确外部接口、原厂授权、固件及通信模式未核，不能从 eMH1 或 eM4 外推。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T232",
+    "original_fee": "收费候选",
+    "original_key": "charger/abl-em4",
+    "models": "ABL eM4 Single (SBCx)、ABL eM4 Twin (SBCx)",
+    "original_sources": [
+      {
+        "source": "charger/abl-em4",
+        "model": "ABL eM4 Single (SBCx)、ABL eM4 Twin (SBCx)",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/abl-em4.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abl-em4.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方独立只读协议依据明确；待权利/实施审批",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/abl-em4.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "ABL eM4 Modbus TCP Interface Description R01",
+        "url": "https://www.ablmobility.de/global/downloads/anleitungen/em4/20230905_Interface_description_ModbusTCP_WallboxeM4_Controller_Extender_EN.pdf?m=1701704247",
+        "finding": "厂家公开 Controller/Extender 读写接口和 SBCx 拓扑；应限定产品和 outlet identity。"
+      },
+      {
+        "name": "ABL eM4 product",
+        "url": "https://www.ablmobility.de/en/products/em4.php",
+        "finding": "Single/Twin Controller/Extender、标准 OCPP Smart Charging 与 Modbus TCP。"
+      }
+    ],
+    "reuse": "共享 Modbus/OCPP，不复制 T231 legacy profile，不为每 outlet 新仓。",
+    "free_base_future": "站点、各 outlet 状态、计量与错误，需实际固件与数据表确认。",
+    "paid_increment_future": "仅独立站点优化、报表或策略服务候选；厂家内置负荷管理/授权 OCPP 已有基础能力不重复计费。",
+    "remaining_gates": "区分 SBC 与 ESP32 及 Controller/Extender，outlet identity、meter scope、通讯/回退安全；无厂家商业授权承诺。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T233",
+    "original_fee": "收费候选",
+    "original_key": "charger/alfen",
+    "models": "Alfen Eve",
+    "original_sources": [
+      {
+        "source": "charger/alfen",
+        "model": "Alfen Eve",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/alfen.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alfen.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "厂商许可/平台版本约束；暂缓收费和实施",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alfen.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Alfen active load balancing support",
+        "url": "https://knowledge.alfen.com/fr/categories/CAT-00927/KA-01118",
+        "finding": "可购解锁的 smart charging 许可，须确认业主实际 feature entitlement。"
+      },
+      {
+        "name": "Alfen smart charging documents",
+        "url": "https://knowledge.alfen.com/de/categories/CAT-00924/CAT-00913/KA-01167",
+        "finding": "官方 EMS 与 Modbus TCP 指南；需精确寄存器版本。"
+      },
+      {
+        "name": "AHP firmware 2.6.0",
+        "url": "https://knowledge.alfen.com/pt/categories/CAT-00916/CAT-01021/KA-01657",
+        "finding": "Eve Single/Double Plus AHP 2.6.0 支持 EMS；单 EMS 约束，后续 firmware 不同。"
+      }
+    ],
+    "reuse": "已有合法 OCPP/Modbus；不做专用插件或绕过 license key。",
+    "free_base_future": "已授权 OCPP/设备可读计量状态才免费，实际 ALB feature licence 与数据访问须分开确认。",
+    "paid_increment_future": "只可能提供独立新增优化服务；不能销售/模拟 Alfen 解锁能力。",
+    "remaining_gates": "区分 NG9xx/AHP、Eve 子型号与有效官方许可、已有 EMS；具体表和商用接口限制待核。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T234",
+    "original_fee": "收费候选",
+    "original_key": "charger/alphatec",
+    "models": "Alphatec Wallbox Mini、Alphatec Wallbox Power、Alphatec Ladesäule Twin、LRT HOME Essential+、AEG Wallbox WB 11 PRO、AEG Wallbox WB 22 PRO",
+    "original_sources": [
+      {
+        "source": "charger/alphatec",
+        "model": "Alphatec Wallbox Mini、Alphatec Wallbox Power、Alphatec Ladesäule Twin、LRT HOME Essential+、AEG Wallbox WB 11 PRO、AEG Wallbox WB 22 PRO",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/alphatec.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alphatec.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "部分官方 Mini 接口证据；其余型号待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alphatec.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Alphatec Wallbox Mini manufacturer manual",
+        "url": "https://www.alphatec-systeme.de/fileadmin/user_upload/Produkte/eMobility/Technische_Datenblaetter/Handbuch_WALLBOXMINI_AW1eM.pdf",
+        "finding": "厂家公开 Mini 外部 RS485/Modbus 接口；不证明 Power/Twin 或 LRT/AEG 固件共用。"
+      },
+      {
+        "name": "Alphatec Mini manual alternate official shop",
+        "url": "https://shop.alphatec-systeme.de/media/pdf/g0/71/7e/Handbuch_WALLBOXMINI_AW1eMXUNVAyDWnjvvk.pdf",
+        "finding": "有 bus monitoring 说明与协议文档，需精确版本和独立只读字段确认。"
+      }
+    ],
+    "reuse": "仅共享 stock Modbus；品牌/型号不拆仓，不将 rebrand 自动兼容。",
+    "free_base_future": "仅 Mini 已获批准版本的非控制测量状态未来可独立只读；其它型号不宣称。",
+    "paid_increment_future": "未经确认新增项目不收费，厂商原有控制非增量。",
+    "remaining_gates": "Power/Twin、LRT HOME Essential+、AEG WB11/WB22 PRO 原厂表/授权及固件均待确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T235",
+    "original_fee": "收费候选",
+    "original_key": "charger/alpitronic",
+    "models": "Alpitronic Hypercharger",
+    "original_sources": [
+      {
+        "source": "charger/alpitronic",
+        "model": "Alpitronic Hypercharger",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/alpitronic.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alpitronic.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "厂商手册明确复制限制；暂缓",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/alpitronic.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Alpitronic Hypercharger load management 2.3.x manual (manufacturer authored, public reseller mirror)",
+        "url": "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=EN_HYC_XX_MAN_Load+management+manual+Software+version+2.3.x.pdf&id_pk=292",
+        "finding": "版本2-3 手册适用 HYC50/150/200/300/400；全文包括 Modbus/OCPP 功能，并明确任何复制都需厂家批准。仅引用存在性，不复制表或文档。"
+      }
+    ],
+    "reuse": "优先已授权 OCPP 既有采集；Modbus 功能只作未来独立核权备选。",
+    "free_base_future": "授权站点 OCPP 的基本站/连接器状态、计量与历史免费，不推断计费精度或 DC 控制。",
+    "paid_increment_future": "DC 负荷管理与回退属于高风险，权利与独立安全工程未获确认，禁止实现/宣传收费。",
+    "remaining_gates": "厂家原发合规文档与商业使用许可、实际型号/版本、已有负荷控制器互斥和安全回退需确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T236",
+    "original_fee": "收费候选",
+    "original_key": "charger/ambibox",
+    "models": "Ambibox ambiCHARGE Home",
+    "original_sources": [
+      {
+        "source": "charger/ambibox",
+        "model": "Ambibox ambiCHARGE Home",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/ambibox.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/ambibox.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "设备外部接口存在但精确版本/控制冲突待核；暂缓",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/ambibox.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Ambibox ambiCHARGE Home official data sheet",
+        "url": "https://www.ambibox.de/dist/files_src/section_1/ambiCHARGE-11-kW-Home-BiDi-DC-Wallbox.pdf?1760085118=",
+        "finding": "厂家11kW双向DC产品数据表列 Modbus TCP 等接口，不等于完整可用的第三方 read API。"
+      },
+      {
+        "name": "Ambibox sid-OS official compatibility",
+        "url": "https://support.ambibox.de/space/SUP/4944953345/ambiCHARGE%2B%E2%80%93%2Bsid-OS%2B3rd%2Bparty%2Bcompatibility%2Blist%2Bof%2Bdevices",
+        "finding": "非列名产品只有限支持，不能假设配套 HEMS 兼容。"
+      },
+      {
+        "name": "Ambibox official OCPP CSMS setup",
+        "url": "https://support.ambibox.de/space/SUP/4418076673/How%2BDo%2BI%2BConnect%2Bthe%2BambiCHARGE%2BWallbox%2Bto%2Ba%2BCSMS%2Bvia%2BOCPP%3F",
+        "finding": "有 TLS OCPP 接口，真实权限及既有 CSMS 须由业主确认。"
+      },
+      {
+        "name": "OpenEMS project integration notes (secondary compatibility flag only)",
+        "url": "https://openems.github.io/openems.io/openems/latest/edge/device_service.d/io.openems.edge.evse.chargepoint.ambibox.html",
+        "finding": "项目报告当前改用 MQTT IPC，Modbus 外控 setpoint 不可靠；不作为权利或实现证据。"
+      }
+    ],
+    "reuse": "优先授权 OCPP；现有 Modbus/MQTT 通用协议可复用，但绝不新增相同驱动或改通信模式。",
+    "free_base_future": "已授权的读取计量/状态/历史；不根据二手代码推断方向。",
+    "paid_increment_future": "双向 V2X、馈网、放电、调度等无已授权独立新增实现；暂缓。",
+    "remaining_gates": "官方精确 Modbus/MQTT API 版本、权限、签名/方向、区域并网政策和已有 HEMS/CSMS 冲突待核，不申请账号。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T237",
+    "original_fee": "收费候选",
+    "original_key": "charger/amperfied",
+    "models": "Amperfied Wallbox connect.home、Amperfied Wallbox connect.business",
+    "original_sources": [
+      {
+        "source": "charger/amperfied",
+        "model": "Amperfied Wallbox connect.home、Amperfied Wallbox connect.business",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/amperfied.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/amperfied.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方 data interface 与第三方数据共享依据较强；共用 T238 策略",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/amperfied.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Amperfied connect.series data act",
+        "url": "https://www.amperfied.de/en/support/wissensdatenbank/connect-serie-data-act/",
+        "finding": "明确列 connect.home/business/solar/solar pro，用户可 Modbus TCP/OCPP 访问与分享数据。"
+      },
+      {
+        "name": "Amperfied official register layout",
+        "url": "https://www.amperfied.de/en/support/wissensdatenbank/connect-series/",
+        "finding": "公开 register layout，限制不得用未记录或非用户用途寄存器。"
+      },
+      {
+        "name": "Amperfied connect.home register table",
+        "url": "https://www.amperfied.de/wp-content/uploads/2022/10/Modbus-TCP-Register-Layout-Amperfied-Wallbox-connect.home_20221019.pdf",
+        "finding": "历史 home 表，内部测量不应用精准收费结算；以当前版本优先。"
+      }
+    ],
+    "reuse": "复用 Modbus/OCPP，同 T238 的 connect family 统一共享映射与用途，不拆仓。",
+    "free_base_future": "状态、基本电表/内部测量与历史免费，数据可分享的说明不是软件版权许可。",
+    "paid_increment_future": "独立新增站点策略/优化候选，不能对厂家已有 load management 或用户数据读取另收费。",
+    "remaining_gates": "当前 connect.business 对应版本须核实；不可触及非用户寄存器、RFID/个人交易数据，已连接 HEMS 控制互斥。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T238",
+    "original_fee": "收费候选",
+    "original_key": "charger/amperfied-solar",
+    "models": "Amperfied Wallbox connect.solar",
+    "original_sources": [
+      {
+        "source": "charger/amperfied-solar",
+        "model": "Amperfied Wallbox connect.solar",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/amperfied-solar.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/amperfied.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "共享 T237 权利评审；solar 额外变体须验证",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/amperfied.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Amperfied connect.series data act",
+        "url": "https://www.amperfied.de/en/support/wissensdatenbank/connect-serie-data-act/",
+        "finding": "明确包含 connect.solar，Modbus/OCPP 用户访问。"
+      },
+      {
+        "name": "Amperfied connect.series register layout",
+        "url": "https://www.amperfied.de/en/support/wissensdatenbank/connect-series/",
+        "finding": "共用文档，实际型号/版本须区分。"
+      },
+      {
+        "name": "Amperfied connect.solar official datasheet",
+        "url": "https://www.amperfied.de/wp-content/uploads/2024/09/24_08_Data-sheet_connect.solar_all-languages.pdf",
+        "finding": "外部 HEMS Modbus TCP，厂家已有 PV surplus 与 phase switching，不能当自有增量收费。"
+      }
+    ],
+    "reuse": "共享 T237，现有合法 HEMS/Modbus 或 OCPP 保持，不复制或单独建仓。",
+    "free_base_future": "状态/基础计量/历史与 T237 相同，solar 特有公开只读数据需精确固件验证。",
+    "paid_increment_future": "仅独立新增站点优化服务候选，厂家自带 PV surplus、phase switching 绝不重复收费。",
+    "remaining_gates": "区分 solar vs solar pro, 实际寄存器布局、安装拓扑，避免与现有 HEMS 并存控制。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T239",
+    "original_fee": "收费候选",
+    "original_key": "charger/anker-solix-v1",
+    "models": "Anker SOLIX V1 Smart EV Charger",
+    "original_sources": [
+      {
+        "source": "charger/anker-solix-v1",
+        "model": "Anker SOLIX V1 Smart EV Charger",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/anker-solix-v1.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/anker-solix-v1.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "厂家公开精确协议，独立只读候选；待权利/实施审批",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/anker-solix-v1.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Anker official Modbus protocol resource",
+        "url": "https://support.ankersolix.com/s/article/Anker-SOLIX-V1-Smart-EV-Charger-Modbus-Protocol",
+        "finding": "厂家 support 文章链接；官方 PDF 说明第三方监测/外控和 V1 รุ่น。"
+      },
+      {
+        "name": "Anker V1 manufacturer PDF",
+        "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031998/en_US/000031998.pdf",
+        "finding": "官方分发的 V1 Modbus TCP 文档；使用 owner 授权的精确硬件版本。"
+      },
+      {
+        "name": "Anker official HA integration",
+        "url": "https://github.com/anker-charging/ha-anker-solix-official",
+        "finding": "厂家明确协议文档，但不可假定官方 integration 已实现 V1 或复制其中代码。"
+      }
+    ],
+    "reuse": "复用 stock Modbus；OCPP 若实际授权已接则优先既有。",
+    "free_base_future": "状态、电能与合法测量免费，仅在官方 RO 范围；原始符号/精度/固件待确认。",
+    "paid_increment_future": "独立站点优化才可能收费，不复制赞助实现、不替厂家基础服务收费。",
+    "remaining_gates": "第三方控制模式与已有 Anker 能源设备策略竞争，必须保持不改设备；精确 V1 firmware 和许可确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T240",
+    "original_fee": "收费候选",
+    "original_key": "charger/bender-cc",
+    "models": "Bender CC612、Bender CC613、Bender ICC1314、Bender ICC1324、Mennekes AMTRON Professional、Mennekes AMTRON Professional Twincharge、Mennekes AMEDIO Professional、Mennekes AMTRON Professional PnC、Mennekes AMTRON Professional Twincharge PnC、Mennekes AMEDIO Professional PnC、Mennekes AMTRON ChargeControl、Webasto Live、Juice Charger Me、TechniSat Technivolt、Ebee Wallbox、Optec Mobility One、Garo GLB、Garo GLB+、Garo LS4、Garo LS4 compact、Ensto Chago Wallbox、Ubitricity Heinz、CUBOS C11E、CUBOS C22E、Spelsberg Wallbox Smart Pro、SMA EV Charger Business、dezony IQ",
+    "original_sources": [
+      {
+        "source": "charger/bender-cc",
+        "model": "Bender CC612、Bender CC613、Bender ICC1314、Bender ICC1324、Mennekes AMTRON Professional、Mennekes AMTRON Professional Twincharge、Mennekes AMEDIO Professional、Mennekes AMTRON Professional PnC、Mennekes AMTRON Professional Twincharge PnC、Mennekes AMEDIO Professional PnC、Mennekes AMTRON ChargeControl、Webasto Live、Juice Charger Me、TechniSat Technivolt、Ebee Wallbox、Optec Mobility One、Garo GLB、Garo GLB+、Garo LS4、Garo LS4 compact、Ensto Chago Wallbox、Ubitricity Heinz、CUBOS C11E、CUBOS C22E、Spelsberg Wallbox Smart Pro、SMA EV Charger Business、dezony IQ",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/bender-cc.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/bender.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "厂商版本化接口明确；多 OEM 兼容权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/bender.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": [
+      {
+        "name": "Bender official Modbus API v6.2.2",
+        "url": "https://www.bender.de/docs/charge-controller/APIs/Modbus-API/",
+        "finding": "适用制造商、运营方，公开版本化接口和多 connector/profile。"
+      },
+      {
+        "name": "Bender official Modbus API 5.33.5",
+        "url": "https://www.bender.de/docs/charge-controller/5.33.5/APIs/Modbus-API/",
+        "finding": "旧版本具体文档，区分不同寄存器 profile，不自动兼容。"
+      },
+      {
+        "name": "Bender official charge controller variants",
+        "url": "https://www.bender.de/en/products/charge-controller/charge-controllers-common-functions-specific-interfaces/",
+        "finding": "原厂不同 controller/型号支持 Modbus/OCPP/部分 EEBUS；不能代替 OEM 兼容证明。"
+      }
+    ],
+    "reuse": "共享 stock Modbus/OCPP，适配厂商已经合法 EEBUS 才复用现有 EEBUS；OEM 同族按实际接口版本统一映射，不拆重复仓。",
+    "free_base_future": "明确 Bender controller、firmware、已启用 API profile 与 outlet 对应后，状态/计量/历史免费。",
+    "paid_increment_future": "只有独立新增优化服务候选，禁止付费重卖控制器已有功能或复制 sponsor 代码，未确认 OEM 不收费。",
+    "remaining_gates": "23+ OEM/品牌列表（原任务保留）均须核验硬件 ID、固件、OEM 自定义 profile、授权及 connector identity；不能将 CC613/ICC 或 OMCCI/Phoenix 自动互换。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "checked": "2026-12-28T09:40+08:00",
+  "org_repo_count": 295,
+  "kit_pr_count": 59,
+  "autoconfig_path_count": 46,
+  "public_market_plugins": 63,
+  "public_market_templates": 16,
+  "public_market_plugin_endpoint": "https://r.thingspanel.cn/api/market/plugins",
+  "public_market_template_endpoint": "https://r.thingspanel.cn/api/market/templates?page=1&page_size=100",
+  "existing_repo_links": [
+    "https://github.com/ThingsPanel/modbus-protocol-plugin",
+    "https://github.com/ThingsPanel/thingspanel-plugin-ocpp",
+    "https://github.com/ThingsPanel/thingspanel-plugin-eebus",
+    "https://github.com/ThingsPanel/thingspanel-connector-abb-comli"
+  ],
+  "exact_brand_template_not_found": "No exact model template located in checked visible repos/PRs/public catalog; not proof against every private deployment. OCPP & EEBUS prior split and no new independent repos. ABB-COMLI is distinct. Existing stock Modbus requires safety/FC04/router preflight before any future activation."
+}

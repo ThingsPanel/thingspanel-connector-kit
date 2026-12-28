@@ -1,0 +1,222 @@
+{
+  "T041": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/anker-solix-x1.yaml",
+        "sha256": "c4ce84f4794c80e9dc5ff3cc8c9a76216db37243d1714e337cc84df4f3c36f7d"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "battery-tcpip",
+        "key": "soc",
+        "address": 10014,
+        "source_lines": [
+          167
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 4
+      }
+    ]
+  },
+  "T042": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/askoheat.yaml",
+        "sha256": "a4efc5b7e2cbe2594fda6f90ec755b043ad164d70f454c6fafa90e8b770f3bab"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "aux-tcpip",
+        "key": "heating_power",
+        "address": 317,
+        "source_lines": [
+          20
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 4
+      }
+    ]
+  },
+  "T043": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/atmoce.yaml",
+        "sha256": "8cf10605ba9662c773186e3cd6f0dd0d2aa2e18bdb4623e71fdcc6634c761398"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-tcpip",
+        "key": "active_power",
+        "address": 60073,
+        "source_lines": [
+          66
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_1",
+        "address": 60090,
+        "source_lines": [
+          99
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_2",
+        "address": 60092,
+        "source_lines": [
+          109
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_3",
+        "address": 60094,
+        "source_lines": [
+          119
+        ],
+        "decoder": "int16",
+        "scale": 0.01,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_1",
+        "address": 60089,
+        "source_lines": [
+          130
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_2",
+        "address": 60091,
+        "source_lines": [
+          140
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_3",
+        "address": 60093,
+        "source_lines": [
+          150
+        ],
+        "decoder": "uint16",
+        "scale": 0.1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "active_power",
+        "address": 60069,
+        "source_lines": [
+          163
+        ],
+        "decoder": "uint32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "rated_pv_power",
+        "address": 60027,
+        "source_lines": [
+          188
+        ],
+        "decoder": "uint32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "active_power",
+        "address": 60071,
+        "source_lines": [
+          208
+        ],
+        "decoder": "int32",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "soc",
+        "address": 60095,
+        "source_lines": [
+          263
+        ],
+        "decoder": "uint16",
+        "scale": 1,
+        "function_code": 3
+      },
+      {
+        "profile": "battery-tcpip",
+        "key": "rated_capacity",
+        "address": 60031,
+        "source_lines": [
+          200
+        ],
+        "decoder": "uint32",
+        "scale": 0.001,
+        "function_code": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "original_kit_pr": 11,
+  "original_head": "0d3150ed3f2c8454c374404ebbdac8a8cd69b3dd",
+  "stock_modbus_source": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+  "native_offline_core_source": "3b1377269b15d02d6ca272e60b5503ca4fc32b8e",
+  "actual_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_performed",
+  "tasks": {
+    "T041": {
+      "original_sha256": "ffd7ed47563648c12204418738db62a1a7ea608f45958d590864fc5d4f047cbd",
+      "scoped_sha256": "cdbeeb47e87adf6fc9611c2c8a25bd8e8f0709f05c8463af295dc82d77a95d3c",
+      "source_path": "artifacts/tp819-v2/batch-T041-T046/templates/T041-anker-solix-x1.json",
+      "manufacturer_references": [
+        "https://support.ankersolix.com/s/download-preview?urlname=Anker-SOLIX-X1-Series-Modbus-Protocol",
+        "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029136/en_US/000029136.pdf"
+      ],
+      "profiles": [
+        {
+          "profile": "battery-tcpip",
+          "wire_fields": [
+            {
+              "key": "soc",
+              "register": 10014,
+              "function_code": 4,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "T042": {
+      "original_sha256": "4afb3f3315bd0cfff4a6726dc5c67a1db0172a2f365d25a21a64ecbe1eef17d2",
+      "scoped_sha256": "4afb3f3315bd0cfff4a6726dc5c67a1db0172a2f365d25a21a64ecbe1eef17d2",
+      "source_path": "artifacts/tp819-v2/batch-T041-T046/templates/T042-askoheat.json",
+      "manufacturer_references": [
+        "https://www.download.askoma.com/askofamily_plus/modbus/askoheat-modbus.html",
+        "https://www.askoma.com/en/products/products-for-the-pv-market/askoheat.html"
+      ],
+      "profiles": [
+        {
+          "profile": "aux-tcpip",
+          "wire_fields": [
+            {
+              "key": "heating_power",
+              "register": 317,
+              "function_code": 4,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "W"
+            }
+          ]
+        }
+      ]
+    },
+    "T043": {
+      "original_sha256": "0f88f918e97bd653f01017f7bdb98a1191f3780b548b7856507d36eaddd0350f",
+      "scoped_sha256": "0f88f918e97bd653f01017f7bdb98a1191f3780b548b7856507d36eaddd0350f",
+      "source_path": "artifacts/tp819-v2/batch-T041-T046/templates/T043-atmoce.json",
+      "manufacturer_references": [
+        "https://api.library.loxone.com/downloader/file/2322/Atmoce%20Gateway%20Modbus_Protocol%20Interface%20Description_en.pdf",
+        "https://www.atmoce.com/en/accessories"
+      ],
+      "profiles": [
+        {
+          "profile": "grid-tcpip",
+          "wire_fields": [
+            {
+              "key": "active_power",
+              "register": 60073,
+              "function_code": 3,
+              "quantity": 2,
+              "data_type": "int32",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "W"
+            },
+            {
+              "key": "phase_current_1",
+              "register": 60090,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "int16",
+              "word_order": "BIG",
+              "scale": 0.01,
+              "unit": "A"
+            },
+            {
+              "key": "phase_current_2",
+              "register": 60092,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "int16",
+              "word_order": "BIG",
+              "scale": 0.01,
+              "unit": "A"
+            },
+            {
+              "key": "phase_current_3",
+              "register": 60094,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "int16",
+              "word_order": "BIG",
+              "scale": 0.01,
+              "unit": "A"
+            },
+            {
+              "key": "phase_voltage_1",
+              "register": 60089,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 0.1,
+              "unit": "V"
+            },
+            {
+              "key": "phase_voltage_2",
+              "register": 60091,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 0.1,
+              "unit": "V"
+            },
+            {
+              "key": "phase_voltage_3",
+              "register": 60093,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 0.1,
+              "unit": "V"
+            }
+          ]
+        },
+        {
+          "profile": "pv-tcpip",
+          "wire_fields": [
+            {
+              "key": "active_power",
+              "register": 60069,
+              "function_code": 3,
+              "quantity": 2,
+              "data_type": "uint32",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "W"
+            },
+            {
+              "key": "rated_pv_power",
+              "register": 60027,
+              "function_code": 3,
+              "quantity": 2,
+              "data_type": "uint32",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "W"
+            }
+          ]
+        },
+        {
+          "profile": "battery-tcpip",
+          "wire_fields": [
+            {
+              "key": "active_power",
+              "register": 60071,
+              "function_code": 3,
+              "quantity": 2,
+              "data_type": "int32",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "W"
+            },
+            {
+              "key": "soc",
+              "register": 60095,
+              "function_code": 3,
+              "quantity": 1,
+              "data_type": "uint16",
+              "word_order": "BIG",
+              "scale": 1,
+              "unit": "%"
+            },
+            {
+              "key": "rated_capacity",
+              "register": 60031,
+              "function_code": 3,
+              "quantity": 2,
+              "data_type": "uint32",
+              "word_order": "BIG",
+              "scale": 0.001,
+              "unit": "kWh"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "offline_scoped_test": {
+    "profiles": 5,
+    "fields": 14,
+    "result": "PASS stock parser and offline native schema; not full platform",
+    "sha256": "fa782dab627ac7dd86d5947a91aca1d0294cdb3cc3c006cee47911531463bf98",
+    "original_PR11_offline_log_sha256": "663c2eff995645dea6e1bae69b666b22281a5183737edcd72193a5f138bb6b38"
+  }
+}

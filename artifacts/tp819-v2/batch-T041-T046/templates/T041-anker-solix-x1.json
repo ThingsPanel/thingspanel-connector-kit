@@ -1,0 +1,150 @@
+{
+  "task_id": "T041",
+  "task_key": "meter/anker-solix-x1",
+  "version": "1.0.0-offline",
+  "name": "Anker SOLIX X1 Hybrid Inverter",
+  "brand": "Anker",
+  "model": "SOLIX X1 Hybrid Inverter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/anker-solix-x1",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/anker-solix-x1.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "Manufacturer published X1 Modbus protocol",
+      "url": "https://support.ankersolix.com/s/download-preview?urlname=Anker-SOLIX-X1-Series-Modbus-Protocol"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "Scoped battery SOC read-only subset; official X1 V1.0.0 10014 UINT16 gain1. No active-power CDAB, meter direction, firmware-dependent energy or controls. TCP 502, default unit 1; use only existing approved Modbus enablement; no physical or platform test.",
+  "blockers": [
+    "Energy scale varies with firmware; omitted. No battery mode, setpoint, watchdog or control.",
+    "All remaining grid/PV/battery-power registers held: 32-bit word order or meter sign/validity not independently corroborated; no plug-in runtime expansion."
+  ],
+  "profiles": [
+    {
+      "profile": "battery-tcpip",
+      "source_usage": "battery",
+      "transport": "tcpip",
+      "default_slave": 1,
+      "notes": "TCP 502 unit 1; installer/user must enable Modbus via official app. Pinned mapping tested upstream only on 1.0.16.1. No other firmware claim.",
+      "fields": [
+        {
+          "key": "soc",
+          "register": 10014,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 4,
+          "unit": "%",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 10014,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "soc",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "battery-tcpip",
+        "device_type": "3",
+        "protocol_type": "MODBUS_TCP",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 10014,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "soc",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Anker SOLIX X1 Hybrid Inverter (battery-tcpip)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "soc",
+            "nameI18n": {
+              "default": "soc"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "soc",
+            "data_name": "soc",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "candidate",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

@@ -1,0 +1,54 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T041
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：4"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+    tp819_offline_overlay_test.go:82: 1 profiles, 1 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T042
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：4"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x84) exception Code(0x02):Illegal data address"
+    tp819_offline_overlay_test.go:82: 1 profiles, 1 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T043
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+time="2026-12-28T11:58:47+08:00" level=info msg="功能码：3"
+time="2026-12-28T11:58:47+08:00" level=error msg="function Code(0x83) exception Code(0x02):Illegal data address"
+    tp819_offline_overlay_test.go:82: 3 profiles, 12 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T041 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T042 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T043 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.316s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T041
+    tp819_offline_overlay_test.go:21: 1 profiles, 1 native fields validated
+=== RUN   TestTP819NativeDrafts/T042
+    tp819_offline_overlay_test.go:21: 1 profiles, 1 native fields validated
+=== RUN   TestTP819NativeDrafts/T043
+    tp819_offline_overlay_test.go:21: 3 profiles, 12 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T041 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T042 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T043 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.355s

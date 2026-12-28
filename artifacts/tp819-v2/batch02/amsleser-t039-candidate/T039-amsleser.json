@@ -28,7 +28,7 @@
   "blockers": [
     "Physical hardware/firmware and formal publication not verified.",
     "Only fixed documented read-only HTTP path without query; operator approved network/path allowlist; no live device or control requests.",
-    "P001 candidate feature not released; await actual platform, review and version release.",
+    "P001 candidate feature not released; synthetic grid platform passed; await review and release.",
     "Vendor firmware independent use license/authorization must be verified for production; no firmware source copied or redistributed. Authenticated access not exercised."
   ],
   "profiles": [
@@ -1561,7 +1561,7 @@
     "source_mapping": "pinned source factual read-only mapping",
     "offline": "PASS P001 explicit integer candidate cd86adf and native model overlay",
     "publication_scope": "non-release candidate",
-    "platform": "PARTIAL FAIL: actual official v1.4.10 initial bind/current/history/online and stale/error/missing markers rejected; recovery current timeout, unbind not reached",
+    "platform": "PASS isolated official v1.4.10 Linux synthetic grid fixture: bind/current/history/online, observed rejection of stale/error/missing, fresh recovery/unbind. Run 52198974789, exact 52c1cf93cfd082ea54ef90cc3cf6dd3ef57e7ac2. Other profiles only offline.",
     "hardware": "not_performed",
     "release": "not_performed",
     "control": "disabled"

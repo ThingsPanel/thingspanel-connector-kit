@@ -1,0 +1,45 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T047
+    tp819_offline_overlay_test.go:83: 3 profiles, 33 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T048
+    tp819_offline_overlay_test.go:83: 3 profiles, 36 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T049
+    tp819_offline_overlay_test.go:83: 2 profiles, 4 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T050
+    tp819_offline_overlay_test.go:83: 6 profiles, 72 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T051
+    tp819_offline_overlay_test.go:83: 3 profiles, 36 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T052
+    tp819_offline_overlay_test.go:83: 3 profiles, 8 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.02s)
+    --- PASS: TestTP819ReadOnlyTemplates/T047 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T048 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T049 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T050 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T051 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T052 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.331s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T047
+    tp819_offline_overlay_test.go:21: 3 profiles, 33 native fields validated
+=== RUN   TestTP819NativeDrafts/T048
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T049
+    tp819_offline_overlay_test.go:21: 2 profiles, 4 native fields validated
+=== RUN   TestTP819NativeDrafts/T050
+    tp819_offline_overlay_test.go:21: 6 profiles, 72 native fields validated
+=== RUN   TestTP819NativeDrafts/T051
+    tp819_offline_overlay_test.go:21: 3 profiles, 36 native fields validated
+=== RUN   TestTP819NativeDrafts/T052
+    tp819_offline_overlay_test.go:21: 3 profiles, 8 native fields validated
+--- PASS: TestTP819NativeDrafts (0.01s)
+    --- PASS: TestTP819NativeDrafts/T047 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T048 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T049 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T050 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T051 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T052 (0.00s)
+PASS
+ok  	encore.app/thingmodel	(cached)
+Native dependencies used for overlays: ThingsPanel/modbus-protocol-plugin bc604b09f31aaeb49a4fe587094c11886f64614b; backend native thingmodel 3b1377269b15d02d6ca272e60b5503ca4fc32b8e. T051 test explicitly rejects NaN/+Inf/-Inf via actual native parser/equation guard on all float fields; CG range/overflow tests reject documented sentinel values. No actual platform, real device, tenant or market operation.

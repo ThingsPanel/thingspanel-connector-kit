@@ -1,0 +1,3507 @@
+{
+  "T047": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cg-em24.yaml",
+        "sha256": "a256cbd05fb8128391d27405f658869c5054c4033ad749fc4164250e12eb1692"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/carlogavazzi-em24.go",
+        "sha256": "4b7f0e20e38224eeb5152c2f50776a4776c5296f4c8c2375c765144fe7f31168"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      }
+    ],
+    "vendor_documents": [
+      {
+        "url": "https://www.gavazziautomation.com/fileadmin/images/PIM/OTHERSTUFF/COMPRO/EM24_IS_CP.pdf",
+        "sha256": "b0480349f67080d66770c3a8b7f957feabe405bddd86b6d67891d4af5b1b20f6"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24": [
+            406
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 62,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 66,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24": [
+            424
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24": [
+            391
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24": [
+            392
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24": [
+            393
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24": [
+            394
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24": [
+            395
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24": [
+            396
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24": [
+            384
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24": [
+            385
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24": [
+            386
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24": [
+            406
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "return_energy",
+        "address": 62,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 66,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24": [
+            424
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24": [
+            391
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24": [
+            392
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24": [
+            393
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24": [
+            394
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24": [
+            395
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24": [
+            396
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24": [
+            384
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24": [
+            385
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24": [
+            386
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24": [
+            406
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 62,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 66,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24": [
+            424
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24": [
+            391
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24": [
+            392
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24": [
+            393
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24": [
+            394
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24": [
+            395
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24": [
+            396
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24": [
+            384
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24": [
+            385
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24": [
+            386
+          ]
+        }
+      }
+    ],
+    "corrections": [
+      "Vendor 003E total import corrected from mbmd 0042 partial counter; upstream omitted export scope preserved."
+    ]
+  },
+  "T048": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cg-em24_e1.yaml",
+        "sha256": "bd27df4466f0a8833e7b44c63525f1d1baa7dd5c67e5765653c16cf150d71261"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/carlogavazzi-em24_e1.go",
+        "sha256": "270d61d38ccb7cae714b0157fd1ead03c89cb17f2825ec7260dc19fa6e22859a"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      }
+    ],
+    "vendor_documents": [
+      {
+        "url": "https://www.enika.eu/data/files/produkty/energy%20m/CP/em24%20ethernet%20cp.pdf",
+        "sha256": "48fc4c86454f56af26683f29369294480b8acf080b5df2204cae6561af83122a"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24e": [
+            195
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24e": [
+            211
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 40,
+        "vendor_rows": {
+          "cg24e": [
+            225
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24e": [
+            180
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24e": [
+            181
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24e": [
+            182
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24e": [
+            183
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24e": [
+            184
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24e": [
+            185
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24e": [
+            173
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24e": [
+            174
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24e": [
+            175
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24e": [
+            195
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 40,
+        "vendor_rows": {
+          "cg24e": [
+            225
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "return_energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24e": [
+            211
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24e": [
+            180
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24e": [
+            181
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24e": [
+            182
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24e": [
+            183
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24e": [
+            184
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24e": [
+            185
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24e": [
+            173
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24e": [
+            174
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24e": [
+            175
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "cg24e": [
+            195
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "cg24e": [
+            211
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 40,
+        "vendor_rows": {
+          "cg24e": [
+            225
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg24e": [
+            180
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg24e": [
+            181
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg24e": [
+            182
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg24e": [
+            183
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg24e": [
+            184
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg24e": [
+            185
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg24e": [
+            173
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg24e": [
+            174
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg24e": [
+            175
+          ]
+        }
+      }
+    ],
+    "corrections": []
+  },
+  "T049": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cg-emt1xx.yaml",
+        "sha256": "b36c6c3a7c75010098b1c429e56b6c2e9534da1b353f7fbacf5b9670700fb8bc"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "vendor_documents": [
+      {
+        "url": "https://www.gavazziautomation.com/fileadmin/images/PIM/OTHERSTUFF/COMPRO/EM111_EM112_ET112_CP.pdf",
+        "sha256": "118272b7b0880eb6ab309b871fa39a6698e25a77310ab1f8d97888955f9d54a4"
+      },
+      {
+        "url": "https://devicelib.my-gekko.com/download_docu.php?ext=pdf&fname=EM100+and+ET100+series+-+Modbus+serial+protocol+-+rev.2.6+-+141114.pdf&id_pk=307",
+        "sha256": "eb3970c4924d6033229514896721981cc6c97dbd344dc853359548f24dd0f4b5"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 4,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "vendor_rows": {
+          "cg100": [
+            388
+          ],
+          "cg100old": [
+            407
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 32,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "vendor_rows": {
+          "cg100": [
+            403
+          ],
+          "cg100old": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "vendor_rows": {
+          "cg100": [
+            388
+          ],
+          "cg100old": [
+            407
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 16,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "vendor_rows": {
+          "cg100": [
+            395
+          ],
+          "cg100old": [
+            414
+          ]
+        }
+      }
+    ],
+    "corrections": [
+      "Manufacturer production series 100 INT32 low-word-first; pinned YAML int32 BIG overridden with CDAB; 0x7fffffff reject. Older engineering sample MSW-first excluded."
+    ]
+  },
+  "T050": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/cg-emt3xx.yaml",
+        "sha256": "6a4028a420c53389c7aa062fcc9e2c5e1184dcc550ca843e5ecb9c5c9236a6fc"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/carlogavazzi-ex3x0.go",
+        "sha256": "e14dd7cf7ac898e7bc2e7323d7ef1c3c3b1409bc1a15f5bdef927bcfb42f4585"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      }
+    ],
+    "vendor_documents": [
+      {
+        "url": "https://gavazzi.se/wp-content/uploads/2020/11/em330_em340_et330_et340_cp.pdf",
+        "sha256": "9f5be6503aa5bb0f3adf2316ca09dbad8d87f48eef48210696dc544b32f51009"
+      },
+      {
+        "url": "https://gavazzi.se/wp-content/uploads/em500_cpp.pdf",
+        "sha256": "a8e58408f1437a82a7b41e68e4bca8af879fd116e288ff4e84432814f550a3b0"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "return_energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "grid-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "return_energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": -0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": -0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "pv-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "active_power",
+        "address": 40,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 40,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "cg300": [
+            450
+          ],
+          "cg500": [
+            443
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "energy",
+        "address": 52,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 52,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "cg300": [
+            463
+          ],
+          "cg500": [
+            456
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "return_energy",
+        "address": 78,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 78,
+        "mbmd_line": 39,
+        "vendor_rows": {
+          "cg300": [
+            476
+          ],
+          "cg500": [
+            469
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_1",
+        "address": 12,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 12,
+        "mbmd_line": 23,
+        "vendor_rows": {
+          "cg300": [
+            435
+          ],
+          "cg500": [
+            428
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_2",
+        "address": 14,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 14,
+        "mbmd_line": 24,
+        "vendor_rows": {
+          "cg300": [
+            436
+          ],
+          "cg500": [
+            429
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_current_3",
+        "address": 16,
+        "scale": 0.001,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 16,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "cg300": [
+            437
+          ],
+          "cg500": [
+            430
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_1",
+        "address": 18,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 18,
+        "mbmd_line": 26,
+        "vendor_rows": {
+          "cg300": [
+            438
+          ],
+          "cg500": [
+            431
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_2",
+        "address": 20,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 20,
+        "mbmd_line": 27,
+        "vendor_rows": {
+          "cg300": [
+            439
+          ],
+          "cg500": [
+            432
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_power_3",
+        "address": 22,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 22,
+        "mbmd_line": 28,
+        "vendor_rows": {
+          "cg300": [
+            440
+          ],
+          "cg500": [
+            433
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_1",
+        "address": 0,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 0,
+        "mbmd_line": 20,
+        "vendor_rows": {
+          "cg300": [
+            428
+          ],
+          "cg500": [
+            421
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_2",
+        "address": 2,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 2,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "cg300": [
+            429
+          ],
+          "cg500": [
+            422
+          ]
+        }
+      },
+      {
+        "profile": "charge-tcpip",
+        "key": "phase_voltage_3",
+        "address": 4,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "CDAB",
+        "pinned_mbmd_opcode": 4,
+        "mbmd_line": 22,
+        "vendor_rows": {
+          "cg300": [
+            430
+          ],
+          "cg500": [
+            423
+          ]
+        }
+      }
+    ],
+    "corrections": []
+  },
+  "T051": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/chint-dtsu666.yaml",
+        "sha256": "20aaf7b504e45dae2b54162fdb4dd926c014f26691fca24fdc656c66d0fce214"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/go.mod",
+        "sha256": "94f2eda841bd3d638e1d29a052bf7916ebaad2ef1b532db0bfa1855ef83b9ed2"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/mbmd.go",
+        "sha256": "ff0818b0a6a3f3654173252006d92b2031ad54740ba308b42f744661db565add"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/dtsu666.go",
+        "sha256": "4bab6581bd9e157305bf47100f295796b8a7b1a8d5fe74b49f4fa7a52601729d"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/rs485/transform.go",
+        "sha256": "ecaf39c2b0f8494e7c92e44893b9597a4d94d063aa2dd72069951b3dff06a730"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/encoding/number.go",
+        "sha256": "9bc960a4c54eac7230514c905bac7b004f642dda6d9f531035c199c636f8d388"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/meters/measurements.go",
+        "sha256": "97f3915ffdb745bc177562649de3d72a8904e69ddb21273fba75581fba3fe3c2"
+      },
+      {
+        "url": "https://github.com/volkszaehler/mbmd/blob/af19f17edbe0/LICENSE",
+        "sha256": "e83369dba5377f07cc05cdc25e495c798080dd17b0bc47273faa3b5391797b99"
+      }
+    ],
+    "vendor_documents": [
+      {
+        "url": "https://www.chintglobal.com/content/dam/chint/global/product-center/instruments-meters/electricity-meter/din-rail-meter/dtsu666/manual/DTSU666%20DSSU666%20User%20Manual.pdf",
+        "sha256": "4cc6c9d37afa6f50bd300c152aa759408dce34403b38e6c610c1ba693263c592"
+      }
+    ],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 8210,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8210,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "chint": [
+            505
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "energy",
+        "address": 4126,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4126,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "chint": [
+            531
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "return_energy",
+        "address": 4136,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4136,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "chint": [
+            536
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_1",
+        "address": 8212,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8212,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "chint": [
+            506
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_2",
+        "address": 8214,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8214,
+        "mbmd_line": 37,
+        "vendor_rows": {
+          "chint": [
+            508
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_power_3",
+        "address": 8216,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8216,
+        "mbmd_line": 38,
+        "vendor_rows": {
+          "chint": [
+            510
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 8204,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8204,
+        "mbmd_line": 32,
+        "vendor_rows": {
+          "chint": [
+            502
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 8206,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8206,
+        "mbmd_line": 33,
+        "vendor_rows": {
+          "chint": [
+            503
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 8208,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8208,
+        "mbmd_line": 34,
+        "vendor_rows": {
+          "chint": [
+            504
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_1",
+        "address": 8198,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8198,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "chint": [
+            489
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_2",
+        "address": 8200,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8200,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "chint": [
+            490
+          ]
+        }
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_voltage_3",
+        "address": 8202,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8202,
+        "mbmd_line": 31,
+        "vendor_rows": {
+          "chint": [
+            501
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 8210,
+        "scale": -0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8210,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "chint": [
+            505
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "energy",
+        "address": 4136,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4136,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "chint": [
+            536
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "return_energy",
+        "address": 4126,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4126,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "chint": [
+            531
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_1",
+        "address": 8212,
+        "scale": -0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8212,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "chint": [
+            506
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_2",
+        "address": 8214,
+        "scale": -0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8214,
+        "mbmd_line": 37,
+        "vendor_rows": {
+          "chint": [
+            508
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_power_3",
+        "address": 8216,
+        "scale": -0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8216,
+        "mbmd_line": 38,
+        "vendor_rows": {
+          "chint": [
+            510
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_1",
+        "address": 8204,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8204,
+        "mbmd_line": 32,
+        "vendor_rows": {
+          "chint": [
+            502
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_2",
+        "address": 8206,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8206,
+        "mbmd_line": 33,
+        "vendor_rows": {
+          "chint": [
+            503
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_current_3",
+        "address": 8208,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8208,
+        "mbmd_line": 34,
+        "vendor_rows": {
+          "chint": [
+            504
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_1",
+        "address": 8198,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8198,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "chint": [
+            489
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_2",
+        "address": 8200,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8200,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "chint": [
+            490
+          ]
+        }
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "phase_voltage_3",
+        "address": 8202,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8202,
+        "mbmd_line": 31,
+        "vendor_rows": {
+          "chint": [
+            501
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "active_power",
+        "address": 8210,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8210,
+        "mbmd_line": 35,
+        "vendor_rows": {
+          "chint": [
+            505
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "energy",
+        "address": 4126,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4126,
+        "mbmd_line": 21,
+        "vendor_rows": {
+          "chint": [
+            531
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "return_energy",
+        "address": 4136,
+        "scale": 1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 4136,
+        "mbmd_line": 25,
+        "vendor_rows": {
+          "chint": [
+            536
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_1",
+        "address": 8212,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8212,
+        "mbmd_line": 36,
+        "vendor_rows": {
+          "chint": [
+            506
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_2",
+        "address": 8214,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8214,
+        "mbmd_line": 37,
+        "vendor_rows": {
+          "chint": [
+            508
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_power_3",
+        "address": 8216,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8216,
+        "mbmd_line": 38,
+        "vendor_rows": {
+          "chint": [
+            510
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_1",
+        "address": 8204,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8204,
+        "mbmd_line": 32,
+        "vendor_rows": {
+          "chint": [
+            502
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_2",
+        "address": 8206,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8206,
+        "mbmd_line": 33,
+        "vendor_rows": {
+          "chint": [
+            503
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_current_3",
+        "address": 8208,
+        "scale": 0.001,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8208,
+        "mbmd_line": 34,
+        "vendor_rows": {
+          "chint": [
+            504
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_1",
+        "address": 8198,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8198,
+        "mbmd_line": 29,
+        "vendor_rows": {
+          "chint": [
+            489
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_2",
+        "address": 8200,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8200,
+        "mbmd_line": 30,
+        "vendor_rows": {
+          "chint": [
+            490
+          ]
+        }
+      },
+      {
+        "profile": "charge-rs485",
+        "key": "phase_voltage_3",
+        "address": 8202,
+        "scale": 0.1,
+        "function_code": 3,
+        "data_type": "float32",
+        "word_order": "BIG",
+        "pinned_mbmd_opcode": 8202,
+        "mbmd_line": 31,
+        "vendor_rows": {
+          "chint": [
+            501
+          ]
+        }
+      }
+    ],
+    "corrections": []
+  },
+  "T052": {
+    "sources": [
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/chint-ech-hybrid.yaml",
+        "sha256": "4ffd90aeb157a92cdf4f7ce175c22862e3ad69dfb20e163e252e80010c976c1f"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+        "sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+        "sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194"
+      },
+      {
+        "url": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+        "sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59"
+      }
+    ],
+    "vendor_documents": [],
+    "read_fields": [
+      {
+        "profile": "grid-rs485",
+        "key": "active_power",
+        "address": 1792,
+        "scale": 1,
+        "function_code": 4,
+        "data_type": "int32",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          31
+        ]
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_1",
+        "address": 2095,
+        "scale": 0.01,
+        "function_code": 4,
+        "data_type": "int16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          38
+        ]
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_2",
+        "address": 2096,
+        "scale": 0.01,
+        "function_code": 4,
+        "data_type": "int16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          45
+        ]
+      },
+      {
+        "profile": "grid-rs485",
+        "key": "phase_current_3",
+        "address": 2097,
+        "scale": 0.01,
+        "function_code": 4,
+        "data_type": "int16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          52
+        ]
+      },
+      {
+        "profile": "pv-rs485",
+        "key": "active_power",
+        "address": 1801,
+        "scale": 1,
+        "function_code": 4,
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          63
+        ]
+      },
+      {
+        "profile": "battery-rs485",
+        "key": "battery_voltage",
+        "address": 1536,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          75
+        ]
+      },
+      {
+        "profile": "battery-rs485",
+        "key": "battery_current",
+        "address": 1537,
+        "scale": 0.1,
+        "function_code": 4,
+        "data_type": "int16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          83
+        ]
+      },
+      {
+        "profile": "battery-rs485",
+        "key": "soc",
+        "address": 1539,
+        "scale": 1,
+        "function_code": 4,
+        "data_type": "uint16",
+        "word_order": "BIG",
+        "pinned_yaml_lines": [
+          92
+        ]
+      }
+    ],
+    "corrections": []
+  }
+}

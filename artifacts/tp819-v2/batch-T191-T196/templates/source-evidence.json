@@ -1,0 +1,51 @@
+{
+  "evcc_revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+  "license": "MIT",
+  "source_files": {
+    "solinteg-gen2.yaml": "d10507f22b40fb02d0b5c5e12bbb90b0048fda5e05412841f46932de7b1c8f4d",
+    "solinteg-gen3.yaml": "1d9ec58f7756fbb0063b82203d0602640dc765f6736e9687182fb33a68d14488",
+    "solis-hybrid-s.yaml": "134075021b4fe6efa2e886c79304ba8ff8b19e194923e0933474c326689fe2cb",
+    "solis-hybrid.yaml": "e284750acae7759edddaf8068aceb5eea66f20da561c8bde655426d64ccbdec8",
+    "solis.yaml": "9f92138555947fc63d2afc57945746630bad1fa39ad1a173863555185964b7bb",
+    "solplanet-modbus.yaml": "1538e4d3f81c4010a713e40b3227e51f9787d0ba1ba9cc23ce12ba94e6760476"
+  },
+  "LICENSE_sha256": "c2c931924d5eb62fc90d393e3567a5f41ae249b71ff491abd4b3999cee09f194",
+  "exclusions_sha256": "11c44b042f4eef11ec4f47d10e5c17c0dd6f3fd4007e3dde1655104bf845ce59",
+  "register_go_sha256": "3a6e45ca9ee29146f25b8ff7555bb87975d5a62b72a90567176dc6dea46161a8",
+  "manufacturer_files": {
+    "mtec": {
+      "sha256": "d7d5638c9f424cfc48285f5b1b7cc591d5ff9deb183112d4a50fb9518081fbc2",
+      "source": "manufacturer-authored published document; only factual mapping, PDF not redistributed"
+    },
+    "solinteg": {
+      "sha256": "e352a4fbc472aaaea712768cbdb8fdda7fdbd02a5534eec2cdb1b7542d87b096",
+      "source": "manufacturer-authored published document; only factual mapping, PDF not redistributed"
+    },
+    "solis-grid": {
+      "sha256": "41f04d5080839bd1d1a8a95fcd9a26f9d8cd5ad342eb5e812812a713472f1766",
+      "source": "manufacturer-authored published document; only factual mapping, PDF not redistributed"
+    },
+    "solis-hybrid": {
+      "sha256": "49bff58ddfbf91f7f9d7e8e3e879f8abb6efcb0237d3a7e6249c55c317f0b7fb",
+      "source": "manufacturer-authored published document; only factual mapping, PDF not redistributed"
+    },
+    "solplanet": {
+      "sha256": "84be069810536ae0b70dcddcfbe8dd9013147c743f89c3869712d18c3415765f",
+      "source": "manufacturer-authored published document; only factual mapping, PDF not redistributed"
+    }
+  },
+  "dedup": {
+    "org_repositories": 295,
+    "kit_prs": 53,
+    "autoconfig_paths": 46,
+    "market_templates_total": 16,
+    "matching_existing": [
+      "modbus-protocol-plugin (reuse)",
+      "thingspanel-modbus-autoconfig (checked)",
+      "thingspanel-connector-solarman-v5-local (distinct logger protocol)",
+      "thingspanel-connector-soliscloud (distinct cloud service)"
+    ],
+    "no_duplicate_exact_template_found": true
+  },
+  "rights": "MIT source facts only, no vendor PDF, write implementation, sponsor-only feature or credentials distributed; applicable firmware authorization remains mandatory"
+}

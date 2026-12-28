@@ -1,0 +1,53 @@
+{
+  "scope": "offline synthetic stock parser/request/serializer and native model only",
+  "stock_modbus_source": "bc604b09f31aaeb49a4fe587094c11886f64614b",
+  "native_model_source": "3b1377269b15d02d6ca272e60b5503ca4fc32b8e",
+  "platform": "not performed",
+  "hardware": "not performed",
+  "market": "not submitted",
+  "release": "not released",
+  "tasks": [
+    {
+      "task": "T191",
+      "profiles": 3,
+      "fields": 4,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T192",
+      "profiles": 6,
+      "fields": 16,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T193",
+      "profiles": 1,
+      "fields": 1,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T194",
+      "profiles": 3,
+      "fields": 11,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T195",
+      "profiles": 3,
+      "fields": 12,
+      "scope": "partial only",
+      "offline": "passed"
+    },
+    {
+      "task": "T196",
+      "profiles": 2,
+      "fields": 4,
+      "scope": "partial only",
+      "offline": "passed"
+    }
+  ]
+}

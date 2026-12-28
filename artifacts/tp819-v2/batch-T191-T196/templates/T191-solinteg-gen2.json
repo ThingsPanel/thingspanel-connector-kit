@@ -1,0 +1,444 @@
+{
+  "task_id": "T191",
+  "task_key": "meter/solinteg-gen2",
+  "version": "1.0.0-offline",
+  "name": "M-TEC Energy Butler GEN2 subset",
+  "brand": "M-TEC",
+  "model": "Energy Butler GEN2 subset",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/solinteg-gen2",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/solinteg-gen2.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [],
+  "manufacturer_references": [
+    {
+      "name": "M-TEC GEN2/GEN3 RTU official authored public mirror",
+      "url": "https://forum.iobroker.net/assets/uploads/files/1681811699113-20221125_mtec-energybutler_modbus_rtu_protkoll.pdf"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "M-TEC Energy Butler GEN2 firmware >=25.98, vendor protocol V1.0 §2–4, RTU 9600 8N1 unit247, minimum inter-request delay 100ms; raw signed grid/battery power, verify sign and site. Exact rebrand compatibility not established.",
+  "blockers": [
+    "Solinteg Integ ONE/Wattsonic not independently proven. Phase registers and energy 411xx not corroborated by manufacturer table, no charge/discharge or control."
+  ],
+  "profiles": [
+    {
+      "profile": "grid-rs485",
+      "source_usage": "grid",
+      "transport": "rs485",
+      "default_slave": 247,
+      "notes": "M-TEC Energy Butler GEN2 firmware >=25.98, vendor protocol V1.0 §2–4, RTU 9600 8N1 unit247, minimum inter-request delay 100ms; raw signed grid/battery power, verify sign and site. Exact rebrand compatibility not established.",
+      "fields": [
+        {
+          "key": "grid_power_raw_w",
+          "register": 11000,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 11000,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "grid_power_raw_w",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 11000,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "grid_power_raw_w",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ],
+          "SlaveID": 247
+        }
+      },
+      "connection_examples": {
+        "unit_id": 247,
+        "baudrate": 9600,
+        "data_bits": 8,
+        "parity": "none",
+        "stop_bits": 1
+      },
+      "model_draft": {
+        "name": "M-TEC Energy Butler GEN2 subset (grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_raw_w",
+            "nameI18n": {
+              "default": "grid_power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_raw_w",
+            "data_name": "grid_power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-rs485",
+      "source_usage": "pv",
+      "transport": "rs485",
+      "default_slave": 247,
+      "notes": "M-TEC Energy Butler GEN2 firmware >=25.98, vendor protocol V1.0 §2–4, RTU 9600 8N1 unit247, minimum inter-request delay 100ms; raw signed grid/battery power, verify sign and site. Exact rebrand compatibility not established.",
+      "fields": [
+        {
+          "key": "pv_total_power_w",
+          "register": 11028,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 11028,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_total_power_w",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 11028,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_total_power_w",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            }
+          ],
+          "SlaveID": 247
+        }
+      },
+      "connection_examples": {
+        "unit_id": 247,
+        "baudrate": 9600,
+        "data_bits": 8,
+        "parity": "none",
+        "stop_bits": 1
+      },
+      "model_draft": {
+        "name": "M-TEC Energy Butler GEN2 subset (pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_total_power_w",
+            "nameI18n": {
+              "default": "pv_total_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pv_total_power_w",
+            "data_name": "pv_total_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "battery-rs485",
+      "source_usage": "battery",
+      "transport": "rs485",
+      "default_slave": 247,
+      "notes": "M-TEC Energy Butler GEN2 firmware >=25.98, vendor protocol V1.0 §2–4, RTU 9600 8N1 unit247, minimum inter-request delay 100ms; raw signed grid/battery power, verify sign and site. Exact rebrand compatibility not established.",
+      "fields": [
+        {
+          "key": "battery_power_raw_w",
+          "register": 40258,
+          "source_encoding": "int32",
+          "data_type": "int32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Pinned source; verify exact firmware and installation.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 40258,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "int32",
+            "DataIdentifierListStr": "battery_power_raw_w",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "battery_soc_pct",
+          "register": 43000,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "%",
+          "scale": 0.01,
+          "invalid_raw_values": [
+            10001,
+            65535
+          ],
+          "direction": "read",
+          "note": "Manufacturer percent scale and validated 0–100; missing/invalid is not zero.",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 43000,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "battery_soc_pct",
+            "EquationListStr": "(battery_soc_pct >= 0 && battery_soc_pct <= 10000) ? (battery_soc_pct * 0.01) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "derived_not_enabled": [],
+      "blocked_fields": [],
+      "plugin_dependency": "modbus-protocol-plugin",
+      "device_config": {
+        "name": "battery-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 40258,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "int32",
+              "DataIdentifierListStr": "battery_power_raw_w",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 43000,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "battery_soc_pct",
+              "EquationListStr": "(battery_soc_pct >= 0 && battery_soc_pct <= 10000) ? (battery_soc_pct * 0.01) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ],
+          "SlaveID": 247
+        }
+      },
+      "connection_examples": {
+        "unit_id": 247,
+        "baudrate": 9600,
+        "data_bits": 8,
+        "parity": "none",
+        "stop_bits": 1
+      },
+      "model_draft": {
+        "name": "M-TEC Energy Butler GEN2 subset (battery-rs485)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_power_raw_w",
+            "nameI18n": {
+              "default": "battery_power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Pinned source; verify exact firmware and installation."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc_pct",
+            "nameI18n": {
+              "default": "battery_soc_pct"
+            },
+            "descriptionI18n": {
+              "default": "Manufacturer percent scale and validated 0–100; missing/invalid is not zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "battery_power_raw_w",
+            "data_name": "battery_power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Pinned source; verify exact firmware and installation."
+          },
+          {
+            "data_identifier": "battery_soc_pct",
+            "data_name": "battery_soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Manufacturer percent scale and validated 0–100; missing/invalid is not zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

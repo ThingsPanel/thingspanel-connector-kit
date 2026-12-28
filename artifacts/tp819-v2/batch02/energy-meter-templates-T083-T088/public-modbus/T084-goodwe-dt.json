@@ -1,0 +1,212 @@
+{
+  "task_id": "T084",
+  "task_key": "meter/goodwe-dt",
+  "version": "1.0.0-offline",
+  "name": "GoodWe DT/SDT legacy",
+  "brand": "GoodWe",
+  "model": "GoodWe SDT/DT Inverter",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/goodwe-dt",
+      "model": "GoodWe SDT/DT Inverter",
+      "policy": "免费",
+      "method": "Modbus 点表 · 优先复用 SunSpec，查模型号",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/goodwe-dt.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://en.goodwe.com/sdt-g3",
+    "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_SDT-G3_Datasheet-EN.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Exact pinned evcc older DT/SDT proprietary map only. Manufacturer exact FC03 table unavailable; do not confuse G3 SunSpec or AA55 connector. Conditional simulation, disabled deployment until actual adjacent firmware map and authorization verified.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes. Require enforced read-only transport and validated gateway response proxy; no native direct mode equivalence."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-legacy-dt-rs485",
+      "manufacturer_model": "GoodWe DT/SDT",
+      "manufacturer_references": [
+        "https://en.goodwe.com/sdt-g3"
+      ],
+      "transport": "rs485",
+      "default_slave": 247,
+      "notes": "Exact pinned evcc older DT/SDT proprietary map only. Manufacturer exact FC03 table unavailable; do not confuse G3 SunSpec or AA55 connector. Conditional simulation, disabled deployment until actual adjacent firmware map and authorization verified.",
+      "fields": [
+        {
+          "key": "actual_power",
+          "register": 781,
+          "source_encoding": "uint16",
+          "data_type": "uint16",
+          "word_order": "BIG",
+          "quantity": 1,
+          "function_code": 3,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 781,
+            "Quantity": 1,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint16",
+            "DataIdentifierListStr": "actual_power",
+            "EquationListStr": "",
+            "DecimalPlacesListStr": ""
+          }
+        },
+        {
+          "key": "pv_energy_total",
+          "register": 786,
+          "source_encoding": "uint32",
+          "data_type": "uint32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 3,
+          "unit": "kWh",
+          "scale": 0.1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "",
+          "command": {
+            "FunctionCode": 3,
+            "StartingAddress": 786,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "uint32",
+            "DataIdentifierListStr": "pv_energy_total",
+            "EquationListStr": "pv_energy_total * (0.1)",
+            "DecimalPlacesListStr": ""
+          }
+        }
+      ],
+      "device_config": {
+        "name": "pv-legacy-dt-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 781,
+              "Quantity": 1,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint16",
+              "DataIdentifierListStr": "actual_power",
+              "EquationListStr": "",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 3,
+              "StartingAddress": 786,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "uint32",
+              "DataIdentifierListStr": "pv_energy_total",
+              "EquationListStr": "pv_energy_total * (0.1)",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "GoodWe DT/SDT (pv-legacy-dt-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "actual_power",
+            "nameI18n": {
+              "default": "actual_power"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pv_energy_total",
+            "nameI18n": {
+              "default": "pv_energy_total"
+            },
+            "descriptionI18n": {
+              "default": "Read-only source value; verify exact model before deployment."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "actual_power",
+            "data_name": "actual_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          },
+          {
+            "data_identifier": "pv_energy_total",
+            "data_name": "pv_energy_total",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Read-only source value; verify exact model before deployment."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock driver/request/fixture and native ModelDraft; conditional scope only",
+    "publication_scope": "conditional offline draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "held_scope": [
+    "No vendor exact old map, TCP or G3 variant unsupported; stock SunSpec is not an equivalent replacement without model detection."
+  ]
+}

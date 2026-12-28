@@ -1,0 +1,15 @@
+{
+  "authenticated_org_repos": 295,
+  "kit_prs_consulted": 29,
+  "market_plugins_checked": true,
+  "market_templates_checked": true,
+  "existing_matches": [
+    "modbus-protocol-plugin (reuse)",
+    "thingspanel-connector-http-poll (reuse)",
+    "thingspanel-plugin-sunspec (not protocol equivalent to older GoodWe DT proprietary map)",
+    "thingspanel-connector-goodwe-aa55-local market approved, different UDP AA55; do not duplicate",
+    "Kit T003 GoodWe hybrid and T089 Growatt MIN TL-XE are distinct task/variant, not reproduced"
+  ],
+  "duplicate_exact_tasks_found": [],
+  "no_new_plugin_repository": true
+}

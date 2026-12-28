@@ -1,0 +1,424 @@
+{
+  "grid-commissioned-category": {
+    "normal": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "REPLACE_WITH_CONFIRMED_GRID_CATEGORY_NAME",
+          "other-2",
+          "other-3",
+          "other-4"
+        ],
+        "ccp": [
+          100,
+          -1234,
+          200,
+          300,
+          -456
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            34567
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "expected": {
+        "category_power": -1234,
+        "category_energy_counter0": 34.567
+      }
+    },
+    "zero": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "REPLACE_WITH_CONFIRMED_GRID_CATEGORY_NAME",
+          "other-2",
+          "other-3",
+          "other-4"
+        ],
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          -456
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "expected": {
+        "category_power": 0,
+        "category_energy_counter0": 0
+      }
+    },
+    "reordered_label": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "wrong-category",
+          "other-2",
+          "other-3",
+          "other-4"
+        ],
+        "ccp": [
+          100,
+          -1234,
+          200,
+          300,
+          -456
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            34567
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "missing_category": {
+      "payload": {
+        "ccp": [
+          100,
+          -1234,
+          200,
+          300,
+          -456
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            34567
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "short_power": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "REPLACE_WITH_CONFIRMED_GRID_CATEGORY_NAME",
+          "other-2",
+          "other-3",
+          "other-4"
+        ],
+        "ccp": [],
+        "cec": [
+          [
+            1
+          ],
+          [
+            34567
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "null_energy": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "REPLACE_WITH_CONFIRMED_GRID_CATEGORY_NAME",
+          "other-2",
+          "other-3",
+          "other-4"
+        ],
+        "ccp": [
+          100,
+          -1234,
+          200,
+          300,
+          -456
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            null
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            56789
+          ]
+        ]
+      },
+      "reject": true
+    }
+  },
+  "pv-commissioned-category": {
+    "normal": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "other-1",
+          "other-2",
+          "other-3",
+          "REPLACE_WITH_CONFIRMED_PV_CATEGORY_NAME"
+        ],
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          -1234
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            34567
+          ]
+        ]
+      },
+      "expected": {
+        "category_power": -1234,
+        "category_energy_counter0": 34.567
+      }
+    },
+    "zero": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "other-1",
+          "other-2",
+          "other-3",
+          "REPLACE_WITH_CONFIRMED_PV_CATEGORY_NAME"
+        ],
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          0
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "category_power": 0,
+        "category_energy_counter0": 0
+      }
+    },
+    "reordered_label": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "other-1",
+          "other-2",
+          "other-3",
+          "wrong-category"
+        ],
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          -1234
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            34567
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "missing_category": {
+      "payload": {
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          -1234
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            34567
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "short_power": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "other-1",
+          "other-2",
+          "other-3",
+          "REPLACE_WITH_CONFIRMED_PV_CATEGORY_NAME"
+        ],
+        "ccp": [],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            34567
+          ]
+        ]
+      },
+      "reject": true
+    },
+    "null_energy": {
+      "payload": {
+        "ccn": [
+          "other-0",
+          "other-1",
+          "other-2",
+          "other-3",
+          "REPLACE_WITH_CONFIRMED_PV_CATEGORY_NAME"
+        ],
+        "ccp": [
+          100,
+          0,
+          200,
+          300,
+          -1234
+        ],
+        "cec": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      "reject": true
+    }
+  }
+}

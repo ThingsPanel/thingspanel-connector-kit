@@ -1,0 +1,271 @@
+{
+  "task_id": "P069",
+  "task_key": "zendure-local",
+  "version": "1.0.1-offline-supplement",
+  "policy": "免费",
+  "name": "Zendure SolarFlow 2400 AC / Pro battery",
+  "source_items": [
+    {
+      "source": "meter/zendure-solarflow-battery",
+      "model": "Zendure Solarflow AC / Pro",
+      "policy": "免费",
+      "method": "按授权接口实现会话、设备识别及字段映射",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/zendure-solarflow-battery.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "battery-serial-guard",
+      "transport": "http",
+      "fields": [
+        {
+          "key": "pack_input_power_w",
+          "path": "/properties/packInputPower",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "Vendor battery discharge (raw legacy key retained; positive direction not net)"
+        },
+        {
+          "key": "output_pack_power_w",
+          "path": "/properties/outputPackPower",
+          "unit": "W",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "Vendor battery charge (raw legacy key retained; not net)"
+        },
+        {
+          "key": "battery_soc_pct",
+          "path": "/properties/electricLevel",
+          "unit": "%",
+          "scale": 1,
+          "required": true,
+          "direction": "read",
+          "note": "Reported average SOC; no runtime range guard in stock P001"
+        },
+        {
+          "key": "battery_voltage_v",
+          "path": "/properties/BatVolt",
+          "unit": "V",
+          "scale": 0.01,
+          "required": false,
+          "direction": "read",
+          "note": "Optional raw battery voltage in centivolts scaled to V, absent means omit"
+        },
+        {
+          "key": "battery_pack_count",
+          "path": "/properties/packNum",
+          "unit": "",
+          "scale": 1,
+          "required": false,
+          "direction": "read",
+          "note": "Optional reported pack count; do not infer physical pack enumeration"
+        }
+      ],
+      "poll_config": {
+        "endpoint": "http://owner-approved.example.invalid/properties/report",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 30,
+        "timeout_seconds": 8,
+        "records_path": "",
+        "static_device_id": "owner-asset-alias",
+        "success_path": "/sn",
+        "success_value": "REPLACE-WITH-OWNER-SERIAL",
+        "fields": [
+          {
+            "key": "pack_input_power_w",
+            "path": "/properties/packInputPower",
+            "unit": "W"
+          },
+          {
+            "key": "output_pack_power_w",
+            "path": "/properties/outputPackPower",
+            "unit": "W"
+          },
+          {
+            "key": "battery_soc_pct",
+            "path": "/properties/electricLevel",
+            "unit": "%"
+          },
+          {
+            "key": "battery_voltage_v",
+            "path": "/properties/BatVolt",
+            "unit": "V",
+            "scale": 0.01,
+            "required": false
+          },
+          {
+            "key": "battery_pack_count",
+            "path": "/properties/packNum",
+            "unit": "",
+            "required": false,
+            "scale": 1
+          }
+        ]
+      },
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "model_draft": {
+        "name": "Zendure SolarFlow 2400 AC / Pro battery (serial guarded)",
+        "descriptionI18n": {
+          "default": "Offline P069 read-only candidate; no actual hardware validation"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "pack_input_power_w",
+            "nameI18n": {
+              "default": "pack_input_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Vendor battery discharge (raw legacy key retained; positive direction not net)"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "output_pack_power_w",
+            "nameI18n": {
+              "default": "output_pack_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Vendor battery charge (raw legacy key retained; not net)"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_soc_pct",
+            "nameI18n": {
+              "default": "battery_soc_pct"
+            },
+            "descriptionI18n": {
+              "default": "Reported average SOC; no runtime range guard in stock P001"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "%",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_voltage_v",
+            "nameI18n": {
+              "default": "battery_voltage_v"
+            },
+            "descriptionI18n": {
+              "default": "Optional raw battery voltage in centivolts scaled to V, absent means omit"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "battery_pack_count",
+            "nameI18n": {
+              "default": "battery_pack_count"
+            },
+            "descriptionI18n": {
+              "default": "Optional reported pack count; do not infer physical pack enumeration"
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 4
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "pack_input_power_w",
+            "data_name": "pack_input_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor battery discharge (raw legacy key retained; positive direction not net)"
+          },
+          {
+            "data_identifier": "output_pack_power_w",
+            "data_name": "output_pack_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Vendor battery charge (raw legacy key retained; not net)"
+          },
+          {
+            "data_identifier": "battery_soc_pct",
+            "data_name": "battery_soc_pct",
+            "unit": "%",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Reported average SOC; no runtime range guard in stock P001"
+          },
+          {
+            "data_identifier": "battery_voltage_v",
+            "data_name": "battery_voltage_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Optional raw battery voltage in centivolts scaled to V, absent means omit"
+          },
+          {
+            "data_identifier": "battery_pack_count",
+            "data_name": "battery_pack_count",
+            "unit": "",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Optional reported pack count; do not infer physical pack enumeration"
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "kind": "独立插件",
+    "key": "tuya-local",
+    "fee": "免费",
+    "extra": "charger/tuya-depow 收费候选、charger/tuya-feyree 收费候选",
+    "repo": "thingspanel-connector-tuya-local",
+    "stage": "02",
+    "how": "按授权接口实现会话、设备识别及字段映射；本地与已有云端分开",
+    "items": [
+      {
+        "source": "charger/tuya-depow",
+        "model": "dé Mobile Wallbox、dé Portable EV Charger、dé Wallbox 7 kW / 11 kW / 22 kW",
+        "policy": "收费候选",
+        "method": "按授权接口实现会话、设备识别及字段映射；本地与已有云端分开",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/tuya-depow.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/tuya-depow.go",
+        "category": "充电与负载",
+        "cloud": false
+      },
+      {
+        "source": "charger/tuya-feyree",
+        "model": "Feyree Wallbox / Portable EV Charger、Absina Wallbox、Goodcell EV Charger、Kolanky EV Charger、iSIGMA EV Charger、EcoPower GEN2 Wallbox、dé Wallbox 22.2 kW 32 A",
+        "policy": "收费候选",
+        "method": "按授权接口实现会话、设备识别及字段映射；本地与已有云端分开",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/tuya-feyree.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/tuya-feyree.go",
+        "category": "充电与负载",
+        "cloud": false
+      },
+      {
+        "source": "charger/tuya",
+        "model": "Tuya Smart Plug",
+        "policy": "免费",
+        "method": "按授权接口实现会话、设备识别及字段映射；本地与已有云端分开",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/tuya.yaml",
+        "license": "",
+        "category": "开关插座",
+        "cloud": false
+      },
+      {
+        "source": "meter/tuya",
+        "model": "Tuya Smart Plug",
+        "policy": "免费",
+        "method": "按授权接口实现会话、设备识别及字段映射；本地与已有云端分开",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/tuya.yaml",
+        "license": "",
+        "category": "开关插座",
+        "cloud": false
+      }
+    ],
+    "id": "P063",
+    "accept": "插件表单、发现、绑定、解绑、采集、重连、凭据隔离与故障恢复。各型号分别回放。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-tuya-local"
+  },
+  {
+    "kind": "独立插件",
+    "key": "zendure-cloud",
+    "fee": "免费",
+    "extra": "",
+    "repo": "thingspanel-connector-zendure-cloud",
+    "stage": "02",
+    "how": "专用账号及会话接入，优先核对云端授权，不能只填主题",
+    "items": [
+      {
+        "source": "meter/zendure-hyper",
+        "model": "Zendure Hyper 2000",
+        "policy": "免费",
+        "method": "专用账号及会话接入，优先核对云端授权，不能只填主题",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/zendure-hyper.yaml",
+        "license": "",
+        "category": "计量与光储",
+        "cloud": true
+      }
+    ],
+    "id": "P068",
+    "accept": "插件表单、发现、绑定、解绑、采集、重连、凭据隔离与故障恢复。各型号分别回放。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-zendure-cloud"
+  },
+  {
+    "kind": "独立插件",
+    "key": "zendure-local",
+    "fee": "免费",
+    "extra": "",
+    "repo": "thingspanel-connector-zendure-local",
+    "stage": "02",
+    "how": "按授权接口实现会话、设备识别及字段映射",
+    "items": [
+      {
+        "source": "meter/zendure-solarflow-battery",
+        "model": "Zendure Solarflow AC / Pro",
+        "policy": "免费",
+        "method": "按授权接口实现会话、设备识别及字段映射",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/zendure-solarflow-battery.yaml",
+        "license": "",
+        "category": "计量与光储",
+        "cloud": false
+      }
+    ],
+    "id": "P069",
+    "accept": "插件表单、发现、绑定、解绑、采集、重连、凭据隔离与故障恢复。各型号分别回放。",
+    "state": "未派发",
+    "dependency": "thingspanel-connector-zendure-local"
+  }
+]

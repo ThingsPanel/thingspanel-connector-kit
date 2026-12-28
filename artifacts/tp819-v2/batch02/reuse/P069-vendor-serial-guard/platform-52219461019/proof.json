@@ -1,0 +1,41 @@
+{
+  "run": 52219461019,
+  "run_identity": {
+    "conclusion": "success",
+    "head_sha": "6f935f8ed145ec1273874a72f42a378e5b5c4c1e",
+    "html_url": "https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52219461019",
+    "run_attempt": 1,
+    "status": "completed"
+  },
+  "artifact": {
+    "digest": "sha256:a868efca66fefaf235ec3571cc63e798a80d12f31412caf82f7655bbf66f717a",
+    "id": 18018909475,
+    "name": "P069-five-field-official-signed-pages-52219461019-1",
+    "size_in_bytes": 2069
+  },
+  "acceptance_sha256": "1870033e88b2a822890f67ced7db18412e47e03b5c9ee601933c1546e5e5218b",
+  "verified_markers": [
+    "source 3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+    "PASS exact-clean-image-absent",
+    "PASS exact-release-archive-byte-check",
+    "BIND_GATE PASS P069_SERIAL serial-mismatch",
+    "BIND_GATE PASS P069_SERIAL device-bind",
+    "PASS P069_SERIAL bound device discovery",
+    "PASS P069_SERIAL exact current values through tenant API",
+    "PASS P069_SERIAL exact history data through tenant API",
+    "PASS P069_SERIAL online through tenant API",
+    "PASS P069_SERIAL unbound device discovery",
+    "PASS OFFICIAL SIGNED P069 FIVE-FIELD PAGES PLATFORM"
+  ],
+  "template_commit": "1df5cdc59de9c5fd3087b72a49dc33ba20f0bf63",
+  "template_sha256": "b9199c6b2741a2adce45d473835433348657f248f961daaf5a12a0ade6f897a9",
+  "unchanged_p001_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+  "unchanged_official_image_config": "sha256:dffd4eaac1ee47b0268441d29ffd5a9dc06c5c2f48b1198c03fb18f57ae74463",
+  "scope": "official default Pages stock v1.4.10 Linux AMD64 isolated synthetic new P069 profile only; device serial mismatch rejected at discovery; positive legacy telemetry model/current/history/online/unbind",
+  "hardware": false,
+  "native_catalog_import": false,
+  "market_submission": false,
+  "public_image_change": false,
+  "committed_normalized_sha256": "e88917e6d9341c32d71683a25c0323c6ed41dec272466cb4a8e6cd50f6f37be2",
+  "normalization": "Only trailing whitespace removed for Git diff. Exact original acceptance bytes are retained in authenticated CI artifact and local evidence."
+}

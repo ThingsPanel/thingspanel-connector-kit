@@ -121,6 +121,16 @@ def main():
         typ=p['device_config']['protocol_type']
         gcn=name+'-gateway-cfg';gc=create('/api/v1/device_config',tenant,gcn,{'name':gcn,'device_type':'2','protocol_type':typ,'device_conn_type':'A','voucher_type':'REG_PKG'},'/api/v1/device_config')
         cn=name+'-child-cfg';cc=create('/api/v1/device_config',tenant,cn,{'name':cn,'device_type':'3','protocol_type':typ,'device_conn_type':'A','device_template_id':tid,'protocol_config':json.dumps(p['device_config']['protocol_config'])},'/api/v1/device_config')
+        # Configure the supported telemetry-based child heartbeat, not a fabricated
+        # status publish. Existing driver reports explicit status only for the gateway.
+        # Representative fixtures all poll at 15s; the 120s timeout is comfortably
+        # larger than a complete poll cycle and is only applied to this fresh child config.
+        api('PUT','/api/v1/device_config',tenant,{'id':cc,'other_config':json.dumps({'heartbeat':120,'online_timeout':0})})
+        actual_cfg=api('GET','/api/v1/device_config/'+cc,tenant)
+        cfg=actual_cfg.get('other_config')
+        if isinstance(cfg,str):cfg=json.loads(cfg)
+        assert isinstance(cfg,dict) and cfg.get('heartbeat')==120 and cfg.get('online_timeout',0)==0
+        print('PASS '+label+' heartbeat-config',flush=True)
         voucher='TP819-LAB-'+secrets.token_hex(12)
         gn=name+'-gateway';gid=create('/api/v1/device',tenant,gn,{'name':gn,'device_number':gn,'device_config_id':gc,'voucher':json.dumps({'reg_pkg':voucher},separators=(',',':'))},'/api/v1/device/list')
         dn=name+'-child';did=create('/api/v1/device',tenant,dn,{'name':dn,'device_number':dn,'parent_id':gid,'device_config_id':cc,'sub_device_addr':str(p['default_slave'])},'/api/v1/device/list')
@@ -146,9 +156,17 @@ def main():
                     if not any(r.get('device_id')==did and r.get('key')==k and r.get('ts') is not None and eq(r.get('value'),v) for r in got):return False
                 return True
             wait(label+' history',history)
+            previous_status=[]
             def online():
+                gateway=api('GET','/api/v1/device/online/status/'+gid,tenant)
                 r=api('GET','/api/v1/device/online/status/'+did,tenant)
-                return r.get('is_online')==1 and r.get('device_status')==1
+                def safe_state(x):
+                    return 'online' if x.get('is_online')==1 and x.get('device_status')==1 else 'offline' if x.get('is_online')==0 and x.get('device_status')==0 else 'other'
+                observed=(safe_state(gateway),safe_state(r))
+                if not previous_status or previous_status[-1]!=observed:
+                    print('ONLINE_DIAG '+label+' gateway='+observed[0]+' child='+observed[1],flush=True)
+                    previous_status.append(observed)
+                return observed[1]=='online'
             wait(label+' online',online)
     finally:
         for _,g,*_ in rows:g.stop.set()

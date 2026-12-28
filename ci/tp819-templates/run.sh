@@ -162,6 +162,7 @@ set +e
 python3 "$CI/matrix.py" matrix "$REPO" > "$BASE/private/matrix.log" 2>&1
 matrix_rc=$?
 set -e
-grep -E '^(PASS|FAIL_GATE) (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) (template-and-binding|wire-requests|current|history|online|cleanup)$' "$BASE/private/matrix.log" >> "$E" || true
+grep -E '^(PASS|FAIL_GATE) (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) (heartbeat-config|template-and-binding|wire-requests|current|history|online|cleanup)$' "$BASE/private/matrix.log" >> "$E" || true
+grep -E '^ONLINE_DIAG (T006-pv-rs485|T006-pv-tcpip|T020-status-tcpip|T021-status-rs485) gateway=(online|offline|other) child=(online|offline|other)$' "$BASE/private/matrix.log" >> "$E" || true
 if ((matrix_rc)); then exit "$matrix_rc"; fi
 note 'PASS PLATFORM ACCEPTANCE (four synthetic gateway profiles; no physical hardware or formal release)'

@@ -1,0 +1,576 @@
+{
+  "task_id": "T124",
+  "task_key": "meter/mystrom",
+  "version": "1.0.0-offline",
+  "name": "myStrom WiFi Switch legacy report only",
+  "brand": "myStrom",
+  "model": "WiFi Switch legacy report only",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/mystrom",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/mystrom.yaml",
+      "policy": "免费",
+      "license_review": "Pinned evcc MIT source; free meter mapping only; no sponsor-required or write implementations included."
+    }
+  ],
+  "excluded_source_items": [
+    {
+      "source": "charger/mystrom",
+      "reason": "all charger and relay switching excluded; read-only meter subset only"
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "name": "Official developer REST API",
+      "url": "https://mystrom.com/mystrom-for-developers/"
+    },
+    {
+      "name": "Official API token & CORS documentation",
+      "url": "https://www.postman.com/mystrom/mystrom/collection/189bnaz/mystrom"
+    },
+    {
+      "name": "Official report fields",
+      "url": "https://api.mystrom.ch/"
+    }
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "register_semantics": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/util/modbus/register.go",
+  "notes": "myStrom Switch legacy /report GET only, optional official Token header for owner authorized credentials. Modern firmware CORS checks Accept-Encoding with Origin/Referer; P001 1.0.1 Go client sends compression and forbids those headers, thus protected response rejected; never disable security, no workaround. Report affects interval Ws since last read; exclusive authorized polling needed and do not consume Ws as cumulative data.",
+  "blockers": [
+    "Modern CORS-protected firmware BLOCKED until supported transport change; legacy fixture only (never disable security). No switching, no Ws/energy_since_boot counters, no charger operations. Report poll changes interval baseline; avoid interfering with other owners' collectors. Current firmware/measurement access unclear."
+  ],
+  "profiles": [
+    {
+      "profile": "pv-none",
+      "source_usage": "pv-none",
+      "transport": "http",
+      "notes": "myStrom Switch legacy /report GET only, optional official Token header for owner authorized credentials. Modern firmware CORS checks Accept-Encoding with Origin/Referer; P001 1.0.1 Go client sends compression and forbids those headers, thus protected response rejected; never disable security, no workaround. Report affects interval Ws since last read; exclusive authorized polling needed and do not consume Ws as cumulative data.",
+      "fields": [
+        {
+          "key": "power_raw_w",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw instantaneous meter power; source and load orientation verify, no switching."
+        },
+        {
+          "key": "temperature_c",
+          "path": "/temperature",
+          "unit": "°C",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/report",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "power_raw_w",
+            "path": "/power",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "temperature_c",
+            "path": "/temperature",
+            "unit": "°C",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "myStrom WiFi Switch legacy report only (pv-none)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_raw_w",
+            "nameI18n": {
+              "default": "power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous meter power; source and load orientation verify, no switching."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_raw_w",
+            "data_name": "power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous meter power; source and load orientation verify, no switching."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "pv-token",
+      "source_usage": "pv-token",
+      "transport": "http",
+      "notes": "myStrom Switch legacy /report GET only, optional official Token header for owner authorized credentials. Modern firmware CORS checks Accept-Encoding with Origin/Referer; P001 1.0.1 Go client sends compression and forbids those headers, thus protected response rejected; never disable security, no workaround. Report affects interval Ws since last read; exclusive authorized polling needed and do not consume Ws as cumulative data.",
+      "fields": [
+        {
+          "key": "power_raw_w",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw instantaneous meter power; source and load orientation verify, no switching."
+        },
+        {
+          "key": "temperature_c",
+          "path": "/temperature",
+          "unit": "°C",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/report",
+        "auth": {
+          "type": "header",
+          "header_name": "Token",
+          "token": "replace-with-owner-approved-token"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "power_raw_w",
+            "path": "/power",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "temperature_c",
+            "path": "/temperature",
+            "unit": "°C",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "myStrom WiFi Switch legacy report only (pv-token)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_raw_w",
+            "nameI18n": {
+              "default": "power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous meter power; source and load orientation verify, no switching."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_raw_w",
+            "data_name": "power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous meter power; source and load orientation verify, no switching."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-none",
+      "source_usage": "charge-none",
+      "transport": "http",
+      "notes": "myStrom Switch legacy /report GET only, optional official Token header for owner authorized credentials. Modern firmware CORS checks Accept-Encoding with Origin/Referer; P001 1.0.1 Go client sends compression and forbids those headers, thus protected response rejected; never disable security, no workaround. Report affects interval Ws since last read; exclusive authorized polling needed and do not consume Ws as cumulative data.",
+      "fields": [
+        {
+          "key": "power_raw_w",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw instantaneous meter power; source and load orientation verify, no switching."
+        },
+        {
+          "key": "temperature_c",
+          "path": "/temperature",
+          "unit": "°C",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/report",
+        "auth": {
+          "type": "none"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "power_raw_w",
+            "path": "/power",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "temperature_c",
+            "path": "/temperature",
+            "unit": "°C",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "myStrom WiFi Switch legacy report only (charge-none)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_raw_w",
+            "nameI18n": {
+              "default": "power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous meter power; source and load orientation verify, no switching."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_raw_w",
+            "data_name": "power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous meter power; source and load orientation verify, no switching."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "charge-token",
+      "source_usage": "charge-token",
+      "transport": "http",
+      "notes": "myStrom Switch legacy /report GET only, optional official Token header for owner authorized credentials. Modern firmware CORS checks Accept-Encoding with Origin/Referer; P001 1.0.1 Go client sends compression and forbids those headers, thus protected response rejected; never disable security, no workaround. Report affects interval Ws since last read; exclusive authorized polling needed and do not consume Ws as cumulative data.",
+      "fields": [
+        {
+          "key": "power_raw_w",
+          "path": "/power",
+          "unit": "W",
+          "scale": 1,
+          "offset": 0,
+          "required": true,
+          "direction": "read",
+          "note": "Raw instantaneous meter power; source and load orientation verify, no switching."
+        },
+        {
+          "key": "temperature_c",
+          "path": "/temperature",
+          "unit": "°C",
+          "scale": 1,
+          "offset": 0,
+          "required": false,
+          "direction": "read",
+          "note": "Documented numeric field; no missing-to-zero."
+        }
+      ],
+      "plugin_dependency": "thingspanel-connector-http-poll",
+      "plugin_dependency_source": "3f4a5f419ca369aee60238ba561fdfd55ea7d662",
+      "poll_config": {
+        "endpoint": "http://192.0.2.10/report",
+        "auth": {
+          "type": "header",
+          "header_name": "Token",
+          "token": "replace-with-owner-approved-token"
+        },
+        "interval_seconds": 15,
+        "records_path": "",
+        "static_device_id": "replace-with-site-approved-stable-id",
+        "fields": [
+          {
+            "key": "power_raw_w",
+            "path": "/power",
+            "unit": "W",
+            "scale": 1,
+            "offset": 0,
+            "required": true
+          },
+          {
+            "key": "temperature_c",
+            "path": "/temperature",
+            "unit": "°C",
+            "scale": 1,
+            "offset": 0,
+            "required": false
+          }
+        ]
+      },
+      "model_draft": {
+        "name": "myStrom WiFi Switch legacy report only (charge-token)",
+        "descriptionI18n": {
+          "default": "TP-819-v2 read-only offline draft; hardware/site validation required."
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "power_raw_w",
+            "nameI18n": {
+              "default": "power_raw_w"
+            },
+            "descriptionI18n": {
+              "default": "Raw instantaneous meter power; source and load orientation verify, no switching."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "temperature_c",
+            "nameI18n": {
+              "default": "temperature_c"
+            },
+            "descriptionI18n": {
+              "default": "Documented numeric field; no missing-to-zero."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "°C",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "power_raw_w",
+            "data_name": "power_raw_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Raw instantaneous meter power; source and load orientation verify, no switching."
+          },
+          {
+            "data_identifier": "temperature_c",
+            "data_name": "temperature_c",
+            "unit": "°C",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Documented numeric field; no missing-to-zero."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned_source_read_only",
+    "offline": "actual_stock_reader_and_native_validation_passed",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "quality": {
+    "clock": "collector UTC; no device timestamp",
+    "good_zero": "retain",
+    "failure": "no measurement/stale; never convert missing to zero",
+    "write_supported": false
+  }
+}

@@ -1,0 +1,57 @@
+=== RUN   TestTP819ReadOnlyTemplates
+=== RUN   TestTP819ReadOnlyTemplates/T119
+    tp819_offline_overlay_test.go:84: 2 profiles, 6 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T120
+    tp819_offline_overlay_test.go:84: 4 profiles, 12 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T121
+    tp819_offline_overlay_test.go:84: 4 profiles, 12 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T122
+    tp819_offline_overlay_test.go:84: 8 profiles, 80 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+=== RUN   TestTP819ReadOnlyTemplates/T123
+    tp819_offline_overlay_test.go:84: 1 profiles, 12 field configurations: parser, request, positive/signed/zero, sentinel and exception checks passed
+--- PASS: TestTP819ReadOnlyTemplates (0.01s)
+    --- PASS: TestTP819ReadOnlyTemplates/T119 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T120 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T121 (0.00s)
+    --- PASS: TestTP819ReadOnlyTemplates/T122 (0.01s)
+    --- PASS: TestTP819ReadOnlyTemplates/T123 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/modbus-protocol-plugin/tp_config	0.324s
+=== RUN   TestTP819NativeDrafts
+=== RUN   TestTP819NativeDrafts/T119
+    tp819_offline_overlay_test.go:21: 2 profiles, 6 native fields validated
+=== RUN   TestTP819NativeDrafts/T120
+    tp819_offline_overlay_test.go:21: 4 profiles, 12 native fields validated
+=== RUN   TestTP819NativeDrafts/T121
+    tp819_offline_overlay_test.go:21: 4 profiles, 12 native fields validated
+=== RUN   TestTP819NativeDrafts/T122
+    tp819_offline_overlay_test.go:21: 8 profiles, 80 native fields validated
+=== RUN   TestTP819NativeDrafts/T123
+    tp819_offline_overlay_test.go:21: 1 profiles, 12 native fields validated
+=== RUN   TestTP819NativeDrafts/T124
+    tp819_offline_overlay_test.go:21: 4 profiles, 8 native fields validated
+--- PASS: TestTP819NativeDrafts (0.00s)
+    --- PASS: TestTP819NativeDrafts/T119 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T120 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T121 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T122 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T123 (0.00s)
+    --- PASS: TestTP819NativeDrafts/T124 (0.00s)
+PASS
+ok  	encore.app/thingmodel	0.360s
+=== RUN   TestTP819HTTPTemplateCases
+=== RUN   TestTP819HTTPTemplateCases/T124/pv-none
+    tp819_http_overlay_test.go:37: modern protected HTTP 403 expected (no CORS bypass)
+=== RUN   TestTP819HTTPTemplateCases/T124/pv-token
+    tp819_http_overlay_test.go:37: modern protected HTTP 403 expected (no CORS bypass)
+=== RUN   TestTP819HTTPTemplateCases/T124/charge-none
+    tp819_http_overlay_test.go:37: modern protected HTTP 403 expected (no CORS bypass)
+=== RUN   TestTP819HTTPTemplateCases/T124/charge-token
+    tp819_http_overlay_test.go:37: modern protected HTTP 403 expected (no CORS bypass)
+--- PASS: TestTP819HTTPTemplateCases (0.02s)
+    --- PASS: TestTP819HTTPTemplateCases/T124/pv-none (0.01s)
+    --- PASS: TestTP819HTTPTemplateCases/T124/pv-token (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T124/charge-none (0.00s)
+    --- PASS: TestTP819HTTPTemplateCases/T124/charge-token (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-http-poll	0.349s

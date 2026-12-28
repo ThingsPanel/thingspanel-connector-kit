@@ -1,0 +1,32 @@
+{
+  "normal": {
+    "payload": {
+      "power": 125.5,
+      "temperature": 24.25
+    },
+    "expected": {
+      "power_raw_w": 125.5,
+      "temperature_c": 24.25
+    }
+  },
+  "zero": {
+    "payload": {
+      "power": 0
+    },
+    "expected": {
+      "power_raw_w": 0
+    }
+  },
+  "missing": {
+    "payload": {
+      "temperature": 20
+    },
+    "reject": true
+  },
+  "wrong": {
+    "payload": {
+      "power": "invalid"
+    },
+    "reject": true
+  }
+}

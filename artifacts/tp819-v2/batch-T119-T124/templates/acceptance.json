@@ -1,0 +1,37 @@
+{
+  "task_ids": [
+    "T119",
+    "T120",
+    "T121",
+    "T122",
+    "T123",
+    "T124"
+  ],
+  "fee": "\u514d\u8d39",
+  "profiles": 23,
+  "field_configs": 130,
+  "actual_stock_modbus_offline_pass": [
+    "T119",
+    "T120",
+    "T121",
+    "T122",
+    "T123"
+  ],
+  "actual_stock_http_legacy_offline_pass": [
+    "T124"
+  ],
+  "modern_protected_mystrom": "expected 403 observed under stock 1.0.1 against modeled official CORS; not compatible/deployable",
+  "actual_native_validation_pass": [
+    "T119",
+    "T120",
+    "T121",
+    "T122",
+    "T123",
+    "T124"
+  ],
+  "official_platform": "not_performed",
+  "hardware": "not_performed",
+  "market": "not_submitted",
+  "production": "blocked",
+  "control": "excluded"
+}

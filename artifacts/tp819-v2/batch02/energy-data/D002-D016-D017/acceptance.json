@@ -1,0 +1,42 @@
+{
+  "p014_source": "d4404042506f79ab83c194ad82aab3ff88562dcd",
+  "synthetic_test_result_sha256": "b5b8443db30baaf00c8bf04a2db9a7400ff53c1eca7f5a0c20eb7bb798bf3c1b",
+  "tasks": [
+    {
+      "id": "D002",
+      "fee": "免费",
+      "source_rights": "blocked",
+      "configuration_complete": false,
+      "provider_api_calls": 0,
+      "generic_synthetic_p014": "PASS",
+      "provider_simulated_acceptance": false,
+      "platform_acceptance": false,
+      "real_acceptance": false,
+      "published": false
+    },
+    {
+      "id": "D016",
+      "fee": "免费",
+      "source_rights": "blocked",
+      "configuration_complete": false,
+      "provider_api_calls": 0,
+      "generic_synthetic_p014": "PASS",
+      "provider_simulated_acceptance": false,
+      "platform_acceptance": false,
+      "real_acceptance": false,
+      "published": false
+    },
+    {
+      "id": "D017",
+      "fee": "免费",
+      "source_rights": "blocked",
+      "configuration_complete": false,
+      "provider_api_calls": 0,
+      "generic_synthetic_p014": "PASS",
+      "provider_simulated_acceptance": false,
+      "platform_acceptance": false,
+      "real_acceptance": false,
+      "published": false
+    }
+  ]
+}

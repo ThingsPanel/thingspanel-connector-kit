@@ -1,0 +1,641 @@
+{
+  "task_id": "T151",
+  "task_key": "meter/sessy-p1",
+  "version": "1.0.0-offline",
+  "name": "Sessy P1",
+  "brand": "Sessy",
+  "model": "Sessy Sessy P1",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/sessy-p1",
+      "model": "Sessy Sessy P1",
+      "policy": "免费",
+      "method": "复用 sessy-local · 按型号验证鉴权与响应格式",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/sessy-p1.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://www.sessy.nl/wp-content/uploads/2025/01/Installatiehandleiding-Sessy-062025.pdf",
+    "https://www.sessy.nl/wp-content/uploads/2026/01/api_docs_p1.txt"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Reuse approved sessy-local v1.0.1 exact source e58b0f07a3604f8613b8ec65c097f8170bf45eab; P1 status ok AND P1_OK, always include phase zero-or-unavailable flags. Separate net and monotonic import/export; no new repo, no control, secure operator CIDR, no credentials in example. No fresh exact device model/platform claim.",
+  "blockers": [
+    "Exact local API firmware and physical meter phase availability pending; no true device sample age, recorded observed poll time only.",
+    "Authorized LAN or validated TLS, explicit SESSY_ALLOWED_CIDRS required. No control."
+  ],
+  "profiles": [
+    {
+      "profile": "p1-grid",
+      "plugin_dependency": "sessy-local:1.0.1",
+      "voucher_example": {
+        "sessy_config": {
+          "model": "p1",
+          "base_url": "http://192.0.2.11",
+          "physical_id": "replace-owner-asset-id",
+          "interval_seconds": 15,
+          "timeout_seconds": 10
+        }
+      },
+      "fields": [
+        {
+          "key": "grid_power_w",
+          "unit": "W",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "import_energy_kwh",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "export_energy_kwh",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "net_energy_kwh",
+          "unit": "kWh",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Signed mathematical import minus export, never treat as monotonic import cumulative."
+        },
+        {
+          "key": "voltage_l1_v",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage_l1_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        },
+        {
+          "key": "current_l1_a",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current_l1_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        },
+        {
+          "key": "voltage_l2_v",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage_l2_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        },
+        {
+          "key": "current_l2_a",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current_l2_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        },
+        {
+          "key": "voltage_l3_v",
+          "unit": "V",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "voltage_l3_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        },
+        {
+          "key": "current_l3_a",
+          "unit": "A",
+          "value_type": "NUMBER",
+          "direction": "read",
+          "note": "Existing approved plugin output; read-only."
+        },
+        {
+          "key": "current_l3_zero_or_unavailable",
+          "unit": "",
+          "value_type": "BOOLEAN",
+          "direction": "read",
+          "note": "A reported zero is ambiguous between actual zero and data not supplied."
+        }
+      ],
+      "notes": "Reuse approved sessy-local v1.0.1 exact source e58b0f07a3604f8613b8ec65c097f8170bf45eab; P1 status ok AND P1_OK, always include phase zero-or-unavailable flags. Separate net and monotonic import/export; no new repo, no control, secure operator CIDR, no credentials in example. No fresh exact device model/platform claim.",
+      "model_draft": {
+        "name": "Sessy P1 (p1-grid)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "grid_power_w",
+            "nameI18n": {
+              "default": "grid_power_w"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "import_energy_kwh",
+            "nameI18n": {
+              "default": "import_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "export_energy_kwh",
+            "nameI18n": {
+              "default": "export_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 2
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "net_energy_kwh",
+            "nameI18n": {
+              "default": "net_energy_kwh"
+            },
+            "descriptionI18n": {
+              "default": "Signed mathematical import minus export, never treat as monotonic import cumulative."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 3
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1_v",
+            "nameI18n": {
+              "default": "voltage_l1_v"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 4
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l1_zero_or_unavailable",
+            "nameI18n": {
+              "default": "voltage_l1_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 5
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1_a",
+            "nameI18n": {
+              "default": "current_l1_a"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 6
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l1_zero_or_unavailable",
+            "nameI18n": {
+              "default": "current_l1_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 7
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2_v",
+            "nameI18n": {
+              "default": "voltage_l2_v"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 8
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l2_zero_or_unavailable",
+            "nameI18n": {
+              "default": "voltage_l2_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 9
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2_a",
+            "nameI18n": {
+              "default": "current_l2_a"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 10
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l2_zero_or_unavailable",
+            "nameI18n": {
+              "default": "current_l2_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 11
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3_v",
+            "nameI18n": {
+              "default": "voltage_l3_v"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "V",
+            "sortOrder": 12
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "voltage_l3_zero_or_unavailable",
+            "nameI18n": {
+              "default": "voltage_l3_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 13
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3_a",
+            "nameI18n": {
+              "default": "current_l3_a"
+            },
+            "descriptionI18n": {
+              "default": "Existing approved plugin output; read-only."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "A",
+            "sortOrder": 14
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "current_l3_zero_or_unavailable",
+            "nameI18n": {
+              "default": "current_l3_zero_or_unavailable"
+            },
+            "descriptionI18n": {
+              "default": "A reported zero is ambiguous between actual zero and data not supplied."
+            },
+            "valueType": {
+              "kind": "BOOL"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "",
+            "sortOrder": 15
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "grid_power_w",
+            "data_name": "grid_power_w",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "import_energy_kwh",
+            "data_name": "import_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "export_energy_kwh",
+            "data_name": "export_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "net_energy_kwh",
+            "data_name": "net_energy_kwh",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Signed mathematical import minus export, never treat as monotonic import cumulative."
+          },
+          {
+            "data_identifier": "voltage_l1_v",
+            "data_name": "voltage_l1_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage_l1_zero_or_unavailable",
+            "data_name": "voltage_l1_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          },
+          {
+            "data_identifier": "current_l1_a",
+            "data_name": "current_l1_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current_l1_zero_or_unavailable",
+            "data_name": "current_l1_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          },
+          {
+            "data_identifier": "voltage_l2_v",
+            "data_name": "voltage_l2_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage_l2_zero_or_unavailable",
+            "data_name": "voltage_l2_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          },
+          {
+            "data_identifier": "current_l2_a",
+            "data_name": "current_l2_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current_l2_zero_or_unavailable",
+            "data_name": "current_l2_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          },
+          {
+            "data_identifier": "voltage_l3_v",
+            "data_name": "voltage_l3_v",
+            "unit": "V",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "voltage_l3_zero_or_unavailable",
+            "data_name": "voltage_l3_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          },
+          {
+            "data_identifier": "current_l3_a",
+            "data_name": "current_l3_a",
+            "unit": "A",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Existing approved plugin output; read-only."
+          },
+          {
+            "data_identifier": "current_l3_zero_or_unavailable",
+            "data_name": "current_l3_zero_or_unavailable",
+            "unit": "",
+            "data_type": "Boolean",
+            "read_write_flag": "R",
+            "description": "A reported zero is ambiguous between actual zero and data not supplied."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS actual stock approved plugin or Modbus decoder/request plus native ModelDraft",
+    "publication_scope": "reuse approved connector, new offline native template draft only",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  },
+  "approved_market_receipt": {
+    "plugin_id": "sessy-local",
+    "version": "1.0.1",
+    "status": "approved",
+    "source": "e58b0f07a3604f8613b8ec65c097f8170bf45eab",
+    "image": "ghcr.io/thingspanel/thingspanel-connector-sessy-local@sha256:bf843f03f144dca8917185d82126b09ee0f2bcb9348fe4769cd6453f2ee978f2"
+  }
+}

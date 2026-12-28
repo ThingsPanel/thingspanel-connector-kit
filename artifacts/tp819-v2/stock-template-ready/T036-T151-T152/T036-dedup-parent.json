@@ -1,0 +1,21 @@
+{
+  "repo_count": 277,
+  "repo_matches": [
+    "thingspanel-connector-abb-comli"
+  ],
+  "pr_count": 62,
+  "pr_matches": [],
+  "market": {
+    "templates": {
+      "count": 16,
+      "matches": []
+    },
+    "plugins": {
+      "count": 47,
+      "matches": [
+        "abb-comli"
+      ]
+    }
+  },
+  "local_matches": []
+}

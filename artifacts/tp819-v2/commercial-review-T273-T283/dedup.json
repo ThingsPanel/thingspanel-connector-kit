@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-28T09:47+08:00",
+  "org_repo_count": 295,
+  "kit_pr_count": 63,
+  "autoconfig_path_count": 46,
+  "public_market_plugins": 63,
+  "public_market_templates": 16,
+  "public_market_plugin_endpoint": "https://r.thingspanel.cn/api/market/plugins",
+  "public_market_template_endpoint": "https://r.thingspanel.cn/api/market/templates?page=1&page_size=100",
+  "existing_repo_links": [
+    "https://github.com/ThingsPanel/modbus-protocol-plugin",
+    "https://github.com/ThingsPanel/thingspanel-plugin-ocpp",
+    "https://github.com/ThingsPanel/thingspanel-connector-http-poll"
+  ],
+  "prior_scope": [
+    "T019/T020/T021 Phoenix free Kit PR #3",
+    "P011 E3/DC RSCP private prototype distinct",
+    "T240 Bender Kit PR #62",
+    "T242/T243 Compleo DUO/SOLO",
+    "T257 eBOX Kit PR #63",
+    "T144/T145 Schneider meters and T146/T147 SENEC meter blockers Kit PR #45",
+    "T156 Sigenergy free inverter Kit PR #49",
+    "T284 Sigenergy EVDC separate task"
+  ],
+  "exact_brand_template_not_found": "No exact model visible in checked repos/PRs/public catalog, private deployment unknown; reuse existing protocols and maintain free base."
+}

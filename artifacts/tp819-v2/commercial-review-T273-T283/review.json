@@ -1,0 +1,475 @@
+[
+  {
+    "task_id": "T273",
+    "original_fee": "收费候选",
+    "original_key": "charger/pcelectric-ev113",
+    "models": "PC Electric EV11.3",
+    "original_sources": [
+      {
+        "source": "charger/pcelectric-ev113",
+        "model": "PC Electric EV11.3",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/pcelectric-ev113.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/pcelectric-modbus.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "接口存在；固件TLS/身份待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/pcelectric-modbus.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.pcelectric.at/en_US/products/ev11-wallbox",
+        "https://files.etim-mapper.com/pce/11229_EV11_3_WALLBOX_DIGITAL_SIGNALS_V1_0_EN_WEB.pdf",
+        "https://www.nymea.io/documentation/resources/integrations/pcelectric.html"
+      ],
+      "findings": "原厂 Modbus TCP，Basic 与带Z电表型号不同；旧原厂数字信号手册公开；最后的第三方集成说明仅提醒新版TLS/身份配对风险，不是权利依据。"
+    },
+    "reuse": "复用stock Modbus；PCE网关已有合法数据不重复。",
+    "free_base_future": "已授权状态/计量/历史；Basic无表不伪造。",
+    "paid_increment_future": "独立新增分析优化候选；原厂Gateway管理不重复收费。",
+    "remaining_gates": "原厂现行版本TLS、证书配对、精确只读表及授权未证；不降级或关闭TLS。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T274",
+    "original_fee": "收费候选",
+    "original_key": "charger/peblar",
+    "models": "Peblar Home、Peblar Home Plus、Peblar Business、ChargeLine Home Wallbox、ChargeLine Business Wallbox",
+    "original_sources": [
+      {
+        "source": "charger/peblar",
+        "model": "Peblar Home、Peblar Home Plus、Peblar Business、ChargeLine Home Wallbox、ChargeLine Business Wallbox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/peblar.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/peblar.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方只读API模式明确；细表与OEM待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/peblar.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://support.peblar.com/hc/en-gb/articles/35386010277138-How-do-I-use-the-Modbus-and-REST-API",
+        "https://peblar.com/articles/peblar-firmware-update-1-6-0",
+        "https://peblar.com/hubfs/User_manual_Peblar_ENG_R04.pdf?hsLang=en",
+        "https://support.peblar.com/hc/en-gb/articles/40469781291410-Which-Peblar-charger-is-right-for-me"
+      ],
+      "findings": "原厂1.6.0支持本地Modbus/REST；手册明确Read only访问模式；Home Plus与Business共享文档，但ChargeLine未证；developer详细表本轮不可访问。"
+    },
+    "reuse": "复用stock Modbus、合法OCPP或P001只读REST，保留原业务。",
+    "free_base_future": "已授权只读模式状态/计量和历史；不假定计量资格。",
+    "paid_increment_future": "新增站点分析候选；厂商已有智能充电和负荷分配不重复收费。",
+    "remaining_gates": "精确API/固件、ChargeLine型号、商业许可待核；不修改只读/读写模式。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T275",
+    "original_fee": "收费候选",
+    "original_key": "charger/phoenix-ev-eth",
+    "models": "Phoenix Contact EV-CC-AC1-M3-CBC-RCM-ETH、Phoenix Contact EV-CC-AC1-M3-CBC-RCM-ETH-3G、Phoenix Contact EV-CC-AC1-M3-RCM-ETH-XP、Phoenix Contact EV-CC-AC1-M3-RCM-ETH-3G-XP、Wallbe Eco、Wallbe Eco 2.0(s)、Wallbe Pro、ESL Walli LIGHT、E3/DC Easy Connect、Compleo Pro",
+    "original_sources": [
+      {
+        "source": "charger/phoenix-ev-eth",
+        "model": "Phoenix Contact EV-CC-AC1-M3-CBC-RCM-ETH、Phoenix Contact EV-CC-AC1-M3-CBC-RCM-ETH-3G、Phoenix Contact EV-CC-AC1-M3-RCM-ETH-XP、Phoenix Contact EV-CC-AC1-M3-RCM-ETH-3G-XP、Wallbe Eco、Wallbe Eco 2.0(s)、Wallbe Pro、ESL Walli LIGHT、E3/DC Easy Connect、Compleo Pro",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/phoenix-ev-eth.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/phoenix-ev-eth.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "原控制器接口/读表证据较强；OEM待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/phoenix-ev-eth.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.phoenixcontact.com/en-gb/products/ac-charging-controller-ev-cc-ac1-m3-cbc-rcm-eth-1018701",
+        "https://files.realpars.com/phoenixcontact/manuals/um_en_ev_cc_ac1_m3_cbc_rcm_eth_108191_en_04.pdf"
+      ],
+      "findings": "原厂1018701以太网Modbus TCP，RS485用于表/RFID；厂家108191_en_04公开伙伴镜像含读写表，仅核存在/适用性，不转录。"
+    },
+    "reuse": "保留T019 CHARX、T020 EM-CP-PP-ETH、T021 EV-SER免费；P011 E3DC RSCP、T240 Bender、T242/243/257 Compleo不同协议，复用通用Modbus/OCPP不互套。",
+    "free_base_future": "已明确原控制器/固件的状态与计量历史，不读取RFID/配置。",
+    "paid_increment_future": "只可能新增独立分析优化服务；厂家现有安全和控制能力不收费。",
+    "remaining_gates": "ETH/3G/XP与Wallbe Eco/Pro、ESL Walli LIGHT、E3/DC Easy Connect、Compleo Pro OEM实际硬件/固件/许可须逐项核权。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T276",
+    "original_fee": "收费候选",
+    "original_key": "charger/policharger",
+    "models": "Policharger IN, NW, ÖN, OUT, PRO (8.1)",
+    "original_sources": [
+      {
+        "source": "charger/policharger",
+        "model": "Policharger IN, NW, ÖN, OUT, PRO (8.1)",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/policharger.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/policharger.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "RTU存在；第三方精确8.1只读表待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/policharger.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://policharger.com/ficha-tecnica-nw-t2/",
+        "https://policharger.com/ficha-tecnica-on-t2-2/",
+        "https://policharger.com/wp-content/uploads/2026/04/manual-de-uso-app.pdf",
+        "https://policharger.com/documentacion-policharger/"
+      ],
+      "findings": "官方NW/ÖN支持RTU及原厂动态负荷，主从/表拓扑不同；未找到确切第三方8.1公开表。"
+    },
+    "reuse": "stock Modbus及已授权既有计量桥接。",
+    "free_base_future": "实际IN/NW/ÖN/OUT/PRO授权状态/计量历史免费，无表不报。",
+    "paid_increment_future": "独立新增分析候选；不再卖厂商出厂已有管理。",
+    "remaining_gates": "需精确8.1各型号表、角色、外部读授权及许可。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T277",
+    "original_fee": "收费候选",
+    "original_key": "charger/pracht-alpha",
+    "models": "Pracht Alpha XT、Pracht XT+、Pracht Mono XT、Pracht PNI",
+    "original_sources": [
+      {
+        "source": "charger/pracht-alpha",
+        "model": "Pracht Alpha XT、Pracht XT+、Pracht Mono XT、Pracht PNI",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/pracht-alpha.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/pracht-alpha.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "原厂XT/XT+、PNI表明确；Mono/固件待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/pracht-alpha.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.prachtenergy.com/wp-content/uploads/Bedienungsanleitung_Ladesaeule_Alpha_XT_NRG1002_1012_EN_V20230524.pdf",
+        "https://www.prachtenergy.com/wp-content/uploads/PRACHT-ALPHA-Nr_NRG1027_DE_ma.pdf",
+        "https://www.pracht.com/wp-content/uploads/PDF/Flyer-Kataloge/Downloads-Folder-DE/PRACHT_ALPHA_NRG230703DED.pdf"
+      ],
+      "findings": "官方XT/XT+与XT Business指南中Modbus与PNI只读类别，实际版本/接口差异；PCC/PNI厂内管理与Mono型号区别。"
+    },
+    "reuse": "复用stock Modbus不新增型号仓。",
+    "free_base_future": "适用XT/XT+、PNI数据状态计量历史免费，不冒充结算。",
+    "paid_increment_future": "新增独立分析服务候选，厂商PCC/PNI及PV能力不重收费。",
+    "remaining_gates": "Mono表、PNI版本、RTU/TCP角色与有效测量范围及商用许可待核。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T278",
+    "original_fee": "收费候选",
+    "original_key": "charger/raedian",
+    "models": "RAEDIAN NEO AC Wallbox、RAEDIAN NEX AC Wallbox",
+    "original_sources": [
+      {
+        "source": "charger/raedian",
+        "model": "RAEDIAN NEO AC Wallbox、RAEDIAN NEX AC Wallbox",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/raedian.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/raedian.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "接口存在；精确NEO/NEX第三方表未核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/raedian.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.raedian.com/wp-content/uploads/2025/07/NEO-Datasheet.pdf",
+        "https://www.raedian.com/wp-content/uploads/2025/07/NEX-Installation-Manual.pdf",
+        "https://www.raedian.com/support/"
+      ],
+      "findings": "NEO外部EMS RTU secondary；NEX TCP/RTU，官方NEX可接标准OCPP/CMS，Nebula CMS已有免费功能。"
+    },
+    "reuse": "stock Modbus或合法OCPP，保持已有CMS。",
+    "free_base_future": "已合法开启的状态/计量及历史免费，NEO/NEX分开。",
+    "paid_increment_future": "独立新增分析候选，原厂免费CMS与桥接不再收费。",
+    "remaining_gates": "精确区域固件、外部角色/公开只读表及商业权限未证，不能改变CMS。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T279",
+    "original_fee": "收费候选",
+    "original_key": "charger/schneider-evlink-g4-smart",
+    "models": "Schneider EVlink Wallbox G4 Smart、Schneider EVlink Smart Wallbox、Schneider EVlink Parking、Schneider EVlink City",
+    "original_sources": [
+      {
+        "source": "charger/schneider-evlink-g4-smart",
+        "model": "Schneider EVlink Wallbox G4 Smart、Schneider EVlink Smart Wallbox、Schneider EVlink Parking、Schneider EVlink City",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/schneider-evlink-g4-smart.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/schneider-g4s.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方EVLink表存在；G4/Smart/Parking/City准确适用范围待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/schneider-g4s.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.se.com/de/de/product-range/63506-evlink-wallbox-g4-smart/",
+        "https://www.se.com/de/de/faqs/FAQ000220954/",
+        "https://www.se.com/fr/fr/faqs/FAQ000190998/"
+      ],
+      "findings": "官方G4接口Modbus/OCPP，厂商FAQ关联ModbusTable_V3.9.xlsx（本轮不复制表）；单/双端口和管理拓扑差异。"
+    },
+    "reuse": "stock Modbus/已授权OCPP，T144/T145电表免费不混，T280新一代另表。",
+    "free_base_future": "真实型号与固件已授权的状态/计量历史免费，排除RFID/个人信息。",
+    "paid_increment_future": "已有负荷管理与计量不收费；只独立新增分析/优化候选。",
+    "remaining_gates": "具体型号/固件/端口的表、数据范围、商业许可、只读路由需确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T280",
+    "original_fee": "收费候选",
+    "original_key": "charger/schneider-evlink-v3",
+    "models": "Schneider EVlink Pro、Schneider Charge Pro",
+    "original_sources": [
+      {
+        "source": "charger/schneider-evlink-v3",
+        "model": "Schneider EVlink Pro、Schneider Charge Pro",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/schneider-evlink-v3.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/schneider-v3.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方Pro AC和Charge Pro两套指南明确；商用/固件待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/schneider-v3.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://download.se.com/files?p_Doc_Ref=GEX1969300",
+        "https://download.se.com/files?p_Doc_Ref=NAT3046700-EN",
+        "https://www.se.com/us/en/faqs/FAQ000234518/"
+      ],
+      "findings": "厂商EVlink Pro AC GEX1969300与Charge Pro NAT3046700独立接口；Modbus监督须既有授权开通，不改配置；AC非DC。"
+    },
+    "reuse": "与T279共用权利分界但不套点表，stock Modbus/OCPP，T144/145免费保持。",
+    "free_base_future": "合法RO状态计量历史免费，实际精确指南与精度。",
+    "paid_increment_future": "新增独立分析优化候选，厂商已有EMS不重复计费。",
+    "remaining_gates": "Pro AC/Charge Pro准确固件对应、认证、只读与故障回退、商业权限确认。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T281",
+    "original_fee": "收费候选",
+    "original_key": "charger/senec-plus",
+    "models": "SENEC Plus",
+    "original_sources": [
+      {
+        "source": "charger/senec-plus",
+        "model": "SENEC Plus",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/senec-plus.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方产品依据；SENEC plus外部Modbus权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://senec.com/de/produkte/senec-wallbox/plus",
+        "https://senec.com/sites/default/files/2025-05/Produktkatalog-2025-26.pdf",
+        "https://www.sparemitsolar.de/upload/senec-wallbox-plus-und-premium-benutzerhandbuch.pdf"
+      ],
+      "findings": "既有设备服务产品页面、与Home P4/SENEC360绑定且原有动态太阳能充电；原厂手册 reseller mirror 说明通信，非外部授权表。"
+    },
+    "reuse": "与T282共用原受限Compleo文件，T242/243/257不混套；T231/T255 pro/pro s区分；T146/147既有资料阻塞不改变。",
+    "free_base_future": "经厂商证明的合法只读状态计量历史免费；无授权表不做。",
+    "paid_increment_future": "仅未来新增独立分析；不卖已有太阳能和系统集成。",
+    "remaining_gates": "第三方Modbus准确接口权利/原厂表、firmware及Home P4 EMS关系未证。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T282",
+    "original_fee": "收费候选",
+    "original_key": "charger/senec-premium",
+    "models": "SENEC Premium",
+    "original_sources": [
+      {
+        "source": "charger/senec-premium",
+        "model": "SENEC Premium",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/senec-premium.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "原厂premium OCPP明确；Modbus OEM权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/compleo.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://senec.com/de/produkte/senec-wallbox/premium",
+        "https://senec.com/sites/default/files/2025-05/Produktkatalog-2025-26.pdf",
+        "https://www.sparemitsolar.de/upload/senec-wallbox-plus-und-premium-benutzerhandbuch.pdf"
+      ],
+      "findings": "明确premium OCPP/RFID/原厂Home P4，手册列Modbus TCP/IP并不证明允许第三方外读；premium和plus/pro s计量不同。"
+    },
+    "reuse": "与T281及T242/243/257共评；若站点已有授权OCPP直接复用。",
+    "free_base_future": "合法OCPP状态/计量/历史免费，Modbus原厂授权另核，不读个人交易/RFID。",
+    "paid_increment_future": "新增独立分析优化候选；现有OCPP、原厂系统/业务不再收费。",
+    "remaining_gates": "原厂外部ModbusOEM许可、准确firmware/表、CSMS/EMS绑定和隐私待核。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  },
+  {
+    "task_id": "T283",
+    "original_fee": "收费候选",
+    "original_key": "charger/sigenergy",
+    "models": "Sigenergy EVAC series",
+    "original_sources": [
+      {
+        "source": "charger/sigenergy",
+        "model": "Sigenergy EVAC series",
+        "policy": "收费候选",
+        "method": "Modbus 点表",
+        "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/charger/sigenergy.yaml",
+        "license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sigenergy.go",
+        "category": "充电与负载",
+        "cloud": false
+      }
+    ],
+    "review_classification": "官方EVAC专用只读表索引证据明确；拓扑/版本与商业权利待核",
+    "upstream_license": {
+      "revision": "458a0261dd771587cf944ce4dc2971eade9f9942",
+      "file": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/charger/sigenergy.go",
+      "status": "sponsor-excluded / not MIT / all rights reserved",
+      "header_first_10_lines_sha256": "61d60b49bbdf10fd724032415a318256f0118a038e71b1cca44f0ad78124539a",
+      "exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+      "copied_implementation": false
+    },
+    "manufacturer_evidence": {
+      "urls": [
+        "https://www.sigenergy.com/uploads/us_download/1755488219226583.pdf",
+        "https://www.sigenergy.com/cn/faqs"
+      ],
+      "findings": "厂家公开索引第5.5节AC-Charger RO、须经Hybrid/PV inverter网关并区分合法EVAC设备 identity；原PDF本轮直接下载失败，精确原文后续核。"
+    },
+    "reuse": "stock Modbus；T156免费Sigenergy inverter Kit#49继续免费；T284 EVDC独立范围，不混。",
+    "free_base_future": "真实已授权网关和准确EVAC型号的状态计量历史免费。",
+    "paid_increment_future": "只独立新增分析/优化候选，不对厂商原有EMS重复收费。",
+    "remaining_gates": "原PDF获取、版本、实际网关与设备地址/身份/权限、现场控制策略勿更改。",
+    "vendor_commercial_permission_verified": false,
+    "implementation_performed": false,
+    "tests_run": false,
+    "market_submitted": false
+  }
+]

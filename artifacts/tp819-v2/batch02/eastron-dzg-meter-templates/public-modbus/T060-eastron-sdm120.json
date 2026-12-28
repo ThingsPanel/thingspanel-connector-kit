@@ -1,0 +1,546 @@
+{
+  "task_id": "T060",
+  "task_key": "meter/eastron-sdm120",
+  "version": "1.0.0-offline",
+  "name": "Eastron SDM120-Modbus",
+  "brand": "Eastron",
+  "model": "Eastron SDM120-Modbus",
+  "policy": "免费",
+  "source_items": [
+    {
+      "source": "meter/eastron-sdm120",
+      "model": "Eastron SDM120-Modbus",
+      "policy": "免费",
+      "method": "Modbus 点表",
+      "link": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/eastron-sdm120.yaml",
+      "license": "",
+      "category": "计量与光储",
+      "cloud": false
+    }
+  ],
+  "manufacturer_references": [
+    "https://es.eastrongroup.com/eastrongroup/2025/03/22/eastronsdm120-musermanualv1.0.pdf"
+  ],
+  "source_license": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSE",
+  "license_exclusions": "https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md",
+  "notes": "Free read-only stock Modbus mapping, exact pinned evcc/mbmd source, no equipment configuration.",
+  "blockers": [
+    "Physical hardware/firmware and formal publication not verified.",
+    "Stock Modbus gateway parser can accept short self-consistent PDU and panic; read commands can derive writes; require transport enforcement and validated response proxy before deployment. No native direct mode equivalence claim."
+  ],
+  "profiles": [
+    {
+      "profile": "sdm120-grid-rs485",
+      "manufacturer_model": "Eastron SDM120-Modbus",
+      "manufacturer_references": [
+        "https://es.eastrongroup.com/eastrongroup/2025/03/22/eastronsdm120-musermanualv1.0.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 Modbus RTU FC04 high-word-first IEEE754, 2 registers per field. Confirm actual configured serial parameters, slave ID, word order, firmware and measuring arrangement. Positive/negative power tested; raw current magnitude not inferred signed. Reject non-finite float with tested equation. Do not set meter registers.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 12,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "PV profile reverses source signed power; verify physical direction.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 12,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy",
+          "register": 72,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Device counter; direction according to selected usage.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 72,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "sdm120-grid-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 12,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 72,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Eastron SDM120-Modbus (sdm120-grid-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "PV profile reverses source signed power; verify physical direction."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Device counter; direction according to selected usage."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "PV profile reverses source signed power; verify physical direction."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device counter; direction according to selected usage."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "sdm120-pv-rs485",
+      "manufacturer_model": "Eastron SDM120-Modbus",
+      "manufacturer_references": [
+        "https://es.eastrongroup.com/eastrongroup/2025/03/22/eastronsdm120-musermanualv1.0.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 Modbus RTU FC04 high-word-first IEEE754, 2 registers per field. Confirm actual configured serial parameters, slave ID, word order, firmware and measuring arrangement. Positive/negative power tested; raw current magnitude not inferred signed. Reject non-finite float with tested equation. Do not set meter registers.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 12,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": -1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "PV profile reverses source signed power; verify physical direction.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 12,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy",
+          "register": 74,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Device counter; direction according to selected usage.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 74,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "sdm120-pv-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 12,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (-1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 74,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Eastron SDM120-Modbus (sdm120-pv-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "PV profile reverses source signed power; verify physical direction."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Device counter; direction according to selected usage."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "PV profile reverses source signed power; verify physical direction."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device counter; direction according to selected usage."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    },
+    {
+      "profile": "sdm120-charge-rs485",
+      "manufacturer_model": "Eastron SDM120-Modbus",
+      "manufacturer_references": [
+        "https://es.eastrongroup.com/eastrongroup/2025/03/22/eastronsdm120-musermanualv1.0.pdf"
+      ],
+      "transport": "rs485",
+      "default_slave": 1,
+      "notes": "RS485 Modbus RTU FC04 high-word-first IEEE754, 2 registers per field. Confirm actual configured serial parameters, slave ID, word order, firmware and measuring arrangement. Positive/negative power tested; raw current magnitude not inferred signed. Reject non-finite float with tested equation. Do not set meter registers.",
+      "fields": [
+        {
+          "key": "active_power",
+          "register": 12,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "W",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "PV profile reverses source signed power; verify physical direction.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 12,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "active_power",
+            "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        },
+        {
+          "key": "energy",
+          "register": 72,
+          "source_encoding": "float32",
+          "data_type": "float32",
+          "word_order": "BIG",
+          "quantity": 2,
+          "function_code": 4,
+          "unit": "kWh",
+          "scale": 1,
+          "invalid_raw_values": [],
+          "direction": "read",
+          "note": "Device counter; direction according to selected usage.",
+          "command": {
+            "FunctionCode": 4,
+            "StartingAddress": 72,
+            "Quantity": 2,
+            "Endianess": "BIG",
+            "Interval": 15,
+            "DataType": "float32",
+            "DataIdentifierListStr": "energy",
+            "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+            "DecimalPlacesListStr": ""
+          },
+          "reject_nonfinite": true
+        }
+      ],
+      "device_config": {
+        "name": "sdm120-charge-rs485",
+        "device_type": "3",
+        "protocol_type": "MODBUS_RTU",
+        "device_conn_type": "A",
+        "auto_register": 0,
+        "protocol_config": {
+          "CommandRawList": [
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 12,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "active_power",
+              "EquationListStr": "(active_power >= -340282346638528859811704183484516925440 && active_power <= 340282346638528859811704183484516925440) ? (active_power * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            },
+            {
+              "FunctionCode": 4,
+              "StartingAddress": 72,
+              "Quantity": 2,
+              "Endianess": "BIG",
+              "Interval": 15,
+              "DataType": "float32",
+              "DataIdentifierListStr": "energy",
+              "EquationListStr": "(energy >= -340282346638528859811704183484516925440 && energy <= 340282346638528859811704183484516925440) ? (energy * (1)) : 'invalid'",
+              "DecimalPlacesListStr": ""
+            }
+          ]
+        }
+      },
+      "model_draft": {
+        "name": "Eastron SDM120-Modbus (sdm120-charge-rs485)",
+        "descriptionI18n": {
+          "default": "TP819 read-only synthetic fixture draft"
+        },
+        "fields": [
+          {
+            "kind": "TELEMETRY",
+            "identifier": "active_power",
+            "nameI18n": {
+              "default": "active_power"
+            },
+            "descriptionI18n": {
+              "default": "PV profile reverses source signed power; verify physical direction."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "W",
+            "sortOrder": 0
+          },
+          {
+            "kind": "TELEMETRY",
+            "identifier": "energy",
+            "nameI18n": {
+              "default": "energy"
+            },
+            "descriptionI18n": {
+              "default": "Device counter; direction according to selected usage."
+            },
+            "valueType": {
+              "kind": "NUMBER"
+            },
+            "access": {
+              "read": true,
+              "write": false,
+              "observe": true
+            },
+            "unit": "kWh",
+            "sortOrder": 1
+          }
+        ]
+      },
+      "legacy_thing_model": {
+        "telemetry": [
+          {
+            "data_identifier": "active_power",
+            "data_name": "active_power",
+            "unit": "W",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "PV profile reverses source signed power; verify physical direction."
+          },
+          {
+            "data_identifier": "energy",
+            "data_name": "energy",
+            "unit": "kWh",
+            "data_type": "Number",
+            "read_write_flag": "R",
+            "description": "Device counter; direction according to selected usage."
+          }
+        ],
+        "attributes": [],
+        "commands": [],
+        "events": []
+      }
+    }
+  ],
+  "status": {
+    "source_mapping": "pinned source factual read-only mapping",
+    "offline": "PASS exact stock decoder + native model overlay",
+    "publication_scope": "public",
+    "platform": "not_performed",
+    "hardware": "not_performed",
+    "release": "not_performed",
+    "control": "disabled"
+  }
+}

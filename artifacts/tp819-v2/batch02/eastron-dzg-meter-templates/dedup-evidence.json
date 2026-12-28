@@ -1,0 +1,21 @@
+{
+  "repos.json": {
+    "count": 277,
+    "matches": []
+  },
+  "prs.json": {
+    "count": 20,
+    "matches": []
+  },
+  "market-plugins.json": {
+    "count": 47,
+    "matches": []
+  },
+  "market-templates.json": {
+    "count": 16,
+    "matches": [
+      "Eastron SDM630Modbus 三相电能表（Modbus RTU 子设备）"
+    ]
+  },
+  "explicit_exclusion": "SDM630 existing, not delivered"
+}

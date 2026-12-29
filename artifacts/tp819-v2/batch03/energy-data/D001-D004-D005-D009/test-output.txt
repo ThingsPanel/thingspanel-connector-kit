@@ -1,0 +1,19 @@
+=== RUN   TestSwissTariffPreflightBlockedCompatibility
+=== RUN   TestSwissTariffPreflightBlockedCompatibility/D004
+    swiss_preflight_test.go:94: BLOCKED: existing positional decoder does not enforce unique CHF_kWh entry
+    swiss_preflight_test.go:102: BLOCKED: old publication timestamp not assessed by current runtime
+    swiss_preflight_test.go:110: BLOCKED: named RFC3339 date-time window unsupported
+    swiss_preflight_test.go:111: LIMITED synthetic single-component normalization passed, no provider activation (bkw/CH-bkw)
+=== RUN   TestSwissTariffPreflightBlockedCompatibility/D005
+    swiss_preflight_test.go:59: BLOCKED: documented minute-only ISO offset timestamp not accepted interval 0 invalid start
+=== RUN   TestSwissTariffPreflightBlockedCompatibility/D009
+    swiss_preflight_test.go:94: BLOCKED: existing positional decoder does not enforce unique CHF_kWh entry
+    swiss_preflight_test.go:102: BLOCKED: old publication timestamp not assessed by current runtime
+    swiss_preflight_test.go:110: BLOCKED: named RFC3339 date-time window unsupported
+    swiss_preflight_test.go:111: LIMITED synthetic single-component normalization passed, no provider activation (ekz/CH-ekz)
+--- PASS: TestSwissTariffPreflightBlockedCompatibility (0.01s)
+    --- PASS: TestSwissTariffPreflightBlockedCompatibility/D004 (0.01s)
+    --- PASS: TestSwissTariffPreflightBlockedCompatibility/D005 (0.00s)
+    --- PASS: TestSwissTariffPreflightBlockedCompatibility/D009 (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-energy-data	1.381s
